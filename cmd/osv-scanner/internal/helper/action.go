@@ -10,6 +10,7 @@ import (
 
 	scalibrconfig "github.com/google/osv-scalibr/plugin/config"
 	"github.com/google/osv-scanner/v2/internal/cmdlogger"
+	"github.com/google/osv-scanner/v2/internal/osvdiet"
 	"github.com/google/osv-scanner/v2/pkg/models"
 	"github.com/google/osv-scanner/v2/pkg/osvscanner"
 	"github.com/urfave/cli/v3"
@@ -51,6 +52,10 @@ func Action(
 
 	scannerActions := GetCommonScannerActions(cmd, scanLicensesAllowlist)
 	scannerActions.ExperimentalScannerActions = getExperimentalScannerActions(cmd)
+
+	if scannerActions.DiskBackedVulns {
+		defer osvdiet.Cleanup()
+	}
 
 	if clientFactories != nil {
 		scannerActions.ScalibrConfig = &scalibrconfig.PluginConfig{
