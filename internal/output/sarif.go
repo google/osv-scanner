@@ -1,6 +1,7 @@
 package output
 
 import (
+	"cmp"
 	"crypto/sha256"
 	"encoding/hex"
 	"fmt"
@@ -42,6 +43,15 @@ type VulnDescription struct {
 	ID      string
 	Details string
 }
+
+const (
+	sarifDeprecatedRuleID           = "deprecated-package"
+	sarifDeprecatedShortDescription = "Deprecated package dependency"
+	sarifDeprecatedFullDescription  = "A dependency version is flagged as deprecated, yanked, or unsupported in its package registry."
+	sarifDeprecatedHelp             = "**Your dependency is flagged as deprecated or yanked.**\n\n" +
+		"Deprecated or yanked packages are no longer supported by their maintainers or have been removed from the package registry, and may contain unpatched bugs or security issues.\n\n" +
+		"Update the dependency to a supported version, replace it with a maintained alternative, or ignore it via `[[PackageOverrides]]` in `osv-scanner.toml` (see https://google.github.io/osv-scanner/configuration/)."
+)
 
 // SARIFTemplate is used as the help text for findings.
 //
@@ -143,7 +153,11 @@ func createSARIFFixedPkgTable(fixedPkgTableData []FixedPkgTableData) table.Write
 	helpTable.AppendHeader(table.Row{"Vulnerability ID", "Package Name", "Fixed Version"})
 
 	slices.SortFunc(fixedPkgTableData, func(a, b FixedPkgTableData) int {
-		return strings.Compare(a.VulnID, b.VulnID)
+		return cmp.Or(
+			strings.Compare(a.VulnID, b.VulnID),
+			strings.Compare(a.PackageName, b.PackageName),
+			strings.Compare(a.FixedVersion, b.FixedVersion),
+		)
 	})
 
 	for _, data := range fixedPkgTableData {
@@ -160,6 +174,21 @@ func createSARIFFixedPkgTable(fixedPkgTableData []FixedPkgTableData) table.Write
 // stripGitHubWorkspace strips /github/workspace/ from the given path.
 func stripGitHubWorkspace(path string) string {
 	return strings.TrimPrefix(path, "/github/workspace/")
+}
+
+// sarifArtifactPath normalizes a source path into a SARIF artifact path or file URI.
+func sarifArtifactPath(sourcePath string) string {
+	artifactPath := stripGitHubWorkspace(sourcePath)
+	if filepath.IsAbs(artifactPath) {
+		// this only errors if the file path is not absolute,
+		// which we've already confirmed is not the case
+		p, err := url.FromFilePath(artifactPath)
+		if err == nil && p != nil {
+			artifactPath = p.String()
+		}
+	}
+
+	return artifactPath
 }
 
 // createSARIFFingerprint generates a stable fingerprint for a SARIF result
@@ -319,15 +348,7 @@ func PrintSARIFReport(vulnResult *models.VulnerabilityResults, outputWriter io.W
 		rule.DeprecatedIds = gv.AliasedIDList
 
 		for _, pws := range gv.PkgSource.StableKeys() {
-			artifactPath := stripGitHubWorkspace(pws.Source.Path)
-			if filepath.IsAbs(artifactPath) {
-				// this only errors if the file path is not absolute,
-				// which we've already confirmed is not the case
-				p, err := url.FromFilePath(artifactPath)
-				if err == nil && p != nil {
-					artifactPath = p.String()
-				}
-			}
+			artifactPath := sarifArtifactPath(pws.Source.Path)
 
 			run.AddDistinctArtifact(artifactPath)
 
@@ -370,6 +391,41 @@ func PrintSARIFReport(vulnResult *models.VulnerabilityResults, outputWriter io.W
 					// combination of vulnerability ID, package, and location rather than source code lines.
 					"primaryLocationLineHash": fingerprint,
 				})
+		}
+	}
+
+	deprecatedPkgSources := collectDeprecatedPkgSources(vulnResult)
+	if len(deprecatedPkgSources) > 0 {
+		rule := run.AddRule(sarifDeprecatedRuleID)
+		if rule != nil {
+			rule.WithName(sarifDeprecatedRuleID).
+				WithShortDescription(sarif.NewMultiformatMessageString().WithText(sarifDeprecatedShortDescription).WithMarkdown(sarifDeprecatedShortDescription)).
+				WithFullDescription(sarif.NewMultiformatMessageString().WithText(sarifDeprecatedFullDescription).WithMarkdown(sarifDeprecatedFullDescription)).
+				WithMarkdownHelp(sarifDeprecatedHelp)
+
+			for _, pws := range deprecatedPkgSources {
+				artifactPath := sarifArtifactPath(pws.Source.Path)
+				run.AddDistinctArtifact(artifactPath)
+
+				fingerprint := createSARIFFingerprint(sarifDeprecatedRuleID, artifactPath, pws.Package)
+
+				run.CreateResultForRule(sarifDeprecatedRuleID).
+					WithLevel("warning").
+					WithMessage(
+						sarif.NewTextMessage(
+							fmt.Sprintf(
+								"Package '%s' is deprecated.",
+								results.PkgToString(pws.Package),
+							))).
+					AddLocation(
+						sarif.NewLocationWithPhysicalLocation(
+							sarif.NewPhysicalLocation().
+								WithArtifactLocation(sarif.NewSimpleArtifactLocation(artifactPath)),
+						)).
+					WithPartialFingerprints(map[string]string{
+						"primaryLocationLineHash": fingerprint,
+					})
+			}
 		}
 	}
 
