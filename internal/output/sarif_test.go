@@ -9,6 +9,7 @@ import (
 	"github.com/google/osv-scanner/v2/internal/output"
 	"github.com/google/osv-scanner/v2/internal/testutility"
 	"github.com/google/osv-scanner/v2/pkg/models"
+	"github.com/ossf/osv-schema/bindings/go/osvschema"
 )
 
 func TestPrintSARIFReport(t *testing.T) {
@@ -112,6 +113,47 @@ func TestPrintSARIFReport_WithMixedIssues(t *testing.T) {
 				"\\\\path\\\\to\\\\my\\\\third\\\\osv-scanner.toml":  "/path/to/my/third/osv-scanner.toml",
 			}).MatchJSON(t, jsonStructure)
 	})
+}
+
+func TestPrintSARIFReport_WithDeprecatedAndVulnerablePackage(t *testing.T) {
+	t.Parallel()
+
+	cwd := testutility.GetCurrentWorkingDirectory(t)
+	lockfilePath := cwd + "/path/to/Cargo.lock"
+
+	res := &models.VulnerabilityResults{
+		Results: []models.PackageSource{
+			{
+				Source: models.SourceInfo{Path: lockfilePath, Type: models.SourceTypeProjectPackage},
+				Packages: []models.PackageVulns{
+					{
+						Package: models.PackageInfo{
+							Name:       "net2",
+							Version:    "0.2.33",
+							Ecosystem:  "crates.io",
+							Deprecated: true,
+						},
+						Groups: []models.GroupInfo{{IDs: []string{"OSV-1"}}},
+						Vulnerabilities: []*osvschema.Vulnerability{
+							{
+								Id:      "OSV-1",
+								Summary: "Test vulnerability",
+								Details: "Test vulnerability details",
+							},
+						},
+					},
+				},
+			},
+		},
+	}
+
+	jsonStructure := buildJSONSarifReport(t, res)
+
+	testutility.NewSnapshot().WithWindowsReplacements(
+		map[string]string{
+			strings.ReplaceAll(cwd, "\\", "\\\\"): strings.ReplaceAll(cwd, "\\", "/"),
+			"\\\\path\\\\to\\\\osv-scanner.toml":  "/path/to/osv-scanner.toml",
+		}).MatchJSON(t, jsonStructure)
 }
 
 func buildJSONSarifReport(t *testing.T, res *models.VulnerabilityResults) map[string]any {
