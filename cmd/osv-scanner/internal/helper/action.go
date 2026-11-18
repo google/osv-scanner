@@ -59,6 +59,7 @@ func Action(
 		}
 	}
 
+	var dietClient *osvdiet.Client
 	if cmd.Bool("x-disk-backed-vulns") {
 		if scannerActions.ScalibrConfig == nil {
 			clientFactories, onClose := osvscanner.SetupClientFactories(clientFactories, scannerActions.HTTPClient, scannerActions.RequestUserAgent)
@@ -67,12 +68,14 @@ func Action(
 			defer onClose()
 		}
 
-		scannerActions.OSVDevClient = osvdiet.New(
+		dietClient = osvdiet.New(
 			scannerActions.ScalibrConfig.ClientFactories.HTTPClient(),
 			scannerActions.RequestUserAgent,
 		)
 
-		defer osvdiet.Cleanup()
+		scannerActions.OSVDevClient = dietClient
+
+		defer dietClient.Cleanup()
 	}
 
 	customizeActions(&scannerActions)
@@ -95,7 +98,7 @@ func Action(
 		return err
 	}
 
-	if errPrint := printResult(stdout, stderr, outputPath, format, &vulnResult, scannerActions.ShowAllVulns); errPrint != nil {
+	if errPrint := printResult(stdout, stderr, outputPath, format, &vulnResult, scannerActions.ShowAllVulns, dietClient); errPrint != nil {
 		return fmt.Errorf("failed to write output: %w", errPrint)
 	}
 
