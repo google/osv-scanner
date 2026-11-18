@@ -53,14 +53,26 @@ func Action(
 	scannerActions := GetCommonScannerActions(cmd, scanLicensesAllowlist)
 	scannerActions.ExperimentalScannerActions = getExperimentalScannerActions(cmd)
 
-	if scannerActions.DiskBackedVulns {
-		defer osvdiet.Cleanup()
-	}
-
 	if clientFactories != nil {
 		scannerActions.ScalibrConfig = &scalibrconfig.PluginConfig{
 			ClientFactories: clientFactories,
 		}
+	}
+
+	if cmd.Bool("x-disk-backed-vulns") {
+		if scannerActions.ScalibrConfig == nil {
+			clientFactories, onClose := osvscanner.SetupClientFactories(clientFactories, scannerActions.HTTPClient, scannerActions.RequestUserAgent)
+			scannerActions.ScalibrConfig = &scalibrconfig.PluginConfig{ClientFactories: clientFactories}
+
+			defer onClose()
+		}
+
+		scannerActions.OSVDevClient = osvdiet.New(
+			scannerActions.ScalibrConfig.ClientFactories.HTTPClient(),
+			scannerActions.RequestUserAgent,
+		)
+
+		defer osvdiet.Cleanup()
 	}
 
 	customizeActions(&scannerActions)
