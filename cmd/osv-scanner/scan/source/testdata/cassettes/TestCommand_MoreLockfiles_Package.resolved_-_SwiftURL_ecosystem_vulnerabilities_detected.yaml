@@ -45,30 +45,12 @@ interactions:
                   "id": "GHSA-4px2-pw77-vc85",
                   "modified": "2026-07-29T05:15:34.230069Z"
                 },
-                {
-                  "id": "GHSA-ccw9-q5h2-8c2w",
-                  "modified": "2026-07-08T06:29:25.820719Z"
-                },
-                {
-                  "id": "GHSA-pgfx-g6rc-8cjv",
-                  "modified": "2026-07-08T06:28:19.107048Z"
-                },
-                {
-                  "id": "GHSA-q36x-r5x4-h4q6",
-                  "modified": "2026-09-10T03:49:24.681193Z"
-                },
-                {
-                  "id": "GHSA-qppj-fm5r-hxr3",
-                  "modified": "2026-09-10T03:50:04.757558Z"
-                },
-                {
-                  "id": "GHSA-w3f6-pc54-gfw7",
-                  "modified": "2026-07-08T06:29:31.732565Z"
-                },
-                {
-                  "id": "GHSA-xvr7-p2c6-j83w",
-                  "modified": "2025-08-13T23:54:02Z"
-                }
+                {"id": "GHSA-ccw9-q5h2-8c2w", "modified": "2026-07-08T06:29:25.820719Z"},
+                {"id": "GHSA-pgfx-g6rc-8cjv", "modified": "2026-07-08T06:28:19.107048Z"},
+                {"id": "GHSA-q36x-r5x4-h4q6", "modified": "2026-09-10T03:49:24.681193Z"},
+                {"id": "GHSA-qppj-fm5r-hxr3", "modified": "2026-09-10T03:50:04.757558Z"},
+                {"id": "GHSA-w3f6-pc54-gfw7", "modified": "2026-07-08T06:29:31.732565Z"},
+                {"id": "GHSA-xvr7-p2c6-j83w", "modified": "2025-08-13T23:54:02Z"}
               ]
             },
             {
@@ -77,26 +59,11 @@ interactions:
                   "id": "GHSA-84m3-f99p-cqx5",
                   "modified": "2026-10-27T16:45:04.578480Z"
                 },
-                {
-                  "id": "GHSA-9m39-3mf3-xwch",
-                  "modified": "2026-10-27T16:45:04.555623Z"
-                },
-                {
-                  "id": "GHSA-f9hx-c6jf-3qxm",
-                  "modified": "2026-10-27T16:45:04.555731Z"
-                },
-                {
-                  "id": "GHSA-h952-963h-rv99",
-                  "modified": "2026-07-07T17:57:10.238565Z"
-                },
-                {
-                  "id": "GHSA-hj95-mhgf-jxc4",
-                  "modified": "2026-10-27T16:45:04.544792Z"
-                },
-                {
-                  "id": "GHSA-xc7w-r669-48pf",
-                  "modified": "2026-10-27T16:45:04.559235Z"
-                }
+                {"id": "GHSA-9m39-3mf3-xwch", "modified": "2026-10-27T16:45:04.555623Z"},
+                {"id": "GHSA-f9hx-c6jf-3qxm", "modified": "2026-10-27T16:45:04.555731Z"},
+                {"id": "GHSA-h952-963h-rv99", "modified": "2026-07-07T17:57:10.238565Z"},
+                {"id": "GHSA-hj95-mhgf-jxc4", "modified": "2026-10-27T16:45:04.544792Z"},
+                {"id": "GHSA-xc7w-r669-48pf", "modified": "2026-10-27T16:45:04.559235Z"}
               ]
             }
           ]
