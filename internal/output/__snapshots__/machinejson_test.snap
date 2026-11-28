@@ -4939,6 +4939,80 @@
 
 ---
 
+[TestPrintJSONResults_WithVulnerabilities/one_source_with_same_package_at_distinct_commits - 1]
+{
+  "results": [
+    {
+      "source": {
+        "path": "<rootdir>/path/to/my/first/lockfile",
+        "type": "lockfile"
+      },
+      "packages": [
+        {
+          "package": {
+            "name": "mine1",
+            "version": "1.2.3",
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine1@1.2.3",
+            "commit": "0123456789abcdef0123456789abcdef01234567"
+          },
+          "groups": [
+            {
+              "ids": [
+                "OSV-1"
+              ],
+              "aliases": [
+                "OSV-1"
+              ],
+              "max_severity": ""
+            }
+          ],
+          "vulnerabilities": [
+            {
+              "id": "OSV-1",
+              "summary": "First commit"
+            }
+          ]
+        },
+        {
+          "package": {
+            "name": "mine1",
+            "version": "1.2.3",
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine1@1.2.3",
+            "commit": "89abcdef0123456789abcdef0123456789abcdef"
+          },
+          "groups": [
+            {
+              "ids": [
+                "OSV-2"
+              ],
+              "aliases": [
+                "OSV-2"
+              ],
+              "max_severity": ""
+            }
+          ],
+          "vulnerabilities": [
+            {
+              "id": "OSV-2",
+              "summary": "Second commit"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "experimental_config": {
+    "licenses": {
+      "summary": false,
+      "allowlist": null
+    }
+  }
+}
+
+---
+
 [TestPrintJSONResults_WithVulnerabilities/one_source_with_two_packages_and_one_shared_vulnerability,_only_fixable_for_one_package - 1]
 {
   "results": [
