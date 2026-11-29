@@ -160,6 +160,8 @@ func TestCommand_Docker(t *testing.T) {
 			Name: "multiple_image_arguments",
 			Args: []string{"", "image", "alpine:non-existent-tag", "hello-world:linux"},
 			Exit: 127,
+
+			CassetteName: testcmd.NoInteractions,
 		},
 		{
 			Name: "Fake_alpine_image",
