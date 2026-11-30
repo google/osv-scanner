@@ -35,6 +35,7 @@ func TestMain(m *testing.M) {
 		update.Command,
 	}
 	m.Run()
+	testcmd.PruneCassettes()
 
 	cleanupGitFixtures()
 	_ = cf.Close()

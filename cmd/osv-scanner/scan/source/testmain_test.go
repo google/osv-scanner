@@ -29,6 +29,7 @@ func TestMain(m *testing.M) {
 	slog.SetDefault(slog.New(testlogger.New()))
 	testcmd.CommandsUnderTest = []cmd.CommandBuilder{source.Command}
 	m.Run()
+	testcmd.PruneCassettes()
 
 	cleanupGitFixtures()
 	_ = cf.Close()
