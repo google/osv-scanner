@@ -14,41 +14,6 @@ import (
 	"gopkg.in/dnaeon/go-vcr.v4/pkg/recorder"
 )
 
-// pruneAction is what to do with cassette interactions that were not used
-type pruneAction int
-
-const (
-	// pruneActionNone leaves unused interactions in place
-	pruneActionNone pruneAction = iota
-	// pruneActionRemove removes unused interactions from cassettes
-	pruneActionRemove
-	// pruneActionCheck fails the test run if there are unused interactions
-	pruneActionCheck
-)
-
-// determinePruneAction decides what to do with unused interactions based on
-// the recorder mode, as usage can only be tracked when replaying cassettes.
-//
-// In CI unused interactions fail the run rather than being removed, so that
-// they get removed locally and committed.
-func determinePruneAction() pruneAction {
-	if os.Getenv("TEST_VCR_PRUNE") == "false" {
-		return pruneActionNone
-	}
-
-	switch determineRecorderMode() {
-	case recorder.ModeReplayOnly, recorder.ModeReplayWithNewEpisodes:
-	case recorder.ModeRecordOnly, recorder.ModeRecordOnce, recorder.ModePassthrough:
-		return pruneActionNone
-	}
-
-	if _, inCI := os.LookupEnv("CI"); inCI {
-		return pruneActionCheck
-	}
-
-	return pruneActionRemove
-}
-
 // cassetteUsage tracks how each cassette was used across all the tests
 // in the current package that inserted it
 type cassetteUsage struct {
@@ -139,22 +104,26 @@ func isFilteringTests() bool {
 }
 
 // PruneCassettes removes interactions which were not used by any test from the
-// cassettes used in this test run, or in CI exits with an error if there are any.
+// cassettes used in this test run; in CI it instead exits with an error if there
+// are any, so that they get removed locally and committed.
 //
 // It must be called from TestMain after m.Run, and will not prune:
+//   - if cassettes are not being replayed, as usage can only be tracked then
 //   - if tests were filtered with -run or -skip
 //   - cassettes that were not used by any test in this run
 //   - cassettes used by a test that failed
 //   - cassettes shared between OS-specific tests (named "AllPlatforms"),
 //     as tests for other platforms will have been skipped
 func PruneCassettes() {
-	action := determinePruneAction()
+	mode := determineRecorderMode()
 
-	if action == pruneActionNone || isFilteringTests() {
+	if (mode != recorder.ModeReplayOnly && mode != recorder.ModeReplayWithNewEpisodes) || isFilteringTests() {
 		return
 	}
 
-	if !pruneUsedCassettes(action == pruneActionCheck) {
+	_, inCI := os.LookupEnv("CI")
+
+	if !pruneUsedCassettes(inCI) {
 		os.Exit(1)
 	}
 }
@@ -195,9 +164,10 @@ func pruneUsedCassettes(dryRun bool) bool {
 	return ok
 }
 
-// pruneHTTPCassette prunes a go-vcr cassette, whose path is without the ".yaml" extension
+// pruneHTTPCassette prunes a go-vcr cassette
 func pruneHTTPCassette(path string, replays map[string]int, dryRun bool) (int, error) {
-	cass, err := cassette.Load(path)
+	// go-vcr adds the extension itself
+	cass, err := cassette.Load(strings.TrimSuffix(path, ".yaml"))
 	if err != nil {
 		return 0, err
 	}

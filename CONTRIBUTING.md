@@ -155,7 +155,7 @@ raised if an http interaction is missing from a test's cassette.
 When replaying, interactions that were not used by any test (e.g. after changing a fixture) are removed from cassettes
 once all the tests in a package have run; in CI, the tests will instead fail if there are any unused interactions.
 Cassettes are not pruned if tests are filtered with `-run` or `-skip`, if they were used by a failing test, or if they
-are shared by OS-specific tests (named with `AllPlatforms`). Pruning can be disabled by setting `TEST_VCR_PRUNE=false`.
+are shared by OS-specific tests (named with `AllPlatforms`).
 
 If adding a lockfile with known vulnerabilities for test data, also add an [`osv-scanner.toml`](https://google.github.io/osv-scanner/configuration/) config file to exclude those vulnerabilities from scans of the repository.
 
