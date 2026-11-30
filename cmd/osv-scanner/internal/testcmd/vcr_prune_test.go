@@ -1,8 +1,8 @@
 package testcmd
 
 import (
-	"maps"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	"github.com/google/go-cmp/cmp"
@@ -33,63 +33,16 @@ func responseBodies(interactions []*cassette.Interaction) []string {
 	return bodies
 }
 
-func TestKeepReplayedInteractions(t *testing.T) {
+func TestKeepFirstUsed(t *testing.T) {
 	t.Parallel()
 
-	interactions := []*cassette.Interaction{
-		newTestInteraction("a", "a1"),
-		newTestInteraction("b", "b1"),
-		newTestInteraction("a", "a2"),
-		newTestInteraction("c", "c1"),
-		newTestInteraction("a", "a3"),
-	}
+	keep := keepFirstUsed(map[string]bool{"a": true, "b": true})
 
-	keyA := interactionKey(interactions[0].Request)
-	keyB := interactionKey(interactions[1].Request)
+	got := []bool{keep("a"), keep("c"), keep("a"), keep("b"), keep("a")}
+	want := []bool{true, false, false, true, false}
 
-	tests := []struct {
-		name    string
-		replays map[string]int
-		want    []string
-	}{
-		{
-			name:    "nothing replayed",
-			replays: map[string]int{},
-			want:    []string{},
-		},
-		{
-			name:    "keeps the first copy of a request replayed once",
-			replays: map[string]int{keyA: 1},
-			want:    []string{"a1"},
-		},
-		{
-			name:    "keeps the first n copies of a request replayed n times",
-			replays: map[string]int{keyA: 2, keyB: 1},
-			want:    []string{"a1", "b1", "a2"},
-		},
-		{
-			name:    "keeps every copy if replayed more times than there are copies",
-			replays: map[string]int{keyA: 5},
-			want:    []string{"a1", "a2", "a3"},
-		},
-	}
-
-	for _, tt := range tests {
-		t.Run(tt.name, func(t *testing.T) {
-			t.Parallel()
-
-			replays := maps.Clone(tt.replays)
-
-			got := keepReplayedInteractions(interactions, replays)
-
-			if diff := cmp.Diff(tt.want, responseBodies(got)); diff != "" {
-				t.Errorf("unexpected interactions kept (-want +got):\n%s", diff)
-			}
-
-			if diff := cmp.Diff(tt.replays, replays); diff != "" {
-				t.Errorf("replays was mutated (-want +got):\n%s", diff)
-			}
-		})
+	if diff := cmp.Diff(want, got); diff != "" {
+		t.Errorf("unexpected results (-want +got):\n%s", diff)
 	}
 }
 
@@ -113,12 +66,12 @@ func TestPruneHTTPCassette(t *testing.T) {
 		t.Fatalf("failed to save cassette: %v", err)
 	}
 
-	replays := map[string]int{
-		interactionKey(newTestInteraction("a", "").Request): 1,
+	used := map[string]bool{
+		interactionKey(newTestInteraction("a", "").Request): true,
 	}
 
 	// a dry run should report what would be removed, without changing the cassette
-	removed, err := pruneHTTPCassette(path+".yaml", replays, true)
+	removed, err := pruneHTTPCassette(path+".yaml", used, true)
 	if err != nil {
 		t.Fatalf("pruneHTTPCassette failed: %v", err)
 	}
@@ -136,7 +89,7 @@ func TestPruneHTTPCassette(t *testing.T) {
 		t.Errorf("dry run changed the cassette (-want +got):\n%s", diff)
 	}
 
-	removed, err = pruneHTTPCassette(path+".yaml", replays, false)
+	removed, err = pruneHTTPCassette(path+".yaml", used, false)
 	if err != nil {
 		t.Fatalf("pruneHTTPCassette failed: %v", err)
 	}
@@ -186,19 +139,18 @@ func TestPruneGRPCCassette(t *testing.T) {
 		t.Fatalf("failed to close recorder: %v", err)
 	}
 
-	// gRPC interactions can be replayed multiple times, so a single
-	// replay should be enough to keep every copy of a request
-	removed, err := pruneGRPCCassette(path, map[string]int{grpcInteractionKey(recorded[0]): 1}, false)
+	// both the unused interaction and the second copy of the used one should be removed
+	removed, err := pruneGRPCCassette(path, map[string]bool{grpcInteractionKey(recorded[0]): true}, false)
 	if err != nil {
 		t.Fatalf("pruneGRPCCassette failed: %v", err)
 	}
 
-	if removed != 1 {
-		t.Errorf("expected 1 interaction to be removed, got %d", removed)
+	if removed != 2 {
+		t.Errorf("expected 2 interactions to be removed, got %d", removed)
 	}
 }
 
-func TestRecordCassetteUsage(t *testing.T) {
+func TestTrackCassetteUsage(t *testing.T) {
 	t.Parallel()
 
 	path := t.Name()
@@ -210,33 +162,33 @@ func TestRecordCassetteUsage(t *testing.T) {
 		delete(cassetteUsages, path)
 	})
 
-	first := newReplayCounter()
-	first.add("a")
-	first.add("a")
-	first.add("b")
+	// checked in a cleanup so that it runs once the parallel subtests have finished
+	t.Cleanup(func() {
+		cassetteUsagesMu.Lock()
+		defer cassetteUsagesMu.Unlock()
 
-	second := newReplayCounter()
-	second.add("a")
-	second.add("c")
+		usage := cassetteUsages[path]
 
-	recordCassetteUsage(t, path, first, pruneHTTPCassette)
-	recordCassetteUsage(t, path, second, pruneHTTPCassette)
+		if diff := cmp.Diff(map[string]bool{"a": true, "b": true, "c": true}, usage.used); diff != "" {
+			t.Errorf("unexpected used interactions (-want +got):\n%s", diff)
+		}
 
-	cassetteUsagesMu.Lock()
-	defer cassetteUsagesMu.Unlock()
+		if usage.failed {
+			t.Errorf("expected usage to not be marked as failed")
+		}
+	})
 
-	usage := cassetteUsages[path]
+	// each test that uses the cassette should share the same usage
+	for _, keys := range [][]string{{"a", "b"}, {"a", "c"}} {
+		t.Run(strings.Join(keys, ""), func(t *testing.T) {
+			t.Parallel()
 
-	// replays are merged using the max rather than the sum, as each recorder
-	// loads its own copy of the cassette
-	want := map[string]int{"a": 2, "b": 1, "c": 1}
+			usage := trackCassetteUsage(t, path, pruneHTTPCassette)
 
-	if diff := cmp.Diff(want, usage.replays); diff != "" {
-		t.Errorf("unexpected replays (-want +got):\n%s", diff)
-	}
-
-	if usage.failed {
-		t.Errorf("expected usage to not be marked as failed")
+			for _, key := range keys {
+				usage.use(key)
+			}
+		})
 	}
 }
 
