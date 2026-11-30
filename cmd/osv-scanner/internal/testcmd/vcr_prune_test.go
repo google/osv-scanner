@@ -118,7 +118,7 @@ func TestPruneHTTPCassette(t *testing.T) {
 	}
 
 	// a dry run should report what would be removed, without changing the cassette
-	removed, err := pruneHTTPCassette(path, replays, true)
+	removed, err := pruneHTTPCassette(path+".yaml", replays, true)
 	if err != nil {
 		t.Fatalf("pruneHTTPCassette failed: %v", err)
 	}
@@ -136,7 +136,7 @@ func TestPruneHTTPCassette(t *testing.T) {
 		t.Errorf("dry run changed the cassette (-want +got):\n%s", diff)
 	}
 
-	removed, err = pruneHTTPCassette(path, replays, false)
+	removed, err = pruneHTTPCassette(path+".yaml", replays, false)
 	if err != nil {
 		t.Fatalf("pruneHTTPCassette failed: %v", err)
 	}

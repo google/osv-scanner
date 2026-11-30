@@ -317,11 +317,7 @@ func InsertCassetteWithName(t *testing.T, name string) *http.Client {
 			return // skip Stop(), so no empty cassette gets written
 		}
 
-		if name != NoInteractions {
-			recordCassetteUsage(t, path+".yaml", replays, func(path string, replays map[string]int, dryRun bool) (int, error) {
-				return pruneHTTPCassette(strings.TrimSuffix(path, ".yaml"), replays, dryRun)
-			})
-		}
+		recordCassetteUsage(t, path+".yaml", replays, pruneHTTPCassette)
 
 		// if nothing new was captured then the cassette on disk is already up to date,
 		// so skip writing it to avoid racing with parallel tests sharing the cassette
