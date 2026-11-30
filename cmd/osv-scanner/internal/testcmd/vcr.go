@@ -60,6 +60,11 @@ var globalPassthroughGRPCMethods = []string{
 }
 
 func determineRecorderMode() recorder.Mode {
+	// pruning must not record anything new, as it only knows what was replayed
+	if isPruningCassettes() {
+		return recorder.ModeReplayOnly
+	}
+
 	switch strings.ToLower(os.Getenv("TEST_VCR_MODE")) {
 	case "recordonly", "0":
 		return recorder.ModeRecordOnly
@@ -166,10 +171,17 @@ func InsertGRPCRecorderWithName(t *testing.T, name string) *grpcvcr.Recorder {
 		logGRPCRequestMismatch(t, path, method, req, cassette)
 	}
 
+	replays := newReplayCounter()
+	rec.OnUse = func(i grpcvcr.Interaction) {
+		replays.add(grpcInteractionKey(i))
+	}
+
 	t.Cleanup(func() {
 		if err := rec.Close(); err != nil {
 			t.Errorf("failed to close gRPC recorder: %v", err)
 		}
+
+		recordCassetteUsage(t, path, replays, pruneGRPCCassette)
 	})
 
 	return rec
@@ -212,11 +224,7 @@ func InsertCassetteWithName(t *testing.T, name string) *http.Client {
 		mode = recorder.ModeReplayOnly
 	}
 
-	if isPruningCassettes() {
-		mode = recorder.ModeReplayOnly
-	}
-
-	replays := &replayCounter{counts: map[string]int{}}
+	replays := newReplayCounter()
 
 	// tracks how many interactions were captured from the real transport (rather than replayed),
 	// so we know if the cassette actually needs to be written
@@ -282,7 +290,11 @@ func InsertCassetteWithName(t *testing.T, name string) *http.Client {
 
 			return nil
 		}, recorder.AfterCaptureHook),
-		recorder.WithHook(replays.hook, recorder.BeforeResponseReplayHook),
+		recorder.WithHook(func(i *cassette.Interaction) error {
+			replays.add(interactionKey(i.Request))
+
+			return nil
+		}, recorder.BeforeResponseReplayHook),
 	)
 
 	if err != nil {
@@ -306,7 +318,9 @@ func InsertCassetteWithName(t *testing.T, name string) *http.Client {
 		}
 
 		if name != NoInteractions {
-			recordCassetteUsage(t, path, replays)
+			recordCassetteUsage(t, path+".yaml", replays, func(path string, replays map[string]int) (int, error) {
+				return pruneHTTPCassette(strings.TrimSuffix(path, ".yaml"), replays)
+			})
 		}
 
 		// if nothing new was captured then the cassette on disk is already up to date,
