@@ -916,7 +916,7 @@ func GetContainerScanningHeader(result Result) string {
 	}
 
 	if baseImageName != "" {
-		header += fmt.Sprintf(" (Based on \"%s\" image)", baseImageName)
+		header += fmt.Sprintf(" (Based on %q image)", baseImageName)
 	}
 
 	return header
