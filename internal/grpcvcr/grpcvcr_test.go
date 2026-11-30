@@ -2,6 +2,7 @@ package grpcvcr
 
 import (
 	"context"
+	"errors"
 	"os"
 	"path/filepath"
 	"testing"
@@ -568,4 +569,141 @@ func TestRecorder_PassthroughFilter(t *testing.T) {
 	if cass.Interactions[0].Method != "/test.Service/NormalMethod" {
 		t.Errorf("expected recorded method to be /test.Service/NormalMethod, got %s", cass.Interactions[0].Method)
 	}
+}
+
+func TestRecorder_OnUse(t *testing.T) {
+	t.Parallel()
+
+	methodName := "test_method"
+	cassettePath := filepath.Join(t.TempDir(), "test.yaml")
+	writeTestCassette(t, cassettePath, methodName,
+		`{"expiry_date": "2026-01-01"}`,
+		`{"reason": "recorded_reason"}`, nil)
+
+	mock := &mockClientConn{}
+
+	rec, err := NewRecorder(cassettePath, ModeReplayWithNewEpisodes, t.Name())
+	if err != nil {
+		t.Fatalf("failed to create recorder: %v", err)
+	}
+
+	var used []string
+	rec.OnUse = func(i Interaction) {
+		used = append(used, i.Request)
+	}
+
+	conn := NewClientConn(mock, rec)
+
+	// the first call is replayed, and the second is recorded
+	for _, expiry := range []string{"2026-01-01", "2027-01-01"} {
+		req, _ := structpb.NewStruct(map[string]any{"expiry_date": expiry})
+
+		if err := conn.Invoke(context.Background(), methodName, req, &structpb.Struct{}); err != nil {
+			t.Fatalf("Invoke failed: %v", err)
+		}
+	}
+
+	want := []string{
+		`{"expiry_date": "2026-01-01"}`,
+		"{\n  \"expiry_date\": \"2027-01-01\"\n}",
+	}
+
+	if diff := cmp.Diff(want, used); diff != "" {
+		t.Errorf("unexpected used interactions (-want +got):\n%s", diff)
+	}
+}
+
+func TestPruneCassette(t *testing.T) {
+	t.Parallel()
+
+	interactions := []Interaction{
+		{Method: "/test.Service/MethodB", Request: `{"a": "Z"}`, Response: `{}`},
+		{Method: "/test.Service/MethodA", Request: `{"a": "Y"}`, Response: `{}`},
+		{Method: "/test.Service/MethodA", Request: `{"a": "X"}`, Response: `{}`},
+	}
+
+	writeCassette := func(t *testing.T) (string, []byte) {
+		t.Helper()
+
+		data, err := yaml.Marshal(Cassette{Interactions: interactions})
+		if err != nil {
+			t.Fatalf("failed to marshal test cassette: %v", err)
+		}
+
+		path := filepath.Join(t.TempDir(), "test.yaml")
+		if err := os.WriteFile(path, data, 0600); err != nil {
+			t.Fatalf("failed to write test cassette: %v", err)
+		}
+
+		return path, data
+	}
+
+	t.Run("removes interactions that are not kept", func(t *testing.T) {
+		t.Parallel()
+
+		path, _ := writeCassette(t)
+
+		removed, err := PruneCassette(path, func(i Interaction) bool {
+			return i.Request != `{"a": "Y"}`
+		})
+		if err != nil {
+			t.Fatalf("PruneCassette failed: %v", err)
+		}
+
+		if removed != 1 {
+			t.Errorf("expected 1 interaction to be removed, got %d", removed)
+		}
+
+		data, err := os.ReadFile(path)
+		if err != nil {
+			t.Fatalf("failed to read cassette: %v", err)
+		}
+
+		var cass Cassette
+		if err := yaml.Unmarshal(data, &cass); err != nil {
+			t.Fatalf("failed to unmarshal cassette: %v", err)
+		}
+
+		// the remaining interactions should also be sorted
+		want := []Interaction{interactions[2], interactions[0]}
+
+		if diff := cmp.Diff(want, cass.Interactions); diff != "" {
+			t.Errorf("unexpected interactions (-want +got):\n%s", diff)
+		}
+	})
+
+	t.Run("does not write the cassette if everything is kept", func(t *testing.T) {
+		t.Parallel()
+
+		path, original := writeCassette(t)
+
+		removed, err := PruneCassette(path, func(Interaction) bool { return true })
+		if err != nil {
+			t.Fatalf("PruneCassette failed: %v", err)
+		}
+
+		if removed != 0 {
+			t.Errorf("expected no interactions to be removed, got %d", removed)
+		}
+
+		data, err := os.ReadFile(path)
+		if err != nil {
+			t.Fatalf("failed to read cassette: %v", err)
+		}
+
+		// the cassette was written unsorted, so any save would change it
+		if diff := cmp.Diff(string(original), string(data)); diff != "" {
+			t.Errorf("cassette was rewritten (-want +got):\n%s", diff)
+		}
+	})
+
+	t.Run("errors if the cassette does not exist", func(t *testing.T) {
+		t.Parallel()
+
+		_, err := PruneCassette(filepath.Join(t.TempDir(), "missing.yaml"), func(Interaction) bool { return true })
+
+		if !errors.Is(err, os.ErrNotExist) {
+			t.Errorf("expected a not exist error, got %v", err)
+		}
+	})
 }
