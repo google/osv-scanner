@@ -60,11 +60,6 @@ var globalPassthroughGRPCMethods = []string{
 }
 
 func determineRecorderMode() recorder.Mode {
-	// pruning must not record anything new, as it only knows what was replayed
-	if isPruningCassettes() {
-		return recorder.ModeReplayOnly
-	}
-
 	switch strings.ToLower(os.Getenv("TEST_VCR_MODE")) {
 	case "recordonly", "0":
 		return recorder.ModeRecordOnly
@@ -225,6 +220,11 @@ func InsertCassetteWithName(t *testing.T, name string) *http.Client {
 	}
 
 	replays := newReplayCounter()
+	countInteraction := func(i *cassette.Interaction) error {
+		replays.add(interactionKey(i.Request))
+
+		return nil
+	}
 
 	// tracks how many interactions were captured from the real transport (rather than replayed),
 	// so we know if the cassette actually needs to be written
@@ -290,11 +290,11 @@ func InsertCassetteWithName(t *testing.T, name string) *http.Client {
 
 			return nil
 		}, recorder.AfterCaptureHook),
-		recorder.WithHook(func(i *cassette.Interaction) error {
-			replays.add(interactionKey(i.Request))
-
-			return nil
-		}, recorder.BeforeResponseReplayHook),
+		// track the interactions that are used, so unused ones can be pruned;
+		// this is registered after the above hook so that recorded requests
+		// are counted in the same form as they'll be saved
+		recorder.WithHook(countInteraction, recorder.AfterCaptureHook),
+		recorder.WithHook(countInteraction, recorder.BeforeResponseReplayHook),
 	)
 
 	if err != nil {
@@ -318,8 +318,8 @@ func InsertCassetteWithName(t *testing.T, name string) *http.Client {
 		}
 
 		if name != NoInteractions {
-			recordCassetteUsage(t, path+".yaml", replays, func(path string, replays map[string]int) (int, error) {
-				return pruneHTTPCassette(strings.TrimSuffix(path, ".yaml"), replays)
+			recordCassetteUsage(t, path+".yaml", replays, func(path string, replays map[string]int, dryRun bool) (int, error) {
+				return pruneHTTPCassette(strings.TrimSuffix(path, ".yaml"), replays, dryRun)
 			})
 		}
 
