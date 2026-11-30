@@ -166,17 +166,15 @@ func InsertGRPCRecorderWithName(t *testing.T, name string) *grpcvcr.Recorder {
 		logGRPCRequestMismatch(t, path, method, req, cassette)
 	}
 
-	replays := newReplayCounter()
+	usage := trackCassetteUsage(t, path, pruneGRPCCassette)
 	rec.OnUse = func(i grpcvcr.Interaction) {
-		replays.add(grpcInteractionKey(i))
+		usage.use(grpcInteractionKey(i))
 	}
 
 	t.Cleanup(func() {
 		if err := rec.Close(); err != nil {
 			t.Errorf("failed to close gRPC recorder: %v", err)
 		}
-
-		recordCassetteUsage(t, path, replays, pruneGRPCCassette)
 	})
 
 	return rec
@@ -219,9 +217,9 @@ func InsertCassetteWithName(t *testing.T, name string) *http.Client {
 		mode = recorder.ModeReplayOnly
 	}
 
-	replays := newReplayCounter()
-	countInteraction := func(i *cassette.Interaction) error {
-		replays.add(interactionKey(i.Request))
+	usage := trackCassetteUsage(t, path+".yaml", pruneHTTPCassette)
+	trackInteraction := func(i *cassette.Interaction) error {
+		usage.use(interactionKey(i.Request))
 
 		return nil
 	}
@@ -234,6 +232,7 @@ func InsertCassetteWithName(t *testing.T, name string) *http.Client {
 		path,
 		recorder.WithMarshalFunc(marshalCassettes),
 		recorder.WithSkipRequestLatency(true),
+		recorder.WithReplayableInteractions(true),
 		recorder.WithMode(mode),
 		recorder.WithRealTransport(&vcrResponseNormalizingTransport{
 			underlying: http.DefaultTransport,
@@ -293,8 +292,8 @@ func InsertCassetteWithName(t *testing.T, name string) *http.Client {
 		// track the interactions that are used, so unused ones can be pruned;
 		// this is registered after the above hook so that recorded requests
 		// are counted in the same form as they'll be saved
-		recorder.WithHook(countInteraction, recorder.AfterCaptureHook),
-		recorder.WithHook(countInteraction, recorder.BeforeResponseReplayHook),
+		recorder.WithHook(trackInteraction, recorder.AfterCaptureHook),
+		recorder.WithHook(trackInteraction, recorder.BeforeResponseReplayHook),
 	)
 
 	if err != nil {
@@ -316,8 +315,6 @@ func InsertCassetteWithName(t *testing.T, name string) *http.Client {
 			t.Errorf("this test should be using testcmd.NoInteractions as it does not make any HTTP requests")
 			return // skip Stop(), so no empty cassette gets written
 		}
-
-		recordCassetteUsage(t, path+".yaml", replays, pruneHTTPCassette)
 
 		// if nothing new was captured then the cassette on disk is already up to date,
 		// so skip writing it to avoid racing with parallel tests sharing the cassette

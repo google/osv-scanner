@@ -3,8 +3,8 @@ package testcmd
 import (
 	"flag"
 	"fmt"
-	"maps"
 	"os"
+	"slices"
 	"strings"
 	"sync"
 	"testing"
@@ -14,13 +14,12 @@ import (
 	"gopkg.in/dnaeon/go-vcr.v4/pkg/recorder"
 )
 
-// cassetteUsage tracks how each cassette was used across all the tests
-// in the current package that inserted it
+// cassetteUsage tracks how a cassette was used across all the tests in the
+// current package that inserted it
 type cassetteUsage struct {
-	// the most times each request was used (replayed or recorded) by a single
-	// recorder; since go-vcr interactions are not replayable, this is how many
-	// copies need keeping
-	replays map[string]int
+	mu sync.Mutex
+	// the requests (by interaction key) that were replayed or recorded
+	used map[string]bool
 	// whether any test using the cassette failed, in which case it might
 	// not have reached all the interactions it needs
 	failed bool
@@ -29,12 +28,43 @@ type cassetteUsage struct {
 	prune pruneFunc
 }
 
-type pruneFunc func(path string, replays map[string]int, dryRun bool) (int, error)
+type pruneFunc func(path string, used map[string]bool, dryRun bool) (int, error)
 
 var (
 	cassetteUsagesMu sync.Mutex
 	cassetteUsages   = map[string]*cassetteUsage{}
 )
+
+// trackCassetteUsage returns the usage of the cassette at the given path,
+// which is shared by all the tests that use the cassette
+func trackCassetteUsage(t *testing.T, path string, prune pruneFunc) *cassetteUsage {
+	t.Helper()
+
+	cassetteUsagesMu.Lock()
+	defer cassetteUsagesMu.Unlock()
+
+	usage, ok := cassetteUsages[path]
+	if !ok {
+		usage = &cassetteUsage{used: map[string]bool{}, prune: prune}
+		cassetteUsages[path] = usage
+	}
+
+	t.Cleanup(func() {
+		usage.mu.Lock()
+		defer usage.mu.Unlock()
+
+		usage.failed = usage.failed || t.Failed()
+	})
+
+	return usage
+}
+
+func (u *cassetteUsage) use(key string) {
+	u.mu.Lock()
+	defer u.mu.Unlock()
+
+	u.used[key] = true
+}
 
 // interactionKey identifies the request of an interaction for pruning purposes
 func interactionKey(r cassette.Request) string {
@@ -46,48 +76,20 @@ func grpcInteractionKey(i grpcvcr.Interaction) string {
 	return i.Method + "\n" + i.Request
 }
 
-// replayCounter counts the interactions used by a single recorder
-type replayCounter struct {
-	mu     sync.Mutex
-	counts map[string]int
-}
+// keepFirstUsed returns a function reporting if an interaction should be kept,
+// which is only the case for the first interaction of each used request, as
+// that is the one that will always be matched by the recorder
+func keepFirstUsed(used map[string]bool) func(key string) bool {
+	seen := map[string]bool{}
 
-func newReplayCounter() *replayCounter {
-	return &replayCounter{counts: map[string]int{}}
-}
+	return func(key string) bool {
+		if !used[key] || seen[key] {
+			return false
+		}
 
-func (c *replayCounter) add(key string) {
-	c.mu.Lock()
-	defer c.mu.Unlock()
+		seen[key] = true
 
-	c.counts[key]++
-}
-
-// recordCassetteUsage merges the replays of a single recorder into the usage of its cassette
-func recordCassetteUsage(
-	t *testing.T,
-	path string,
-	counter *replayCounter,
-	prune pruneFunc,
-) {
-	t.Helper()
-
-	cassetteUsagesMu.Lock()
-	defer cassetteUsagesMu.Unlock()
-
-	usage, ok := cassetteUsages[path]
-	if !ok {
-		usage = &cassetteUsage{replays: map[string]int{}, prune: prune}
-		cassetteUsages[path] = usage
-	}
-
-	usage.failed = usage.failed || t.Failed()
-
-	counter.mu.Lock()
-	defer counter.mu.Unlock()
-
-	for key, count := range counter.counts {
-		usage.replays[key] = max(usage.replays[key], count)
+		return true
 	}
 }
 
@@ -137,11 +139,11 @@ func pruneUsedCassettes(dryRun bool) bool {
 	ok := true
 
 	for path, usage := range cassetteUsages {
-		if usage.failed || len(usage.replays) == 0 || strings.Contains(path, "AllPlatforms") {
+		if usage.failed || len(usage.used) == 0 || strings.Contains(path, "AllPlatforms") {
 			continue
 		}
 
-		removed, err := usage.prune(path, usage.replays, dryRun)
+		removed, err := usage.prune(path, usage.used, dryRun)
 		if err != nil {
 			fmt.Printf("Error pruning %s: %v\n", path, err)
 			ok = false
@@ -165,53 +167,36 @@ func pruneUsedCassettes(dryRun bool) bool {
 }
 
 // pruneHTTPCassette prunes a go-vcr cassette
-func pruneHTTPCassette(path string, replays map[string]int, dryRun bool) (int, error) {
+func pruneHTTPCassette(path string, used map[string]bool, dryRun bool) (int, error) {
 	// go-vcr adds the extension itself
 	cass, err := cassette.Load(strings.TrimSuffix(path, ".yaml"))
 	if err != nil {
 		return 0, err
 	}
 
-	kept := keepReplayedInteractions(cass.Interactions, replays)
-	removed := len(cass.Interactions) - len(kept)
+	keep := keepFirstUsed(used)
+	before := len(cass.Interactions)
+
+	cass.Interactions = slices.DeleteFunc(cass.Interactions, func(i *cassette.Interaction) bool {
+		return !keep(interactionKey(i.Request))
+	})
+
+	removed := before - len(cass.Interactions)
 
 	if removed == 0 || dryRun {
 		return removed, nil
 	}
 
-	cass.Interactions = kept
 	cass.MarshalFunc = marshalCassettes
 
 	return removed, cass.Save()
 }
 
-// pruneGRPCCassette prunes a grpcvcr cassette; unlike go-vcr, its interactions
-// can be replayed any number of times, so any replay means a request is used
-func pruneGRPCCassette(path string, replays map[string]int, dryRun bool) (int, error) {
+// pruneGRPCCassette prunes a grpcvcr cassette
+func pruneGRPCCassette(path string, used map[string]bool, dryRun bool) (int, error) {
+	keep := keepFirstUsed(used)
+
 	return grpcvcr.PruneCassette(path, func(i grpcvcr.Interaction) bool {
-		return replays[grpcInteractionKey(i)] > 0
+		return keep(grpcInteractionKey(i))
 	}, dryRun)
-}
-
-// keepReplayedInteractions returns the interactions that were replayed, given
-// how many times each request (by [interactionKey]) was replayed.
-//
-// Interactions are matched in the order they appear in the cassette, and each
-// can only be replayed once, so if a request was replayed n times then it was
-// the first n interactions with that request that got used.
-func keepReplayedInteractions(interactions []*cassette.Interaction, replays map[string]int) []*cassette.Interaction {
-	var keep []*cassette.Interaction
-
-	remaining := maps.Clone(replays)
-
-	for _, interaction := range interactions {
-		key := interactionKey(interaction.Request)
-
-		if remaining[key] > 0 {
-			keep = append(keep, interaction)
-			remaining[key]--
-		}
-	}
-
-	return keep
 }
