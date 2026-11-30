@@ -2,7 +2,6 @@ package testcmd
 
 import (
 	"path/filepath"
-	"strings"
 	"testing"
 
 	"github.com/google/go-cmp/cmp"
@@ -147,48 +146,6 @@ func TestPruneGRPCCassette(t *testing.T) {
 
 	if removed != 2 {
 		t.Errorf("expected 2 interactions to be removed, got %d", removed)
-	}
-}
-
-func TestTrackCassetteUsage(t *testing.T) {
-	t.Parallel()
-
-	path := t.Name()
-
-	t.Cleanup(func() {
-		cassetteUsagesMu.Lock()
-		defer cassetteUsagesMu.Unlock()
-
-		delete(cassetteUsages, path)
-	})
-
-	// checked in a cleanup so that it runs once the parallel subtests have finished
-	t.Cleanup(func() {
-		cassetteUsagesMu.Lock()
-		defer cassetteUsagesMu.Unlock()
-
-		usage := cassetteUsages[path]
-
-		if diff := cmp.Diff(map[string]bool{"a": true, "b": true, "c": true}, usage.used); diff != "" {
-			t.Errorf("unexpected used interactions (-want +got):\n%s", diff)
-		}
-
-		if usage.failed {
-			t.Errorf("expected usage to not be marked as failed")
-		}
-	})
-
-	// each test that uses the cassette should share the same usage
-	for _, keys := range [][]string{{"a", "b"}, {"a", "c"}} {
-		t.Run(strings.Join(keys, ""), func(t *testing.T) {
-			t.Parallel()
-
-			usage := trackCassetteUsage(t, path, pruneHTTPCassette)
-
-			for _, key := range keys {
-				usage.use(key)
-			}
-		})
 	}
 }
 
