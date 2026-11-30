@@ -3455,10 +3455,10 @@ Scanned <rootdir>/testdata/exp-plugins-pkgdeprecate/deprecated-npm/package-lock.
       "packages": [
         {
           "package": {
-            "name": "url",
-            "version": "2.5.3",
+            "name": "cfg-if",
+            "version": "1.0.2",
             "ecosystem": "crates.io",
-            "purl": "pkg:cargo/url@2.5.3",
+            "purl": "pkg:cargo/cfg-if@1.0.2",
             "deprecated": true
           }
         }
@@ -3477,13 +3477,13 @@ Scanned <rootdir>/testdata/exp-plugins-pkgdeprecate/deprecated-npm/package-lock.
 
 [TestCommand_FlagDeprecatedPackages/package_deprecated_true_no_vuln_json - 2 - stderr]
 Scanning dir ./testdata/exp-plugins-pkgdeprecate/deprecated-novuln/Cargo.lock
-Scanned <rootdir>/testdata/exp-plugins-pkgdeprecate/deprecated-novuln/Cargo.lock file and found 36 packages
+Scanned <rootdir>/testdata/exp-plugins-pkgdeprecate/deprecated-novuln/Cargo.lock file and found 2 packages
 
 ---
 
 [TestCommand_FlagDeprecatedPackages/package_deprecated_true_no_vuln_table - 1 - stdout]
 Scanning dir ./testdata/exp-plugins-pkgdeprecate/deprecated-novuln/Cargo.lock
-Scanned <rootdir>/testdata/exp-plugins-pkgdeprecate/deprecated-novuln/Cargo.lock file and found 36 packages
+Scanned <rootdir>/testdata/exp-plugins-pkgdeprecate/deprecated-novuln/Cargo.lock file and found 2 packages
 
 Total 0 packages affected by 0 known vulnerabilities (0 Critical, 0 High, 0 Medium, 0 Low, 0 Unknown) from 1 ecosystem.
 0 vulnerabilities can be fixed.
@@ -3495,7 +3495,7 @@ Total 1 package deprecated.
 +-----------+---------+---------+----------------------------------------------------------------+
 | ECOSYSTEM | PACKAGE | VERSION | SOURCE                                                         |
 +-----------+---------+---------+----------------------------------------------------------------+
-| crates.io | url     | 2.5.3   | testdata/exp-plugins-pkgdeprecate/deprecated-novuln/Cargo.lock |
+| crates.io | cfg-if  | 1.0.2   | testdata/exp-plugins-pkgdeprecate/deprecated-novuln/Cargo.lock |
 +-----------+---------+---------+----------------------------------------------------------------+
 
 ---
