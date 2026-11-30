@@ -124,8 +124,17 @@ func PruneCassettes() {
 		return
 	}
 
+	if !pruneUsedCassettes() {
+		os.Exit(1)
+	}
+}
+
+// pruneUsedCassettes prunes each cassette that was used, returning false if any failed to be pruned
+func pruneUsedCassettes() bool {
 	cassetteUsagesMu.Lock()
 	defer cassetteUsagesMu.Unlock()
+
+	ok := true
 
 	for path, usage := range cassetteUsages {
 		if usage.failed || len(usage.replays) == 0 || strings.Contains(path, "AllPlatforms") {
@@ -135,13 +144,17 @@ func PruneCassettes() {
 		removed, err := usage.prune(path, usage.replays)
 		if err != nil {
 			fmt.Printf("Error pruning %s: %v\n", path, err)
-			os.Exit(1)
+			ok = false
+
+			continue
 		}
 
 		if removed > 0 {
 			fmt.Printf("Pruned %d unused interaction(s) from %s\n", removed, path)
 		}
 	}
+
+	return ok
 }
 
 // pruneHTTPCassette prunes a go-vcr cassette, whose path is without the ".yaml" extension
