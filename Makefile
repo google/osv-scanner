@@ -52,10 +52,12 @@ test: ## Run tests
 ##      - 2|ReplayWithNewEpisodes: Replay, record if missing
 ##      - 3|RecordOnce:            Record if missing
 ##      - 4|Passthrough:           Disable VCR
+##    PRUNE_CASSETTES=true Remove cassette interactions no test replayed; forces ReplayOnly (Default: false)
 	@export TEST_VCR_MODE=$(VCR); \
 	if [ "$(SNAPS)" = "true" ]; then export UPDATE_SNAPS=true; fi; \
 	if [ "$(ACC)" = "true" ]; then export TEST_ACCEPTANCE=true; fi; \
 	if [ "$(UPDATE_DBS)" = "true" ]; then export VCR_UPDATE_OFFLINE_DBS=true; fi; \
+	if [ "$(PRUNE_CASSETTES)" = "true" ]; then export TEST_VCR_PRUNE=true; fi; \
 	ARGS=""; \
 	if [ "$(SHORT)" = "true" ]; then ARGS="$$ARGS -short"; fi; \
 	scripts/run_tests.sh $$ARGS

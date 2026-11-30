@@ -152,6 +152,11 @@ The default mode locally is `ReplayWithNewEpisodes`, meaning existing interactio
 be recorded and added to the existing cassette; when running in CI, the default mode is `ReplayOnly` meaning an error will be
 raised if an http interaction is missing from a test's cassette.
 
+Since new interactions are appended, cassettes can accumulate interactions that are no longer used (e.g. after changing
+a fixture). These can be removed by running `make test PRUNE_CASSETTES=true`, which replays cassettes without recording
+and then removes any interactions that were not replayed. Cassettes are not pruned if tests are filtered with `-run` or
+`-skip`, if they were used by a failing test, or if they are shared by OS-specific tests (named with `AllPlatforms`).
+
 If adding a lockfile with known vulnerabilities for test data, also add an [`osv-scanner.toml`](https://google.github.io/osv-scanner/configuration/) config file to exclude those vulnerabilities from scans of the repository.
 
 ### Linting

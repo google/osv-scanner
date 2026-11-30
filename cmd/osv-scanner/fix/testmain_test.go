@@ -21,6 +21,7 @@ func TestMain(m *testing.M) {
 	slog.SetDefault(slog.New(testlogger.New()))
 	testcmd.CommandsUnderTest = []cmd.CommandBuilder{fix.Command}
 	m.Run()
+	testcmd.PruneCassettes()
 
 	_ = cf.Close()
 	testutility.CleanSnapshots(m)

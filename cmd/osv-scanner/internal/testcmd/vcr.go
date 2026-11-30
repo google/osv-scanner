@@ -212,6 +212,12 @@ func InsertCassetteWithName(t *testing.T, name string) *http.Client {
 		mode = recorder.ModeReplayOnly
 	}
 
+	if isPruningCassettes() {
+		mode = recorder.ModeReplayOnly
+	}
+
+	replays := &replayCounter{counts: map[string]int{}}
+
 	// tracks how many interactions were captured from the real transport (rather than replayed),
 	// so we know if the cassette actually needs to be written
 	var captured atomic.Int64
@@ -276,6 +282,7 @@ func InsertCassetteWithName(t *testing.T, name string) *http.Client {
 
 			return nil
 		}, recorder.AfterCaptureHook),
+		recorder.WithHook(replays.hook, recorder.BeforeResponseReplayHook),
 	)
 
 	if err != nil {
@@ -296,6 +303,10 @@ func InsertCassetteWithName(t *testing.T, name string) *http.Client {
 		if name != NoInteractions && transport.requests.Load() == 0 {
 			t.Errorf("this test should be using testcmd.NoInteractions as it does not make any HTTP requests")
 			return // skip Stop(), so no empty cassette gets written
+		}
+
+		if name != NoInteractions {
+			recordCassetteUsage(t, path, replays)
 		}
 
 		// if nothing new was captured then the cassette on disk is already up to date,
