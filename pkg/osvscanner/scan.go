@@ -88,6 +88,20 @@ func getPlugins(
 				},
 			},
 		},
+		{
+			Config: &cpb.PluginSpecificConfig_GoMod{
+				GoMod: &cpb.GoModConfig{
+					IncludeStdlib: true,
+				},
+			},
+		},
+		{
+			Config: &cpb.PluginSpecificConfig_GoWork{
+				GoWork: &cpb.GoWorkConfig{
+					IncludeStdlib: true,
+				},
+			},
+		},
 	}
 
 	finalScalibrConfig := scalibrConfig
