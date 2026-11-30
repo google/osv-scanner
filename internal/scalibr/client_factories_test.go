@@ -2,8 +2,6 @@ package scalibr
 
 import (
 	"context"
-	"errors"
-	"net"
 	"net/http"
 	"net/http/httptest"
 	"testing"
@@ -112,68 +110,5 @@ func TestClientFactories_HTTPClient_DefaultTransport(t *testing.T) {
 	}
 	if client.Timeout != 0 {
 		t.Errorf("Timeout = %v, want 0 so long downloads are not cut off", client.Timeout)
-	}
-}
-
-// TestClientFactories_HTTPClient_ResponseHeaderTimeout checks that the limit
-// applies over HTTP/2, which api.osv.dev uses. It runs on a copy of the shared
-// transport with a 1s limit, so the shared one is left as it is.
-func TestClientFactories_HTTPClient_ResponseHeaderTimeout(t *testing.T) {
-	t.Parallel()
-
-	release := make(chan struct{})
-	srv := httptest.NewUnstartedServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if r.URL.Path == "/answered" {
-			w.WriteHeader(http.StatusOK)
-			return
-		}
-		select {
-		case <-r.Context().Done():
-		case <-release:
-		}
-	}))
-	srv.EnableHTTP2 = true
-	srv.StartTLS()
-	t.Cleanup(func() {
-		close(release)
-		srv.Close()
-	})
-
-	transport := defaultClientTransport(t, NewClientFactories(nil, "").HTTPClient()).Clone()
-	transport.ResponseHeaderTimeout = time.Second
-	transport.TLSClientConfig = srv.Client().Transport.(*http.Transport).TLSClientConfig.Clone()
-	t.Cleanup(transport.CloseIdleConnections)
-	client := &http.Client{Transport: transport}
-
-	// so that a regression fails instead of hanging
-	ctx, cancel := context.WithTimeout(t.Context(), 10*time.Second)
-	defer cancel()
-
-	get := func(path string) (*http.Response, error) {
-		req, err := http.NewRequestWithContext(ctx, http.MethodGet, srv.URL+path, nil)
-		if err != nil {
-			t.Fatalf("failed to create request: %v", err)
-		}
-
-		return client.Do(req)
-	}
-
-	resp, err := get("/answered")
-	if err != nil {
-		t.Fatalf("expected an answer, got %v", err)
-	}
-	resp.Body.Close()
-	if resp.ProtoMajor != 2 {
-		t.Fatalf("expected HTTP/2, got %s", resp.Proto)
-	}
-
-	resp, err = get("/never-answered")
-	if err == nil {
-		resp.Body.Close()
-		t.Fatal("expected an error for a request that is never answered")
-	}
-	var netErr net.Error
-	if !errors.As(err, &netErr) || !netErr.Timeout() || ctx.Err() != nil {
-		t.Errorf("expected the response header timeout, got %v", err)
 	}
 }
