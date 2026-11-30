@@ -735,8 +735,8 @@ Total 2 packages affected by 2 known vulnerabilities (0 Critical, 0 High, 0 Medi
 
 | OSV URL | CVSS | Ecosystem | Package | Version | Fixed Version | Source |
 | --- | --- | --- | --- | --- | --- | --- |
-| https://osv.dev/OSV-1 |  | npm | mine1 | 1.2.3 | -- | path/to/my/first/lockfile |
-| https://osv.dev/OSV-2 |  | npm | mine1 | 1.2.3 | -- | path/to/my/first/lockfile |
+| https://osv.dev/OSV-1 |  | npm | mine1 |  | -- | path/to/my/first/lockfile |
+| https://osv.dev/OSV-2 |  | npm | mine1 |  | -- | path/to/my/first/lockfile |
 
 ---
 
@@ -1102,8 +1102,8 @@ Total 2 packages affected by 2 known vulnerabilities (0 Critical, 0 High, 0 Medi
 
 | OSV URL | CVSS | Ecosystem | Package | Version | Fixed Version | Source |
 | --- | --- | --- | --- | --- | --- | --- |
-| https://osv.dev/OSV-1 |  | npm | mine1 | 1.2.3 | -- | path/to/my/first/lockfile |
-| https://osv.dev/OSV-2 |  | npm | mine1 | 1.2.3 | -- | path/to/my/first/lockfile |
+| https://osv.dev/OSV-1 |  | npm | mine1 |  | -- | path/to/my/first/lockfile |
+| https://osv.dev/OSV-2 |  | npm | mine1 |  | -- | path/to/my/first/lockfile |
 
 ---
 

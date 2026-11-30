@@ -387,7 +387,6 @@ func testOutputWithVulnerabilities(t *testing.T, run outputTestRunner) {
 								{
 									Package: newPackageInfo(cwd+"/path/to/my/first/lockfile", pkginfo{
 										Name:      "mine1",
-										Version:   "1.2.3",
 										Ecosystem: "npm",
 										Commit:    "0123456789abcdef0123456789abcdef01234567",
 										Extractor: packagelockjson.Extractor{},
@@ -397,7 +396,6 @@ func testOutputWithVulnerabilities(t *testing.T, run outputTestRunner) {
 								{
 									Package: newPackageInfo(cwd+"/path/to/my/first/lockfile", pkginfo{
 										Name:      "mine1",
-										Version:   "1.2.3",
 										Ecosystem: "npm",
 										Commit:    "89abcdef0123456789abcdef0123456789abcdef",
 										Extractor: packagelockjson.Extractor{},

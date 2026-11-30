@@ -2340,11 +2340,10 @@ unable to determine purl type of openssl@3.0.2-0ubuntu1.15 (Ubuntu:22.04)
   "version": 1,
   "components": [
     {
-      "bom-ref": "pkg:npm/mine1@1.2.3",
+      "bom-ref": "pkg:npm/mine1",
       "type": "library",
       "name": "mine1",
-      "version": "1.2.3",
-      "purl": "pkg:npm/mine1@1.2.3"
+      "purl": "pkg:npm/mine1"
     }
   ],
   "vulnerabilities": [
@@ -4863,11 +4862,10 @@ unable to determine purl type of openssl@3.0.2-0ubuntu1.15 (Ubuntu:22.04)
   "version": 1,
   "components": [
     {
-      "bom-ref": "pkg:npm/mine1@1.2.3",
+      "bom-ref": "pkg:npm/mine1",
       "type": "library",
       "name": "mine1",
-      "version": "1.2.3",
-      "purl": "pkg:npm/mine1@1.2.3"
+      "purl": "pkg:npm/mine1"
     }
   ],
   "vulnerabilities": [
@@ -7386,11 +7384,10 @@ unable to determine purl type of openssl@3.0.2-0ubuntu1.15 (Ubuntu:22.04)
   "version": 1,
   "components": [
     {
-      "bom-ref": "pkg:npm/mine1@1.2.3",
+      "bom-ref": "pkg:npm/mine1",
       "type": "library",
       "name": "mine1",
-      "version": "1.2.3",
-      "purl": "pkg:npm/mine1@1.2.3"
+      "purl": "pkg:npm/mine1"
     }
   ],
   "vulnerabilities": [
@@ -9909,11 +9906,10 @@ unable to determine purl type of openssl@3.0.2-0ubuntu1.15 (Ubuntu:22.04)
   "version": 1,
   "components": [
     {
-      "bom-ref": "pkg:npm/mine1@1.2.3",
+      "bom-ref": "pkg:npm/mine1",
       "type": "library",
       "name": "mine1",
-      "version": "1.2.3",
-      "purl": "pkg:npm/mine1@1.2.3"
+      "purl": "pkg:npm/mine1"
     }
   ],
   "vulnerabilities": [

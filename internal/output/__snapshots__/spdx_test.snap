@@ -6484,7 +6484,6 @@
     {
       "name": "mine1",
       "SPDXID": "SPDXRef-Package-mine1-<uuid>",
-      "versionInfo": "1.2.3",
       "supplier": "NOASSERTION",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
@@ -6495,14 +6494,13 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:npm/mine1@1.2.3"
+          "referenceLocator": "pkg:npm/mine1"
         }
       ]
     },
     {
       "name": "mine1",
       "SPDXID": "SPDXRef-Package-mine1-<uuid>",
-      "versionInfo": "1.2.3",
       "supplier": "NOASSERTION",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
@@ -6513,7 +6511,7 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:npm/mine1@1.2.3"
+          "referenceLocator": "pkg:npm/mine1"
         }
       ]
     }

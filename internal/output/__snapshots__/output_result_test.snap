@@ -7454,7 +7454,7 @@
               "OSPackageNames": [
                 ""
               ],
-              "InstalledVersion": "1.2.3",
+              "InstalledVersion": "",
               "Commit": "0123456789abcdef0123456789abcdef01234567",
               "FixedVersion": "No fix available",
               "RegularVulns": [
@@ -7550,7 +7550,7 @@
               "OSPackageNames": [
                 ""
               ],
-              "InstalledVersion": "1.2.3",
+              "InstalledVersion": "",
               "Commit": "89abcdef0123456789abcdef0123456789abcdef",
               "FixedVersion": "No fix available",
               "RegularVulns": [

@@ -1413,10 +1413,10 @@ npm
 
 lockfile:<rootdir>/path/to/my/first/lockfile: found 2 packages with issues
 
-  mine1@1.2.3 has the following known vulnerabilities:
+  mine1@ has the following known vulnerabilities:
     OSV-1: First commit
       Severity: 'N/A'; Minimal Fix Version: 'No fix available';
-  mine1@1.2.3 has the following known vulnerabilities:
+  mine1@ has the following known vulnerabilities:
     OSV-2: Second commit
       Severity: 'N/A'; Minimal Fix Version: 'No fix available';
 
@@ -2122,10 +2122,10 @@ npm
 
 lockfile:<rootdir>/path/to/my/first/lockfile: found 2 packages with issues
 
-  mine1@1.2.3 has the following known vulnerabilities:
+  mine1@ has the following known vulnerabilities:
     OSV-1: First commit
       Severity: 'N/A'; Minimal Fix Version: 'No fix available';
-  mine1@1.2.3 has the following known vulnerabilities:
+  mine1@ has the following known vulnerabilities:
     OSV-2: Second commit
       Severity: 'N/A'; Minimal Fix Version: 'No fix available';
 
