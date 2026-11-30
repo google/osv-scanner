@@ -18,8 +18,8 @@ func TestMain(m *testing.M) {
 	slog.SetDefault(slog.New(testlogger.New()))
 	testcmd.CommandsUnderTest = []cmd.CommandBuilder{update.Command}
 	m.Run()
-	testcmd.PruneCassettes()
 
 	_ = cf.Close()
+	testcmd.PruneCassettes()
 	testutility.CleanSnapshots(m)
 }

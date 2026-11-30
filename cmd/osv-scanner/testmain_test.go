@@ -35,10 +35,10 @@ func TestMain(m *testing.M) {
 		update.Command,
 	}
 	m.Run()
-	testcmd.PruneCassettes()
 
 	cleanupGitFixtures()
 	_ = cf.Close()
 
+	testcmd.PruneCassettes()
 	testutility.CleanSnapshots(m)
 }
