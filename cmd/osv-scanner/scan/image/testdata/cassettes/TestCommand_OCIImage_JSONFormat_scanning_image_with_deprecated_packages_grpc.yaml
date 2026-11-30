@@ -5,6 +5,97 @@ interactions:
           "requests": [
             {
               "versionKey": {
+                "name": "cfg-if",
+                "system": "CARGO",
+                "version": "1.0.2"
+              }
+            },
+            {
+              "versionKey": {
+                "name": "rust_novuln_deprecated",
+                "system": "CARGO",
+                "version": "0.1.0"
+              }
+            }
+          ]
+        }
+      response: |-
+        {
+          "responses": [
+            {
+              "request": {
+                "versionKey": {
+                  "name": "cfg-if",
+                  "system": "CARGO",
+                  "version": "1.0.2"
+                }
+              },
+              "version": {
+                "cooldown": {
+                  "end": "2025-08-29T19:09:07Z"
+                },
+                "deprecatedReason": "yanked",
+                "isDeprecated": true,
+                "licenseDetails": [
+                  {
+                    "license": "Apache-2.0 OR MIT",
+                    "spdx": "Apache-2.0 OR MIT"
+                  }
+                ],
+                "licenses": [
+                  "Apache-2.0 OR MIT"
+                ],
+                "links": [
+                  {
+                    "label": "SOURCE_REPO",
+                    "url": "https://github.com/rust-lang/cfg-if"
+                  }
+                ],
+                "publishedAt": "2025-08-19T19:09:07Z",
+                "purl": "pkg:cargo/cfg-if@1.0.2",
+                "registries": [
+                  "https://crates.io/"
+                ],
+                "relatedProjects": [
+                  {
+                    "projectKey": {
+                      "id": "github.com/rust-lang/cfg-if"
+                    },
+                    "relationProvenance": "UNVERIFIED_METADATA",
+                    "relationType": "SOURCE_REPO"
+                  }
+                ],
+                "upstreamIdentifiers": [
+                  {
+                    "packageName": "cfg-if",
+                    "source": "CARGO_CRATES_IO",
+                    "versionString": "1.0.2"
+                  }
+                ],
+                "versionKey": {
+                  "name": "cfg-if",
+                  "system": "CARGO",
+                  "version": "1.0.2"
+                }
+              }
+            },
+            {
+              "request": {
+                "versionKey": {
+                  "name": "rust_novuln_deprecated",
+                  "system": "CARGO",
+                  "version": "0.1.0"
+                }
+              }
+            }
+          ]
+        }
+    - method: /deps_dev.v3alpha.Insights/GetVersionBatch
+      request: |-
+        {
+          "requests": [
+            {
+              "versionKey": {
                 "name": "displaydoc",
                 "system": "CARGO",
                 "version": "0.2.5"
