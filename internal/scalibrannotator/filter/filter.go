@@ -15,6 +15,7 @@ import (
 	"github.com/google/osv-scalibr/extractor"
 	"github.com/google/osv-scalibr/extractor/filesystem/language/golang/gomod"
 	"github.com/google/osv-scalibr/extractor/filesystem/language/golang/gowork"
+	golangmeta "github.com/google/osv-scalibr/extractor/filesystem/language/golang/metadata"
 	"github.com/google/osv-scalibr/inventory"
 	"github.com/google/osv-scalibr/plugin"
 	"github.com/google/osv-scanner/v2/internal/cmdlogger"
@@ -96,6 +97,8 @@ func (a *Annotator) Annotate(_ context.Context, _ *annotator.ScanInput, results 
 		// 1. Filter Unscannable Packages
 		isScannable := false
 		switch {
+		case isLocalGoReplacement(psr):
+			// code came from a local path, so upstream module version isn't accurate
 		case !parsedPkg.Ecosystem.IsEmpty() && parsedPkg.Name != "" && parsedPkg.Version != "":
 			isScannable = true
 		case parsedPkg.Commit != "":
@@ -210,6 +213,14 @@ func (a *Annotator) Annotate(_ context.Context, _ *annotator.ScanInput, results 
 
 func isGoStdlib(pkg osvutil.NormalizedPackage) bool {
 	return pkg.Name == "stdlib" && pkg.Ecosystem.Ecosystem == osvconstants.EcosystemGo
+}
+
+// isLocalGoReplacement reports if the package is a Go module that has been
+// replaced with a local path via a "replace" directive
+func isLocalGoReplacement(pkg *extractor.Package) bool {
+	meta, ok := pkg.Metadata.(*golangmeta.Metadata)
+
+	return ok && meta != nil && meta.LocalReplacePath != ""
 }
 
 // FilteredPackages returns the list of packages filtered out that should be preserved.
