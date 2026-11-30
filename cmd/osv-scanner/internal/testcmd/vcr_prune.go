@@ -11,26 +11,60 @@ import (
 
 	"github.com/google/osv-scanner/v2/internal/grpcvcr"
 	"gopkg.in/dnaeon/go-vcr.v4/pkg/cassette"
+	"gopkg.in/dnaeon/go-vcr.v4/pkg/recorder"
 )
 
-// isPruningCassettes reports if unused cassette interactions should be pruned,
-// which forces the recorder into replay-only mode so that nothing new is recorded
-func isPruningCassettes() bool {
-	return os.Getenv("TEST_VCR_PRUNE") == "true"
+// pruneAction is what to do with cassette interactions that were not used
+type pruneAction int
+
+const (
+	// pruneActionNone leaves unused interactions in place
+	pruneActionNone pruneAction = iota
+	// pruneActionRemove removes unused interactions from cassettes
+	pruneActionRemove
+	// pruneActionCheck fails the test run if there are unused interactions
+	pruneActionCheck
+)
+
+// determinePruneAction decides what to do with unused interactions based on
+// the recorder mode, as usage can only be tracked when replaying cassettes.
+//
+// In CI unused interactions fail the run rather than being removed, so that
+// they get removed locally and committed.
+func determinePruneAction() pruneAction {
+	if os.Getenv("TEST_VCR_PRUNE") == "false" {
+		return pruneActionNone
+	}
+
+	switch determineRecorderMode() {
+	case recorder.ModeReplayOnly, recorder.ModeReplayWithNewEpisodes:
+	case recorder.ModeRecordOnly, recorder.ModeRecordOnce, recorder.ModePassthrough:
+		return pruneActionNone
+	}
+
+	if _, inCI := os.LookupEnv("CI"); inCI {
+		return pruneActionCheck
+	}
+
+	return pruneActionRemove
 }
 
 // cassetteUsage tracks how each cassette was used across all the tests
 // in the current package that inserted it
 type cassetteUsage struct {
-	// the most times each request was replayed by a single recorder; since
-	// interactions are not replayable, this is how many copies need keeping
+	// the most times each request was used (replayed or recorded) by a single
+	// recorder; since go-vcr interactions are not replayable, this is how many
+	// copies need keeping
 	replays map[string]int
 	// whether any test using the cassette failed, in which case it might
 	// not have reached all the interactions it needs
 	failed bool
-	// removes the interactions that were not replayed, returning how many were removed
-	prune func(path string, replays map[string]int) (int, error)
+	// removes the interactions that were not used, returning how many were
+	// removed; with dryRun the cassette is not written
+	prune pruneFunc
 }
+
+type pruneFunc func(path string, replays map[string]int, dryRun bool) (int, error)
 
 var (
 	cassetteUsagesMu sync.Mutex
@@ -47,7 +81,7 @@ func grpcInteractionKey(i grpcvcr.Interaction) string {
 	return i.Method + "\n" + i.Request
 }
 
-// replayCounter counts the replays of a single recorder
+// replayCounter counts the interactions used by a single recorder
 type replayCounter struct {
 	mu     sync.Mutex
 	counts map[string]int
@@ -69,7 +103,7 @@ func recordCassetteUsage(
 	t *testing.T,
 	path string,
 	counter *replayCounter,
-	prune func(path string, replays map[string]int) (int, error),
+	prune pruneFunc,
 ) {
 	t.Helper()
 
@@ -104,8 +138,8 @@ func isFilteringTests() bool {
 	return false
 }
 
-// PruneCassettes removes interactions which were not replayed by any test from
-// the cassettes used in this test run, if pruning has been enabled.
+// PruneCassettes removes interactions which were not used by any test from the
+// cassettes used in this test run, or in CI exits with an error if there are any.
 //
 // It must be called from TestMain after m.Run, and will not prune:
 //   - if tests were filtered with -run or -skip
@@ -114,23 +148,20 @@ func isFilteringTests() bool {
 //   - cassettes shared between OS-specific tests (named "AllPlatforms"),
 //     as tests for other platforms will have been skipped
 func PruneCassettes() {
-	if !isPruningCassettes() {
+	action := determinePruneAction()
+
+	if action == pruneActionNone || isFilteringTests() {
 		return
 	}
 
-	if isFilteringTests() {
-		fmt.Println("Not pruning cassettes as tests were filtered with -run or -skip")
-
-		return
-	}
-
-	if !pruneUsedCassettes() {
+	if !pruneUsedCassettes(action == pruneActionCheck) {
 		os.Exit(1)
 	}
 }
 
-// pruneUsedCassettes prunes each cassette that was used, returning false if any failed to be pruned
-func pruneUsedCassettes() bool {
+// pruneUsedCassettes prunes each cassette that was used, returning false if any
+// failed to be pruned, or with dryRun if any have unused interactions
+func pruneUsedCassettes(dryRun bool) bool {
 	cassetteUsagesMu.Lock()
 	defer cassetteUsagesMu.Unlock()
 
@@ -141,7 +172,7 @@ func pruneUsedCassettes() bool {
 			continue
 		}
 
-		removed, err := usage.prune(path, usage.replays)
+		removed, err := usage.prune(path, usage.replays, dryRun)
 		if err != nil {
 			fmt.Printf("Error pruning %s: %v\n", path, err)
 			ok = false
@@ -149,7 +180,14 @@ func pruneUsedCassettes() bool {
 			continue
 		}
 
-		if removed > 0 {
+		if removed == 0 {
+			continue
+		}
+
+		if dryRun {
+			fmt.Printf("%s has %d unused interaction(s); run the tests locally to remove them\n", path, removed)
+			ok = false
+		} else {
 			fmt.Printf("Pruned %d unused interaction(s) from %s\n", removed, path)
 		}
 	}
@@ -158,7 +196,7 @@ func pruneUsedCassettes() bool {
 }
 
 // pruneHTTPCassette prunes a go-vcr cassette, whose path is without the ".yaml" extension
-func pruneHTTPCassette(path string, replays map[string]int) (int, error) {
+func pruneHTTPCassette(path string, replays map[string]int, dryRun bool) (int, error) {
 	cass, err := cassette.Load(path)
 	if err != nil {
 		return 0, err
@@ -167,8 +205,8 @@ func pruneHTTPCassette(path string, replays map[string]int) (int, error) {
 	kept := keepReplayedInteractions(cass.Interactions, replays)
 	removed := len(cass.Interactions) - len(kept)
 
-	if removed == 0 {
-		return 0, nil
+	if removed == 0 || dryRun {
+		return removed, nil
 	}
 
 	cass.Interactions = kept
@@ -179,10 +217,10 @@ func pruneHTTPCassette(path string, replays map[string]int) (int, error) {
 
 // pruneGRPCCassette prunes a grpcvcr cassette; unlike go-vcr, its interactions
 // can be replayed any number of times, so any replay means a request is used
-func pruneGRPCCassette(path string, replays map[string]int) (int, error) {
+func pruneGRPCCassette(path string, replays map[string]int, dryRun bool) (int, error) {
 	return grpcvcr.PruneCassette(path, func(i grpcvcr.Interaction) bool {
 		return replays[grpcInteractionKey(i)] > 0
-	})
+	}, dryRun)
 }
 
 // keepReplayedInteractions returns the interactions that were replayed, given

@@ -271,8 +271,9 @@ func (r *Recorder) Intercept(_ context.Context, method string, args, reply any, 
 }
 
 // PruneCassette removes the interactions that keep returns false for from the
-// cassette at the given path, returning how many were removed
-func PruneCassette(path string, keep func(Interaction) bool) (int, error) {
+// cassette at the given path, returning how many were removed; with dryRun the
+// cassette is not written
+func PruneCassette(path string, keep func(Interaction) bool, dryRun bool) (int, error) {
 	r := &Recorder{cassettePath: path, cassette: &Cassette{}}
 
 	if err := r.loadCassette(); err != nil {
@@ -287,8 +288,8 @@ func PruneCassette(path string, keep func(Interaction) bool) (int, error) {
 
 	removed := before - len(r.cassette.Interactions)
 
-	if removed == 0 {
-		return 0, nil
+	if removed == 0 || dryRun {
+		return removed, nil
 	}
 
 	return removed, r.saveCassette()

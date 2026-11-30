@@ -645,7 +645,7 @@ func TestPruneCassette(t *testing.T) {
 
 		removed, err := PruneCassette(path, func(i Interaction) bool {
 			return i.Request != `{"a": "Y"}`
-		})
+		}, false)
 		if err != nil {
 			t.Fatalf("PruneCassette failed: %v", err)
 		}
@@ -677,7 +677,7 @@ func TestPruneCassette(t *testing.T) {
 
 		path, original := writeCassette(t)
 
-		removed, err := PruneCassette(path, func(Interaction) bool { return true })
+		removed, err := PruneCassette(path, func(Interaction) bool { return true }, false)
 		if err != nil {
 			t.Fatalf("PruneCassette failed: %v", err)
 		}
@@ -697,10 +697,34 @@ func TestPruneCassette(t *testing.T) {
 		}
 	})
 
+	t.Run("does not write the cassette when doing a dry run", func(t *testing.T) {
+		t.Parallel()
+
+		path, original := writeCassette(t)
+
+		removed, err := PruneCassette(path, func(Interaction) bool { return false }, true)
+		if err != nil {
+			t.Fatalf("PruneCassette failed: %v", err)
+		}
+
+		if removed != 3 {
+			t.Errorf("expected 3 interactions to be removed, got %d", removed)
+		}
+
+		data, err := os.ReadFile(path)
+		if err != nil {
+			t.Fatalf("failed to read cassette: %v", err)
+		}
+
+		if diff := cmp.Diff(string(original), string(data)); diff != "" {
+			t.Errorf("cassette was rewritten (-want +got):\n%s", diff)
+		}
+	})
+
 	t.Run("errors if the cassette does not exist", func(t *testing.T) {
 		t.Parallel()
 
-		_, err := PruneCassette(filepath.Join(t.TempDir(), "missing.yaml"), func(Interaction) bool { return true })
+		_, err := PruneCassette(filepath.Join(t.TempDir(), "missing.yaml"), func(Interaction) bool { return true }, false)
 
 		if !errors.Is(err, os.ErrNotExist) {
 			t.Errorf("expected a not exist error, got %v", err)

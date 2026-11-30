@@ -113,9 +113,30 @@ func TestPruneHTTPCassette(t *testing.T) {
 		t.Fatalf("failed to save cassette: %v", err)
 	}
 
-	removed, err := pruneHTTPCassette(path, map[string]int{
+	replays := map[string]int{
 		interactionKey(newTestInteraction("a", "").Request): 1,
-	})
+	}
+
+	// a dry run should report what would be removed, without changing the cassette
+	removed, err := pruneHTTPCassette(path, replays, true)
+	if err != nil {
+		t.Fatalf("pruneHTTPCassette failed: %v", err)
+	}
+
+	if removed != 2 {
+		t.Errorf("expected 2 interactions to be reported as unused, got %d", removed)
+	}
+
+	unchanged, err := cassette.Load(path)
+	if err != nil {
+		t.Fatalf("failed to load cassette: %v", err)
+	}
+
+	if diff := cmp.Diff([]string{"a1", "a2", "b1"}, responseBodies(unchanged.Interactions)); diff != "" {
+		t.Errorf("dry run changed the cassette (-want +got):\n%s", diff)
+	}
+
+	removed, err = pruneHTTPCassette(path, replays, false)
 	if err != nil {
 		t.Fatalf("pruneHTTPCassette failed: %v", err)
 	}
@@ -167,7 +188,7 @@ func TestPruneGRPCCassette(t *testing.T) {
 
 	// gRPC interactions can be replayed multiple times, so a single
 	// replay should be enough to keep every copy of a request
-	removed, err := pruneGRPCCassette(path, map[string]int{grpcInteractionKey(recorded[0]): 1})
+	removed, err := pruneGRPCCassette(path, map[string]int{grpcInteractionKey(recorded[0]): 1}, false)
 	if err != nil {
 		t.Fatalf("pruneGRPCCassette failed: %v", err)
 	}
