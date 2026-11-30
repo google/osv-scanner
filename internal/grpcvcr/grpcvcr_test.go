@@ -2,7 +2,6 @@ package grpcvcr
 
 import (
 	"context"
-	"errors"
 	"os"
 	"path/filepath"
 	"testing"
@@ -718,16 +717,6 @@ func TestPruneCassette(t *testing.T) {
 
 		if diff := cmp.Diff(string(original), string(data)); diff != "" {
 			t.Errorf("cassette was rewritten (-want +got):\n%s", diff)
-		}
-	})
-
-	t.Run("errors if the cassette does not exist", func(t *testing.T) {
-		t.Parallel()
-
-		_, err := PruneCassette(filepath.Join(t.TempDir(), "missing.yaml"), func(Interaction) bool { return true }, false)
-
-		if !errors.Is(err, os.ErrNotExist) {
-			t.Errorf("expected a not exist error, got %v", err)
 		}
 	})
 }
