@@ -2,10 +2,12 @@ package output_test
 
 import (
 	"bytes"
+	"os"
 	"path/filepath"
 	"strings"
 	"testing"
 
+	"github.com/google/go-cmp/cmp"
 	"github.com/google/osv-scanner/v2/internal/cachedregexp"
 	"github.com/google/osv-scanner/v2/internal/output"
 	"github.com/google/osv-scanner/v2/internal/testutility"
@@ -17,7 +19,6 @@ func normalizeSPDXOutput(t *testing.T, str string) string {
 	t.Helper()
 
 	str = text.StripEscape(str)
-	str = cachedregexp.MustCompile(`[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}`).ReplaceAllString(str, `<uuid>`)
 	str = cachedregexp.MustCompile(`"created": ".+T.+Z"`).ReplaceAllString(str, `"created": "<timestamp>"`)
 
 	// Replace hyphenated working directory path in SPDXRef-File IDs
@@ -27,6 +28,10 @@ func normalizeSPDXOutput(t *testing.T, str string) string {
 
 	str = strings.ReplaceAll(str, cwdHyphenated, "-<rootdir>")
 	str = strings.ReplaceAll(str, strings.TrimPrefix(cwdHyphenated, "-"), "<rootdir>")
+	str = strings.ReplaceAll(str, cwd, "<rootdir>")
+
+	// Replace UUIDs only after the working directory, which may itself contain a UUID
+	str = cachedregexp.MustCompile(`[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}`).ReplaceAllString(str, `<uuid>`)
 
 	spdxPrefixRegex := cachedregexp.MustCompile(`SPDXRef-File-*<rootdir>`)
 	str = spdxPrefixRegex.ReplaceAllString(str, "SPDXRef-File-<rootdir>")
@@ -171,5 +176,31 @@ func TestPrintSPDXResults_WithOSVScannerJSONSource(t *testing.T) {
 
 			testutility.NewSnapshot().MatchText(t, normalizeSPDXOutput(t, outputWriter.String()))
 		})
+	}
+}
+
+// Not parallel: t.Chdir changes the working directory of the whole process
+func TestNormalizeSPDXOutput_WorkingDirectoryWithUUID(t *testing.T) {
+	dir := filepath.Join(t.TempDir(), "123e4567-e89b-42d3-a456-426614174000")
+	if err := os.Mkdir(dir, 0o750); err != nil {
+		t.Fatalf("could not create directory: %v", err)
+	}
+	t.Chdir(dir)
+
+	cwd := filepath.ToSlash(testutility.GetCurrentWorkingDirectory(t))
+	cwdHyphenated := cachedregexp.MustCompile(`[^a-zA-Z0-9.-]`).ReplaceAllString(cwd, "-")
+
+	input := `"documentNamespace": "https://spdx.google/9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d",
+"fileName": "` + cwd + `/path/to/my/sbom.cdx.json",
+"SPDXID": "SPDXRef-File-` + cwdHyphenated + `-path-to-my-sbom.cdx.json-1a2b3c4d"`
+
+	got := normalizeSPDXOutput(t, input)
+
+	want := `"documentNamespace": "https://spdx.google/<uuid>",
+"fileName": "<rootdir>/path/to/my/sbom.cdx.json",
+"SPDXID": "SPDXRef-File-<rootdir>-path-to-my-sbom.cdx.json-<hash>"`
+
+	if diff := cmp.Diff(want, got); diff != "" {
+		t.Errorf("normalizeSPDXOutput() mismatch (-want +got):\n%s", diff)
 	}
 }

@@ -254,11 +254,20 @@ func normalizeUUID(t *testing.T, input string) string {
 	uuidV4Regexp := cachedregexp.MustCompile(
 		"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89ABab][0-9a-fA-F]{3}-[0-9a-fA-F]{12}")
 
+	// The working directory can itself contain a UUID (e.g. when the repository
+	// is checked out under a generated path); those must be left intact so the
+	// path can later be normalized to "<rootdir>" by the snapshot helpers
+	cwd := testutility.GetCurrentWorkingDirectory(t)
+
 	uuidMapping := map[string]int{}
 	allUUIDs := uuidV4Regexp.FindAllString(input, -1)
 
 	for _, id := range allUUIDs {
 		if _, ok := uuidMapping[id]; ok {
+			continue
+		}
+
+		if strings.Contains(cwd, id) {
 			continue
 		}
 
