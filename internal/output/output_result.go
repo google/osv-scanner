@@ -374,6 +374,7 @@ func processSource(packageSource models.PackageSource) map[string]SourceResult {
 		ecosystem string
 		name      string
 		version   string
+		commit    string
 	}
 	packageMap := make(map[packageKey]PackageResult)
 	// Use a map to handle one source contains packages form multiple ecosystems
@@ -398,12 +399,12 @@ func processSource(packageSource models.PackageSource) map[string]SourceResult {
 			}
 		}
 
-		// Use a unique identifier (ecosystem + package name + version) to deduplicate packages (same version),
-		// ensuring each is processed only once.
+		// Keep distinct commits separate even when the package names and versions match.
 		key := packageKey{
 			ecosystem: vulnPkg.Package.Ecosystem,
 			name:      vulnPkg.Package.Name,
 			version:   vulnPkg.Package.Version,
+			commit:    vulnPkg.Package.Commit,
 		}
 		if _, exist := packageMap[key]; exist {
 			pkgTemp := packageMap[key]
