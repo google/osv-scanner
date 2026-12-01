@@ -264,6 +264,7 @@ func normalizeUUID(t *testing.T, input string) string {
 			continue
 		}
 
+		// don't replace the working directory, if it happens to contain a uuid
 		if strings.Contains(cwd, id) {
 			continue
 		}
