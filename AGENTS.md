@@ -45,7 +45,12 @@ Before requesting review, ensure these pass:
 
 ### 4.2 Testing Standards
 
-- **Coverage:** New features, bug fixes, or refactors must have relevant tests (unit, integration, or snapshot).
+- **Coverage:** Add tests for changes to runtime behavior.
+  - New features and bug fixes need a test that fails without the change, unless one already exists.
+  - Refactors should be covered by existing tests. Only add tests if the code being refactored is untested.
+  - Changes to test infrastructure (helpers, snapshot normalizers, fixtures) don't always need tests of their own. The existing suite passing is the check.
+  - Prefer adding a case to an existing table or snapshot test over writing a new standalone test.
+  - If you're unsure whether a test is warranted, say so in the PR description rather than adding one by default.
 - **Snapshots:** If modifying behavior affecting snapshots, update them (e.g., `make test SNAPS=true`).
   - **Merge Conflicts:** When resolving merge conflicts, if snapshots conflict it is normally easier to rebuild the snapshots (by running the tests with update flags) rather than trying to resolve the diffs manually.
 - **VCR Cassettes:** If adding new HTTP interactions in tests using `go-vcr`, ensure cassettes are recorded/updated as described in `CONTRIBUTING.md`.
