@@ -254,11 +254,18 @@ func normalizeUUID(t *testing.T, input string) string {
 	uuidV4Regexp := cachedregexp.MustCompile(
 		"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89ABab][0-9a-fA-F]{3}-[0-9a-fA-F]{12}")
 
+	cwd := testutility.GetCurrentWorkingDirectory(t)
+
 	uuidMapping := map[string]int{}
 	allUUIDs := uuidV4Regexp.FindAllString(input, -1)
 
 	for _, id := range allUUIDs {
 		if _, ok := uuidMapping[id]; ok {
+			continue
+		}
+
+		// don't replace the working directory, if it happens to contain a uuid
+		if strings.Contains(cwd, id) {
 			continue
 		}
 
