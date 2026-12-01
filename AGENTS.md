@@ -54,7 +54,27 @@ Before requesting review, ensure these pass:
 ### 4.3 Documentation & Comments
 
 - **Documentation:** Update relevant documentation if changes affect user-facing behavior or add features.
-- **Comments:** Include clear comments for complex or non-obvious logic. Do not delete existing comments unless obsolete.
+- **Comments:** Default to no comment. Names, types and tests should carry the meaning.
+  - Comment only where someone reading the current code would otherwise get it wrong: a non-obvious constraint, ordering requirement or workaround. Aim for one line, and say what the code must preserve, not how it came to be.
+  - The history of a change goes in the commit message and PR description, not in code. That covers the bug, how it was found, alternatives considered, and why tests are written the way they are.
+  - Give a reason once, in the most relevant place (usually the doc comment of the function that enforces it). Don't repeat it at call sites.
+  - Don't describe what the next line does, or restate a test's name above it.
+  - Don't point at code elsewhere ("if X changes, check here"). If two values must stay in sync, derive one from the other or add a test that fails when they drift apart.
+  - Doc comments follow Go conventions: start with the identifier's name, then a sentence or two on what it does. Mention edge cases only if callers need them.
+  - Don't remove or rewrite existing comments unless they are wrong or out of date.
+
+  For example, instead of:
+
+      // We originally sent every query in one request, but the API started
+      // rejecting large batches, so queries are now split into chunks of
+      // 1000, which is the most the API accepts in a single request.
+      const maxQueriesPerBatch = 1000
+
+  write:
+
+      const maxQueriesPerBatch = 1000 // the most api.osv.dev accepts per request
+
+  The history goes in the commit message.
 
 ## 5. Working with osv-scalibr
 
