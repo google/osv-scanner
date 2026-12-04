@@ -4,4 +4,4 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
-url = "2.5.3" # This is a deprecated (yanked) version
+cfg-if = "=1.0.2" # This is a deprecated (yanked) version

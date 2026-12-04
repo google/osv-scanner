@@ -1,6 +1,12 @@
-use url::Url;
+// Just something to make sure the cfg-if crate is used by the binary
+cfg_if::cfg_if! {
+    if #[cfg(unix)] {
+        const OS: &str = "unix";
+    } else {
+        const OS: &str = "other";
+    }
+}
 
 fn main() {
-    let _ = Url::parse("https://google.com"); // Just something to make sure the url crate is in the binary
-    println!("Hello, world!");
+    println!("Hello, {OS} world!");
 }
