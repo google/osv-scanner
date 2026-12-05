@@ -10,6 +10,7 @@ import (
 
 	scalibrconfig "github.com/google/osv-scalibr/plugin/config"
 	"github.com/google/osv-scanner/v2/internal/cmdlogger"
+	"github.com/google/osv-scanner/v2/internal/osvdiet"
 	"github.com/google/osv-scanner/v2/pkg/models"
 	"github.com/google/osv-scanner/v2/pkg/osvscanner"
 	"github.com/urfave/cli/v3"
@@ -58,6 +59,25 @@ func Action(
 		}
 	}
 
+	var dietClient *osvdiet.Client
+	if cmd.Bool("x-disk-backed-vulns") {
+		if scannerActions.ScalibrConfig == nil {
+			clientFactories, onClose := osvscanner.SetupClientFactories(clientFactories, scannerActions.HTTPClient, scannerActions.RequestUserAgent)
+			scannerActions.ScalibrConfig = &scalibrconfig.PluginConfig{ClientFactories: clientFactories}
+
+			defer onClose()
+		}
+
+		dietClient = osvdiet.New(
+			scannerActions.ScalibrConfig.ClientFactories.HTTPClient(),
+			scannerActions.RequestUserAgent,
+		)
+
+		scannerActions.OSVDevClient = dietClient
+
+		defer dietClient.Cleanup()
+	}
+
 	customizeActions(&scannerActions)
 
 	var vulnResult models.VulnerabilityResults
@@ -78,7 +98,7 @@ func Action(
 		return err
 	}
 
-	if errPrint := printResult(stdout, stderr, outputPath, format, &vulnResult, scannerActions.ShowAllVulns); errPrint != nil {
+	if errPrint := printResult(stdout, stderr, outputPath, format, &vulnResult, scannerActions.ShowAllVulns, dietClient); errPrint != nil {
 		return fmt.Errorf("failed to write output: %w", errPrint)
 	}
 
