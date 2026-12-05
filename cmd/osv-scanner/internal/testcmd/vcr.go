@@ -166,6 +166,11 @@ func InsertGRPCRecorderWithName(t *testing.T, name string) *grpcvcr.Recorder {
 		logGRPCRequestMismatch(t, path, method, req, cassette)
 	}
 
+	usage := trackCassetteUsage(t, path, pruneGRPCCassette)
+	rec.OnUse = func(i grpcvcr.Interaction) {
+		usage.use(grpcInteractionKey(i))
+	}
+
 	t.Cleanup(func() {
 		if err := rec.Close(); err != nil {
 			t.Errorf("failed to close gRPC recorder: %v", err)
@@ -212,6 +217,13 @@ func InsertCassetteWithName(t *testing.T, name string) *http.Client {
 		mode = recorder.ModeReplayOnly
 	}
 
+	usage := trackCassetteUsage(t, path+".yaml", pruneHTTPCassette)
+	trackInteraction := func(i *cassette.Interaction) error {
+		usage.use(interactionKey(i.Request))
+
+		return nil
+	}
+
 	// tracks how many interactions were captured from the real transport (rather than replayed),
 	// so we know if the cassette actually needs to be written
 	var captured atomic.Int64
@@ -220,6 +232,7 @@ func InsertCassetteWithName(t *testing.T, name string) *http.Client {
 		path,
 		recorder.WithMarshalFunc(marshalCassettes),
 		recorder.WithSkipRequestLatency(true),
+		recorder.WithReplayableInteractions(true),
 		recorder.WithMode(mode),
 		recorder.WithRealTransport(&vcrResponseNormalizingTransport{
 			underlying: http.DefaultTransport,
@@ -276,6 +289,11 @@ func InsertCassetteWithName(t *testing.T, name string) *http.Client {
 
 			return nil
 		}, recorder.AfterCaptureHook),
+		// track the interactions that are used, so unused ones can be pruned;
+		// this is registered after the above hook so that recorded requests
+		// are counted in the same form as they'll be saved
+		recorder.WithHook(trackInteraction, recorder.AfterCaptureHook),
+		recorder.WithHook(trackInteraction, recorder.BeforeResponseReplayHook),
 	)
 
 	if err != nil {
