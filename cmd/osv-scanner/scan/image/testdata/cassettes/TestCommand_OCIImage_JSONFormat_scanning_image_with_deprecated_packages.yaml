@@ -5,135 +5,81 @@ interactions:
       proto: HTTP/1.1
       proto_major: 1
       proto_minor: 1
-      content_length: 2445
+      content_length: 2013
       host: api.osv.dev
       body: |
         {
           "queries": [
             {
-              "package": {
-                "ecosystem": "Alpine:v3.22",
-                "name": "alpine-baselayout"
-              },
+              "package": {"ecosystem": "Alpine:v3.22", "name": "alpine-baselayout"},
               "version": "3.7.0-r0"
             },
             {
-              "package": {
-                "ecosystem": "Alpine:v3.22",
-                "name": "alpine-baselayout"
-              },
+              "package": {"ecosystem": "Alpine:v3.22", "name": "alpine-baselayout"},
               "version": "3.7.0-r0"
             },
             {
-              "package": {
-                "ecosystem": "Alpine:v3.22",
-                "name": "alpine-keys"
-              },
+              "package": {"ecosystem": "Alpine:v3.22", "name": "alpine-keys"},
               "version": "2.5-r0"
             },
             {
-              "package": {
-                "ecosystem": "Alpine:v3.22",
-                "name": "alpine-base"
-              },
+              "package": {"ecosystem": "Alpine:v3.22", "name": "alpine-base"},
               "version": "3.22.2-r0"
             },
             {
-              "package": {
-                "ecosystem": "Alpine:v3.22",
-                "name": "apk-tools"
-              },
+              "package": {"ecosystem": "Alpine:v3.22", "name": "apk-tools"},
               "version": "2.14.9-r3"
             },
             {
-              "package": {
-                "ecosystem": "Alpine:v3.22",
-                "name": "busybox"
-              },
+              "package": {"ecosystem": "Alpine:v3.22", "name": "busybox"},
               "version": "1.37.0-r19"
             },
             {
-              "package": {
-                "ecosystem": "Alpine:v3.22",
-                "name": "busybox"
-              },
+              "package": {"ecosystem": "Alpine:v3.22", "name": "busybox"},
               "version": "1.37.0-r19"
             },
             {
-              "package": {
-                "ecosystem": "Alpine:v3.22",
-                "name": "ca-certificates"
-              },
+              "package": {"ecosystem": "Alpine:v3.22", "name": "ca-certificates"},
               "version": "20250911-r0"
             },
             {
-              "package": {
-                "ecosystem": "crates.io",
-                "name": "cfg-if"
-              },
+              "package": {"ecosystem": "crates.io", "name": "cfg-if"},
               "version": "1.0.2"
             },
             {
-              "package": {
-                "ecosystem": "Alpine:v3.22",
-                "name": "apk-tools"
-              },
+              "package": {"ecosystem": "Alpine:v3.22", "name": "apk-tools"},
               "version": "2.14.9-r3"
             },
             {
-              "package": {
-                "ecosystem": "Alpine:v3.22",
-                "name": "openssl"
-              },
+              "package": {"ecosystem": "Alpine:v3.22", "name": "openssl"},
               "version": "3.5.4-r0"
             },
             {
-              "package": {
-                "ecosystem": "Alpine:v3.22",
-                "name": "openssl"
-              },
+              "package": {"ecosystem": "Alpine:v3.22", "name": "openssl"},
               "version": "3.5.4-r0"
             },
             {
-              "package": {
-                "ecosystem": "Alpine:v3.22",
-                "name": "musl"
-              },
+              "package": {"ecosystem": "Alpine:v3.22", "name": "musl"},
               "version": "1.2.5-r10"
             },
             {
-              "package": {
-                "ecosystem": "Alpine:v3.22",
-                "name": "musl"
-              },
+              "package": {"ecosystem": "Alpine:v3.22", "name": "musl"},
               "version": "1.2.5-r10"
             },
             {
-              "package": {
-                "ecosystem": "crates.io",
-                "name": "rust_novuln_deprecated"
-              },
+              "package": {"ecosystem": "crates.io", "name": "rust_novuln_deprecated"},
               "version": "0.1.0"
             },
             {
-              "package": {
-                "ecosystem": "Alpine:v3.22",
-                "name": "pax-utils"
-              },
+              "package": {"ecosystem": "Alpine:v3.22", "name": "pax-utils"},
               "version": "1.3.8-r1"
             },
             {
-              "package": {
-                "ecosystem": "Alpine:v3.22",
-                "name": "busybox"
-              },
+              "package": {"ecosystem": "Alpine:v3.22", "name": "busybox"},
               "version": "1.37.0-r19"
             },
             {
-              "package": {
-                "ecosystem": "Alpine:v3.22",
-                "name": "zlib"
-              },
+              "package": {"ecosystem": "Alpine:v3.22", "name": "zlib"},
               "version": "1.3.1-r2"
             }
           ]
