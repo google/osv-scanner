@@ -7,6 +7,7 @@ import (
 	"context"
 	"fmt"
 	"slices"
+	"strings"
 	"sync"
 
 	scalibr "github.com/google/osv-scalibr"
@@ -128,6 +129,20 @@ func (a *Annotator) Annotate(_ context.Context, _ *annotator.ScanInput, results 
 		// Short commit hashes warning
 		if parsedPkg.Commit != "" && len(parsedPkg.Commit) < 40 {
 			warnings = append(warnings, fmt.Sprintf("Skipping %s: short commit hash %q cannot be queried; OSV API requires a full 40-character SHA.", parsedPkg.Name, parsedPkg.Commit))
+			unscannableCount++
+			if a.showAllPackages {
+				filteredPsr = append(filteredPsr, psr)
+			}
+
+			continue
+		}
+
+		// NuGet packages whose version is still an unresolved MSBuild
+		// property reference (e.g. "$(RefitPackageVersion)") have no resolved
+		// version to match against OSV, so treat them as unscannable rather
+		// than querying the property expression as a literal version.
+		if parsedPkg.Ecosystem.Ecosystem == osvconstants.EcosystemNuGet && strings.Contains(parsedPkg.Version, "$(") {
+			warnings = append(warnings, fmt.Sprintf("Skipping %s: version %q is an unresolved MSBuild property reference and cannot be queried.", parsedPkg.Name, parsedPkg.Version))
 			unscannableCount++
 			if a.showAllPackages {
 				filteredPsr = append(filteredPsr, psr)

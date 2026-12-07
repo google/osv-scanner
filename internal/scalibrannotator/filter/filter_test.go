@@ -56,6 +56,16 @@ func TestAnnotator_Annotate(t *testing.T) {
 		Version:  "1.2.3",
 		PURLType: purl.TypeNPM,
 	}
+	pkgNuGetUnresolvedProperty := &extractor.Package{
+		Name:     "Refit",
+		Version:  "$(RefitPackageVersion)",
+		PURLType: purl.TypeNuget,
+	}
+	pkgNuGetScannable := &extractor.Package{
+		Name:     "Refit",
+		Version:  "7.2.22",
+		PURLType: purl.TypeNuget,
+	}
 	pkgSBOMVersionlessPURL := &extractor.Package{
 		Name:     "lodash",
 		Version:  "4.17.16",
@@ -126,6 +136,22 @@ func TestAnnotator_Annotate(t *testing.T) {
 			},
 			inputPackages: []*extractor.Package{pkgScannable, pkgIgnored},
 			wantPackages:  []*extractor.Package{pkgScannable},
+		},
+		{
+			name:                 "filter_nuget_unresolved_msbuild_property",
+			isContainerScan:      false,
+			showAllPackages:      false,
+			inputPackages:        []*extractor.Package{pkgScannable, pkgNuGetUnresolvedProperty, pkgNuGetScannable},
+			wantPackages:         []*extractor.Package{pkgScannable, pkgNuGetScannable},
+			wantFilteredPackages: nil,
+		},
+		{
+			name:                 "filter_nuget_unresolved_msbuild_property_with_all_packages",
+			isContainerScan:      false,
+			showAllPackages:      true,
+			inputPackages:        []*extractor.Package{pkgScannable, pkgNuGetUnresolvedProperty},
+			wantPackages:         []*extractor.Package{pkgScannable},
+			wantFilteredPackages: []*extractor.Package{pkgNuGetUnresolvedProperty},
 		},
 		{
 			name:            "sbom_with_version_and_versionless_purl_is_scannable",
