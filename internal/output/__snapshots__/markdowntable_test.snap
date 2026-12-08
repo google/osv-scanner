@@ -754,7 +754,7 @@ Total 2 packages affected by 2 known vulnerabilities (0 Critical, 0 High, 0 Medi
 
 [TestPrintMarkdownTableResults_WithVulnerabilities/one_source_with_vulnerabilities,_some_missing_content - 1]
 
-Total 2 packages affected by 4 known vulnerabilities (0 Critical, 0 High, 0 Medium, 0 Low, 4 Unknown) from 1 ecosystem.
+Total 2 packages affected by 5 known vulnerabilities (0 Critical, 0 High, 0 Medium, 0 Low, 5 Unknown) from 1 ecosystem.
 0 vulnerabilities can be fixed.
 
 | OSV URL | CVSS | Ecosystem | Package | Version | Fixed Version | Source |
@@ -762,6 +762,7 @@ Total 2 packages affected by 4 known vulnerabilities (0 Critical, 0 High, 0 Medi
 | https://osv.dev/OSV-1 |  | npm | mine1 | 1.2.3 | -- | path/to/my/first/lockfile |
 | https://osv.dev/OSV-3 |  | npm | mine1 | 1.2.3 | -- | path/to/my/first/lockfile |
 | https://osv.dev/OSV-4 |  | npm | mine1 | 1.2.3 | -- | path/to/my/first/lockfile |
+| https://osv.dev/OSV-5 |  | npm | mine1 | 1.2.3 | -- | path/to/my/first/lockfile |
 | https://osv.dev/OSV-2 |  | npm | mine3 | 0.10.2-rc | -- | path/to/my/first/lockfile |
 
 ---
@@ -1121,7 +1122,7 @@ Total 2 packages affected by 2 known vulnerabilities (0 Critical, 0 High, 0 Medi
 
 [TestPrintMarkdownTableResults_WithVulnerabilities_WithoutAllVulns/one_source_with_vulnerabilities,_some_missing_content - 1]
 
-Total 2 packages affected by 4 known vulnerabilities (0 Critical, 0 High, 0 Medium, 0 Low, 4 Unknown) from 1 ecosystem.
+Total 2 packages affected by 5 known vulnerabilities (0 Critical, 0 High, 0 Medium, 0 Low, 5 Unknown) from 1 ecosystem.
 0 vulnerabilities can be fixed.
 
 | OSV URL | CVSS | Ecosystem | Package | Version | Fixed Version | Source |
@@ -1129,6 +1130,7 @@ Total 2 packages affected by 4 known vulnerabilities (0 Critical, 0 High, 0 Medi
 | https://osv.dev/OSV-1 |  | npm | mine1 | 1.2.3 | -- | path/to/my/first/lockfile |
 | https://osv.dev/OSV-3 |  | npm | mine1 | 1.2.3 | -- | path/to/my/first/lockfile |
 | https://osv.dev/OSV-4 |  | npm | mine1 | 1.2.3 | -- | path/to/my/first/lockfile |
+| https://osv.dev/OSV-5 |  | npm | mine1 | 1.2.3 | -- | path/to/my/first/lockfile |
 | https://osv.dev/OSV-2 |  | npm | mine3 | 0.10.2-rc | -- | path/to/my/first/lockfile |
 
 ---
