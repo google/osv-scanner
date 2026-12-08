@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"net/http"
 	"sync"
+	"time"
 
 	"github.com/google/osv-scalibr/plugin/config"
 	"google.golang.org/grpc"
@@ -29,10 +30,24 @@ type ClientFactories struct {
 
 var _ config.ClientFactories = (*ClientFactories)(nil)
 
+// defaultTransport is shared by every ClientFactories made without a base client,
+// so they pool connections. Only the wait for response headers is limited, so
+// long downloads such as the offline databases still work.
+var defaultTransport = sync.OnceValue(func() http.RoundTripper {
+	transport, ok := http.DefaultTransport.(*http.Transport)
+	if !ok {
+		return http.DefaultTransport
+	}
+	transport = transport.Clone()
+	transport.ResponseHeaderTimeout = 75 * time.Second // OSV.dev gives up after 60s
+
+	return transport
+})
+
 // NewClientFactories returns a new ClientFactories instance.
 func NewClientFactories(baseHTTPClient *http.Client, defaultUserAgent string) *ClientFactories {
 	if baseHTTPClient == nil {
-		baseHTTPClient = &http.Client{}
+		baseHTTPClient = &http.Client{Transport: defaultTransport()}
 	}
 
 	return &ClientFactories{

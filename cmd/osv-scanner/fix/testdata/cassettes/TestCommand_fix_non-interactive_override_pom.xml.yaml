@@ -5,7 +5,7 @@ interactions:
       proto: HTTP/1.1
       proto_major: 1
       proto_minor: 1
-      content_length: 1607
+      content_length: 1487
       host: api.osv.dev
       body: |
         {
@@ -39,10 +39,7 @@ interactions:
               "version": "4.4.6"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "org.slf4j:jcl-over-slf4j"
-              },
+              "package": {"ecosystem": "Maven", "name": "org.slf4j:jcl-over-slf4j"},
               "version": "1.7.22"
             },
             {
@@ -60,31 +57,19 @@ interactions:
               "version": "3.0.0"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "commons-codec:commons-codec"
-              },
+              "package": {"ecosystem": "Maven", "name": "commons-codec:commons-codec"},
               "version": "1.3"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "org.slf4j:slf4j-api"
-              },
+              "package": {"ecosystem": "Maven", "name": "org.slf4j:slf4j-api"},
               "version": "1.7.22"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "org.jsoup:jsoup"
-              },
+              "package": {"ecosystem": "Maven", "name": "org.jsoup:jsoup"},
               "version": "1.14.1"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "commons-io:commons-io"
-              },
+              "package": {"ecosystem": "Maven", "name": "commons-io:commons-io"},
               "version": "2.14.0"
             }
           ]
@@ -109,18 +94,9 @@ interactions:
                   "id": "GHSA-6fmv-xxpf-w3cw",
                   "modified": "2026-09-10T03:50:37.828087Z"
                 },
-                {
-                  "id": "GHSA-8vhq-qq4p-grq3",
-                  "modified": "2026-09-10T03:49:32.135758Z"
-                },
-                {
-                  "id": "GHSA-g6ph-x5wf-g337",
-                  "modified": "2024-05-03T20:31:38.024044Z"
-                },
-                {
-                  "id": "GHSA-jcwr-x25h-x5fh",
-                  "modified": "2024-05-03T20:32:52.547057Z"
-                }
+                {"id": "GHSA-8vhq-qq4p-grq3", "modified": "2026-09-10T03:49:32.135758Z"},
+                {"id": "GHSA-g6ph-x5wf-g337", "modified": "2024-05-03T20:31:38.024044Z"},
+                {"id": "GHSA-jcwr-x25h-x5fh", "modified": "2024-05-03T20:32:52.547057Z"}
               ]
             },
             {
@@ -129,22 +105,10 @@ interactions:
                   "id": "GHSA-2x83-r56g-cv47",
                   "modified": "2024-12-02T05:48:49.049751Z"
                 },
-                {
-                  "id": "GHSA-7r82-7xv7-xcpj",
-                  "modified": "2026-09-10T03:49:05.835118Z"
-                },
-                {
-                  "id": "GHSA-cfh5-3ghh-wfjx",
-                  "modified": "2024-12-03T06:09:02.246830Z"
-                },
-                {
-                  "id": "GHSA-fmj5-wv96-r2ch",
-                  "modified": "2024-12-08T05:23:13.492634Z"
-                },
-                {
-                  "id": "GHSA-gw85-4gmf-m7rh",
-                  "modified": "2024-12-03T06:01:01.943495Z"
-                }
+                {"id": "GHSA-7r82-7xv7-xcpj", "modified": "2026-09-10T03:49:05.835118Z"},
+                {"id": "GHSA-cfh5-3ghh-wfjx", "modified": "2024-12-03T06:09:02.246830Z"},
+                {"id": "GHSA-fmj5-wv96-r2ch", "modified": "2024-12-08T05:23:13.492634Z"},
+                {"id": "GHSA-gw85-4gmf-m7rh", "modified": "2024-12-03T06:01:01.943495Z"}
               ]
             },
             {},
@@ -159,14 +123,8 @@ interactions:
                   "id": "GHSA-65r4-943x-97jj",
                   "modified": "2026-10-05T22:45:05.710363Z"
                 },
-                {
-                  "id": "GHSA-gp7f-rwcx-9369",
-                  "modified": "2026-09-10T03:49:45.687546Z"
-                },
-                {
-                  "id": "GHSA-m72m-mhq2-9p6c",
-                  "modified": "2026-09-10T03:49:08.139637Z"
-                }
+                {"id": "GHSA-gp7f-rwcx-9369", "modified": "2026-09-10T03:49:45.687546Z"},
+                {"id": "GHSA-m72m-mhq2-9p6c", "modified": "2026-09-10T03:49:08.139637Z"}
               ]
             },
             {}
@@ -184,7 +142,7 @@ interactions:
       proto: HTTP/1.1
       proto_major: 1
       proto_minor: 1
-      content_length: 1604
+      content_length: 1484
       host: api.osv.dev
       body: |
         {
@@ -218,10 +176,7 @@ interactions:
               "version": "4.4.6"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "org.slf4j:jcl-over-slf4j"
-              },
+              "package": {"ecosystem": "Maven", "name": "org.slf4j:jcl-over-slf4j"},
               "version": "1.7.22"
             },
             {
@@ -239,31 +194,19 @@ interactions:
               "version": "3.0.0"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "commons-codec:commons-codec"
-              },
+              "package": {"ecosystem": "Maven", "name": "commons-codec:commons-codec"},
               "version": "1.3"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "org.slf4j:slf4j-api"
-              },
+              "package": {"ecosystem": "Maven", "name": "org.slf4j:slf4j-api"},
               "version": "1.7.22"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "org.jsoup:jsoup"
-              },
+              "package": {"ecosystem": "Maven", "name": "org.jsoup:jsoup"},
               "version": "1.14.1"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "commons-io:commons-io"
-              },
+              "package": {"ecosystem": "Maven", "name": "commons-io:commons-io"},
               "version": "2.5"
             }
           ]
@@ -288,18 +231,9 @@ interactions:
                   "id": "GHSA-6fmv-xxpf-w3cw",
                   "modified": "2026-09-10T03:50:37.828087Z"
                 },
-                {
-                  "id": "GHSA-8vhq-qq4p-grq3",
-                  "modified": "2026-09-10T03:49:32.135758Z"
-                },
-                {
-                  "id": "GHSA-g6ph-x5wf-g337",
-                  "modified": "2024-05-03T20:31:38.024044Z"
-                },
-                {
-                  "id": "GHSA-jcwr-x25h-x5fh",
-                  "modified": "2024-05-03T20:32:52.547057Z"
-                }
+                {"id": "GHSA-8vhq-qq4p-grq3", "modified": "2026-09-10T03:49:32.135758Z"},
+                {"id": "GHSA-g6ph-x5wf-g337", "modified": "2024-05-03T20:31:38.024044Z"},
+                {"id": "GHSA-jcwr-x25h-x5fh", "modified": "2024-05-03T20:32:52.547057Z"}
               ]
             },
             {
@@ -308,22 +242,10 @@ interactions:
                   "id": "GHSA-2x83-r56g-cv47",
                   "modified": "2024-12-02T05:48:49.049751Z"
                 },
-                {
-                  "id": "GHSA-7r82-7xv7-xcpj",
-                  "modified": "2026-09-10T03:49:05.835118Z"
-                },
-                {
-                  "id": "GHSA-cfh5-3ghh-wfjx",
-                  "modified": "2024-12-03T06:09:02.246830Z"
-                },
-                {
-                  "id": "GHSA-fmj5-wv96-r2ch",
-                  "modified": "2024-12-08T05:23:13.492634Z"
-                },
-                {
-                  "id": "GHSA-gw85-4gmf-m7rh",
-                  "modified": "2024-12-03T06:01:01.943495Z"
-                }
+                {"id": "GHSA-7r82-7xv7-xcpj", "modified": "2026-09-10T03:49:05.835118Z"},
+                {"id": "GHSA-cfh5-3ghh-wfjx", "modified": "2024-12-03T06:09:02.246830Z"},
+                {"id": "GHSA-fmj5-wv96-r2ch", "modified": "2024-12-08T05:23:13.492634Z"},
+                {"id": "GHSA-gw85-4gmf-m7rh", "modified": "2024-12-03T06:01:01.943495Z"}
               ]
             },
             {},
@@ -338,14 +260,8 @@ interactions:
                   "id": "GHSA-65r4-943x-97jj",
                   "modified": "2026-10-05T22:45:05.710363Z"
                 },
-                {
-                  "id": "GHSA-gp7f-rwcx-9369",
-                  "modified": "2026-09-10T03:49:45.687546Z"
-                },
-                {
-                  "id": "GHSA-m72m-mhq2-9p6c",
-                  "modified": "2026-09-10T03:49:08.139637Z"
-                }
+                {"id": "GHSA-gp7f-rwcx-9369", "modified": "2026-09-10T03:49:45.687546Z"},
+                {"id": "GHSA-m72m-mhq2-9p6c", "modified": "2026-09-10T03:49:08.139637Z"}
               ]
             },
             {
@@ -354,10 +270,7 @@ interactions:
                   "id": "GHSA-78wr-2p64-hpwj",
                   "modified": "2026-09-10T03:50:19.619589Z"
                 },
-                {
-                  "id": "GHSA-gwrp-pvrq-jmwv",
-                  "modified": "2024-02-14T20:25:59Z"
-                }
+                {"id": "GHSA-gwrp-pvrq-jmwv", "modified": "2024-02-14T20:25:59Z"}
               ]
             }
           ]
@@ -374,7 +287,7 @@ interactions:
       proto: HTTP/1.1
       proto_major: 1
       proto_minor: 1
-      content_length: 1604
+      content_length: 1484
       host: api.osv.dev
       body: |
         {
@@ -408,10 +321,7 @@ interactions:
               "version": "4.4.6"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "org.slf4j:jcl-over-slf4j"
-              },
+              "package": {"ecosystem": "Maven", "name": "org.slf4j:jcl-over-slf4j"},
               "version": "1.7.22"
             },
             {
@@ -429,31 +339,19 @@ interactions:
               "version": "3.0.0"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "commons-codec:commons-codec"
-              },
+              "package": {"ecosystem": "Maven", "name": "commons-codec:commons-codec"},
               "version": "1.3"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "org.slf4j:slf4j-api"
-              },
+              "package": {"ecosystem": "Maven", "name": "org.slf4j:slf4j-api"},
               "version": "1.7.22"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "org.jsoup:jsoup"
-              },
+              "package": {"ecosystem": "Maven", "name": "org.jsoup:jsoup"},
               "version": "1.14.1"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "commons-io:commons-io"
-              },
+              "package": {"ecosystem": "Maven", "name": "commons-io:commons-io"},
               "version": "2.7"
             }
           ]
@@ -478,18 +376,9 @@ interactions:
                   "id": "GHSA-6fmv-xxpf-w3cw",
                   "modified": "2026-09-10T03:50:37.828087Z"
                 },
-                {
-                  "id": "GHSA-8vhq-qq4p-grq3",
-                  "modified": "2026-09-10T03:49:32.135758Z"
-                },
-                {
-                  "id": "GHSA-g6ph-x5wf-g337",
-                  "modified": "2024-05-03T20:31:38.024044Z"
-                },
-                {
-                  "id": "GHSA-jcwr-x25h-x5fh",
-                  "modified": "2024-05-03T20:32:52.547057Z"
-                }
+                {"id": "GHSA-8vhq-qq4p-grq3", "modified": "2026-09-10T03:49:32.135758Z"},
+                {"id": "GHSA-g6ph-x5wf-g337", "modified": "2024-05-03T20:31:38.024044Z"},
+                {"id": "GHSA-jcwr-x25h-x5fh", "modified": "2024-05-03T20:32:52.547057Z"}
               ]
             },
             {
@@ -498,22 +387,10 @@ interactions:
                   "id": "GHSA-2x83-r56g-cv47",
                   "modified": "2024-12-02T05:48:49.049751Z"
                 },
-                {
-                  "id": "GHSA-7r82-7xv7-xcpj",
-                  "modified": "2026-09-10T03:49:05.835118Z"
-                },
-                {
-                  "id": "GHSA-cfh5-3ghh-wfjx",
-                  "modified": "2024-12-03T06:09:02.246830Z"
-                },
-                {
-                  "id": "GHSA-fmj5-wv96-r2ch",
-                  "modified": "2024-12-08T05:23:13.492634Z"
-                },
-                {
-                  "id": "GHSA-gw85-4gmf-m7rh",
-                  "modified": "2024-12-03T06:01:01.943495Z"
-                }
+                {"id": "GHSA-7r82-7xv7-xcpj", "modified": "2026-09-10T03:49:05.835118Z"},
+                {"id": "GHSA-cfh5-3ghh-wfjx", "modified": "2024-12-03T06:09:02.246830Z"},
+                {"id": "GHSA-fmj5-wv96-r2ch", "modified": "2024-12-08T05:23:13.492634Z"},
+                {"id": "GHSA-gw85-4gmf-m7rh", "modified": "2024-12-03T06:01:01.943495Z"}
               ]
             },
             {},
@@ -528,14 +405,8 @@ interactions:
                   "id": "GHSA-65r4-943x-97jj",
                   "modified": "2026-10-05T22:45:05.710363Z"
                 },
-                {
-                  "id": "GHSA-gp7f-rwcx-9369",
-                  "modified": "2026-09-10T03:49:45.687546Z"
-                },
-                {
-                  "id": "GHSA-m72m-mhq2-9p6c",
-                  "modified": "2026-09-10T03:49:08.139637Z"
-                }
+                {"id": "GHSA-gp7f-rwcx-9369", "modified": "2026-09-10T03:49:45.687546Z"},
+                {"id": "GHSA-m72m-mhq2-9p6c", "modified": "2026-09-10T03:49:08.139637Z"}
               ]
             },
             {
@@ -560,7 +431,7 @@ interactions:
       proto: HTTP/1.1
       proto_major: 1
       proto_minor: 1
-      content_length: 1604
+      content_length: 1484
       host: api.osv.dev
       body: |
         {
@@ -594,10 +465,7 @@ interactions:
               "version": "4.4.6"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "org.slf4j:jcl-over-slf4j"
-              },
+              "package": {"ecosystem": "Maven", "name": "org.slf4j:jcl-over-slf4j"},
               "version": "1.7.22"
             },
             {
@@ -615,31 +483,19 @@ interactions:
               "version": "3.0.0"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "commons-codec:commons-codec"
-              },
+              "package": {"ecosystem": "Maven", "name": "commons-codec:commons-codec"},
               "version": "1.3"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "org.slf4j:slf4j-api"
-              },
+              "package": {"ecosystem": "Maven", "name": "org.slf4j:slf4j-api"},
               "version": "1.7.22"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "org.jsoup:jsoup"
-              },
+              "package": {"ecosystem": "Maven", "name": "org.jsoup:jsoup"},
               "version": "1.14.2"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "commons-io:commons-io"
-              },
+              "package": {"ecosystem": "Maven", "name": "commons-io:commons-io"},
               "version": "2.5"
             }
           ]
@@ -664,18 +520,9 @@ interactions:
                   "id": "GHSA-6fmv-xxpf-w3cw",
                   "modified": "2026-09-10T03:50:37.828087Z"
                 },
-                {
-                  "id": "GHSA-8vhq-qq4p-grq3",
-                  "modified": "2026-09-10T03:49:32.135758Z"
-                },
-                {
-                  "id": "GHSA-g6ph-x5wf-g337",
-                  "modified": "2024-05-03T20:31:38.024044Z"
-                },
-                {
-                  "id": "GHSA-jcwr-x25h-x5fh",
-                  "modified": "2024-05-03T20:32:52.547057Z"
-                }
+                {"id": "GHSA-8vhq-qq4p-grq3", "modified": "2026-09-10T03:49:32.135758Z"},
+                {"id": "GHSA-g6ph-x5wf-g337", "modified": "2024-05-03T20:31:38.024044Z"},
+                {"id": "GHSA-jcwr-x25h-x5fh", "modified": "2024-05-03T20:32:52.547057Z"}
               ]
             },
             {
@@ -684,22 +531,10 @@ interactions:
                   "id": "GHSA-2x83-r56g-cv47",
                   "modified": "2024-12-02T05:48:49.049751Z"
                 },
-                {
-                  "id": "GHSA-7r82-7xv7-xcpj",
-                  "modified": "2026-09-10T03:49:05.835118Z"
-                },
-                {
-                  "id": "GHSA-cfh5-3ghh-wfjx",
-                  "modified": "2024-12-03T06:09:02.246830Z"
-                },
-                {
-                  "id": "GHSA-fmj5-wv96-r2ch",
-                  "modified": "2024-12-08T05:23:13.492634Z"
-                },
-                {
-                  "id": "GHSA-gw85-4gmf-m7rh",
-                  "modified": "2024-12-03T06:01:01.943495Z"
-                }
+                {"id": "GHSA-7r82-7xv7-xcpj", "modified": "2026-09-10T03:49:05.835118Z"},
+                {"id": "GHSA-cfh5-3ghh-wfjx", "modified": "2024-12-03T06:09:02.246830Z"},
+                {"id": "GHSA-fmj5-wv96-r2ch", "modified": "2024-12-08T05:23:13.492634Z"},
+                {"id": "GHSA-gw85-4gmf-m7rh", "modified": "2024-12-03T06:01:01.943495Z"}
               ]
             },
             {},
@@ -714,10 +549,7 @@ interactions:
                   "id": "GHSA-65r4-943x-97jj",
                   "modified": "2026-10-05T22:45:05.710363Z"
                 },
-                {
-                  "id": "GHSA-gp7f-rwcx-9369",
-                  "modified": "2026-09-10T03:49:45.687546Z"
-                }
+                {"id": "GHSA-gp7f-rwcx-9369", "modified": "2026-09-10T03:49:45.687546Z"}
               ]
             },
             {
@@ -726,10 +558,7 @@ interactions:
                   "id": "GHSA-78wr-2p64-hpwj",
                   "modified": "2026-09-10T03:50:19.619589Z"
                 },
-                {
-                  "id": "GHSA-gwrp-pvrq-jmwv",
-                  "modified": "2024-02-14T20:25:59Z"
-                }
+                {"id": "GHSA-gwrp-pvrq-jmwv", "modified": "2024-02-14T20:25:59Z"}
               ]
             }
           ]
@@ -746,7 +575,7 @@ interactions:
       proto: HTTP/1.1
       proto_major: 1
       proto_minor: 1
-      content_length: 1604
+      content_length: 1484
       host: api.osv.dev
       body: |
         {
@@ -780,10 +609,7 @@ interactions:
               "version": "4.4.6"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "org.slf4j:jcl-over-slf4j"
-              },
+              "package": {"ecosystem": "Maven", "name": "org.slf4j:jcl-over-slf4j"},
               "version": "1.7.22"
             },
             {
@@ -801,31 +627,19 @@ interactions:
               "version": "3.0.0"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "commons-codec:commons-codec"
-              },
+              "package": {"ecosystem": "Maven", "name": "commons-codec:commons-codec"},
               "version": "1.3"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "org.slf4j:slf4j-api"
-              },
+              "package": {"ecosystem": "Maven", "name": "org.slf4j:slf4j-api"},
               "version": "1.7.22"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "org.jsoup:jsoup"
-              },
+              "package": {"ecosystem": "Maven", "name": "org.jsoup:jsoup"},
               "version": "1.15.3"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "commons-io:commons-io"
-              },
+              "package": {"ecosystem": "Maven", "name": "commons-io:commons-io"},
               "version": "2.5"
             }
           ]
@@ -850,18 +664,9 @@ interactions:
                   "id": "GHSA-6fmv-xxpf-w3cw",
                   "modified": "2026-09-10T03:50:37.828087Z"
                 },
-                {
-                  "id": "GHSA-8vhq-qq4p-grq3",
-                  "modified": "2026-09-10T03:49:32.135758Z"
-                },
-                {
-                  "id": "GHSA-g6ph-x5wf-g337",
-                  "modified": "2024-05-03T20:31:38.024044Z"
-                },
-                {
-                  "id": "GHSA-jcwr-x25h-x5fh",
-                  "modified": "2024-05-03T20:32:52.547057Z"
-                }
+                {"id": "GHSA-8vhq-qq4p-grq3", "modified": "2026-09-10T03:49:32.135758Z"},
+                {"id": "GHSA-g6ph-x5wf-g337", "modified": "2024-05-03T20:31:38.024044Z"},
+                {"id": "GHSA-jcwr-x25h-x5fh", "modified": "2024-05-03T20:32:52.547057Z"}
               ]
             },
             {
@@ -870,22 +675,10 @@ interactions:
                   "id": "GHSA-2x83-r56g-cv47",
                   "modified": "2024-12-02T05:48:49.049751Z"
                 },
-                {
-                  "id": "GHSA-7r82-7xv7-xcpj",
-                  "modified": "2026-09-10T03:49:05.835118Z"
-                },
-                {
-                  "id": "GHSA-cfh5-3ghh-wfjx",
-                  "modified": "2024-12-03T06:09:02.246830Z"
-                },
-                {
-                  "id": "GHSA-fmj5-wv96-r2ch",
-                  "modified": "2024-12-08T05:23:13.492634Z"
-                },
-                {
-                  "id": "GHSA-gw85-4gmf-m7rh",
-                  "modified": "2024-12-03T06:01:01.943495Z"
-                }
+                {"id": "GHSA-7r82-7xv7-xcpj", "modified": "2026-09-10T03:49:05.835118Z"},
+                {"id": "GHSA-cfh5-3ghh-wfjx", "modified": "2024-12-03T06:09:02.246830Z"},
+                {"id": "GHSA-fmj5-wv96-r2ch", "modified": "2024-12-08T05:23:13.492634Z"},
+                {"id": "GHSA-gw85-4gmf-m7rh", "modified": "2024-12-03T06:01:01.943495Z"}
               ]
             },
             {},
@@ -900,10 +693,7 @@ interactions:
                   "id": "GHSA-65r4-943x-97jj",
                   "modified": "2026-10-05T22:45:05.710363Z"
                 },
-                {
-                  "id": "GHSA-pmhh-3w7g-xqp8",
-                  "modified": "2026-09-10T03:50:53.809983Z"
-                }
+                {"id": "GHSA-pmhh-3w7g-xqp8", "modified": "2026-09-10T03:50:53.809983Z"}
               ]
             },
             {
@@ -912,10 +702,7 @@ interactions:
                   "id": "GHSA-78wr-2p64-hpwj",
                   "modified": "2026-09-10T03:50:19.619589Z"
                 },
-                {
-                  "id": "GHSA-gwrp-pvrq-jmwv",
-                  "modified": "2024-02-14T20:25:59Z"
-                }
+                {"id": "GHSA-gwrp-pvrq-jmwv", "modified": "2024-02-14T20:25:59Z"}
               ]
             }
           ]
@@ -932,7 +719,7 @@ interactions:
       proto: HTTP/1.1
       proto_major: 1
       proto_minor: 1
-      content_length: 1604
+      content_length: 1484
       host: api.osv.dev
       body: |
         {
@@ -966,10 +753,7 @@ interactions:
               "version": "4.4.6"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "org.slf4j:jcl-over-slf4j"
-              },
+              "package": {"ecosystem": "Maven", "name": "org.slf4j:jcl-over-slf4j"},
               "version": "1.7.22"
             },
             {
@@ -987,31 +771,19 @@ interactions:
               "version": "3.0.0"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "commons-codec:commons-codec"
-              },
+              "package": {"ecosystem": "Maven", "name": "commons-codec:commons-codec"},
               "version": "1.3"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "org.slf4j:slf4j-api"
-              },
+              "package": {"ecosystem": "Maven", "name": "org.slf4j:slf4j-api"},
               "version": "1.7.22"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "org.jsoup:jsoup"
-              },
+              "package": {"ecosystem": "Maven", "name": "org.jsoup:jsoup"},
               "version": "1.15.3"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "commons-io:commons-io"
-              },
+              "package": {"ecosystem": "Maven", "name": "commons-io:commons-io"},
               "version": "2.5"
             }
           ]
@@ -1036,18 +808,9 @@ interactions:
                   "id": "GHSA-6fmv-xxpf-w3cw",
                   "modified": "2026-09-10T03:50:37.828087Z"
                 },
-                {
-                  "id": "GHSA-8vhq-qq4p-grq3",
-                  "modified": "2026-09-10T03:49:32.135758Z"
-                },
-                {
-                  "id": "GHSA-g6ph-x5wf-g337",
-                  "modified": "2024-05-03T20:31:38.024044Z"
-                },
-                {
-                  "id": "GHSA-jcwr-x25h-x5fh",
-                  "modified": "2024-05-03T20:32:52.547057Z"
-                }
+                {"id": "GHSA-8vhq-qq4p-grq3", "modified": "2026-09-10T03:49:32.135758Z"},
+                {"id": "GHSA-g6ph-x5wf-g337", "modified": "2024-05-03T20:31:38.024044Z"},
+                {"id": "GHSA-jcwr-x25h-x5fh", "modified": "2024-05-03T20:32:52.547057Z"}
               ]
             },
             {
@@ -1056,22 +819,10 @@ interactions:
                   "id": "GHSA-2x83-r56g-cv47",
                   "modified": "2024-12-02T05:48:49.049751Z"
                 },
-                {
-                  "id": "GHSA-7r82-7xv7-xcpj",
-                  "modified": "2026-09-10T03:49:05.835118Z"
-                },
-                {
-                  "id": "GHSA-cfh5-3ghh-wfjx",
-                  "modified": "2024-12-03T06:09:02.246830Z"
-                },
-                {
-                  "id": "GHSA-fmj5-wv96-r2ch",
-                  "modified": "2024-12-08T05:23:13.492634Z"
-                },
-                {
-                  "id": "GHSA-gw85-4gmf-m7rh",
-                  "modified": "2024-12-03T06:01:01.943495Z"
-                }
+                {"id": "GHSA-7r82-7xv7-xcpj", "modified": "2026-09-10T03:49:05.835118Z"},
+                {"id": "GHSA-cfh5-3ghh-wfjx", "modified": "2024-12-03T06:09:02.246830Z"},
+                {"id": "GHSA-fmj5-wv96-r2ch", "modified": "2024-12-08T05:23:13.492634Z"},
+                {"id": "GHSA-gw85-4gmf-m7rh", "modified": "2024-12-03T06:01:01.943495Z"}
               ]
             },
             {},
@@ -1086,10 +837,7 @@ interactions:
                   "id": "GHSA-65r4-943x-97jj",
                   "modified": "2026-10-05T22:45:05.710363Z"
                 },
-                {
-                  "id": "GHSA-pmhh-3w7g-xqp8",
-                  "modified": "2026-09-10T03:50:53.809983Z"
-                }
+                {"id": "GHSA-pmhh-3w7g-xqp8", "modified": "2026-09-10T03:50:53.809983Z"}
               ]
             },
             {
@@ -1098,10 +846,7 @@ interactions:
                   "id": "GHSA-78wr-2p64-hpwj",
                   "modified": "2026-09-10T03:50:19.619589Z"
                 },
-                {
-                  "id": "GHSA-gwrp-pvrq-jmwv",
-                  "modified": "2024-02-14T20:25:59Z"
-                }
+                {"id": "GHSA-gwrp-pvrq-jmwv", "modified": "2024-02-14T20:25:59Z"}
               ]
             }
           ]
@@ -1118,7 +863,7 @@ interactions:
       proto: HTTP/1.1
       proto_major: 1
       proto_minor: 1
-      content_length: 1604
+      content_length: 1484
       host: api.osv.dev
       body: |
         {
@@ -1152,10 +897,7 @@ interactions:
               "version": "4.4.6"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "org.slf4j:jcl-over-slf4j"
-              },
+              "package": {"ecosystem": "Maven", "name": "org.slf4j:jcl-over-slf4j"},
               "version": "1.7.22"
             },
             {
@@ -1173,31 +915,19 @@ interactions:
               "version": "3.0.0"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "commons-codec:commons-codec"
-              },
+              "package": {"ecosystem": "Maven", "name": "commons-codec:commons-codec"},
               "version": "1.3"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "org.slf4j:slf4j-api"
-              },
+              "package": {"ecosystem": "Maven", "name": "org.slf4j:slf4j-api"},
               "version": "1.7.22"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "org.jsoup:jsoup"
-              },
+              "package": {"ecosystem": "Maven", "name": "org.jsoup:jsoup"},
               "version": "1.23.1"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "commons-io:commons-io"
-              },
+              "package": {"ecosystem": "Maven", "name": "commons-io:commons-io"},
               "version": "2.5"
             }
           ]
@@ -1222,18 +952,9 @@ interactions:
                   "id": "GHSA-6fmv-xxpf-w3cw",
                   "modified": "2026-09-10T03:50:37.828087Z"
                 },
-                {
-                  "id": "GHSA-8vhq-qq4p-grq3",
-                  "modified": "2026-09-10T03:49:32.135758Z"
-                },
-                {
-                  "id": "GHSA-g6ph-x5wf-g337",
-                  "modified": "2024-05-03T20:31:38.024044Z"
-                },
-                {
-                  "id": "GHSA-jcwr-x25h-x5fh",
-                  "modified": "2024-05-03T20:32:52.547057Z"
-                }
+                {"id": "GHSA-8vhq-qq4p-grq3", "modified": "2026-09-10T03:49:32.135758Z"},
+                {"id": "GHSA-g6ph-x5wf-g337", "modified": "2024-05-03T20:31:38.024044Z"},
+                {"id": "GHSA-jcwr-x25h-x5fh", "modified": "2024-05-03T20:32:52.547057Z"}
               ]
             },
             {
@@ -1242,22 +963,10 @@ interactions:
                   "id": "GHSA-2x83-r56g-cv47",
                   "modified": "2024-12-02T05:48:49.049751Z"
                 },
-                {
-                  "id": "GHSA-7r82-7xv7-xcpj",
-                  "modified": "2026-09-10T03:49:05.835118Z"
-                },
-                {
-                  "id": "GHSA-cfh5-3ghh-wfjx",
-                  "modified": "2024-12-03T06:09:02.246830Z"
-                },
-                {
-                  "id": "GHSA-fmj5-wv96-r2ch",
-                  "modified": "2024-12-08T05:23:13.492634Z"
-                },
-                {
-                  "id": "GHSA-gw85-4gmf-m7rh",
-                  "modified": "2024-12-03T06:01:01.943495Z"
-                }
+                {"id": "GHSA-7r82-7xv7-xcpj", "modified": "2026-09-10T03:49:05.835118Z"},
+                {"id": "GHSA-cfh5-3ghh-wfjx", "modified": "2024-12-03T06:09:02.246830Z"},
+                {"id": "GHSA-fmj5-wv96-r2ch", "modified": "2024-12-08T05:23:13.492634Z"},
+                {"id": "GHSA-gw85-4gmf-m7rh", "modified": "2024-12-03T06:01:01.943495Z"}
               ]
             },
             {},
@@ -1280,10 +989,7 @@ interactions:
                   "id": "GHSA-78wr-2p64-hpwj",
                   "modified": "2026-09-10T03:50:19.619589Z"
                 },
-                {
-                  "id": "GHSA-gwrp-pvrq-jmwv",
-                  "modified": "2024-02-14T20:25:59Z"
-                }
+                {"id": "GHSA-gwrp-pvrq-jmwv", "modified": "2024-02-14T20:25:59Z"}
               ]
             }
           ]
@@ -1300,7 +1006,7 @@ interactions:
       proto: HTTP/1.1
       proto_major: 1
       proto_minor: 1
-      content_length: 1604
+      content_length: 1484
       host: api.osv.dev
       body: |
         {
@@ -1334,10 +1040,7 @@ interactions:
               "version": "4.4.6"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "org.slf4j:jcl-over-slf4j"
-              },
+              "package": {"ecosystem": "Maven", "name": "org.slf4j:jcl-over-slf4j"},
               "version": "1.7.22"
             },
             {
@@ -1355,31 +1058,19 @@ interactions:
               "version": "3.0.0"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "commons-codec:commons-codec"
-              },
+              "package": {"ecosystem": "Maven", "name": "commons-codec:commons-codec"},
               "version": "1.3"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "org.slf4j:slf4j-api"
-              },
+              "package": {"ecosystem": "Maven", "name": "org.slf4j:slf4j-api"},
               "version": "1.7.22"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "org.jsoup:jsoup"
-              },
+              "package": {"ecosystem": "Maven", "name": "org.jsoup:jsoup"},
               "version": "1.23.2"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "commons-io:commons-io"
-              },
+              "package": {"ecosystem": "Maven", "name": "commons-io:commons-io"},
               "version": "2.5"
             }
           ]
@@ -1404,18 +1095,9 @@ interactions:
                   "id": "GHSA-6fmv-xxpf-w3cw",
                   "modified": "2026-09-10T03:50:37.828087Z"
                 },
-                {
-                  "id": "GHSA-8vhq-qq4p-grq3",
-                  "modified": "2026-09-10T03:49:32.135758Z"
-                },
-                {
-                  "id": "GHSA-g6ph-x5wf-g337",
-                  "modified": "2024-05-03T20:31:38.024044Z"
-                },
-                {
-                  "id": "GHSA-jcwr-x25h-x5fh",
-                  "modified": "2024-05-03T20:32:52.547057Z"
-                }
+                {"id": "GHSA-8vhq-qq4p-grq3", "modified": "2026-09-10T03:49:32.135758Z"},
+                {"id": "GHSA-g6ph-x5wf-g337", "modified": "2024-05-03T20:31:38.024044Z"},
+                {"id": "GHSA-jcwr-x25h-x5fh", "modified": "2024-05-03T20:32:52.547057Z"}
               ]
             },
             {
@@ -1424,22 +1106,10 @@ interactions:
                   "id": "GHSA-2x83-r56g-cv47",
                   "modified": "2024-12-02T05:48:49.049751Z"
                 },
-                {
-                  "id": "GHSA-7r82-7xv7-xcpj",
-                  "modified": "2026-09-10T03:49:05.835118Z"
-                },
-                {
-                  "id": "GHSA-cfh5-3ghh-wfjx",
-                  "modified": "2024-12-03T06:09:02.246830Z"
-                },
-                {
-                  "id": "GHSA-fmj5-wv96-r2ch",
-                  "modified": "2024-12-08T05:23:13.492634Z"
-                },
-                {
-                  "id": "GHSA-gw85-4gmf-m7rh",
-                  "modified": "2024-12-03T06:01:01.943495Z"
-                }
+                {"id": "GHSA-7r82-7xv7-xcpj", "modified": "2026-09-10T03:49:05.835118Z"},
+                {"id": "GHSA-cfh5-3ghh-wfjx", "modified": "2024-12-03T06:09:02.246830Z"},
+                {"id": "GHSA-fmj5-wv96-r2ch", "modified": "2024-12-08T05:23:13.492634Z"},
+                {"id": "GHSA-gw85-4gmf-m7rh", "modified": "2024-12-03T06:01:01.943495Z"}
               ]
             },
             {},
@@ -1455,10 +1125,7 @@ interactions:
                   "id": "GHSA-78wr-2p64-hpwj",
                   "modified": "2026-09-10T03:50:19.619589Z"
                 },
-                {
-                  "id": "GHSA-gwrp-pvrq-jmwv",
-                  "modified": "2024-02-14T20:25:59Z"
-                }
+                {"id": "GHSA-gwrp-pvrq-jmwv", "modified": "2024-02-14T20:25:59Z"}
               ]
             }
           ]
@@ -1475,7 +1142,7 @@ interactions:
       proto: HTTP/1.1
       proto_major: 1
       proto_minor: 1
-      content_length: 1606
+      content_length: 1486
       host: api.osv.dev
       body: |
         {
@@ -1509,10 +1176,7 @@ interactions:
               "version": "4.4.6"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "org.slf4j:jcl-over-slf4j"
-              },
+              "package": {"ecosystem": "Maven", "name": "org.slf4j:jcl-over-slf4j"},
               "version": "1.7.22"
             },
             {
@@ -1530,31 +1194,19 @@ interactions:
               "version": "3.0.0"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "commons-codec:commons-codec"
-              },
+              "package": {"ecosystem": "Maven", "name": "commons-codec:commons-codec"},
               "version": "1.4"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "org.slf4j:slf4j-api"
-              },
+              "package": {"ecosystem": "Maven", "name": "org.slf4j:slf4j-api"},
               "version": "1.7.22"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "org.jsoup:jsoup"
-              },
+              "package": {"ecosystem": "Maven", "name": "org.jsoup:jsoup"},
               "version": "1.14.1"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "commons-io:commons-io"
-              },
+              "package": {"ecosystem": "Maven", "name": "commons-io:commons-io"},
               "version": "2.5"
             }
           ]
@@ -1579,18 +1231,9 @@ interactions:
                   "id": "GHSA-6fmv-xxpf-w3cw",
                   "modified": "2026-09-10T03:50:37.828087Z"
                 },
-                {
-                  "id": "GHSA-8vhq-qq4p-grq3",
-                  "modified": "2026-09-10T03:49:32.135758Z"
-                },
-                {
-                  "id": "GHSA-g6ph-x5wf-g337",
-                  "modified": "2024-05-03T20:31:38.024044Z"
-                },
-                {
-                  "id": "GHSA-jcwr-x25h-x5fh",
-                  "modified": "2024-05-03T20:32:52.547057Z"
-                }
+                {"id": "GHSA-8vhq-qq4p-grq3", "modified": "2026-09-10T03:49:32.135758Z"},
+                {"id": "GHSA-g6ph-x5wf-g337", "modified": "2024-05-03T20:31:38.024044Z"},
+                {"id": "GHSA-jcwr-x25h-x5fh", "modified": "2024-05-03T20:32:52.547057Z"}
               ]
             },
             {
@@ -1599,18 +1242,9 @@ interactions:
                   "id": "GHSA-2x83-r56g-cv47",
                   "modified": "2024-12-02T05:48:49.049751Z"
                 },
-                {
-                  "id": "GHSA-7r82-7xv7-xcpj",
-                  "modified": "2026-09-10T03:49:05.835118Z"
-                },
-                {
-                  "id": "GHSA-cfh5-3ghh-wfjx",
-                  "modified": "2024-12-03T06:09:02.246830Z"
-                },
-                {
-                  "id": "GHSA-fmj5-wv96-r2ch",
-                  "modified": "2024-12-08T05:23:13.492634Z"
-                }
+                {"id": "GHSA-7r82-7xv7-xcpj", "modified": "2026-09-10T03:49:05.835118Z"},
+                {"id": "GHSA-cfh5-3ghh-wfjx", "modified": "2024-12-03T06:09:02.246830Z"},
+                {"id": "GHSA-fmj5-wv96-r2ch", "modified": "2024-12-08T05:23:13.492634Z"}
               ]
             },
             {},
@@ -1625,14 +1259,8 @@ interactions:
                   "id": "GHSA-65r4-943x-97jj",
                   "modified": "2026-10-05T22:45:05.710363Z"
                 },
-                {
-                  "id": "GHSA-gp7f-rwcx-9369",
-                  "modified": "2026-09-10T03:49:45.687546Z"
-                },
-                {
-                  "id": "GHSA-m72m-mhq2-9p6c",
-                  "modified": "2026-09-10T03:49:08.139637Z"
-                }
+                {"id": "GHSA-gp7f-rwcx-9369", "modified": "2026-09-10T03:49:45.687546Z"},
+                {"id": "GHSA-m72m-mhq2-9p6c", "modified": "2026-09-10T03:49:08.139637Z"}
               ]
             },
             {
@@ -1641,10 +1269,7 @@ interactions:
                   "id": "GHSA-78wr-2p64-hpwj",
                   "modified": "2026-09-10T03:50:19.619589Z"
                 },
-                {
-                  "id": "GHSA-gwrp-pvrq-jmwv",
-                  "modified": "2024-02-14T20:25:59Z"
-                }
+                {"id": "GHSA-gwrp-pvrq-jmwv", "modified": "2024-02-14T20:25:59Z"}
               ]
             }
           ]
@@ -1661,7 +1286,7 @@ interactions:
       proto: HTTP/1.1
       proto_major: 1
       proto_minor: 1
-      content_length: 1606
+      content_length: 1486
       host: api.osv.dev
       body: |
         {
@@ -1695,10 +1320,7 @@ interactions:
               "version": "4.4.6"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "org.slf4j:jcl-over-slf4j"
-              },
+              "package": {"ecosystem": "Maven", "name": "org.slf4j:jcl-over-slf4j"},
               "version": "1.7.22"
             },
             {
@@ -1716,31 +1338,19 @@ interactions:
               "version": "3.0.0"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "commons-codec:commons-codec"
-              },
+              "package": {"ecosystem": "Maven", "name": "commons-codec:commons-codec"},
               "version": "1.6"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "org.slf4j:slf4j-api"
-              },
+              "package": {"ecosystem": "Maven", "name": "org.slf4j:slf4j-api"},
               "version": "1.7.22"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "org.jsoup:jsoup"
-              },
+              "package": {"ecosystem": "Maven", "name": "org.jsoup:jsoup"},
               "version": "1.14.1"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "commons-io:commons-io"
-              },
+              "package": {"ecosystem": "Maven", "name": "commons-io:commons-io"},
               "version": "2.5"
             }
           ]
@@ -1765,18 +1375,9 @@ interactions:
                   "id": "GHSA-6fmv-xxpf-w3cw",
                   "modified": "2026-09-10T03:50:37.828087Z"
                 },
-                {
-                  "id": "GHSA-8vhq-qq4p-grq3",
-                  "modified": "2026-09-10T03:49:32.135758Z"
-                },
-                {
-                  "id": "GHSA-g6ph-x5wf-g337",
-                  "modified": "2024-05-03T20:31:38.024044Z"
-                },
-                {
-                  "id": "GHSA-jcwr-x25h-x5fh",
-                  "modified": "2024-05-03T20:32:52.547057Z"
-                }
+                {"id": "GHSA-8vhq-qq4p-grq3", "modified": "2026-09-10T03:49:32.135758Z"},
+                {"id": "GHSA-g6ph-x5wf-g337", "modified": "2024-05-03T20:31:38.024044Z"},
+                {"id": "GHSA-jcwr-x25h-x5fh", "modified": "2024-05-03T20:32:52.547057Z"}
               ]
             },
             {
@@ -1785,14 +1386,8 @@ interactions:
                   "id": "GHSA-7r82-7xv7-xcpj",
                   "modified": "2026-09-10T03:49:05.835118Z"
                 },
-                {
-                  "id": "GHSA-cfh5-3ghh-wfjx",
-                  "modified": "2024-12-03T06:09:02.246830Z"
-                },
-                {
-                  "id": "GHSA-fmj5-wv96-r2ch",
-                  "modified": "2024-12-08T05:23:13.492634Z"
-                }
+                {"id": "GHSA-cfh5-3ghh-wfjx", "modified": "2024-12-03T06:09:02.246830Z"},
+                {"id": "GHSA-fmj5-wv96-r2ch", "modified": "2024-12-08T05:23:13.492634Z"}
               ]
             },
             {},
@@ -1807,14 +1402,8 @@ interactions:
                   "id": "GHSA-65r4-943x-97jj",
                   "modified": "2026-10-05T22:45:05.710363Z"
                 },
-                {
-                  "id": "GHSA-gp7f-rwcx-9369",
-                  "modified": "2026-09-10T03:49:45.687546Z"
-                },
-                {
-                  "id": "GHSA-m72m-mhq2-9p6c",
-                  "modified": "2026-09-10T03:49:08.139637Z"
-                }
+                {"id": "GHSA-gp7f-rwcx-9369", "modified": "2026-09-10T03:49:45.687546Z"},
+                {"id": "GHSA-m72m-mhq2-9p6c", "modified": "2026-09-10T03:49:08.139637Z"}
               ]
             },
             {
@@ -1823,10 +1412,7 @@ interactions:
                   "id": "GHSA-78wr-2p64-hpwj",
                   "modified": "2026-09-10T03:50:19.619589Z"
                 },
-                {
-                  "id": "GHSA-gwrp-pvrq-jmwv",
-                  "modified": "2024-02-14T20:25:59Z"
-                }
+                {"id": "GHSA-gwrp-pvrq-jmwv", "modified": "2024-02-14T20:25:59Z"}
               ]
             }
           ]
@@ -1843,7 +1429,7 @@ interactions:
       proto: HTTP/1.1
       proto_major: 1
       proto_minor: 1
-      content_length: 1606
+      content_length: 1486
       host: api.osv.dev
       body: |
         {
@@ -1877,10 +1463,7 @@ interactions:
               "version": "4.4.6"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "org.slf4j:jcl-over-slf4j"
-              },
+              "package": {"ecosystem": "Maven", "name": "org.slf4j:jcl-over-slf4j"},
               "version": "1.7.22"
             },
             {
@@ -1898,31 +1481,19 @@ interactions:
               "version": "3.0.0"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "commons-codec:commons-codec"
-              },
+              "package": {"ecosystem": "Maven", "name": "commons-codec:commons-codec"},
               "version": "1.6"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "org.slf4j:slf4j-api"
-              },
+              "package": {"ecosystem": "Maven", "name": "org.slf4j:slf4j-api"},
               "version": "1.7.22"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "org.jsoup:jsoup"
-              },
+              "package": {"ecosystem": "Maven", "name": "org.jsoup:jsoup"},
               "version": "1.14.1"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "commons-io:commons-io"
-              },
+              "package": {"ecosystem": "Maven", "name": "commons-io:commons-io"},
               "version": "2.5"
             }
           ]
@@ -1947,18 +1518,9 @@ interactions:
                   "id": "GHSA-6fmv-xxpf-w3cw",
                   "modified": "2026-09-10T03:50:37.828087Z"
                 },
-                {
-                  "id": "GHSA-8vhq-qq4p-grq3",
-                  "modified": "2026-09-10T03:49:32.135758Z"
-                },
-                {
-                  "id": "GHSA-g6ph-x5wf-g337",
-                  "modified": "2024-05-03T20:31:38.024044Z"
-                },
-                {
-                  "id": "GHSA-jcwr-x25h-x5fh",
-                  "modified": "2024-05-03T20:32:52.547057Z"
-                }
+                {"id": "GHSA-8vhq-qq4p-grq3", "modified": "2026-09-10T03:49:32.135758Z"},
+                {"id": "GHSA-g6ph-x5wf-g337", "modified": "2024-05-03T20:31:38.024044Z"},
+                {"id": "GHSA-jcwr-x25h-x5fh", "modified": "2024-05-03T20:32:52.547057Z"}
               ]
             },
             {
@@ -1967,10 +1529,7 @@ interactions:
                   "id": "GHSA-7r82-7xv7-xcpj",
                   "modified": "2026-09-10T03:49:05.835118Z"
                 },
-                {
-                  "id": "GHSA-fmj5-wv96-r2ch",
-                  "modified": "2024-12-08T05:23:13.492634Z"
-                }
+                {"id": "GHSA-fmj5-wv96-r2ch", "modified": "2024-12-08T05:23:13.492634Z"}
               ]
             },
             {},
@@ -1985,14 +1544,8 @@ interactions:
                   "id": "GHSA-65r4-943x-97jj",
                   "modified": "2026-10-05T22:45:05.710363Z"
                 },
-                {
-                  "id": "GHSA-gp7f-rwcx-9369",
-                  "modified": "2026-09-10T03:49:45.687546Z"
-                },
-                {
-                  "id": "GHSA-m72m-mhq2-9p6c",
-                  "modified": "2026-09-10T03:49:08.139637Z"
-                }
+                {"id": "GHSA-gp7f-rwcx-9369", "modified": "2026-09-10T03:49:45.687546Z"},
+                {"id": "GHSA-m72m-mhq2-9p6c", "modified": "2026-09-10T03:49:08.139637Z"}
               ]
             },
             {
@@ -2001,10 +1554,7 @@ interactions:
                   "id": "GHSA-78wr-2p64-hpwj",
                   "modified": "2026-09-10T03:50:19.619589Z"
                 },
-                {
-                  "id": "GHSA-gwrp-pvrq-jmwv",
-                  "modified": "2024-02-14T20:25:59Z"
-                }
+                {"id": "GHSA-gwrp-pvrq-jmwv", "modified": "2024-02-14T20:25:59Z"}
               ]
             }
           ]
@@ -2021,7 +1571,7 @@ interactions:
       proto: HTTP/1.1
       proto_major: 1
       proto_minor: 1
-      content_length: 1606
+      content_length: 1486
       host: api.osv.dev
       body: |
         {
@@ -2055,10 +1605,7 @@ interactions:
               "version": "4.4.6"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "org.slf4j:jcl-over-slf4j"
-              },
+              "package": {"ecosystem": "Maven", "name": "org.slf4j:jcl-over-slf4j"},
               "version": "1.7.22"
             },
             {
@@ -2076,31 +1623,19 @@ interactions:
               "version": "3.0.0"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "commons-codec:commons-codec"
-              },
+              "package": {"ecosystem": "Maven", "name": "commons-codec:commons-codec"},
               "version": "1.6"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "org.slf4j:slf4j-api"
-              },
+              "package": {"ecosystem": "Maven", "name": "org.slf4j:slf4j-api"},
               "version": "1.7.22"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "org.jsoup:jsoup"
-              },
+              "package": {"ecosystem": "Maven", "name": "org.jsoup:jsoup"},
               "version": "1.14.1"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "commons-io:commons-io"
-              },
+              "package": {"ecosystem": "Maven", "name": "commons-io:commons-io"},
               "version": "2.5"
             }
           ]
@@ -2125,18 +1660,9 @@ interactions:
                   "id": "GHSA-6fmv-xxpf-w3cw",
                   "modified": "2026-09-10T03:50:37.828087Z"
                 },
-                {
-                  "id": "GHSA-8vhq-qq4p-grq3",
-                  "modified": "2026-09-10T03:49:32.135758Z"
-                },
-                {
-                  "id": "GHSA-g6ph-x5wf-g337",
-                  "modified": "2024-05-03T20:31:38.024044Z"
-                },
-                {
-                  "id": "GHSA-jcwr-x25h-x5fh",
-                  "modified": "2024-05-03T20:32:52.547057Z"
-                }
+                {"id": "GHSA-8vhq-qq4p-grq3", "modified": "2026-09-10T03:49:32.135758Z"},
+                {"id": "GHSA-g6ph-x5wf-g337", "modified": "2024-05-03T20:31:38.024044Z"},
+                {"id": "GHSA-jcwr-x25h-x5fh", "modified": "2024-05-03T20:32:52.547057Z"}
               ]
             },
             {
@@ -2159,14 +1685,8 @@ interactions:
                   "id": "GHSA-65r4-943x-97jj",
                   "modified": "2026-10-05T22:45:05.710363Z"
                 },
-                {
-                  "id": "GHSA-gp7f-rwcx-9369",
-                  "modified": "2026-09-10T03:49:45.687546Z"
-                },
-                {
-                  "id": "GHSA-m72m-mhq2-9p6c",
-                  "modified": "2026-09-10T03:49:08.139637Z"
-                }
+                {"id": "GHSA-gp7f-rwcx-9369", "modified": "2026-09-10T03:49:45.687546Z"},
+                {"id": "GHSA-m72m-mhq2-9p6c", "modified": "2026-09-10T03:49:08.139637Z"}
               ]
             },
             {
@@ -2175,10 +1695,7 @@ interactions:
                   "id": "GHSA-78wr-2p64-hpwj",
                   "modified": "2026-09-10T03:50:19.619589Z"
                 },
-                {
-                  "id": "GHSA-gwrp-pvrq-jmwv",
-                  "modified": "2024-02-14T20:25:59Z"
-                }
+                {"id": "GHSA-gwrp-pvrq-jmwv", "modified": "2024-02-14T20:25:59Z"}
               ]
             }
           ]
@@ -2195,7 +1712,7 @@ interactions:
       proto: HTTP/1.1
       proto_major: 1
       proto_minor: 1
-      content_length: 1608
+      content_length: 1488
       host: api.osv.dev
       body: |
         {
@@ -2229,10 +1746,7 @@ interactions:
               "version": "4.4.6"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "org.slf4j:jcl-over-slf4j"
-              },
+              "package": {"ecosystem": "Maven", "name": "org.slf4j:jcl-over-slf4j"},
               "version": "1.7.22"
             },
             {
@@ -2250,31 +1764,19 @@ interactions:
               "version": "3.0.0"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "commons-codec:commons-codec"
-              },
+              "package": {"ecosystem": "Maven", "name": "commons-codec:commons-codec"},
               "version": "1.11"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "org.slf4j:slf4j-api"
-              },
+              "package": {"ecosystem": "Maven", "name": "org.slf4j:slf4j-api"},
               "version": "1.7.22"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "org.jsoup:jsoup"
-              },
+              "package": {"ecosystem": "Maven", "name": "org.jsoup:jsoup"},
               "version": "1.14.1"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "commons-io:commons-io"
-              },
+              "package": {"ecosystem": "Maven", "name": "commons-io:commons-io"},
               "version": "2.5"
             }
           ]
@@ -2299,18 +1801,9 @@ interactions:
                   "id": "GHSA-6fmv-xxpf-w3cw",
                   "modified": "2026-09-10T03:50:37.828087Z"
                 },
-                {
-                  "id": "GHSA-8vhq-qq4p-grq3",
-                  "modified": "2026-09-10T03:49:32.135758Z"
-                },
-                {
-                  "id": "GHSA-g6ph-x5wf-g337",
-                  "modified": "2024-05-03T20:31:38.024044Z"
-                },
-                {
-                  "id": "GHSA-jcwr-x25h-x5fh",
-                  "modified": "2024-05-03T20:32:52.547057Z"
-                }
+                {"id": "GHSA-8vhq-qq4p-grq3", "modified": "2026-09-10T03:49:32.135758Z"},
+                {"id": "GHSA-g6ph-x5wf-g337", "modified": "2024-05-03T20:31:38.024044Z"},
+                {"id": "GHSA-jcwr-x25h-x5fh", "modified": "2024-05-03T20:32:52.547057Z"}
               ]
             },
             {},
@@ -2326,14 +1819,8 @@ interactions:
                   "id": "GHSA-65r4-943x-97jj",
                   "modified": "2026-10-05T22:45:05.710363Z"
                 },
-                {
-                  "id": "GHSA-gp7f-rwcx-9369",
-                  "modified": "2026-09-10T03:49:45.687546Z"
-                },
-                {
-                  "id": "GHSA-m72m-mhq2-9p6c",
-                  "modified": "2026-09-10T03:49:08.139637Z"
-                }
+                {"id": "GHSA-gp7f-rwcx-9369", "modified": "2026-09-10T03:49:45.687546Z"},
+                {"id": "GHSA-m72m-mhq2-9p6c", "modified": "2026-09-10T03:49:08.139637Z"}
               ]
             },
             {
@@ -2342,10 +1829,7 @@ interactions:
                   "id": "GHSA-78wr-2p64-hpwj",
                   "modified": "2026-09-10T03:50:19.619589Z"
                 },
-                {
-                  "id": "GHSA-gwrp-pvrq-jmwv",
-                  "modified": "2024-02-14T20:25:59Z"
-                }
+                {"id": "GHSA-gwrp-pvrq-jmwv", "modified": "2024-02-14T20:25:59Z"}
               ]
             }
           ]
@@ -2362,7 +1846,7 @@ interactions:
       proto: HTTP/1.1
       proto_major: 1
       proto_minor: 1
-      content_length: 1607
+      content_length: 1487
       host: api.osv.dev
       body: |
         {
@@ -2396,10 +1880,7 @@ interactions:
               "version": "4.4.6"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "org.slf4j:jcl-over-slf4j"
-              },
+              "package": {"ecosystem": "Maven", "name": "org.slf4j:jcl-over-slf4j"},
               "version": "1.7.22"
             },
             {
@@ -2417,31 +1898,19 @@ interactions:
               "version": "3.0.0"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "commons-codec:commons-codec"
-              },
+              "package": {"ecosystem": "Maven", "name": "commons-codec:commons-codec"},
               "version": "1.3"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "org.slf4j:slf4j-api"
-              },
+              "package": {"ecosystem": "Maven", "name": "org.slf4j:slf4j-api"},
               "version": "1.7.22"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "org.jsoup:jsoup"
-              },
+              "package": {"ecosystem": "Maven", "name": "org.jsoup:jsoup"},
               "version": "1.14.1"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "commons-io:commons-io"
-              },
+              "package": {"ecosystem": "Maven", "name": "commons-io:commons-io"},
               "version": "2.5"
             }
           ]
@@ -2466,14 +1935,8 @@ interactions:
                   "id": "GHSA-6fmv-xxpf-w3cw",
                   "modified": "2026-09-10T03:50:37.828087Z"
                 },
-                {
-                  "id": "GHSA-g6ph-x5wf-g337",
-                  "modified": "2024-05-03T20:31:38.024044Z"
-                },
-                {
-                  "id": "GHSA-jcwr-x25h-x5fh",
-                  "modified": "2024-05-03T20:32:52.547057Z"
-                }
+                {"id": "GHSA-g6ph-x5wf-g337", "modified": "2024-05-03T20:31:38.024044Z"},
+                {"id": "GHSA-jcwr-x25h-x5fh", "modified": "2024-05-03T20:32:52.547057Z"}
               ]
             },
             {
@@ -2482,22 +1945,10 @@ interactions:
                   "id": "GHSA-2x83-r56g-cv47",
                   "modified": "2024-12-02T05:48:49.049751Z"
                 },
-                {
-                  "id": "GHSA-7r82-7xv7-xcpj",
-                  "modified": "2026-09-10T03:49:05.835118Z"
-                },
-                {
-                  "id": "GHSA-cfh5-3ghh-wfjx",
-                  "modified": "2024-12-03T06:09:02.246830Z"
-                },
-                {
-                  "id": "GHSA-fmj5-wv96-r2ch",
-                  "modified": "2024-12-08T05:23:13.492634Z"
-                },
-                {
-                  "id": "GHSA-gw85-4gmf-m7rh",
-                  "modified": "2024-12-03T06:01:01.943495Z"
-                }
+                {"id": "GHSA-7r82-7xv7-xcpj", "modified": "2026-09-10T03:49:05.835118Z"},
+                {"id": "GHSA-cfh5-3ghh-wfjx", "modified": "2024-12-03T06:09:02.246830Z"},
+                {"id": "GHSA-fmj5-wv96-r2ch", "modified": "2024-12-08T05:23:13.492634Z"},
+                {"id": "GHSA-gw85-4gmf-m7rh", "modified": "2024-12-03T06:01:01.943495Z"}
               ]
             },
             {},
@@ -2512,14 +1963,8 @@ interactions:
                   "id": "GHSA-65r4-943x-97jj",
                   "modified": "2026-10-05T22:45:05.710363Z"
                 },
-                {
-                  "id": "GHSA-gp7f-rwcx-9369",
-                  "modified": "2026-09-10T03:49:45.687546Z"
-                },
-                {
-                  "id": "GHSA-m72m-mhq2-9p6c",
-                  "modified": "2026-09-10T03:49:08.139637Z"
-                }
+                {"id": "GHSA-gp7f-rwcx-9369", "modified": "2026-09-10T03:49:45.687546Z"},
+                {"id": "GHSA-m72m-mhq2-9p6c", "modified": "2026-09-10T03:49:08.139637Z"}
               ]
             },
             {
@@ -2528,10 +1973,7 @@ interactions:
                   "id": "GHSA-78wr-2p64-hpwj",
                   "modified": "2026-09-10T03:50:19.619589Z"
                 },
-                {
-                  "id": "GHSA-gwrp-pvrq-jmwv",
-                  "modified": "2024-02-14T20:25:59Z"
-                }
+                {"id": "GHSA-gwrp-pvrq-jmwv", "modified": "2024-02-14T20:25:59Z"}
               ]
             }
           ]
@@ -2548,7 +1990,7 @@ interactions:
       proto: HTTP/1.1
       proto_major: 1
       proto_minor: 1
-      content_length: 1607
+      content_length: 1487
       host: api.osv.dev
       body: |
         {
@@ -2582,10 +2024,7 @@ interactions:
               "version": "4.4.6"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "org.slf4j:jcl-over-slf4j"
-              },
+              "package": {"ecosystem": "Maven", "name": "org.slf4j:jcl-over-slf4j"},
               "version": "1.7.22"
             },
             {
@@ -2603,31 +2042,19 @@ interactions:
               "version": "3.0.0"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "commons-codec:commons-codec"
-              },
+              "package": {"ecosystem": "Maven", "name": "commons-codec:commons-codec"},
               "version": "1.3"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "org.slf4j:slf4j-api"
-              },
+              "package": {"ecosystem": "Maven", "name": "org.slf4j:slf4j-api"},
               "version": "1.7.22"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "org.jsoup:jsoup"
-              },
+              "package": {"ecosystem": "Maven", "name": "org.jsoup:jsoup"},
               "version": "1.14.1"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "commons-io:commons-io"
-              },
+              "package": {"ecosystem": "Maven", "name": "commons-io:commons-io"},
               "version": "2.5"
             }
           ]
@@ -2660,22 +2087,10 @@ interactions:
                   "id": "GHSA-2x83-r56g-cv47",
                   "modified": "2024-12-02T05:48:49.049751Z"
                 },
-                {
-                  "id": "GHSA-7r82-7xv7-xcpj",
-                  "modified": "2026-09-10T03:49:05.835118Z"
-                },
-                {
-                  "id": "GHSA-cfh5-3ghh-wfjx",
-                  "modified": "2024-12-03T06:09:02.246830Z"
-                },
-                {
-                  "id": "GHSA-fmj5-wv96-r2ch",
-                  "modified": "2024-12-08T05:23:13.492634Z"
-                },
-                {
-                  "id": "GHSA-gw85-4gmf-m7rh",
-                  "modified": "2024-12-03T06:01:01.943495Z"
-                }
+                {"id": "GHSA-7r82-7xv7-xcpj", "modified": "2026-09-10T03:49:05.835118Z"},
+                {"id": "GHSA-cfh5-3ghh-wfjx", "modified": "2024-12-03T06:09:02.246830Z"},
+                {"id": "GHSA-fmj5-wv96-r2ch", "modified": "2024-12-08T05:23:13.492634Z"},
+                {"id": "GHSA-gw85-4gmf-m7rh", "modified": "2024-12-03T06:01:01.943495Z"}
               ]
             },
             {},
@@ -2690,14 +2105,8 @@ interactions:
                   "id": "GHSA-65r4-943x-97jj",
                   "modified": "2026-10-05T22:45:05.710363Z"
                 },
-                {
-                  "id": "GHSA-gp7f-rwcx-9369",
-                  "modified": "2026-09-10T03:49:45.687546Z"
-                },
-                {
-                  "id": "GHSA-m72m-mhq2-9p6c",
-                  "modified": "2026-09-10T03:49:08.139637Z"
-                }
+                {"id": "GHSA-gp7f-rwcx-9369", "modified": "2026-09-10T03:49:45.687546Z"},
+                {"id": "GHSA-m72m-mhq2-9p6c", "modified": "2026-09-10T03:49:08.139637Z"}
               ]
             },
             {
@@ -2706,10 +2115,7 @@ interactions:
                   "id": "GHSA-78wr-2p64-hpwj",
                   "modified": "2026-09-10T03:50:19.619589Z"
                 },
-                {
-                  "id": "GHSA-gwrp-pvrq-jmwv",
-                  "modified": "2024-02-14T20:25:59Z"
-                }
+                {"id": "GHSA-gwrp-pvrq-jmwv", "modified": "2024-02-14T20:25:59Z"}
               ]
             }
           ]
@@ -2726,7 +2132,7 @@ interactions:
       proto: HTTP/1.1
       proto_major: 1
       proto_minor: 1
-      content_length: 1607
+      content_length: 1487
       host: api.osv.dev
       body: |
         {
@@ -2760,10 +2166,7 @@ interactions:
               "version": "4.4.6"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "org.slf4j:jcl-over-slf4j"
-              },
+              "package": {"ecosystem": "Maven", "name": "org.slf4j:jcl-over-slf4j"},
               "version": "1.7.22"
             },
             {
@@ -2781,31 +2184,19 @@ interactions:
               "version": "3.0.0"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "commons-codec:commons-codec"
-              },
+              "package": {"ecosystem": "Maven", "name": "commons-codec:commons-codec"},
               "version": "1.3"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "org.slf4j:slf4j-api"
-              },
+              "package": {"ecosystem": "Maven", "name": "org.slf4j:slf4j-api"},
               "version": "1.7.22"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "org.jsoup:jsoup"
-              },
+              "package": {"ecosystem": "Maven", "name": "org.jsoup:jsoup"},
               "version": "1.14.1"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "commons-io:commons-io"
-              },
+              "package": {"ecosystem": "Maven", "name": "commons-io:commons-io"},
               "version": "2.5"
             }
           ]
@@ -2838,22 +2229,10 @@ interactions:
                   "id": "GHSA-2x83-r56g-cv47",
                   "modified": "2024-12-02T05:48:49.049751Z"
                 },
-                {
-                  "id": "GHSA-7r82-7xv7-xcpj",
-                  "modified": "2026-09-10T03:49:05.835118Z"
-                },
-                {
-                  "id": "GHSA-cfh5-3ghh-wfjx",
-                  "modified": "2024-12-03T06:09:02.246830Z"
-                },
-                {
-                  "id": "GHSA-fmj5-wv96-r2ch",
-                  "modified": "2024-12-08T05:23:13.492634Z"
-                },
-                {
-                  "id": "GHSA-gw85-4gmf-m7rh",
-                  "modified": "2024-12-03T06:01:01.943495Z"
-                }
+                {"id": "GHSA-7r82-7xv7-xcpj", "modified": "2026-09-10T03:49:05.835118Z"},
+                {"id": "GHSA-cfh5-3ghh-wfjx", "modified": "2024-12-03T06:09:02.246830Z"},
+                {"id": "GHSA-fmj5-wv96-r2ch", "modified": "2024-12-08T05:23:13.492634Z"},
+                {"id": "GHSA-gw85-4gmf-m7rh", "modified": "2024-12-03T06:01:01.943495Z"}
               ]
             },
             {},
@@ -2868,14 +2247,8 @@ interactions:
                   "id": "GHSA-65r4-943x-97jj",
                   "modified": "2026-10-05T22:45:05.710363Z"
                 },
-                {
-                  "id": "GHSA-gp7f-rwcx-9369",
-                  "modified": "2026-09-10T03:49:45.687546Z"
-                },
-                {
-                  "id": "GHSA-m72m-mhq2-9p6c",
-                  "modified": "2026-09-10T03:49:08.139637Z"
-                }
+                {"id": "GHSA-gp7f-rwcx-9369", "modified": "2026-09-10T03:49:45.687546Z"},
+                {"id": "GHSA-m72m-mhq2-9p6c", "modified": "2026-09-10T03:49:08.139637Z"}
               ]
             },
             {
@@ -2884,10 +2257,7 @@ interactions:
                   "id": "GHSA-78wr-2p64-hpwj",
                   "modified": "2026-09-10T03:50:19.619589Z"
                 },
-                {
-                  "id": "GHSA-gwrp-pvrq-jmwv",
-                  "modified": "2024-02-14T20:25:59Z"
-                }
+                {"id": "GHSA-gwrp-pvrq-jmwv", "modified": "2024-02-14T20:25:59Z"}
               ]
             }
           ]
@@ -2904,7 +2274,7 @@ interactions:
       proto: HTTP/1.1
       proto_major: 1
       proto_minor: 1
-      content_length: 1606
+      content_length: 1486
       host: api.osv.dev
       body: |
         {
@@ -2938,10 +2308,7 @@ interactions:
               "version": "4.4.6"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "org.slf4j:jcl-over-slf4j"
-              },
+              "package": {"ecosystem": "Maven", "name": "org.slf4j:jcl-over-slf4j"},
               "version": "1.7.22"
             },
             {
@@ -2959,31 +2326,19 @@ interactions:
               "version": "3.0.0"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "commons-codec:commons-codec"
-              },
+              "package": {"ecosystem": "Maven", "name": "commons-codec:commons-codec"},
               "version": "1.3"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "org.slf4j:slf4j-api"
-              },
+              "package": {"ecosystem": "Maven", "name": "org.slf4j:slf4j-api"},
               "version": "1.7.22"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "org.jsoup:jsoup"
-              },
+              "package": {"ecosystem": "Maven", "name": "org.jsoup:jsoup"},
               "version": "1.14.1"
             },
             {
-              "package": {
-                "ecosystem": "Maven",
-                "name": "commons-io:commons-io"
-              },
+              "package": {"ecosystem": "Maven", "name": "commons-io:commons-io"},
               "version": "2.5"
             }
           ]
@@ -3009,22 +2364,10 @@ interactions:
                   "id": "GHSA-2x83-r56g-cv47",
                   "modified": "2024-12-02T05:48:49.049751Z"
                 },
-                {
-                  "id": "GHSA-7r82-7xv7-xcpj",
-                  "modified": "2026-09-10T03:49:05.835118Z"
-                },
-                {
-                  "id": "GHSA-cfh5-3ghh-wfjx",
-                  "modified": "2024-12-03T06:09:02.246830Z"
-                },
-                {
-                  "id": "GHSA-fmj5-wv96-r2ch",
-                  "modified": "2024-12-08T05:23:13.492634Z"
-                },
-                {
-                  "id": "GHSA-gw85-4gmf-m7rh",
-                  "modified": "2024-12-03T06:01:01.943495Z"
-                }
+                {"id": "GHSA-7r82-7xv7-xcpj", "modified": "2026-09-10T03:49:05.835118Z"},
+                {"id": "GHSA-cfh5-3ghh-wfjx", "modified": "2024-12-03T06:09:02.246830Z"},
+                {"id": "GHSA-fmj5-wv96-r2ch", "modified": "2024-12-08T05:23:13.492634Z"},
+                {"id": "GHSA-gw85-4gmf-m7rh", "modified": "2024-12-03T06:01:01.943495Z"}
               ]
             },
             {},
@@ -3039,14 +2382,8 @@ interactions:
                   "id": "GHSA-65r4-943x-97jj",
                   "modified": "2026-10-05T22:45:05.710363Z"
                 },
-                {
-                  "id": "GHSA-gp7f-rwcx-9369",
-                  "modified": "2026-09-10T03:49:45.687546Z"
-                },
-                {
-                  "id": "GHSA-m72m-mhq2-9p6c",
-                  "modified": "2026-09-10T03:49:08.139637Z"
-                }
+                {"id": "GHSA-gp7f-rwcx-9369", "modified": "2026-09-10T03:49:45.687546Z"},
+                {"id": "GHSA-m72m-mhq2-9p6c", "modified": "2026-09-10T03:49:08.139637Z"}
               ]
             },
             {
@@ -3055,10 +2392,7 @@ interactions:
                   "id": "GHSA-78wr-2p64-hpwj",
                   "modified": "2026-09-10T03:50:19.619589Z"
                 },
-                {
-                  "id": "GHSA-gwrp-pvrq-jmwv",
-                  "modified": "2024-02-14T20:25:59Z"
-                }
+                {"id": "GHSA-gwrp-pvrq-jmwv", "modified": "2024-02-14T20:25:59Z"}
               ]
             }
           ]

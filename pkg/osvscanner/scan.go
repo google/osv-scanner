@@ -88,25 +88,28 @@ func getPlugins(
 				},
 			},
 		},
+		{
+			Config: &cpb.PluginSpecificConfig_GoMod{
+				GoMod: &cpb.GoModConfig{
+					IncludeStdlib: true,
+				},
+			},
+		},
+		{
+			Config: &cpb.PluginSpecificConfig_GoWork{
+				GoWork: &cpb.GoWorkConfig{
+					IncludeStdlib: true,
+				},
+			},
+		},
 	}
 
-	var finalScalibrConfig *config.PluginConfig
-	if scalibrConfig != nil {
-		finalScalibrConfig = scalibrConfig
-		if finalScalibrConfig.ProtoConfig == nil {
-			finalScalibrConfig.ProtoConfig = &cpb.PluginConfig{
-				UserAgent:         actions.RequestUserAgent,
-				PluginSpecific:    pluginSpecific,
-				DisableGoogleAuth: true,
-			}
-		}
-	} else {
-		finalScalibrConfig = &config.PluginConfig{
-			ProtoConfig: &cpb.PluginConfig{
-				UserAgent:         actions.RequestUserAgent,
-				PluginSpecific:    pluginSpecific,
-				DisableGoogleAuth: true,
-			},
+	finalScalibrConfig := scalibrConfig
+	if finalScalibrConfig.ProtoConfig == nil {
+		finalScalibrConfig.ProtoConfig = &cpb.PluginConfig{
+			UserAgent:         actions.RequestUserAgent,
+			PluginSpecific:    pluginSpecific,
+			DisableGoogleAuth: true,
 		}
 	}
 
@@ -360,7 +363,7 @@ SBOMLoop:
 			return nil, nil, errors.New(sr.Status.FailureReason)
 		}
 
-		if err := logPluginStatus(sr.PluginStatus, specificPaths, root); err != nil {
+		if err := logPluginStatus(sr.PluginStatus, specificPaths, root, filteredPlugins); err != nil {
 			return nil, nil, err
 		}
 
@@ -557,7 +560,7 @@ func dedupPackageVulns(vulns []*inventory.PackageVuln) []*inventory.PackageVuln 
 	return result
 }
 
-func logPluginStatus(statuses []*plugin.Status, specificPaths []string, root string) error {
+func logPluginStatus(statuses []*plugin.Status, specificPaths []string, root string, loadedPlugins []plugin.Plugin) error {
 	var criticalError bool
 	for _, status := range statuses {
 		if status == nil || status.Status == nil || status.Status.Status == plugin.ScanStatusSucceeded {
@@ -584,7 +587,7 @@ func logPluginStatus(statuses []*plugin.Status, specificPaths []string, root str
 			msg = builder.String()
 		}
 
-		cmdlogger.Errorf("Error during extraction: (extracting as %s) %s", status.Name, msg)
+		cmdlogger.Errorf("Error running %s %s: %s", status.Name, scalibrplugin.DeterminePluginType(loadedPlugins, status.Name), msg)
 		if criticalError {
 			return errors.New("extraction failed on specified lockfile")
 		}

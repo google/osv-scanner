@@ -377,6 +377,38 @@ func testOutputWithVulnerabilities(t *testing.T, run outputTestRunner) {
 			},
 		},
 		{
+			name: "one_source_with_same_package_at_distinct_commits",
+			args: outputTestCaseArgs{
+				vulnResult: &models.VulnerabilityResults{
+					Results: []models.PackageSource{
+						{
+							Source: models.SourceInfo{Path: cwd + "/path/to/my/first/lockfile", Type: models.SourceTypeProjectPackage},
+							Packages: []models.PackageVulns{
+								{
+									Package: newPackageInfo(cwd+"/path/to/my/first/lockfile", pkginfo{
+										Name:      "mine1",
+										Ecosystem: "npm",
+										Commit:    "0123456789abcdef0123456789abcdef01234567",
+										Extractor: packagelockjson.Extractor{},
+									}),
+									Vulnerabilities: []*osvschema.Vulnerability{{Id: "OSV-1", Summary: "First commit"}},
+								},
+								{
+									Package: newPackageInfo(cwd+"/path/to/my/first/lockfile", pkginfo{
+										Name:      "mine1",
+										Ecosystem: "npm",
+										Commit:    "89abcdef0123456789abcdef0123456789abcdef",
+										Extractor: packagelockjson.Extractor{},
+									}),
+									Vulnerabilities: []*osvschema.Vulnerability{{Id: "OSV-2", Summary: "Second commit"}},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		{
 			name: "one_source_with_one_package_with_just_a_commit_and_one_vulnerability",
 			args: outputTestCaseArgs{
 				vulnResult: &models.VulnerabilityResults{
@@ -1533,6 +1565,91 @@ func testOutputWithVulnerabilities(t *testing.T, run outputTestRunner) {
 														Events: []*osvschema.Event{
 															{Introduced: "0"},
 															{Fixed: "1.0.0"},
+														},
+													}},
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		{
+			// each package should only be given its own fixed versions
+			name: "one_source_with_two_packages_and_one_shared_vulnerability,_only_fixable_for_one_package",
+			args: outputTestCaseArgs{
+				vulnResult: &models.VulnerabilityResults{
+					Results: []models.PackageSource{
+						{
+							Source: models.SourceInfo{Path: cwd + "/path/to/my/first/lockfile", Type: models.SourceTypeProjectPackage},
+							Packages: []models.PackageVulns{
+								{
+									Package: newPackageInfo(cwd+"/path/to/my/first/lockfile", pkginfo{
+										Name:      "mine1",
+										Version:   "1.2.3",
+										Ecosystem: "npm",
+										Extractor: packagelockjson.Extractor{},
+									}),
+									Vulnerabilities: []*osvschema.Vulnerability{
+										{
+											Id:      "OSV-1",
+											Summary: "Only fixed for one of the packages!",
+											Affected: []*osvschema.Affected{
+												{
+													Package: &osvschema.Package{Name: "mine1", Ecosystem: "npm"},
+													Ranges: []*osvschema.Range{{
+														Type: osvschema.Range_SEMVER,
+														Events: []*osvschema.Event{
+															{Introduced: "0"},
+															{Fixed: "1.2.4"},
+														},
+													}},
+												},
+												{
+													Package: &osvschema.Package{Name: "mine2", Ecosystem: "npm"},
+													Ranges: []*osvschema.Range{{
+														Type: osvschema.Range_SEMVER,
+														Events: []*osvschema.Event{
+															{Introduced: "0"},
+														},
+													}},
+												},
+											},
+										},
+									},
+								},
+								{
+									Package: newPackageInfo(cwd+"/path/to/my/first/lockfile", pkginfo{
+										Name:      "mine2",
+										Version:   "3.2.5",
+										Ecosystem: "npm",
+										Extractor: packagelockjson.Extractor{},
+									}),
+									Vulnerabilities: []*osvschema.Vulnerability{
+										{
+											Id:      "OSV-1",
+											Summary: "Only fixed for one of the packages!",
+											Affected: []*osvschema.Affected{
+												{
+													Package: &osvschema.Package{Name: "mine1", Ecosystem: "npm"},
+													Ranges: []*osvschema.Range{{
+														Type: osvschema.Range_SEMVER,
+														Events: []*osvschema.Event{
+															{Introduced: "0"},
+															{Fixed: "1.2.4"},
+														},
+													}},
+												},
+												{
+													Package: &osvschema.Package{Name: "mine2", Ecosystem: "npm"},
+													Ranges: []*osvschema.Range{{
+														Type: osvschema.Range_SEMVER,
+														Events: []*osvschema.Event{
+															{Introduced: "0"},
 														},
 													}},
 												},

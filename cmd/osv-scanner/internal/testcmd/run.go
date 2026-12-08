@@ -58,17 +58,20 @@ func run(t *testing.T, tc Case) (string, string) {
 		httpClient := tc.HTTPClient
 		grpcRecorder := tc.GRPCRecorder
 
-		if !tc.NoVCR {
-			cassetteName := t.Name()
-			if tc.CassetteName != "" {
-				cassetteName = tc.CassetteName
+		cassetteName := t.Name()
+		if tc.CassetteName != "" {
+			cassetteName = tc.CassetteName
+		}
+		if httpClient == nil {
+			httpClient = InsertCassetteWithName(t, cassetteName)
+		}
+		if grpcRecorder == nil {
+			// it's not worth the extra work to support this for gRPC cassettes
+			if cassetteName == NoInteractions {
+				cassetteName = t.Name()
 			}
-			if httpClient == nil {
-				httpClient = InsertCassetteWithName(t, cassetteName)
-			}
-			if grpcRecorder == nil {
-				grpcRecorder = InsertGRPCRecorderWithName(t, cassetteName)
-			}
+
+			grpcRecorder = InsertGRPCRecorderWithName(t, cassetteName)
 		}
 
 		cf = &TestClientFactories{
@@ -251,11 +254,18 @@ func normalizeUUID(t *testing.T, input string) string {
 	uuidV4Regexp := cachedregexp.MustCompile(
 		"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89ABab][0-9a-fA-F]{3}-[0-9a-fA-F]{12}")
 
+	cwd := testutility.GetCurrentWorkingDirectory(t)
+
 	uuidMapping := map[string]int{}
 	allUUIDs := uuidV4Regexp.FindAllString(input, -1)
 
 	for _, id := range allUUIDs {
 		if _, ok := uuidMapping[id]; ok {
+			continue
+		}
+
+		// don't replace the working directory, if it happens to contain a uuid
+		if strings.Contains(cwd, id) {
 			continue
 		}
 
