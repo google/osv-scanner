@@ -4350,19 +4350,15 @@ Scanning local image tarball "./testdata/test-almalinux-9.tar"
       "packages": [
         {
           "package": {
-            "name": "url",
-            "version": "2.5.3",
+            "name": "cfg-if",
+            "version": "1.0.2",
             "ecosystem": "crates.io",
-            "purl": "pkg:cargo/url@2.5.3",
+            "purl": "pkg:cargo/cfg-if@1.0.2",
             "deprecated": true,
             "image_origin_details": {
               "index": 2
             }
-          },
-          "groups": 1,
-          "vulnerabilities": [
-            "RUSTSEC-2026-0592"
-          ]
+          }
         }
       ]
     },
