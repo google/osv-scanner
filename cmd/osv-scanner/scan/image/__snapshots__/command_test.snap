@@ -497,7 +497,7 @@ Scanning local image tarball "./testdata/test-ubuntu.tar"
 
 Container Scanning Result (Ubuntu 22.04.5 LTS) (Based on "ubuntu" image):
 Total 34 packages affected by 121 known vulnerabilities (13 Critical, 41 High, 50 Medium, 12 Low, 5 Unknown) from 1 ecosystem.
-73 vulnerabilities can be fixed.
+74 vulnerabilities can be fixed.
 
 
 Ubuntu:22.04
@@ -533,7 +533,7 @@ Ubuntu:22.04
 | pcre2          | 10.39-3ubuntu0.1                        | Partial fixes Available |          2 | libpcre2-8-0            | # 4 Layer        | ubuntu        |
 | perl           | 5.34.0-3ubuntu1.3                       | Partial fixes Available |         15 | perl-base               | # 4 Layer        | ubuntu        |
 | sed            | 4.8-1ubuntu2                            | Fix Available           |          1 | sed                     | # 4 Layer        | ubuntu        |
-| shadow         | 1:4.8.1-2ubuntu2.2                      | No fix available        |          2 | login, passwd           | # 4 Layer        | ubuntu        |
+| shadow         | 1:4.8.1-2ubuntu2.2                      | Partial fixes Available |          2 | login, passwd           | # 4 Layer        | ubuntu        |
 | systemd        | 249.11-0ubuntu3.12                      | Partial fixes Available |          5 | libsystemd0... (2)      | # 4 Layer        | ubuntu        |
 | tar            | 1.34+dfsg-1ubuntu0.1.22.04.2            | Partial fixes Available |          4 | tar                     | # 4 Layer        | ubuntu        |
 | util-linux     | 1:2.37.2-4ubuntu3.4                     | No fix available        |          4 | bsdutils                | # 4 Layer        | ubuntu        |
@@ -558,7 +558,7 @@ Scanning local image tarball "./testdata/test-ubuntu.tar"
 
 Container Scanning Result (Ubuntu 22.04.5 LTS) (Based on "ubuntu" image):
 Total 34 packages affected by 121 known vulnerabilities (13 Critical, 41 High, 50 Medium, 12 Low, 5 Unknown) from 1 ecosystem.
-73 vulnerabilities can be fixed.
+74 vulnerabilities can be fixed.
 
 
 Ubuntu:22.04
@@ -594,7 +594,7 @@ Ubuntu:22.04
 | pcre2          | 10.39-3ubuntu0.1                        | Partial fixes Available |          2 | libpcre2-8-0            | # 4 Layer        | ubuntu        |
 | perl           | 5.34.0-3ubuntu1.3                       | Partial fixes Available |         15 | perl-base               | # 4 Layer        | ubuntu        |
 | sed            | 4.8-1ubuntu2                            | Fix Available           |          1 | sed                     | # 4 Layer        | ubuntu        |
-| shadow         | 1:4.8.1-2ubuntu2.2                      | No fix available        |          2 | login, passwd           | # 4 Layer        | ubuntu        |
+| shadow         | 1:4.8.1-2ubuntu2.2                      | Partial fixes Available |          2 | login, passwd           | # 4 Layer        | ubuntu        |
 | systemd        | 249.11-0ubuntu3.12                      | Partial fixes Available |          5 | libsystemd0... (2)      | # 4 Layer        | ubuntu        |
 | tar            | 1.34+dfsg-1ubuntu0.1.22.04.2            | Partial fixes Available |          4 | tar                     | # 4 Layer        | ubuntu        |
 | util-linux     | 1:2.37.2-4ubuntu3.4                     | No fix available        |          4 | bsdutils                | # 4 Layer        | ubuntu        |
@@ -759,7 +759,7 @@ Scanning local image tarball "./testdata/test-ubuntu-with-packages.tar"
 
 Container Scanning Result (Ubuntu 22.04.5 LTS) (Based on "ubuntu" image):
 Total 35 packages affected by 124 known vulnerabilities (13 Critical, 43 High, 50 Medium, 13 Low, 5 Unknown) from 1 ecosystem.
-73 vulnerabilities can be fixed.
+74 vulnerabilities can be fixed.
 
 
 Ubuntu:22.04
@@ -796,7 +796,7 @@ Ubuntu:22.04
 | pcre2          | 10.39-3ubuntu0.1                        | Partial fixes Available |          2 | libpcre2-8-0            | # 4 Layer        | ubuntu        |
 | perl           | 5.34.0-3ubuntu1.3                       | Partial fixes Available |         15 | perl-base               | # 4 Layer        | ubuntu        |
 | sed            | 4.8-1ubuntu2                            | Fix Available           |          1 | sed                     | # 4 Layer        | ubuntu        |
-| shadow         | 1:4.8.1-2ubuntu2.2                      | No fix available        |          2 | login, passwd           | # 4 Layer        | ubuntu        |
+| shadow         | 1:4.8.1-2ubuntu2.2                      | Partial fixes Available |          2 | login, passwd           | # 4 Layer        | ubuntu        |
 | systemd        | 249.11-0ubuntu3.12                      | Partial fixes Available |          5 | libsystemd0... (2)      | # 4 Layer        | ubuntu        |
 | tar            | 1.34+dfsg-1ubuntu0.1.22.04.2            | Partial fixes Available |          4 | tar                     | # 4 Layer        | ubuntu        |
 | util-linux     | 1:2.37.2-4ubuntu3.4                     | No fix available        |          4 | bsdutils                | # 4 Layer        | ubuntu        |
