@@ -497,7 +497,7 @@ Scanning local image tarball "./testdata/test-ubuntu.tar"
 
 Container Scanning Result (Ubuntu 22.04.5 LTS) (Based on "ubuntu" image):
 Total 34 packages affected by 121 known vulnerabilities (13 Critical, 41 High, 50 Medium, 12 Low, 5 Unknown) from 1 ecosystem.
-74 vulnerabilities can be fixed.
+75 vulnerabilities can be fixed.
 
 
 Ubuntu:22.04
@@ -526,7 +526,7 @@ Ubuntu:22.04
 | libtirpc       | 1.3.2-2ubuntu0.1                        | No fix available        |          2 | libtirpc-common... (2)  | # 4 Layer        | ubuntu        |
 | libzstd        | 1.4.8+dfsg-3build1                      | No fix available        |          1 | libzstd1                | # 4 Layer        | ubuntu        |
 | lz4            | 1.9.3-2build2                           | No fix available        |          1 | liblz4-1                | # 4 Layer        | ubuntu        |
-| ncurses        | 6.3-2ubuntu0.1                          | Partial fixes Available |          3 | libncurses6... (5)      | # 4 Layer        | ubuntu        |
+| ncurses        | 6.3-2ubuntu0.1                          | Fix Available           |          3 | libncurses6... (5)      | # 4 Layer        | ubuntu        |
 | openssl        | 3.0.2-0ubuntu1.18                       | Fix Available           |          8 | libssl3                 | # 4 Layer        | ubuntu        |
 | p11-kit        | 0.24.0-6build1                          | Fix Available           |          1 | libp11-kit0             | # 4 Layer        | ubuntu        |
 | pam            | 1.4.0-11ubuntu2.5                       | Partial fixes Available |          4 | libpam-modules... (4)   | # 4 Layer        | ubuntu        |
@@ -558,7 +558,7 @@ Scanning local image tarball "./testdata/test-ubuntu.tar"
 
 Container Scanning Result (Ubuntu 22.04.5 LTS) (Based on "ubuntu" image):
 Total 34 packages affected by 121 known vulnerabilities (13 Critical, 41 High, 50 Medium, 12 Low, 5 Unknown) from 1 ecosystem.
-74 vulnerabilities can be fixed.
+75 vulnerabilities can be fixed.
 
 
 Ubuntu:22.04
@@ -587,7 +587,7 @@ Ubuntu:22.04
 | libtirpc       | 1.3.2-2ubuntu0.1                        | No fix available        |          2 | libtirpc-common... (2)  | # 4 Layer        | ubuntu        |
 | libzstd        | 1.4.8+dfsg-3build1                      | No fix available        |          1 | libzstd1                | # 4 Layer        | ubuntu        |
 | lz4            | 1.9.3-2build2                           | No fix available        |          1 | liblz4-1                | # 4 Layer        | ubuntu        |
-| ncurses        | 6.3-2ubuntu0.1                          | Partial fixes Available |          3 | libncurses6... (5)      | # 4 Layer        | ubuntu        |
+| ncurses        | 6.3-2ubuntu0.1                          | Fix Available           |          3 | libncurses6... (5)      | # 4 Layer        | ubuntu        |
 | openssl        | 3.0.2-0ubuntu1.18                       | Fix Available           |          8 | libssl3                 | # 4 Layer        | ubuntu        |
 | p11-kit        | 0.24.0-6build1                          | Fix Available           |          1 | libp11-kit0             | # 4 Layer        | ubuntu        |
 | pam            | 1.4.0-11ubuntu2.5                       | Partial fixes Available |          4 | libpam-modules... (4)   | # 4 Layer        | ubuntu        |
@@ -759,7 +759,7 @@ Scanning local image tarball "./testdata/test-ubuntu-with-packages.tar"
 
 Container Scanning Result (Ubuntu 22.04.5 LTS) (Based on "ubuntu" image):
 Total 35 packages affected by 124 known vulnerabilities (13 Critical, 43 High, 50 Medium, 13 Low, 5 Unknown) from 1 ecosystem.
-74 vulnerabilities can be fixed.
+75 vulnerabilities can be fixed.
 
 
 Ubuntu:22.04
@@ -789,7 +789,7 @@ Ubuntu:22.04
 | libtirpc       | 1.3.2-2ubuntu0.1                        | No fix available        |          2 | libtirpc-common... (2)  | # 4 Layer        | ubuntu        |
 | libzstd        | 1.4.8+dfsg-3build1                      | No fix available        |          1 | libzstd1                | # 4 Layer        | ubuntu        |
 | lz4            | 1.9.3-2build2                           | No fix available        |          1 | liblz4-1                | # 4 Layer        | ubuntu        |
-| ncurses        | 6.3-2ubuntu0.1                          | Partial fixes Available |          3 | libncurses6... (5)      | # 4 Layer        | ubuntu        |
+| ncurses        | 6.3-2ubuntu0.1                          | Fix Available           |          3 | libncurses6... (5)      | # 4 Layer        | ubuntu        |
 | openssl        | 3.0.2-0ubuntu1.18                       | Fix Available           |          8 | libssl3                 | # 4 Layer        | ubuntu        |
 | p11-kit        | 0.24.0-6build1                          | Fix Available           |          1 | libp11-kit0             | # 4 Layer        | ubuntu        |
 | pam            | 1.4.0-11ubuntu2.5                       | Partial fixes Available |          4 | libpam-modules... (4)   | # 4 Layer        | ubuntu        |
