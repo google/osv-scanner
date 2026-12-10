@@ -52,6 +52,30 @@ func TestSatisfies(t *testing.T) {
 				{"GPL-1.0"},
 			},
 		},
+		{
+			license: "(MIT AND GPL-2.0-or-later WITH Bison-exception-2.2) OR Apache-2.0",
+			pass: [][]string{
+				{"Apache-2.0"},
+				{"MIT", "GPL-2.0-or-later WITH Bison-exception-2.2"},
+			},
+			fail: [][]string{
+				{"MIT"},
+				{"MIT", "GPL-2.0-or-later"},
+				{"GPL-2.0-or-later WITH Bison-exception-2.2"},
+			},
+		},
+		// LicenseRef identifiers
+		{
+			license: "MIT AND (LicenseRef-Custom OR DocumentRef-spdx:LicenseRef-Proprietary)",
+			pass: [][]string{
+				{"MIT", "LicenseRef-Custom"},
+				{"MIT", "DocumentRef-spdx:LicenseRef-Proprietary"},
+			},
+			fail: [][]string{
+				{"MIT"},
+				{"LicenseRef-Custom"},
+			},
+		},
 		// OR expressions
 		{
 			license: "MIT OR Apache-2.0",
@@ -355,7 +379,19 @@ func TestSatisfies_Invalid(t *testing.T) {
 		{"(A AND B", "missing closing bracket"},
 		{"(((A AND B))", "missing closing bracket"},
 		{"(A AND B OR (A AND C)", "missing closing bracket"},
+		{"MIT)", "unexpected )"},
+		{"(A AND B))", "unexpected )"},
+		{"MIT) AND GPL-3.0-only", "unexpected )"},
+		{"(MIT) OR Apache-2.0) AND GPL-3.0-only", "unexpected )"},
+		{")", "unexpected )"},
+		{") OR MIT", "unexpected )"},
+		// operators cannot start an expression
+		{"AND MIT", "unexpected AND"},
+		{"OR MIT", "unexpected OR"},
+		{"WITH MIT", "unexpected WITH"},
 		// "WITH" must only be followed by a license expression
+		{"MIT WITH Bison-exception-2.2 (", "unexpected ("},
+		{"MIT WITH Bison-exception-2.2 Apache-2.0", "unexpected Apache-2.0"},
 		{"A WITH(", "unexpected ( after WITH"},
 		{"A WITH (", "unexpected ( after WITH"},
 		{"A WITH WITH", "unexpected WITH after WITH"}, //nolint:dupword
