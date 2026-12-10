@@ -4364,6 +4364,7 @@ Total 0 packages affected by 0 known vulnerabilities (0 Critical, 0 High, 0 Medi
 +--------------------------------------------------+-----------+---------------+---------+-------------------------------------------+
 | LICENSE VIOLATION                                | ECOSYSTEM | PACKAGE       | VERSION | SOURCE                                    |
 +--------------------------------------------------+-----------+---------------+---------+-------------------------------------------+
+| MIT AND (LGPL-2.1-or-later OR BSD-3-Clause))     | npm       | babel         | 6.23.0  | testdata/locks-licenses/package-lock.json |
 | LGPL-2.1-only OR OR BSD-3-Clause                 | npm       | human-signals | 5.0.0   | testdata/locks-licenses/package-lock.json |
 | MIT WITH (Bison-exception-2.2 AND somethingelse) | npm       | ms            | 2.1.3   | testdata/locks-licenses/package-lock.json |
 +--------------------------------------------------+-----------+---------------+---------+-------------------------------------------+
@@ -4371,6 +4372,7 @@ Total 0 packages affected by 0 known vulnerabilities (0 Critical, 0 High, 0 Medi
 ---
 
 [TestCommand_Licenses/Licenses_with_invalid_expression_in_config - 2 - stderr]
+license MIT AND (LGPL-2.1-or-later OR BSD-3-Clause)) for package npm/babel/6.23.0 is invalid: unexpected )
 license LGPL-2.1-only OR OR BSD-3-Clause for package npm/human-signals/5.0.0 is invalid: unexpected OR after OR
 license MIT WITH (Bison-exception-2.2 AND somethingelse) for package npm/ms/2.1.3 is invalid: unexpected ( after WITH
 
