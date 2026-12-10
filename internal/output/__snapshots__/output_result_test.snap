@@ -8043,6 +8043,20 @@
                   "SeverityRating": "UNKNOWN",
                   "SeverityScore": "N/A",
                   "EcosystemPriority": ""
+                },
+                {
+                  "ID": "OSV-5",
+                  "GroupIDs": [
+                    "OSV-5"
+                  ],
+                  "Aliases": null,
+                  "Description": "界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界",
+                  "IsFixable": false,
+                  "FixedVersion": "No fix available",
+                  "VulnAnalysisType": 0,
+                  "SeverityRating": "UNKNOWN",
+                  "SeverityScore": "N/A",
+                  "EcosystemPriority": ""
                 }
               ],
               "HiddenVulns": [],
@@ -8099,7 +8113,7 @@
               },
               "VulnCount": {
                 "AnalysisCount": {
-                  "Regular": 3,
+                  "Regular": 4,
                   "Hidden": 0
                 },
                 "SeverityCount": {
@@ -8107,11 +8121,11 @@
                   "High": 0,
                   "Medium": 0,
                   "Low": 0,
-                  "Unknown": 3
+                  "Unknown": 4
                 },
                 "FixableCount": {
                   "Fixed": 0,
-                  "UnFixed": 3
+                  "UnFixed": 4
                 }
               },
               "Licenses": null,
@@ -8216,7 +8230,7 @@
           ],
           "VulnCount": {
             "AnalysisCount": {
-              "Regular": 4,
+              "Regular": 5,
               "Hidden": 0
             },
             "SeverityCount": {
@@ -8224,11 +8238,11 @@
               "High": 0,
               "Medium": 0,
               "Low": 0,
-              "Unknown": 4
+              "Unknown": 5
             },
             "FixableCount": {
               "Fixed": 0,
-              "UnFixed": 4
+              "UnFixed": 5
             }
           },
           "LicenseViolationsCount": 0
@@ -8249,9 +8263,9 @@
     "LicenseCount": null
   },
   "VulnTypeSummary": {
-    "All": 4,
+    "All": 5,
     "OS": 0,
-    "Project": 4,
+    "Project": 5,
     "Hidden": 0
   },
   "PackageTypeCount": {
@@ -8260,7 +8274,7 @@
   },
   "VulnCount": {
     "AnalysisCount": {
-      "Regular": 4,
+      "Regular": 5,
       "Hidden": 0
     },
     "SeverityCount": {
@@ -8268,11 +8282,11 @@
       "High": 0,
       "Medium": 0,
       "Low": 0,
-      "Unknown": 4
+      "Unknown": 5
     },
     "FixableCount": {
       "Fixed": 0,
-      "UnFixed": 4
+      "UnFixed": 5
     }
   }
 }

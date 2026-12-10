@@ -6,7 +6,6 @@ import (
 	"strconv"
 	"strings"
 	"unicode"
-	"unicode/utf8"
 
 	"github.com/google/osv-scanner/v2/pkg/models"
 	"github.com/jedib0t/go-pretty/v6/text"
@@ -281,35 +280,31 @@ func printVerticalVulnerabilities(sourceResult SourceResult, isContainerScanning
 	}
 }
 
-// truncate ensures that the given string is shorter than the provided limit.
+// truncate ensures that the given string is at most limit runes long, including the ellipsis.
 //
 // If the string is longer than the limit, it's trimmed and suffixed with an ellipsis.
-// Ideally the string will be trimmed at the space that's closest to the limit to
-// preserve whole words; if a string has no spaces before the limit, it'll be forcefully truncated.
+//
+// Ideally the string will be trimmed at the space that's closest to the limit to preserve
+// whole words; if a string has no spaces before the limit, it'll be forcefully truncated.
 func truncate(str string, limit int) string {
-	count := 0
-	truncateAt := -1
+	const ellipsis = "..."
 
-	for i, c := range str {
-		if unicode.IsSpace(c) {
-			truncateAt = i
-		}
+	runes := []rune(str)
 
-		count++
-
-		if count >= limit {
-			// ideally we want to keep words whole when truncating,
-			// but if we can't find a space just truncate at the limit
-			if truncateAt == -1 {
-				_, size := utf8.DecodeRuneInString(str[i:])
-				truncateAt = i + size
-			}
-
-			return str[:truncateAt] + "..."
-		}
+	if len(runes) <= limit {
+		return str
 	}
 
-	return str
+	keep := limit - len(ellipsis)
+
+	// include the rune right after the cut, since a space there means the last word is whole
+	head := string(runes[:keep+1])
+
+	if i := strings.LastIndexFunc(head, unicode.IsSpace); i != -1 {
+		return head[:i] + ellipsis
+	}
+
+	return string(runes[:keep]) + ellipsis
 }
 
 func describe(vulnerability VulnResult) string {

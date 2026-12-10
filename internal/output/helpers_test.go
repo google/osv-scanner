@@ -1460,6 +1460,7 @@ func testOutputWithVulnerabilities(t *testing.T, run outputTestRunner) {
 										// these ensure we're truncating multibyte characters properly
 										{Id: "OSV-3", Details: strings.Repeat("\u754c", 61)},
 										{Id: "OSV-4", Details: strings.Repeat("\u754c", 26) + " " + strings.Repeat("\u8a9e", 34)},
+										{Id: "OSV-5", Details: strings.Repeat("\u754c", 90)},
 									},
 								},
 								{
