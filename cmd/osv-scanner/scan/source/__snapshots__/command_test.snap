@@ -6269,13 +6269,14 @@ Scanning dir ./testdata/locks-requirements/requirements.txt
 Scanned <rootdir>/testdata/locks-requirements/requirements.txt file and found 3 packages
 Loaded PyPI local db from <tempdir>/osv-scalibr/PyPI/all.zip
 
-Total 2 packages affected by 2 known vulnerabilities (0 Critical, 0 High, 0 Medium, 0 Low, 2 Unknown) from 1 ecosystem.
-2 vulnerabilities can be fixed.
+Total 3 packages affected by 3 known vulnerabilities (0 Critical, 0 High, 0 Medium, 0 Low, 3 Unknown) from 1 ecosystem.
+3 vulnerabilities can be fixed.
 
 +-------------------------------+------+-----------+----------+---------+---------------+----------------------------------------------+
 | OSV URL                       | CVSS | ECOSYSTEM | PACKAGE  | VERSION | FIXED VERSION | SOURCE                                       |
 +-------------------------------+------+-----------+----------+---------+---------------+----------------------------------------------+
 | https://osv.dev/PYSEC-2021-98 |      | PyPI      | django   | 1.11.29 | 2.2.24        | testdata/locks-requirements/requirements.txt |
+| https://osv.dev/PYSEC-2023-62 |      | PyPI      | flask    | 1.0.0   | 2.2.5         | testdata/locks-requirements/requirements.txt |
 | https://osv.dev/PYSEC-2023-74 |      | PyPI      | requests | 2.20.0  | 2.31.0        | testdata/locks-requirements/requirements.txt |
 +-------------------------------+------+-----------+----------+---------+---------------+----------------------------------------------+
 
