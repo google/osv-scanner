@@ -152,7 +152,11 @@ func (e *Extractor) Ecosystem(_ *extractor.Package) string {
 func (e *Extractor) queryDetermineVersions(ctx context.Context, repoDir string, fsys scalibrfs.FS, scanGitDir bool) (*api.VersionMatchList, error) {
 	var hashes []*api.FileHash
 
-	err := fs.WalkDir(fsys, repoDir, func(p string, d fs.DirEntry, _ error) error {
+	err := fs.WalkDir(fsys, repoDir, func(p string, d fs.DirEntry, walkErr error) error {
+		if walkErr != nil {
+			return walkErr
+		}
+
 		if d.IsDir() {
 			if !scanGitDir {
 				if _, err := fsys.Stat(filepath.Join(p, ".git")); err == nil {
