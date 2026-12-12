@@ -919,6 +919,14 @@ interactions:
               }
             },
             {
+              "publishedAt": "2026-11-25T02:12:32Z",
+              "versionKey": {
+                "name": "com.fasterxml.jackson.core:jackson-core",
+                "system": "MAVEN",
+                "version": "2.21.9"
+              }
+            },
+            {
               "publishedAt": "2026-05-31T23:57:06Z",
               "versionKey": {
                 "name": "com.fasterxml.jackson.core:jackson-core",
@@ -2347,6 +2355,14 @@ interactions:
               }
             },
             {
+              "publishedAt": "2026-11-26T14:54:05Z",
+              "versionKey": {
+                "name": "org.apache.logging.log4j:log4j-api",
+                "system": "MAVEN",
+                "version": "2.25.6"
+              }
+            },
+            {
               "publishedAt": "2026-05-02T20:02:34Z",
               "versionKey": {
                 "name": "org.apache.logging.log4j:log4j-api",
@@ -3189,7 +3205,7 @@ interactions:
               }
             },
             {
-              "publishedAt": "2026-09-23T02:52:46Z",
+              "publishedAt": "2026-09-22T14:50:55Z",
               "versionKey": {
                 "name": "org.slf4j:slf4j-migrator",
                 "system": "MAVEN",

@@ -5,7 +5,7 @@ interactions:
       proto: HTTP/1.1
       proto_major: 1
       proto_minor: 1
-      content_length: 16578
+      content_length: 16530
       host: api.osv.dev
       body: |
         {
@@ -19,10 +19,7 @@ interactions:
               "version": "3.4.0-r0"
             },
             {
-              "package": {
-                "ecosystem": "Alpine:v3.17",
-                "name": "alpine-baselayout-data"
-              },
+              "package": {"ecosystem": "Alpine:v3.17", "name": "alpine-baselayout-data"},
               "version": "3.4.0-r0"
             },
             {
@@ -52,10 +49,7 @@ interactions:
               "version": "1.36.1-r27"
             },
             {
-              "package": {
-                "ecosystem": "Alpine:v3.17",
-                "name": "ca-certificates-bundle"
-              },
+              "package": {"ecosystem": "Alpine:v3.17", "name": "ca-certificates-bundle"},
               "version": "20220614-r4"
             },
             {
@@ -625,7 +619,7 @@ interactions:
             {},
             {},
             {},
-            {"vulns": [{"id": "DLA-3022-1", "modified": "2026-03-09T01:23:37.553205Z"}]},
+            {"vulns": [{"id": "DLA-3022-1", "modified": "2026-11-20T01:18:44.380450Z"}]},
             {},
             {},
             {},
@@ -752,7 +746,7 @@ interactions:
             {},
             {},
             {},
-            {"vulns": [{"id": "DLA-3012-1", "modified": "2026-03-09T01:20:46.878115Z"}]},
+            {"vulns": [{"id": "DLA-3012-1", "modified": "2026-11-20T01:18:44.237109Z"}]},
             {},
             {},
             {},
@@ -765,7 +759,7 @@ interactions:
               "vulns": [
                 {
                   "id": "ALPINE-CVE-2025-26519",
-                  "modified": "2026-08-27T22:18:02.852041Z"
+                  "modified": "2026-12-03T23:33:04.678967Z"
                 }
               ]
             },
@@ -773,7 +767,7 @@ interactions:
             {},
             {},
             {},
-            {"vulns": [{"id": "DLA-3008-1", "modified": "2026-03-09T01:23:33.375630Z"}]},
+            {"vulns": [{"id": "DLA-3008-1", "modified": "2026-11-20T01:18:44.275556Z"}]},
             {},
             {},
             {},
@@ -792,7 +786,7 @@ interactions:
             {},
             {},
             {},
-            {"vulns": [{"id": "DLA-3051-1", "modified": "2025-05-26T07:01:56.257796Z"}]},
+            {"vulns": [{"id": "DLA-3051-1", "modified": "2026-11-20T01:18:44.576757Z"}]},
             {},
             {},
             {},
@@ -800,11 +794,11 @@ interactions:
               "vulns": [
                 {
                   "id": "ALPINE-CVE-2018-25032",
-                  "modified": "2026-11-03T06:31:29.107854Z"
+                  "modified": "2026-12-03T23:32:25.523777Z"
                 },
                 {
                   "id": "ALPINE-CVE-2022-37434",
-                  "modified": "2026-11-03T07:31:26.106861Z"
+                  "modified": "2026-12-03T23:32:44.945486Z"
                 }
               ]
             },

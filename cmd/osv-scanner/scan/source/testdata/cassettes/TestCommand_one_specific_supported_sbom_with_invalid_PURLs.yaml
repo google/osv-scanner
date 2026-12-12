@@ -5,7 +5,7 @@ interactions:
       proto: HTTP/1.1
       proto_major: 1
       proto_minor: 1
-      content_length: 953
+      content_length: 929
       host: api.osv.dev
       body: |
         {
@@ -15,10 +15,7 @@ interactions:
               "version": "3.4.0-r0"
             },
             {
-              "package": {
-                "ecosystem": "Alpine:v3.17",
-                "name": "alpine-baselayout-data"
-              },
+              "package": {"ecosystem": "Alpine:v3.17", "name": "alpine-baselayout-data"},
               "version": "3.4.0-r0"
             },
             {

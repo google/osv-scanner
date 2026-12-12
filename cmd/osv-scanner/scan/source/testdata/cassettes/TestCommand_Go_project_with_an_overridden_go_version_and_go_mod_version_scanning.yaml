@@ -22,20 +22,26 @@ interactions:
       proto: HTTP/2.0
       proto_major: 2
       proto_minor: 0
-      content_length: 88
+      content_length: 466
       body: |
         {
           "results": [
             {
               "vulns": [
-                {"id": "GO-2026-6809", "modified": "2026-10-29T10:55:54.096394Z"}
+                {"id": "GO-2026-6809", "modified": "2026-12-09T03:42:35.155374Z"},
+                {"id": "GO-2026-6859", "modified": "2026-11-27T06:55:58.276140Z"},
+                {"id": "GO-2026-7037", "modified": "2026-12-10T22:15:14.669790Z"},
+                {"id": "GO-2026-7039", "modified": "2026-12-10T22:00:09.404096Z"},
+                {"id": "GO-2026-7049", "modified": "2026-12-10T22:15:14.930793Z"},
+                {"id": "GO-2026-7051", "modified": "2026-12-10T22:00:15.016958Z"},
+                {"id": "GO-2026-7052", "modified": "2026-12-10T22:00:10.303806Z"}
               ]
             }
           ]
         }
       headers:
         Content-Length:
-          - "88"
+          - "466"
         Content-Type:
           - application/json
       status: 200 OK
