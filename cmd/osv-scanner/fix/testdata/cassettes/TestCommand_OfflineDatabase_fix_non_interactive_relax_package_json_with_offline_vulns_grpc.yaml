@@ -4777,6 +4777,14 @@ interactions:
               }
             },
             {
+              "publishedAt": "2026-11-11T12:32:33Z",
+              "versionKey": {
+                "name": "brace-expansion",
+                "system": "NPM",
+                "version": "1.1.22"
+              }
+            },
+            {
               "publishedAt": "2016-02-11T18:51:31Z",
               "versionKey": {
                 "name": "brace-expansion",
@@ -4929,6 +4937,14 @@ interactions:
               }
             },
             {
+              "publishedAt": "2026-11-11T12:30:22Z",
+              "versionKey": {
+                "name": "brace-expansion",
+                "system": "NPM",
+                "version": "2.1.8"
+              }
+            },
+            {
               "publishedAt": "2023-10-07T13:31:03Z",
               "versionKey": {
                 "name": "brace-expansion",
@@ -4942,6 +4958,14 @@ interactions:
                 "name": "brace-expansion",
                 "system": "NPM",
                 "version": "3.0.1"
+              }
+            },
+            {
+              "publishedAt": "2026-11-11T12:30:57Z",
+              "versionKey": {
+                "name": "brace-expansion",
+                "system": "NPM",
+                "version": "3.0.10"
               }
             },
             {
@@ -5043,12 +5067,19 @@ interactions:
               }
             },
             {
-              "isDefault": true,
               "publishedAt": "2026-09-14T21:59:00Z",
               "versionKey": {
                 "name": "brace-expansion",
                 "system": "NPM",
                 "version": "5.0.12"
+              }
+            },
+            {
+              "publishedAt": "2026-11-11T12:27:55Z",
+              "versionKey": {
+                "name": "brace-expansion",
+                "system": "NPM",
+                "version": "5.0.13"
               }
             },
             {
@@ -5113,6 +5144,47 @@ interactions:
                 "name": "brace-expansion",
                 "system": "NPM",
                 "version": "5.0.9"
+              }
+            },
+            {
+              "publishedAt": "2026-11-23T15:56:32Z",
+              "versionKey": {
+                "name": "brace-expansion",
+                "system": "NPM",
+                "version": "5.1.0"
+              }
+            },
+            {
+              "publishedAt": "2026-11-30T05:48:57Z",
+              "versionKey": {
+                "name": "brace-expansion",
+                "system": "NPM",
+                "version": "5.1.1"
+              }
+            },
+            {
+              "publishedAt": "2026-11-30T06:14:09Z",
+              "versionKey": {
+                "name": "brace-expansion",
+                "system": "NPM",
+                "version": "5.1.2"
+              }
+            },
+            {
+              "publishedAt": "2026-12-07T07:25:05Z",
+              "versionKey": {
+                "name": "brace-expansion",
+                "system": "NPM",
+                "version": "5.1.3"
+              }
+            },
+            {
+              "isDefault": true,
+              "publishedAt": "2026-12-07T07:39:04Z",
+              "versionKey": {
+                "name": "brace-expansion",
+                "system": "NPM",
+                "version": "5.1.4"
               }
             }
           ]
@@ -7653,6 +7725,14 @@ interactions:
               }
             },
             {
+              "publishedAt": "2026-12-08T06:49:16Z",
+              "versionKey": {
+                "name": "form-data",
+                "system": "NPM",
+                "version": "2.5.7"
+              }
+            },
+            {
               "publishedAt": "2019-11-06T07:56:58Z",
               "versionKey": {
                 "name": "form-data",
@@ -7698,6 +7778,14 @@ interactions:
                 "name": "form-data",
                 "system": "NPM",
                 "version": "3.0.5"
+              }
+            },
+            {
+              "publishedAt": "2026-12-08T06:54:04Z",
+              "versionKey": {
+                "name": "form-data",
+                "system": "NPM",
+                "version": "3.0.6"
               }
             },
             {
@@ -7749,12 +7837,20 @@ interactions:
               }
             },
             {
-              "isDefault": true,
               "publishedAt": "2026-06-12T17:37:53Z",
               "versionKey": {
                 "name": "form-data",
                 "system": "NPM",
                 "version": "4.0.6"
+              }
+            },
+            {
+              "isDefault": true,
+              "publishedAt": "2026-12-08T05:22:45Z",
+              "versionKey": {
+                "name": "form-data",
+                "system": "NPM",
+                "version": "4.0.7"
               }
             }
           ]
@@ -8775,6 +8871,8 @@ interactions:
               }
             },
             {
+              "deprecatedReason": "Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me",
+              "isDeprecated": true,
               "publishedAt": "2025-11-17T17:10:25Z",
               "versionKey": {
                 "name": "glob",
@@ -8783,6 +8881,8 @@ interactions:
               }
             },
             {
+              "deprecatedReason": "Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me",
+              "isDeprecated": true,
               "publishedAt": "2025-11-19T16:04:02Z",
               "versionKey": {
                 "name": "glob",
@@ -8791,6 +8891,8 @@ interactions:
               }
             },
             {
+              "deprecatedReason": "Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me",
+              "isDeprecated": true,
               "publishedAt": "2026-02-03T17:51:17Z",
               "versionKey": {
                 "name": "glob",
@@ -8799,6 +8901,8 @@ interactions:
               }
             },
             {
+              "deprecatedReason": "Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me",
+              "isDeprecated": true,
               "publishedAt": "2026-02-10T16:28:00Z",
               "versionKey": {
                 "name": "glob",
@@ -8807,6 +8911,8 @@ interactions:
               }
             },
             {
+              "deprecatedReason": "Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me",
+              "isDeprecated": true,
               "publishedAt": "2026-02-12T18:51:41Z",
               "versionKey": {
                 "name": "glob",
@@ -8815,6 +8921,8 @@ interactions:
               }
             },
             {
+              "deprecatedReason": "Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me",
+              "isDeprecated": true,
               "publishedAt": "2026-02-17T04:34:19Z",
               "versionKey": {
                 "name": "glob",
@@ -8823,6 +8931,8 @@ interactions:
               }
             },
             {
+              "deprecatedReason": "Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me",
+              "isDeprecated": true,
               "publishedAt": "2026-02-17T16:25:26Z",
               "versionKey": {
                 "name": "glob",
@@ -8831,6 +8941,8 @@ interactions:
               }
             },
             {
+              "deprecatedReason": "Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me",
+              "isDeprecated": true,
               "publishedAt": "2026-02-19T17:26:33Z",
               "versionKey": {
                 "name": "glob",
@@ -8839,6 +8951,8 @@ interactions:
               }
             },
             {
+              "deprecatedReason": "Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me",
+              "isDeprecated": true,
               "publishedAt": "2026-11-06T03:54:10Z",
               "versionKey": {
                 "name": "glob",
@@ -8879,12 +8993,84 @@ interactions:
               }
             },
             {
-              "isDefault": true,
               "publishedAt": "2026-11-06T03:47:55Z",
               "versionKey": {
                 "name": "glob",
                 "system": "NPM",
                 "version": "14.0.4"
+              }
+            },
+            {
+              "publishedAt": "2026-11-11T18:20:51Z",
+              "versionKey": {
+                "name": "glob",
+                "system": "NPM",
+                "version": "14.0.5"
+              }
+            },
+            {
+              "publishedAt": "2026-11-12T12:02:26Z",
+              "versionKey": {
+                "name": "glob",
+                "system": "NPM",
+                "version": "14.0.6"
+              }
+            },
+            {
+              "publishedAt": "2026-11-29T19:20:31Z",
+              "versionKey": {
+                "name": "glob",
+                "system": "NPM",
+                "version": "14.0.7"
+              }
+            },
+            {
+              "publishedAt": "2026-12-06T21:42:36Z",
+              "versionKey": {
+                "name": "glob",
+                "system": "NPM",
+                "version": "14.0.8"
+              }
+            },
+            {
+              "publishedAt": "2026-12-08T18:26:02Z",
+              "versionKey": {
+                "name": "glob",
+                "system": "NPM",
+                "version": "14.0.9"
+              }
+            },
+            {
+              "publishedAt": "2026-11-30T04:27:22Z",
+              "versionKey": {
+                "name": "glob",
+                "system": "NPM",
+                "version": "15.0.0"
+              }
+            },
+            {
+              "publishedAt": "2026-12-06T21:42:43Z",
+              "versionKey": {
+                "name": "glob",
+                "system": "NPM",
+                "version": "15.0.1"
+              }
+            },
+            {
+              "publishedAt": "2026-12-06T22:25:08Z",
+              "versionKey": {
+                "name": "glob",
+                "system": "NPM",
+                "version": "15.0.2"
+              }
+            },
+            {
+              "isDefault": true,
+              "publishedAt": "2026-12-08T18:25:55Z",
+              "versionKey": {
+                "name": "glob",
+                "system": "NPM",
+                "version": "15.0.3"
               }
             },
             {
@@ -10645,12 +10831,20 @@ interactions:
               }
             },
             {
-              "isDefault": true,
               "publishedAt": "2023-03-16T19:30:19Z",
               "versionKey": {
                 "name": "graceful-fs",
                 "system": "NPM",
                 "version": "4.2.11"
+              }
+            },
+            {
+              "isDefault": true,
+              "publishedAt": "2026-11-12T12:06:24Z",
+              "versionKey": {
+                "name": "graceful-fs",
+                "system": "NPM",
+                "version": "4.2.12"
               }
             },
             {
@@ -14949,6 +15143,31 @@ interactions:
               }
             },
             {
+              "publishedAt": "2026-11-30T19:39:15Z",
+              "versionKey": {
+                "name": "minimatch",
+                "system": "NPM",
+                "version": "11.0.10"
+              }
+            },
+            {
+              "publishedAt": "2026-12-07T18:05:48Z",
+              "versionKey": {
+                "name": "minimatch",
+                "system": "NPM",
+                "version": "11.0.11"
+              }
+            },
+            {
+              "isDefault": true,
+              "publishedAt": "2026-12-08T18:07:54Z",
+              "versionKey": {
+                "name": "minimatch",
+                "system": "NPM",
+                "version": "11.0.12"
+              }
+            },
+            {
               "publishedAt": "2026-10-28T01:08:11Z",
               "versionKey": {
                 "name": "minimatch",
@@ -14973,12 +15192,43 @@ interactions:
               }
             },
             {
-              "isDefault": true,
               "publishedAt": "2026-11-05T23:30:59Z",
               "versionKey": {
                 "name": "minimatch",
                 "system": "NPM",
                 "version": "11.0.5"
+              }
+            },
+            {
+              "publishedAt": "2026-11-10T16:35:22Z",
+              "versionKey": {
+                "name": "minimatch",
+                "system": "NPM",
+                "version": "11.0.6"
+              }
+            },
+            {
+              "publishedAt": "2026-11-10T23:03:46Z",
+              "versionKey": {
+                "name": "minimatch",
+                "system": "NPM",
+                "version": "11.0.7"
+              }
+            },
+            {
+              "publishedAt": "2026-11-11T09:50:19Z",
+              "versionKey": {
+                "name": "minimatch",
+                "system": "NPM",
+                "version": "11.0.8"
+              }
+            },
+            {
+              "publishedAt": "2026-11-16T21:52:08Z",
+              "versionKey": {
+                "name": "minimatch",
+                "system": "NPM",
+                "version": "11.0.9"
               }
             },
             {
@@ -21425,6 +21675,14 @@ interactions:
               }
             },
             {
+              "publishedAt": "2026-12-10T00:24:07Z",
+              "versionKey": {
+                "name": "qs",
+                "system": "NPM",
+                "version": "6.10.8"
+              }
+            },
+            {
               "publishedAt": "2022-06-27T04:49:53Z",
               "versionKey": {
                 "name": "qs",
@@ -21464,6 +21722,14 @@ interactions:
                 "name": "qs",
                 "system": "NPM",
                 "version": "6.11.4"
+              }
+            },
+            {
+              "publishedAt": "2026-12-10T00:26:17Z",
+              "versionKey": {
+                "name": "qs",
+                "system": "NPM",
+                "version": "6.11.5"
               }
             },
             {
@@ -21525,6 +21791,14 @@ interactions:
               }
             },
             {
+              "publishedAt": "2026-12-10T00:31:43Z",
+              "versionKey": {
+                "name": "qs",
+                "system": "NPM",
+                "version": "6.12.7"
+              }
+            },
+            {
               "publishedAt": "2024-08-01T17:19:03Z",
               "versionKey": {
                 "name": "qs",
@@ -21567,6 +21841,14 @@ interactions:
               }
             },
             {
+              "publishedAt": "2026-12-10T00:31:51Z",
+              "versionKey": {
+                "name": "qs",
+                "system": "NPM",
+                "version": "6.13.5"
+              }
+            },
+            {
               "publishedAt": "2025-01-14T18:02:18Z",
               "versionKey": {
                 "name": "qs",
@@ -21596,6 +21878,14 @@ interactions:
                 "name": "qs",
                 "system": "NPM",
                 "version": "6.14.3"
+              }
+            },
+            {
+              "publishedAt": "2026-12-10T00:31:59Z",
+              "versionKey": {
+                "name": "qs",
+                "system": "NPM",
+                "version": "6.14.4"
               }
             },
             {
@@ -21639,6 +21929,14 @@ interactions:
               }
             },
             {
+              "publishedAt": "2026-12-10T00:32:14Z",
+              "versionKey": {
+                "name": "qs",
+                "system": "NPM",
+                "version": "6.15.5"
+              }
+            },
+            {
               "publishedAt": "2026-08-29T23:50:15Z",
               "versionKey": {
                 "name": "qs",
@@ -21663,6 +21961,14 @@ interactions:
               }
             },
             {
+              "publishedAt": "2026-12-10T00:32:20Z",
+              "versionKey": {
+                "name": "qs",
+                "system": "NPM",
+                "version": "6.16.3"
+              }
+            },
+            {
               "publishedAt": "2026-10-27T06:23:47Z",
               "versionKey": {
                 "name": "qs",
@@ -21671,12 +21977,20 @@ interactions:
               }
             },
             {
-              "isDefault": true,
               "publishedAt": "2026-10-28T23:41:47Z",
               "versionKey": {
                 "name": "qs",
                 "system": "NPM",
                 "version": "6.17.1"
+              }
+            },
+            {
+              "isDefault": true,
+              "publishedAt": "2026-12-10T00:32:27Z",
+              "versionKey": {
+                "name": "qs",
+                "system": "NPM",
+                "version": "6.17.2"
               }
             },
             {
@@ -21738,6 +22052,14 @@ interactions:
               }
             },
             {
+              "publishedAt": "2026-12-10T00:22:03Z",
+              "versionKey": {
+                "name": "qs",
+                "system": "NPM",
+                "version": "6.2.7"
+              }
+            },
+            {
               "publishedAt": "2016-10-17T00:26:31Z",
               "versionKey": {
                 "name": "qs",
@@ -21788,6 +22110,14 @@ interactions:
               }
             },
             {
+              "publishedAt": "2026-12-10T00:22:12Z",
+              "versionKey": {
+                "name": "qs",
+                "system": "NPM",
+                "version": "6.3.6"
+              }
+            },
+            {
               "publishedAt": "2017-03-06T07:03:28Z",
               "versionKey": {
                 "name": "qs",
@@ -21819,6 +22149,14 @@ interactions:
                 "name": "qs",
                 "system": "NPM",
                 "version": "6.4.3"
+              }
+            },
+            {
+              "publishedAt": "2026-12-10T00:22:21Z",
+              "versionKey": {
+                "name": "qs",
+                "system": "NPM",
+                "version": "6.4.4"
               }
             },
             {
@@ -21872,6 +22210,14 @@ interactions:
               }
             },
             {
+              "publishedAt": "2026-12-10T00:22:33Z",
+              "versionKey": {
+                "name": "qs",
+                "system": "NPM",
+                "version": "6.5.6"
+              }
+            },
+            {
               "publishedAt": "2018-11-25T06:44:41Z",
               "versionKey": {
                 "name": "qs",
@@ -21903,6 +22249,14 @@ interactions:
                 "name": "qs",
                 "system": "NPM",
                 "version": "6.6.3"
+              }
+            },
+            {
+              "publishedAt": "2026-12-10T00:22:41Z",
+              "versionKey": {
+                "name": "qs",
+                "system": "NPM",
+                "version": "6.6.4"
               }
             },
             {
@@ -21956,6 +22310,14 @@ interactions:
               }
             },
             {
+              "publishedAt": "2026-12-10T00:22:50Z",
+              "versionKey": {
+                "name": "qs",
+                "system": "NPM",
+                "version": "6.7.6"
+              }
+            },
+            {
               "publishedAt": "2019-08-17T02:45:35Z",
               "versionKey": {
                 "name": "qs",
@@ -22006,6 +22368,14 @@ interactions:
               }
             },
             {
+              "publishedAt": "2026-12-10T00:23:01Z",
+              "versionKey": {
+                "name": "qs",
+                "system": "NPM",
+                "version": "6.8.6"
+              }
+            },
+            {
               "publishedAt": "2019-09-21T22:26:19Z",
               "versionKey": {
                 "name": "qs",
@@ -22019,6 +22389,14 @@ interactions:
                 "name": "qs",
                 "system": "NPM",
                 "version": "6.9.1"
+              }
+            },
+            {
+              "publishedAt": "2026-12-10T00:23:13Z",
+              "versionKey": {
+                "name": "qs",
+                "system": "NPM",
+                "version": "6.9.10"
               }
             },
             {
@@ -27711,12 +28089,20 @@ interactions:
               }
             },
             {
-              "isDefault": true,
               "publishedAt": "2023-03-07T01:53:18Z",
               "versionKey": {
                 "name": "spdx-correct",
                 "system": "NPM",
                 "version": "3.2.0"
+              }
+            },
+            {
+              "isDefault": true,
+              "publishedAt": "2026-11-17T19:02:55Z",
+              "versionKey": {
+                "name": "spdx-correct",
+                "system": "NPM",
+                "version": "4.0.0"
               }
             }
           ]
@@ -28937,12 +29323,20 @@ interactions:
               }
             },
             {
-              "isDefault": true,
               "publishedAt": "2026-09-24T14:37:52Z",
               "versionKey": {
                 "name": "string-width",
                 "system": "NPM",
                 "version": "8.3.0"
+              }
+            },
+            {
+              "isDefault": true,
+              "publishedAt": "2026-11-11T16:32:37Z",
+              "versionKey": {
+                "name": "string-width",
+                "system": "NPM",
+                "version": "9.0.0"
               }
             }
           ]
@@ -29083,12 +29477,20 @@ interactions:
               }
             },
             {
-              "isDefault": true,
               "publishedAt": "2019-08-07T09:20:36Z",
               "versionKey": {
                 "name": "string_decoder",
                 "system": "NPM",
                 "version": "1.3.0"
+              }
+            },
+            {
+              "isDefault": true,
+              "publishedAt": "2026-11-26T22:46:55Z",
+              "versionKey": {
+                "name": "string_decoder",
+                "system": "NPM",
+                "version": "1.4.0"
               }
             }
           ]
@@ -29855,12 +30257,20 @@ interactions:
               }
             },
             {
-              "isDefault": true,
               "publishedAt": "2026-11-06T17:26:01Z",
               "versionKey": {
                 "name": "tough-cookie",
                 "system": "NPM",
                 "version": "6.1.0"
+              }
+            },
+            {
+              "isDefault": true,
+              "publishedAt": "2026-12-11T18:20:17Z",
+              "versionKey": {
+                "name": "tough-cookie",
+                "system": "NPM",
+                "version": "6.1.1"
               }
             }
           ]
@@ -31049,12 +31459,20 @@ interactions:
               }
             },
             {
-              "isDefault": true,
               "publishedAt": "2018-08-05T16:59:03Z",
               "versionKey": {
                 "name": "validate-npm-package-license",
                 "system": "NPM",
                 "version": "3.0.4"
+              }
+            },
+            {
+              "isDefault": true,
+              "publishedAt": "2026-11-19T04:14:07Z",
+              "versionKey": {
+                "name": "validate-npm-package-license",
+                "system": "NPM",
+                "version": "4.0.0"
               }
             }
           ]
@@ -31858,7 +32276,7 @@ interactions:
           "versionKey": {
             "name": "brace-expansion",
             "system": "NPM",
-            "version": "1.1.21"
+            "version": "1.1.22"
           }
         }
       response: |-
@@ -31879,6 +32297,10 @@ interactions:
                 {
                   "name": "matcha",
                   "requirement": "^0.7.0"
+                },
+                {
+                  "name": "prettier",
+                  "requirement": "^3.9.8"
                 },
                 {
                   "name": "tape",
@@ -34316,7 +34738,7 @@ interactions:
           "versionKey": {
             "name": "qs",
             "system": "NPM",
-            "version": "6.5.5"
+            "version": "6.5.6"
           }
         }
       response: |-
@@ -34326,11 +34748,7 @@ interactions:
               "devDependencies": [
                 {
                   "name": "@ljharb/eslint-config",
-                  "requirement": "^20.1.0"
-                },
-                {
-                  "name": "aud",
-                  "requirement": "^1.1.5"
+                  "requirement": "^22.2.5"
                 },
                 {
                   "name": "browserify",
@@ -34342,11 +34760,11 @@ interactions:
                 },
                 {
                   "name": "eslint",
-                  "requirement": "^8.6.0"
+                  "requirement": "^10.16.0"
                 },
                 {
                   "name": "evalmd",
-                  "requirement": "^0.0.17"
+                  "requirement": "^0.1.0"
                 },
                 {
                   "name": "iconv-lite",
@@ -34357,12 +34775,16 @@ interactions:
                   "requirement": "^2.0.1"
                 },
                 {
+                  "name": "jiti",
+                  "requirement": "^0.0.0"
+                },
+                {
                   "name": "mkdirp",
                   "requirement": "^0.5.1"
                 },
                 {
                   "name": "npmignore",
-                  "requirement": "^0.3.1"
+                  "requirement": "^0.3.6"
                 },
                 {
                   "name": "nyc",
@@ -34382,7 +34804,7 @@ interactions:
                 },
                 {
                   "name": "tape",
-                  "requirement": "^5.4.0"
+                  "requirement": "^5.11.0"
                 }
               ]
             }

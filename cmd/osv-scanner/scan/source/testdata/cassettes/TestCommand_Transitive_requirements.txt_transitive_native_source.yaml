@@ -2336,9 +2336,41 @@ interactions:
               "upload-time": "2026-10-23T11:36:16.478386Z",
               "url": "https://files.pythonhosted.org/packages/fd/11/b524cbd9bbdaca58608e4cf4053fd463417549e1959fa8d3aa18319f9555/certifi-2026.10.23.tar.gz",
               "yanked": false
+            },
+            {
+              "core-metadata": {
+                "sha256": "940f90089b8c6f2bbd0fa6e93a66634289853a5bc1453e9f9b88ae53859a2553"
+              },
+              "data-dist-info-metadata": {
+                "sha256": "940f90089b8c6f2bbd0fa6e93a66634289853a5bc1453e9f9b88ae53859a2553"
+              },
+              "filename": "certifi-2026.11.20-py3-none-any.whl",
+              "hashes": {
+                "sha256": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f"
+              },
+              "provenance": "https://pypi.org/integrity/certifi/2026.11.20/certifi-2026.11.20-py3-none-any.whl/provenance",
+              "requires-python": ">=3.7",
+              "size": 127913,
+              "upload-time": "2026-11-20T23:37:48.117638Z",
+              "url": "https://files.pythonhosted.org/packages/6d/39/5eec3296860b94ac20bb8ed807725b88f6adfab3f343df592afd975f5f86/certifi-2026.11.20-py3-none-any.whl",
+              "yanked": false
+            },
+            {
+              "core-metadata": false,
+              "data-dist-info-metadata": false,
+              "filename": "certifi-2026.11.20.tar.gz",
+              "hashes": {
+                "sha256": "af1cb240a8133f105aa52684a3a3258339d7f2fd0bd4e2812698ff5cf5588c4e"
+              },
+              "provenance": "https://pypi.org/integrity/certifi/2026.11.20/certifi-2026.11.20.tar.gz/provenance",
+              "requires-python": ">=3.7",
+              "size": 128901,
+              "upload-time": "2026-11-20T23:37:49.522670Z",
+              "url": "https://files.pythonhosted.org/packages/51/33/4cd27639502f010084bcef7a2036391dd637439901341ce1a530f36f6e51/certifi-2026.11.20.tar.gz",
+              "yanked": false
             }
           ],
-          "meta": {"_last-serial": 42639290, "api-version": "1.4"},
+          "meta": {"_last-serial": 43957934, "api-version": "1.4"},
           "name": "certifi",
           "project-status": {"status": "active"},
           "versions": [
@@ -2419,7 +2451,8 @@ interactions:
             "2026.7.22",
             "2026.10.18",
             "2026.10.19",
-            "2026.10.23"
+            "2026.10.23",
+            "2026.11.20"
           ]
         }
       headers:
@@ -2448,7 +2481,7 @@ interactions:
         Strict-Transport-Security:
           - max-age=31536000; includeSubDomains; preload
         Vary:
-          - Accept-Encoding, Accept
+          - Accept, Accept-Encoding
         X-Content-Type-Options:
           - nosniff
         X-Frame-Options:
@@ -26326,6 +26359,38 @@ interactions:
             },
             {
               "core-metadata": {
+                "sha256": "e4ab71176c6d0449f687bc6bcbd79fd12768011c227dcd792593ec2eb55447b1"
+              },
+              "data-dist-info-metadata": {
+                "sha256": "e4ab71176c6d0449f687bc6bcbd79fd12768011c227dcd792593ec2eb55447b1"
+              },
+              "filename": "django-5.2.20-py3-none-any.whl",
+              "hashes": {
+                "sha256": "3b06f7a4843dea6bc14e33daf2044a40dc6df8c2105765ea03a29c64b61be0e0"
+              },
+              "provenance": null,
+              "requires-python": ">=3.10",
+              "size": 8320051,
+              "upload-time": "2026-12-02T12:55:05.219701Z",
+              "url": "https://files.pythonhosted.org/packages/57/23/f91e3911198229e639be6984c690dba7aef21c05f72390ebc5d517c01f8b/django-5.2.20-py3-none-any.whl",
+              "yanked": false
+            },
+            {
+              "core-metadata": false,
+              "data-dist-info-metadata": false,
+              "filename": "django-5.2.20.tar.gz",
+              "hashes": {
+                "sha256": "37a2895b4039ad388ffc8fb62603aba497b0c2fe884eb40ead3e8ad7a3ccad57"
+              },
+              "provenance": null,
+              "requires-python": ">=3.10",
+              "size": 10975285,
+              "upload-time": "2026-12-02T12:55:10.943119Z",
+              "url": "https://files.pythonhosted.org/packages/f3/8d/6acf296dc3bbc421d0f6b763aea6921083ae531e1c9a2b6840c1c8f3ce21/django-5.2.20.tar.gz",
+              "yanked": false
+            },
+            {
+              "core-metadata": {
                 "sha256": "26347a3a91a455307c61a74b30d70a33c8cff80a64e9ea8bdf9c08766a36fb18"
               },
               "data-dist-info-metadata": {
@@ -26774,6 +26839,38 @@ interactions:
             },
             {
               "core-metadata": {
+                "sha256": "a0424a8206aa677f92428c89161f3e05bb7b001086c3d25267f3a74f7550a7ba"
+              },
+              "data-dist-info-metadata": {
+                "sha256": "a0424a8206aa677f92428c89161f3e05bb7b001086c3d25267f3a74f7550a7ba"
+              },
+              "filename": "django-6.0.11-py3-none-any.whl",
+              "hashes": {
+                "sha256": "409d1ecf060c390f3538f782bfdd89c459152f477b530eb0285d1e73d17561ed"
+              },
+              "provenance": null,
+              "requires-python": ">=3.12",
+              "size": 8381331,
+              "upload-time": "2026-12-02T12:54:43.842544Z",
+              "url": "https://files.pythonhosted.org/packages/1b/dc/2ab1a854fe68dc801e932416b4187e6b1a83243b7329ec1307124ebab8c4/django-6.0.11-py3-none-any.whl",
+              "yanked": false
+            },
+            {
+              "core-metadata": false,
+              "data-dist-info-metadata": false,
+              "filename": "django-6.0.11.tar.gz",
+              "hashes": {
+                "sha256": "54959d52de552eca94266c7d1ca5eff780245457432b0e8c4b26d43637bbc04e"
+              },
+              "provenance": null,
+              "requires-python": ">=3.12",
+              "size": 11021200,
+              "upload-time": "2026-12-02T12:54:49.499354Z",
+              "url": "https://files.pythonhosted.org/packages/23/db/6a03c235af2b298c5b3c56932629813e42170da8849132bda9938a392d37/django-6.0.11.tar.gz",
+              "yanked": false
+            },
+            {
+              "core-metadata": {
                 "sha256": "62b3a7e06a1708afd23f595ef3c47aad04c38ca9768a906681af9406034d0676"
               },
               "data-dist-info-metadata": {
@@ -26995,9 +27092,41 @@ interactions:
               "upload-time": "2026-11-03T15:21:26.142342Z",
               "url": "https://files.pythonhosted.org/packages/55/79/49a609ea76ec51404b482932e33f1e6858946b920232c11b11a25bea3032/django-6.1.3.tar.gz",
               "yanked": false
+            },
+            {
+              "core-metadata": {
+                "sha256": "cbdff27c9d2280e9cf5f0f14b0a4486b3f011313e7981b370e6f539de9b1f310"
+              },
+              "data-dist-info-metadata": {
+                "sha256": "cbdff27c9d2280e9cf5f0f14b0a4486b3f011313e7981b370e6f539de9b1f310"
+              },
+              "filename": "django-6.1.4-py3-none-any.whl",
+              "hashes": {
+                "sha256": "941282c664a01ab88c5d895c53ddcd30bb171df880a8f21cae526823ee6ce57b"
+              },
+              "provenance": null,
+              "requires-python": ">=3.12",
+              "size": 8440762,
+              "upload-time": "2026-12-02T12:54:11.868432Z",
+              "url": "https://files.pythonhosted.org/packages/5e/fa/9d178231a76bcfbf70335e39dabdb7ab78ab31ed8b88592c2e984fc7f506/django-6.1.4-py3-none-any.whl",
+              "yanked": false
+            },
+            {
+              "core-metadata": false,
+              "data-dist-info-metadata": false,
+              "filename": "django-6.1.4.tar.gz",
+              "hashes": {
+                "sha256": "15426d60693e8d1cdeb73cbbb776a2222a6953cf9e16de32e303bd9581e3cbef"
+              },
+              "provenance": null,
+              "requires-python": ">=3.12",
+              "size": 11335413,
+              "upload-time": "2026-12-02T12:54:18.173509Z",
+              "url": "https://files.pythonhosted.org/packages/24/ee/343918ea09635e6971a2ade48e3d5faf44a2fc26d5b2afc83aa818b66ecd/django-6.1.4.tar.gz",
+              "yanked": false
             }
           ],
-          "meta": {"_last-serial": 43145869, "api-version": "1.4"},
+          "meta": {"_last-serial": 44478314, "api-version": "1.4"},
           "name": "django",
           "project-status": {"status": "active"},
           "versions": [
@@ -27421,6 +27550,7 @@ interactions:
             "5.2.17",
             "5.2.18",
             "5.2.19",
+            "5.2.20",
             "6.0a1",
             "6.0b1",
             "6.0rc1",
@@ -27435,13 +27565,15 @@ interactions:
             "6.0.8",
             "6.0.9",
             "6.0.10",
+            "6.0.11",
             "6.1a1",
             "6.1b1",
             "6.1rc1",
             "6.1",
             "6.1.1",
             "6.1.2",
-            "6.1.3"
+            "6.1.3",
+            "6.1.4"
           ]
         }
       headers:
@@ -27470,7 +27602,7 @@ interactions:
         Strict-Transport-Security:
           - max-age=31536000; includeSubDomains; preload
         Vary:
-          - Accept-Encoding, Accept
+          - Accept, Accept-Encoding
         X-Content-Type-Options:
           - nosniff
         X-Frame-Options:
@@ -30536,9 +30668,73 @@ interactions:
               "upload-time": "2026-09-17T14:11:04.752193Z",
               "url": "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz",
               "yanked": false
+            },
+            {
+              "core-metadata": {
+                "sha256": "d139d2b2726f277fe22152598eb8ff622e31d723a5afe021308d50e6cbb62647"
+              },
+              "data-dist-info-metadata": {
+                "sha256": "d139d2b2726f277fe22152598eb8ff622e31d723a5afe021308d50e6cbb62647"
+              },
+              "filename": "idna-3.21-py3-none-any.whl",
+              "hashes": {
+                "sha256": "387ab0bbea1ee7a196ea5b24eb007bad0242cc3127fe96713939942bc9e720d7"
+              },
+              "provenance": "https://pypi.org/integrity/idna/3.21/idna-3.21-py3-none-any.whl/provenance",
+              "requires-python": ">=3.10",
+              "size": 69750,
+              "upload-time": "2026-12-04T01:41:55.252470Z",
+              "url": "https://files.pythonhosted.org/packages/1a/b2/3b613e8a32f9de30d202ae40031f4946248eb716797a3ecb4fc9d9610ef5/idna-3.21-py3-none-any.whl",
+              "yanked": false
+            },
+            {
+              "core-metadata": false,
+              "data-dist-info-metadata": false,
+              "filename": "idna-3.21.tar.gz",
+              "hashes": {
+                "sha256": "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
+              },
+              "provenance": "https://pypi.org/integrity/idna/3.21/idna-3.21.tar.gz/provenance",
+              "requires-python": ">=3.10",
+              "size": 225738,
+              "upload-time": "2026-12-04T01:41:56.416604Z",
+              "url": "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz",
+              "yanked": false
+            },
+            {
+              "core-metadata": {
+                "sha256": "cd6f4b1f0b35d68da5da0e00fafbc5880c3624709bc4cf77759b34e3608e0416"
+              },
+              "data-dist-info-metadata": {
+                "sha256": "cd6f4b1f0b35d68da5da0e00fafbc5880c3624709bc4cf77759b34e3608e0416"
+              },
+              "filename": "idna-3.22-py3-none-any.whl",
+              "hashes": {
+                "sha256": "31a31af1332d71003834bba75d6ace36b5c68932a27e803d745d3fb0e78988e4"
+              },
+              "provenance": "https://pypi.org/integrity/idna/3.22/idna-3.22-py3-none-any.whl/provenance",
+              "requires-python": ">=3.10",
+              "size": 70668,
+              "upload-time": "2026-12-10T23:00:31.536272Z",
+              "url": "https://files.pythonhosted.org/packages/30/a7/caf58945e4b58d65a2e1600a58874c054186ed409c4ea39de423a0862dcb/idna-3.22-py3-none-any.whl",
+              "yanked": false
+            },
+            {
+              "core-metadata": false,
+              "data-dist-info-metadata": false,
+              "filename": "idna-3.22.tar.gz",
+              "hashes": {
+                "sha256": "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
+              },
+              "provenance": "https://pypi.org/integrity/idna/3.22/idna-3.22.tar.gz/provenance",
+              "requires-python": ">=3.10",
+              "size": 227462,
+              "upload-time": "2026-12-10T23:00:32.737868Z",
+              "url": "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz",
+              "yanked": false
             }
           ],
-          "meta": {"_last-serial": 41170495, "api-version": "1.4"},
+          "meta": {"_last-serial": 44917849, "api-version": "1.4"},
           "name": "idna",
           "project-status": {"status": "active"},
           "versions": [
@@ -30583,7 +30779,9 @@ interactions:
             "3.17",
             "3.18",
             "3.19",
-            "3.20"
+            "3.20",
+            "3.21",
+            "3.22"
           ]
         }
       headers:
@@ -30612,7 +30810,7 @@ interactions:
         Strict-Transport-Security:
           - max-age=31536000; includeSubDomains; preload
         Vary:
-          - Accept-Encoding, Accept
+          - Accept, Accept-Encoding
         X-Content-Type-Options:
           - nosniff
         X-Frame-Options:
@@ -72618,7 +72816,7 @@ interactions:
           "queries": [
             {
               "package": {"ecosystem": "PyPI", "name": "certifi"},
-              "version": "2026.10.23"
+              "version": "2026.11.20"
             },
             {"package": {"ecosystem": "PyPI", "name": "chardet"}, "version": "3.0.4"},
             {"package": {"ecosystem": "PyPI", "name": "click"}, "version": "8.5.1"},

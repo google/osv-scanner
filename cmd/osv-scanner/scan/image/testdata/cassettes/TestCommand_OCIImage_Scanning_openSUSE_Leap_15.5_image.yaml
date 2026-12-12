@@ -5,7 +5,7 @@ interactions:
       proto: HTTP/1.1
       proto_major: 1
       proto_minor: 1
-      content_length: 17710
+      content_length: 17614
       host: api.osv.dev
       body: |
         {
@@ -181,10 +181,7 @@ interactions:
               "version": "1.66.0-12.3.1"
             },
             {
-              "package": {
-                "ecosystem": "openSUSE:Leap 15.5",
-                "name": "libbrotlicommon1"
-              },
+              "package": {"ecosystem": "openSUSE:Leap 15.5", "name": "libbrotlicommon1"},
               "version": "1.0.7-3.3.1"
             },
             {
@@ -248,10 +245,7 @@ interactions:
               "version": "1.9.4-150500.10.19"
             },
             {
-              "package": {
-                "ecosystem": "openSUSE:Leap 15.5",
-                "name": "libgcrypt20-hmac"
-              },
+              "package": {"ecosystem": "openSUSE:Leap 15.5", "name": "libgcrypt20-hmac"},
               "version": "1.9.4-150500.10.19"
             },
             {
@@ -506,10 +500,7 @@ interactions:
               "version": "1.0-lp155.7.3.1"
             },
             {
-              "package": {
-                "ecosystem": "openSUSE:Leap 15.5",
-                "name": "openSUSE-release"
-              },
+              "package": {"ecosystem": "openSUSE:Leap 15.5", "name": "openSUSE-release"},
               "version": "15.5-lp155.288.1"
             },
             {
@@ -578,10 +569,7 @@ interactions:
               "version": "20170617-150400.24.2.1"
             },
             {
-              "package": {
-                "ecosystem": "openSUSE:Leap 15.5",
-                "name": "system-user-root"
-              },
+              "package": {"ecosystem": "openSUSE:Leap 15.5", "name": "system-user-root"},
               "version": "20190513-3.3.1"
             },
             {

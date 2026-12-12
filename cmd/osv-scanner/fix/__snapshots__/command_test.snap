@@ -6995,16 +6995,16 @@ unsupported strategy "force" - must be one of: in-place, relax, override
 
 [TestCommand/fix_non-interactive_in-place_package-lock.json - 1 - stdout]
 Guided remediation (the fix command) can be risky when run on untrusted projects. It may trigger the package manager to execute scripts or follow external registries specified in the project. Please ensure you trust the source code and artifacts before proceeding.
-Found 24 vulnerabilities matching the filter
-Can fix 14/24 matching vulnerabilities by changing 5 dependencies
-UPGRADED-PACKAGE: brace-expansion,1.1.11,1.1.21
+Found 25 vulnerabilities matching the filter
+Can fix 14/25 matching vulnerabilities by changing 5 dependencies
+UPGRADED-PACKAGE: brace-expansion,1.1.11,1.1.22
 UPGRADED-PACKAGE: minimatch,3.1.2,3.1.5
 UPGRADED-PACKAGE: ajv,6.12.6,6.15.0
 UPGRADED-PACKAGE: concat-stream,1.5.0,1.6.1
 UPGRADED-PACKAGE: hosted-git-info,2.1.4,2.8.9
 FIXED-VULN-IDS: GHSA-23c5-xmqv-rm74,GHSA-2g4f-4pwh-qvx6,GHSA-3jxr-9vmj-r5cp,GHSA-3ppc-4f35-3m26,GHSA-43f8-2h32-f4cj,GHSA-6j4f-fj2g-mc7p,GHSA-7r86-cg39-jmmj,GHSA-f886-m6hf-6m8v,GHSA-g74r-ffvr-5q9f,GHSA-mh99-v99m-4gvg,GHSA-q2hr-2g5m-vwhr,GHSA-qhr7-859c-m2p7,GHSA-rgw5-rvv9-x895,GHSA-v6h2-p8h4-qcjw
-REMAINING-VULNS: 10
-UNFIXABLE-VULNS: 10
+REMAINING-VULNS: 11
+UNFIXABLE-VULNS: 11
 
 ---
 
@@ -7114,9 +7114,9 @@ UNFIXABLE-VULNS: 10
       }
     },
     "node_modules/brace-expansion": {
-      "version": "1.1.21",
-      "resolved": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-1.1.21.tgz",
-      "integrity": "sha512-9zeA+KLZNNzglF2TPKRQEDyx6Yby7daAkuy8MiPzpXPsYDWi/DRM8jmwUDxokQjYqBpv5DgPiwD4h4ZZSy1Ujw==",
+      "version": "1.1.22",
+      "resolved": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-1.1.22.tgz",
+      "integrity": "sha512-CKLDTuSsN0+r1ThM0WkzzBI7dnPI6xEGfa/JnVYIK9JNBA1N1NyPwXVHor//NKD/y3sDxp764sZdLhFK7pH8XQ==",
       "dependencies": {"concat-map": "0.0.1", "balanced-match": "^1.0.0"}
     },
     "node_modules/caseless": {
@@ -8027,9 +8027,9 @@ UNFIXABLE-VULNS: 10
       }
     },
     "brace-expansion": {
-      "version": "1.1.21",
-      "resolved": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-1.1.21.tgz",
-      "integrity": "sha512-9zeA+KLZNNzglF2TPKRQEDyx6Yby7daAkuy8MiPzpXPsYDWi/DRM8jmwUDxokQjYqBpv5DgPiwD4h4ZZSy1Ujw==",
+      "version": "1.1.22",
+      "resolved": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-1.1.22.tgz",
+      "integrity": "sha512-CKLDTuSsN0+r1ThM0WkzzBI7dnPI6xEGfa/JnVYIK9JNBA1N1NyPwXVHor//NKD/y3sDxp764sZdLhFK7pH8XQ==",
       "requires": {"concat-map": "0.0.1", "balanced-match": "^1.0.0"}
     },
     "caseless": {
@@ -8854,6 +8854,16 @@ UNFIXABLE-VULNS: 10
       "unactionable": true
     },
     {
+      "id": "GHSA-c6wh-w8c3-cv3g",
+      "packages": [
+        {
+          "name": "glob",
+          "version": "7.2.3"
+        }
+      ],
+      "unactionable": true
+    },
+    {
       "id": "GHSA-f886-m6hf-6m8v",
       "packages": [
         {
@@ -8963,7 +8973,7 @@ UNFIXABLE-VULNS: 10
         {
           "name": "brace-expansion",
           "versionFrom": "1.1.11",
-          "versionTo": "1.1.21",
+          "versionTo": "1.1.22",
           "transitive": true
         }
       ],
@@ -9256,9 +9266,9 @@ Guided remediation (the fix command) can be risky when run on untrusted projects
       }
     },
     "node_modules/brace-expansion": {
-      "version": "1.1.21",
-      "resolved": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-1.1.21.tgz",
-      "integrity": "sha512-9zeA+KLZNNzglF2TPKRQEDyx6Yby7daAkuy8MiPzpXPsYDWi/DRM8jmwUDxokQjYqBpv5DgPiwD4h4ZZSy1Ujw==",
+      "version": "1.1.22",
+      "resolved": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-1.1.22.tgz",
+      "integrity": "sha512-CKLDTuSsN0+r1ThM0WkzzBI7dnPI6xEGfa/JnVYIK9JNBA1N1NyPwXVHor//NKD/y3sDxp764sZdLhFK7pH8XQ==",
       "dependencies": {"concat-map": "0.0.1", "balanced-match": "^1.0.0"}
     },
     "node_modules/caseless": {
@@ -10169,9 +10179,9 @@ Guided remediation (the fix command) can be risky when run on untrusted projects
       }
     },
     "brace-expansion": {
-      "version": "1.1.21",
-      "resolved": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-1.1.21.tgz",
-      "integrity": "sha512-9zeA+KLZNNzglF2TPKRQEDyx6Yby7daAkuy8MiPzpXPsYDWi/DRM8jmwUDxokQjYqBpv5DgPiwD4h4ZZSy1Ujw==",
+      "version": "1.1.22",
+      "resolved": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-1.1.22.tgz",
+      "integrity": "sha512-CKLDTuSsN0+r1ThM0WkzzBI7dnPI6xEGfa/JnVYIK9JNBA1N1NyPwXVHor//NKD/y3sDxp764sZdLhFK7pH8XQ==",
       "requires": {"concat-map": "0.0.1", "balanced-match": "^1.0.0"}
     },
     "caseless": {
@@ -11252,7 +11262,7 @@ Guided remediation (the fix command) can be risky when run on untrusted projects
       "packages": [
         {
           "name": "qs",
-          "version": "6.5.5"
+          "version": "6.5.6"
         }
       ],
       "unactionable": true
@@ -11262,7 +11272,7 @@ Guided remediation (the fix command) can be risky when run on untrusted projects
       "packages": [
         {
           "name": "qs",
-          "version": "6.5.5"
+          "version": "6.5.6"
         }
       ],
       "unactionable": true
@@ -11292,6 +11302,15 @@ Guided remediation (the fix command) can be risky when run on untrusted projects
         {
           "name": "chownr",
           "version": "0.0.2"
+        }
+      ]
+    },
+    {
+      "id": "GHSA-c6wh-w8c3-cv3g",
+      "packages": [
+        {
+          "name": "glob",
+          "version": "7.2.3"
         }
       ]
     },
@@ -11371,6 +11390,15 @@ Guided remediation (the fix command) can be risky when run on untrusted projects
             {
               "name": "chownr",
               "version": "0.0.2"
+            }
+          ]
+        },
+        {
+          "id": "GHSA-c6wh-w8c3-cv3g",
+          "packages": [
+            {
+              "name": "glob",
+              "version": "7.2.3"
             }
           ]
         }
@@ -11472,10 +11500,10 @@ UNFIXABLE-VULNS: 0
 
 [TestCommand/fix_non-interactive_relax_package.json - 1 - stdout]
 Guided remediation (the fix command) can be risky when run on untrusted projects. It may trigger the package manager to execute scripts or follow external registries specified in the project. Please ensure you trust the source code and artifacts before proceeding.
-Found 10 vulnerabilities matching the filter
-Can fix 3/10 matching vulnerabilities by changing 1 dependencies
+Found 11 vulnerabilities matching the filter
+Can fix 4/11 matching vulnerabilities by changing 1 dependencies
 UPGRADED-PACKAGE: npm-registry-client,6.2.0,^7.5.0
-FIXED-VULN-IDS: GHSA-43f8-2h32-f4cj,GHSA-c2qf-rxjj-qqgw,GHSA-c6rq-rjc2-86v2
+FIXED-VULN-IDS: GHSA-43f8-2h32-f4cj,GHSA-c2qf-rxjj-qqgw,GHSA-c6rq-rjc2-86v2,GHSA-c6wh-w8c3-cv3g
 REMAINING-VULNS: 7
 UNFIXABLE-VULNS: 7
 
@@ -11505,16 +11533,16 @@ UNFIXABLE-VULNS: 7
 
 [TestCommand/fix_non_interactive_in_place_package_lock_json_with_native_data_source - 1 - stdout]
 Guided remediation (the fix command) can be risky when run on untrusted projects. It may trigger the package manager to execute scripts or follow external registries specified in the project. Please ensure you trust the source code and artifacts before proceeding.
-Found 24 vulnerabilities matching the filter
-Can fix 14/24 matching vulnerabilities by changing 5 dependencies
-UPGRADED-PACKAGE: brace-expansion,1.1.11,1.1.21
+Found 25 vulnerabilities matching the filter
+Can fix 14/25 matching vulnerabilities by changing 5 dependencies
+UPGRADED-PACKAGE: brace-expansion,1.1.11,1.1.22
 UPGRADED-PACKAGE: minimatch,3.1.2,3.1.5
 UPGRADED-PACKAGE: ajv,6.12.6,6.15.0
 UPGRADED-PACKAGE: concat-stream,1.5.0,1.6.1
 UPGRADED-PACKAGE: hosted-git-info,2.1.4,2.8.9
 FIXED-VULN-IDS: GHSA-23c5-xmqv-rm74,GHSA-2g4f-4pwh-qvx6,GHSA-3jxr-9vmj-r5cp,GHSA-3ppc-4f35-3m26,GHSA-43f8-2h32-f4cj,GHSA-6j4f-fj2g-mc7p,GHSA-7r86-cg39-jmmj,GHSA-f886-m6hf-6m8v,GHSA-g74r-ffvr-5q9f,GHSA-mh99-v99m-4gvg,GHSA-q2hr-2g5m-vwhr,GHSA-qhr7-859c-m2p7,GHSA-rgw5-rvv9-x895,GHSA-v6h2-p8h4-qcjw
-REMAINING-VULNS: 10
-UNFIXABLE-VULNS: 10
+REMAINING-VULNS: 11
+UNFIXABLE-VULNS: 11
 
 ---
 
@@ -11624,9 +11652,9 @@ UNFIXABLE-VULNS: 10
       }
     },
     "node_modules/brace-expansion": {
-      "version": "1.1.21",
-      "resolved": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-1.1.21.tgz",
-      "integrity": "sha512-9zeA+KLZNNzglF2TPKRQEDyx6Yby7daAkuy8MiPzpXPsYDWi/DRM8jmwUDxokQjYqBpv5DgPiwD4h4ZZSy1Ujw==",
+      "version": "1.1.22",
+      "resolved": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-1.1.22.tgz",
+      "integrity": "sha512-CKLDTuSsN0+r1ThM0WkzzBI7dnPI6xEGfa/JnVYIK9JNBA1N1NyPwXVHor//NKD/y3sDxp764sZdLhFK7pH8XQ==",
       "dependencies": {"concat-map": "0.0.1", "balanced-match": "^1.0.0"}
     },
     "node_modules/caseless": {
@@ -12537,9 +12565,9 @@ UNFIXABLE-VULNS: 10
       }
     },
     "brace-expansion": {
-      "version": "1.1.21",
-      "resolved": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-1.1.21.tgz",
-      "integrity": "sha512-9zeA+KLZNNzglF2TPKRQEDyx6Yby7daAkuy8MiPzpXPsYDWi/DRM8jmwUDxokQjYqBpv5DgPiwD4h4ZZSy1Ujw==",
+      "version": "1.1.22",
+      "resolved": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-1.1.22.tgz",
+      "integrity": "sha512-CKLDTuSsN0+r1ThM0WkzzBI7dnPI6xEGfa/JnVYIK9JNBA1N1NyPwXVHor//NKD/y3sDxp764sZdLhFK7pH8XQ==",
       "requires": {"concat-map": "0.0.1", "balanced-match": "^1.0.0"}
     },
     "caseless": {
