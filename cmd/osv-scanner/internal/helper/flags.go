@@ -6,6 +6,7 @@ import (
 	"slices"
 	"strings"
 
+	"github.com/google/osv-scalibr/guidedremediation/upgrade"
 	"github.com/google/osv-scanner/v2/internal/cmdlogger"
 	"github.com/google/osv-scanner/v2/internal/reporter"
 	"github.com/urfave/cli/v3"
@@ -246,4 +247,16 @@ func BuildCommonScanFlags(defaultExtractors []string) []cli.Flag {
 			Usage: "disable default plugins, instead using only those enabled by --x-plugins",
 		},
 	}
+}
+
+// ValidateUpgradeConfig is a flag action that rejects --upgrade-config entries
+// that upgrade.NewConfigFromStrings would silently ignore.
+func ValidateUpgradeConfig(_ context.Context, _ *cli.Command, entries []string) error {
+	for _, entry := range entries {
+		if len(upgrade.NewConfigFromStrings([]string{entry})) == 0 {
+			return fmt.Errorf("unsupported upgrade-config \"%s\" - level must be one of: major, minor, patch, none", entry)
+		}
+	}
+
+	return nil
 }

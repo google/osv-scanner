@@ -16,6 +16,7 @@ import (
 	"github.com/google/osv-scalibr/guidedremediation/options"
 	"github.com/google/osv-scalibr/guidedremediation/upgrade"
 	scalibrconfig "github.com/google/osv-scalibr/plugin/config"
+	"github.com/google/osv-scanner/v2/cmd/osv-scanner/internal/helper"
 	"github.com/google/osv-scanner/v2/internal/cmdlogger"
 	"github.com/google/osv-scanner/v2/internal/version"
 	"github.com/google/osv-scanner/v2/pkg/osvscanner"
@@ -43,6 +44,7 @@ func Command(_, _ io.Writer, clientFactories scalibrconfig.ClientFactories) *cli
 				Name:        "upgrade-config",
 				Usage:       "the allowed package upgrades, in the format `[package-name:]level`. If package-name is omitted, level is applied to all packages. level must be one of (major, minor, patch, none).",
 				DefaultText: "major",
+				Action:      helper.ValidateUpgradeConfig,
 			},
 			&cli.StringFlag{
 				Name:  "data-source",
