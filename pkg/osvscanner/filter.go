@@ -1,11 +1,58 @@
 package osvscanner
 
 import (
+	"slices"
+
+	"github.com/google/osv-scalibr/extractor"
+	"github.com/google/osv-scalibr/inventory"
 	"github.com/google/osv-scanner/v2/internal/cmdlogger"
 	"github.com/google/osv-scanner/v2/internal/config"
+	"github.com/google/osv-scanner/v2/internal/imodels/results"
+	"github.com/google/osv-scanner/v2/internal/scalibrannotator/filter"
 	"github.com/google/osv-scanner/v2/pkg/models"
 	"github.com/ossf/osv-schema/bindings/go/osvschema"
 )
+
+// filterIgnoredPackages removes packages ignored by config, along with their vulnerabilities.
+// It must run after enrichment, as enrichers such as transitive dependency resolution add packages.
+func filterIgnoredPackages(scanResults *results.ScanResults, filterAnno *filter.Annotator) {
+	ignored := make(map[*extractor.Package]struct{})
+	var infos []string
+
+	for _, psr := range scanResults.Inventory.Packages {
+		info, ok := filter.IgnoredPackageMessage(&scanResults.ConfigManager, psr)
+		if !ok {
+			continue
+		}
+
+		ignored[psr] = struct{}{}
+		if filterAnno == nil || !filterAnno.WasIgnored(psr) {
+			infos = append(infos, info)
+		}
+	}
+
+	if len(ignored) == 0 {
+		return
+	}
+
+	scanResults.Inventory.Packages = slices.DeleteFunc(scanResults.Inventory.Packages, func(psr *extractor.Package) bool {
+		_, ok := ignored[psr]
+		return ok
+	})
+	scanResults.Inventory.PackageVulns = slices.DeleteFunc(scanResults.Inventory.PackageVulns, func(pv *inventory.PackageVuln) bool {
+		_, ok := ignored[pv.Package]
+		return ok
+	})
+
+	slices.Sort(infos)
+	for _, info := range infos {
+		cmdlogger.Infof("%s", info)
+	}
+
+	if len(infos) > 0 {
+		cmdlogger.Infof("Filtered %d ignored package/s from the scan.", len(infos))
+	}
+}
 
 // Filters results according to config, preserving order. Returns total number of vulnerabilities removed.
 func filterResults(vulnResults *models.VulnerabilityResults, configManager *config.Manager, allPackages bool) int {
