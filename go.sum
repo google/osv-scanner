@@ -20,8 +20,8 @@ deps.dev/util/resolve v0.0.0-20261124225914-319c5d33029f h1:+d9ynOhfjOy6lJQEyJgN
 deps.dev/util/resolve v0.0.0-20261124225914-319c5d33029f/go.mod h1:dP6ekLdcU6G48igSmFYtshqjAlf+eQPeD94OH1hLtHk=
 deps.dev/util/semver v0.0.0-20261124225914-319c5d33029f h1:ZZaQ1UD1AE0Rrg8uiWCbtqZaU4sMazGP1DoKflZBQqE=
 deps.dev/util/semver v0.0.0-20261124225914-319c5d33029f/go.mod h1:jjJweVqtuMQ7Q4zlTQ/kCHpboojkRvpMYlhy/c93DVU=
-filippo.io/edwards25519 v1.1.0 h1:FNf4tywRC1HmFuKW5xopWpigGjJKiJSV0Cqo0cJWDaA=
-filippo.io/edwards25519 v1.1.0/go.mod h1:BxyFTGdWcka3PhytdK4V28tE5sGfRvvvRV7EaN4VDT4=
+filippo.io/edwards25519 v1.1.1 h1:YpjwWWlNmGIDyXOn8zLzqiD+9TyIlPhGFG96P39uBpw=
+filippo.io/edwards25519 v1.1.1/go.mod h1:BxyFTGdWcka3PhytdK4V28tE5sGfRvvvRV7EaN4VDT4=
 github.com/Azure/azure-sdk-for-go/sdk/azcore v1.21.1 h1:jHb/wfvRikGdxMXYV3QG/SzUOPYN9KEUUuC0Yd0/vC0=
 github.com/Azure/azure-sdk-for-go/sdk/azcore v1.21.1/go.mod h1:pzBXCYn05zvYIrwLgtK8Ap8QcjRg+0i76tMQdWN6wOk=
 github.com/Azure/azure-sdk-for-go/sdk/azidentity v1.13.1 h1:Hk5QBxZQC1jb2Fwj6mpzme37xbCDdNTxU7O9eb5+LB4=
