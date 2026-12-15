@@ -81,20 +81,6 @@ func run(args []string, stdout, stderr io.Writer) int {
 					"In output paths, there are two special options to output to terminal - '#stdout' and '#stderr'.",
 				TakesFile: true,
 			},
-			&cli.StringSliceFlag{
-				Name:      "output",
-				Usage:     "[DEPRECATED] (Use \"--output-files\" instead)",
-				TakesFile: true,
-				Action: func(_ context.Context, _ *cli.Command, _ []string) error {
-					cmdlogger.Warnf("Warning: --output has been deprecated in favor of --output-files")
-
-					return nil
-				},
-			},
-			&cli.BoolFlag{
-				Name:  "gh-annotations",
-				Usage: "[DEPRECATED] (Use `--output-files=gh-annotations:#stderr`) prints github action annotations",
-			},
 			&cli.BoolFlag{
 				Name:        "fail-on-vuln",
 				Usage:       "whether to return 1 when vulnerabilities are found",
@@ -160,10 +146,6 @@ func run(args []string, stdout, stderr io.Writer) int {
 			stdoutTaken := false
 			outputPaths := cmd.StringSlice("output-files")
 
-			if len(outputPaths) == 0 {
-				outputPaths = cmd.StringSlice("output")
-			}
-
 			if len(outputPaths) != 0 {
 				for _, outputPath := range outputPaths {
 					format := "sarif"
@@ -201,12 +183,6 @@ func run(args []string, stdout, stderr io.Writer) int {
 
 			if !stdoutTaken {
 				if errPrint := reporter.PrintResult(&diffVulns, "table", stdout, termWidth, showAllVulns); errPrint != nil {
-					return fmt.Errorf("failed to write output: %w", errPrint)
-				}
-			}
-
-			if cmd.Bool("gh-annotations") {
-				if errPrint := reporter.PrintResult(&diffVulns, "gh-annotations", stderr, termWidth, showAllVulns); errPrint != nil {
 					return fmt.Errorf("failed to write output: %w", errPrint)
 				}
 			}

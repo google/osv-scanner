@@ -77,12 +77,6 @@ func Command(stdout, _ io.Writer, clientFactories config.ClientFactories) *cli.C
 				Usage: "URL of the default Maven registry to fetch metadata",
 			},
 			&cli.BoolFlag{
-				Name:   "non-interactive",
-				Usage:  "[DEPRECATED] run in the non-interactive mode",
-				Hidden: true,
-				Value:  true,
-			},
-			&cli.BoolFlag{
 				Name:  "interactive",
 				Usage: "run in the interactive mode",
 				Action: func(_ context.Context, _ *cli.Command, b bool) error {

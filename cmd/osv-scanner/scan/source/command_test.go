@@ -52,41 +52,20 @@ func TestCommand(t *testing.T) {
 		// one specific supported sbom with vulns
 		{
 			Name: "one_specific_supported_sbom_with_vulns",
-			Args: []string{"", "source", "--sbom", "./testdata/sbom-insecure/alpine.cdx.xml"},
-			Exit: 1,
-		},
-		{
-			Name: "one_specific_supported_sbom_with_vulns_using_-L_flag",
 			Args: []string{"", "source", "-L", "./testdata/sbom-insecure/alpine.cdx.xml"},
 			Exit: 1,
-
-			CassetteName: "TestCommand_one_specific_supported_sbom_with_vulns",
 		},
 		// one specific supported sbom with vulns and invalid PURLs
 		{
 			Name: "one_specific_supported_sbom_with_invalid_PURLs",
-			Args: []string{"", "source", "--sbom", "./testdata/sbom-insecure/bad-purls.cdx.xml"},
-			Exit: 0,
-		},
-		{
-			Name: "one_specific_supported_sbom_with_invalid_PURLs_using_-L_flag",
 			Args: []string{"", "source", "-L", "./testdata/sbom-insecure/bad-purls.cdx.xml"},
 			Exit: 0,
-
-			CassetteName: "TestCommand_one_specific_supported_sbom_with_invalid_PURLs",
 		},
 		// one specific supported sbom with duplicate PURLs
 		{
 			Name: "one_specific_supported_sbom_with_duplicate_PURLs",
-			Args: []string{"", "source", "--sbom", "./testdata/sbom-insecure/with-duplicates.cdx.xml"},
-			Exit: 1,
-		},
-		{
-			Name: "one_specific_supported_sbom_with_duplicate_PURLs_using_-L_flag",
 			Args: []string{"", "source", "-L", "./testdata/sbom-insecure/with-duplicates.cdx.xml"},
 			Exit: 1,
-
-			CassetteName: "TestCommand_one_specific_supported_sbom_with_duplicate_PURLs",
 		},
 		// CycloneDX SBOM with Maven group namespace in PURL
 		{
@@ -109,13 +88,6 @@ func TestCommand(t *testing.T) {
 		// one file that does not match the supported sbom file names
 		{
 			Name: "one_file_that_does_not_match_the_supported_sbom_file_names",
-			Args: []string{"", "source", "--sbom", "./testdata/locks-many/composer.lock"},
-			Exit: 127,
-
-			CassetteName: testcmd.NoInteractions,
-		},
-		{
-			Name: "one_file_that_does_not_match_the_supported_sbom_file_names_using_-L_flag",
 			Args: []string{"", "source", "-L", "spdx:./testdata/locks-many/composer.lock"},
 			Exit: 127,
 
@@ -209,13 +181,6 @@ func TestCommand(t *testing.T) {
 			Name: "exclude_with_exact_directory_name",
 			Args: []string{"", "source", "--recursive", "--x-exclude=nested", "./testdata/locks-one-with-nested"},
 			Exit: 0,
-		},
-		{
-			Name: "exclude_with_exact_directory_name_using_deprecated_flag",
-			Args: []string{"", "source", "--recursive", "--experimental-exclude=nested", "./testdata/locks-one-with-nested"},
-			Exit: 0,
-
-			CassetteName: "TestCommand_exclude_with_exact_directory_name",
 		},
 		{
 			Name: "exclude_with_glob_pattern",
@@ -764,26 +729,6 @@ func TestCommand_ExplicitExtractors_WithDefaults(t *testing.T) {
 
 			CassetteName: testcmd.NoInteractions,
 		},
-		// when using deprecated versions of the flags
-		{
-			Name: "deprecated_empty_plugins_flag_does_nothing",
-			Args: []string{"", "source", "--experimental-plugins="},
-			Exit: 128,
-
-			CassetteName: testcmd.NoInteractions,
-		},
-		{
-			Name: "deprecated_extractors_cancelled_out_specified_individually",
-			Args: []string{
-				"", "source",
-				"--experimental-plugins=sbom/spdx",
-				"--x-plugins=sbom/cdx",
-				"--experimental-disable-plugins=sbom",
-			},
-			Exit: 128,
-
-			CassetteName: testcmd.NoInteractions,
-		},
 	}
 	for _, tt := range tests {
 		t.Run(tt.Name, func(t *testing.T) {
@@ -939,27 +884,6 @@ func TestCommand_ExplicitExtractors_WithoutDefaults(t *testing.T) {
 				"--x-disable-plugins=javascript/packagelockjson",
 				"--x-no-default-plugins",
 				"-L", "package-lock.json:./testdata/locks-many/composer.lock",
-			},
-			Exit: 127,
-
-			CassetteName: testcmd.NoInteractions,
-		},
-		// when using deprecated versions of the flags
-		{
-			Name: "deprecated_empty_plugins_flag_does_nothing",
-			Args: []string{"", "source", "--experimental-no-default-plugins", "--experimental-plugins="},
-			Exit: 127,
-
-			CassetteName: testcmd.NoInteractions,
-		},
-		{
-			Name: "deprecated_extractors_cancelled_out_specified_individually",
-			Args: []string{
-				"", "source",
-				"--experimental-plugins=sbom/spdx",
-				"--x-plugins=sbom/cdx",
-				"--experimental-disable-plugins=sbom",
-				"--experimental-no-default-plugins",
 			},
 			Exit: 127,
 
@@ -1780,26 +1704,6 @@ func TestCommand_HtmlFile(t *testing.T) {
 	}
 }
 
-func TestCommand_HtmlFile_Deprecated(t *testing.T) {
-	t.Parallel()
-
-	testDir := testutility.CreateTestDir(t)
-
-	testcmd.RunAndMatchSnapshots(t, testcmd.Case{
-		Name: "one_specific_supported_lockfile",
-		Args: []string{"", "source", "--format=html", "--output", testDir + "/report.html", "./testdata/locks-many/composer.lock"},
-		Exit: 0,
-
-		CassetteName: "TestCommand_HtmlFile",
-	})
-
-	_, err := os.Stat(testDir + "/report.html")
-
-	if err != nil {
-		t.Errorf("Unexpected %v", err)
-	}
-}
-
 func TestCommand_WithDetector_OnLinux(t *testing.T) {
 	if runtime.GOOS != "linux" {
 		testutility.Skip(t, "The detector in this test only works on Linux")
@@ -2054,42 +1958,6 @@ func TestCommand_FlagDeprecatedPackages(t *testing.T) {
 			},
 
 			CassetteName: testcmd.NoInteractions,
-		},
-		// covers both the deprecated flag, and the general logic for deprecated (bool) flags
-		{
-			Name: "package_deprecated_true_with_vuln_table_using_old_flag",
-			Args: []string{
-				"", "source", "--format=table",
-				"--experimental-flag-deprecated-packages",
-				"./testdata/exp-plugins-pkgdeprecate/deprecated-vuln/Cargo.lock",
-			},
-			Exit: 1,
-
-			CassetteName: "TestCommand_FlagDeprecatedPackages_package_deprecated_true_with_vuln_table",
-		},
-		{
-			Name: "package_deprecated_true_with_vuln_table_and_new_flag_false",
-			Args: []string{
-				"", "source", "--format=table",
-				"--x-flag-deprecated-packages=false",
-				"--experimental-flag-deprecated-packages",
-				"./testdata/exp-plugins-pkgdeprecate/deprecated-vuln/Cargo.lock",
-			},
-			Exit: 1,
-
-			CassetteName: "TestCommand_FlagDeprecatedPackages_package_deprecated_true_with_vuln_table",
-		},
-		{
-			Name: "package_deprecated_true_with_vuln_table_and_old_flag_false",
-			Args: []string{
-				"", "source", "--format=table",
-				"--experimental-flag-deprecated-packages=false",
-				"--x-flag-deprecated-packages",
-				"./testdata/exp-plugins-pkgdeprecate/deprecated-vuln/Cargo.lock",
-			},
-			Exit: 1,
-
-			CassetteName: "TestCommand_FlagDeprecatedPackages_package_deprecated_true_with_vuln_table",
 		},
 	}
 	for _, tt := range tests {

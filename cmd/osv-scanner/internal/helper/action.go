@@ -26,7 +26,7 @@ func Action(
 	runScanner func(actions osvscanner.ScannerActions) (models.VulnerabilityResults, error),
 ) error {
 	format := cmd.String("format")
-	outputPath := cmd.String(FallbackToDeprecatedName(cmd, "output-file", "output"))
+	outputPath := cmd.String("output-file")
 	serve := cmd.Bool("serve")
 	if serve {
 		format = "html"

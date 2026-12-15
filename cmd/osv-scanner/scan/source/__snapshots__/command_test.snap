@@ -1228,20 +1228,6 @@ No issues found
 
 ---
 
-[TestCommand/exclude_with_exact_directory_name_using_deprecated_flag - 1 - stdout]
-Warning: --experimental-exclude has been deprecated in favor of --x-exclude
-Scanning dir ./testdata/locks-one-with-nested
-Scanned <rootdir>/testdata/locks-one-with-nested/nested/composer.lock file and found 1 package
-Scanned <rootdir>/testdata/locks-one-with-nested/yarn.lock file and found 1 package
-
-No issues found
-
----
-
-[TestCommand/exclude_with_exact_directory_name_using_deprecated_flag - 2 - stderr]
-
----
-
 [TestCommand/exclude_with_glob_pattern - 1 - stdout]
 Scanning dir ./testdata/locks-one-with-nested
 Scanned <rootdir>/testdata/locks-one-with-nested/nested/composer.lock file and found 1 package
@@ -1514,41 +1500,34 @@ DESCRIPTION:
    scans a source project's dependencies for known vulnerabilities using the OSV database.
 
 OPTIONS:
-   --lockfile string, -L string [ --lockfile string, -L string ]                    scan package lockfile on this path
-   --sbom string, -S string [ --sbom string, -S string ]                            [DEPRECATED] scan sbom file on this path, the sbom file name must follow the relevant spec
-   --recursive, -r                                                                  check subdirectories
-   --no-ignore                                                                      also scan files that would be ignored by .gitignore
-   --include-git-root                                                               include scanning git root (non-submoduled) repositories
-   --experimental-exclude string [ --experimental-exclude string ]                  [DEPRECATED] (use "--x-exclude" instead) exclude directory paths during scanning; use g:pattern for glob, r:pattern for regex, or just dirname for exact match (can be repeated)
-   --x-exclude string [ --x-exclude string ]                                        exclude directory paths during scanning; use g:pattern for glob, r:pattern for regex, or just dirname for exact match (can be repeated)
-   --data-source string                                                             source to fetch package information from; value can be: deps.dev, native (default: "deps.dev")
-   --maven-registry string                                                          URL of the default registry to fetch Maven metadata
-   --config string                                                                  set/override config file
-   --format string, -f string                                                       sets the output format; value can be: table, html, vertical, json, markdown, sarif, gh-annotations, cyclonedx-1-4, cyclonedx-1-5, cyclonedx-1-6, cyclonedx-1-7, spdx-2-3 (default: "table")
-   --serve                                                                          output as HTML result and serve it locally
-   --port string                                                                    port number to use when serving HTML report (default: 8000)
-   --output string                                                                  [DEPRECATED] (Use "--output-file" instead) saves the result to the given file path
-   --output-file string                                                             saves the result to the given file path
-   --verbosity string                                                               specify the level of information that should be provided during runtime; value can be: error, warn, info (default: "info")
-   --offline                                                                        run in offline mode, disabling any features requiring network access
-   --offline-vulnerabilities                                                        checks for vulnerabilities using local databases that are already cached
-   --download-offline-databases                                                     downloads vulnerability databases for offline comparison
-   --call-analysis string [ --call-analysis string ]                                Enable call analysis for specific languages (e.g. --call-analysis=go). Supported: go, rust (*). (*) Will run build scripts.
-   --no-call-analysis string [ --no-call-analysis string ]                          disables call graph analysis
-   --no-resolve                                                                     disable transitive dependency resolution of manifest files
-   --allow-no-lockfiles                                                             has the scanner consider no lockfiles being found as ok
-   --all-packages                                                                   prints all packages in JSON and SBOM output
-   --all-vulns                                                                      show all vulnerabilities including unimportant and uncalled ones
-   --licenses value                                                                 report on licenses based on an allowlist
-   --x-flag-deprecated-packages                                                     report if package versions are deprecated
-   --experimental-flag-deprecated-packages                                          [DEPRECATED] (use "--x-flag-deprecated-packages" instead) report if package versions are deprecated
-   --experimental-plugins string [ --experimental-plugins string ]                  [DEPRECATED] (use "--x-plugins" instead) list of specific plugins and presets of plugins to use (default: "lockfile", "sbom", "directory")
-   --x-plugins string [ --x-plugins string ]                                        list of specific plugins and presets of plugins to use (default: "lockfile", "sbom", "directory")
-   --experimental-disable-plugins string [ --experimental-disable-plugins string ]  [DEPRECATED] (use "--x-disable-plugins" instead) list of specific plugins and presets of plugins to not use
-   --x-disable-plugins string [ --x-disable-plugins string ]                        list of specific plugins and presets of plugins to not use
-   --experimental-no-default-plugins                                                [DEPRECATED] (use "--x-no-default-plugins" instead) disable default plugins, instead using only those enabled by --x-plugins
-   --x-no-default-plugins                                                           disable default plugins, instead using only those enabled by --x-plugins
-   --help, -h                                                                       show help
+   --lockfile string, -L string [ --lockfile string, -L string ]  scan package lockfile on this path
+   --recursive, -r                                                check subdirectories
+   --no-ignore                                                    also scan files that would be ignored by .gitignore
+   --include-git-root                                             include scanning git root (non-submoduled) repositories
+   --x-exclude string [ --x-exclude string ]                      exclude directory paths during scanning; use g:pattern for glob, r:pattern for regex, or just dirname for exact match (can be repeated)
+   --data-source string                                           source to fetch package information from; value can be: deps.dev, native (default: "deps.dev")
+   --maven-registry string                                        URL of the default registry to fetch Maven metadata
+   --config string                                                set/override config file
+   --format string, -f string                                     sets the output format; value can be: table, html, vertical, json, markdown, sarif, gh-annotations, cyclonedx-1-4, cyclonedx-1-5, cyclonedx-1-6, cyclonedx-1-7, spdx-2-3 (default: "table")
+   --serve                                                        output as HTML result and serve it locally
+   --port string                                                  port number to use when serving HTML report (default: 8000)
+   --output-file string                                           saves the result to the given file path
+   --verbosity string                                             specify the level of information that should be provided during runtime; value can be: error, warn, info (default: "info")
+   --offline                                                      run in offline mode, disabling any features requiring network access
+   --offline-vulnerabilities                                      checks for vulnerabilities using local databases that are already cached
+   --download-offline-databases                                   downloads vulnerability databases for offline comparison
+   --call-analysis string [ --call-analysis string ]              Enable call analysis for specific languages (e.g. --call-analysis=go). Supported: go, rust (*). (*) Will run build scripts.
+   --no-call-analysis string [ --no-call-analysis string ]        disables call graph analysis
+   --no-resolve                                                   disable transitive dependency resolution of manifest files
+   --allow-no-lockfiles                                           has the scanner consider no lockfiles being found as ok
+   --all-packages                                                 prints all packages in JSON and SBOM output
+   --all-vulns                                                    show all vulnerabilities including unimportant and uncalled ones
+   --licenses value                                               report on licenses based on an allowlist
+   --x-flag-deprecated-packages                                   report if package versions are deprecated
+   --x-plugins string [ --x-plugins string ]                      list of specific plugins and presets of plugins to use (default: "lockfile", "sbom", "directory")
+   --x-disable-plugins string [ --x-disable-plugins string ]      list of specific plugins and presets of plugins to not use
+   --x-no-default-plugins                                         disable default plugins, instead using only those enabled by --x-plugins
+   --help, -h                                                     show help
 
 ---
 
@@ -1711,22 +1690,10 @@ No package sources found, --help for usage information.
 ---
 
 [TestCommand/one_file_that_does_not_match_the_supported_sbom_file_names - 1 - stdout]
-Warning: --sbom has been deprecated in favor of -L
 
 ---
 
 [TestCommand/one_file_that_does_not_match_the_supported_sbom_file_names - 2 - stderr]
-Failed to parse SBOM "./testdata/locks-many/composer.lock": Invalid SBOM filename.
-If you believe this is a valid SBOM, make sure the filename follows format per your SBOMs specification.
-invalid SBOM filename: ./testdata/locks-many/composer.lock
-
----
-
-[TestCommand/one_file_that_does_not_match_the_supported_sbom_file_names_using_-L_flag - 1 - stdout]
-
----
-
-[TestCommand/one_file_that_does_not_match_the_supported_sbom_file_names_using_-L_flag - 2 - stderr]
 could not determine extractor, requested spdx
 
 ---
@@ -1773,7 +1740,6 @@ No issues found
 ---
 
 [TestCommand/one_specific_supported_sbom_with_duplicate_PURLs - 1 - stdout]
-Warning: --sbom has been deprecated in favor of -L
 Scanned <rootdir>/testdata/sbom-insecure/with-duplicates.cdx.xml file and found 17 packages
 Filtered 1 local/unscannable package/s from the scan.
 
@@ -1794,29 +1760,7 @@ Total 2 packages affected by 3 known vulnerabilities (1 Critical, 2 High, 0 Medi
 
 ---
 
-[TestCommand/one_specific_supported_sbom_with_duplicate_PURLs_using_-L_flag - 1 - stdout]
-Scanned <rootdir>/testdata/sbom-insecure/with-duplicates.cdx.xml file and found 17 packages
-Filtered 1 local/unscannable package/s from the scan.
-
-Total 2 packages affected by 3 known vulnerabilities (1 Critical, 2 High, 0 Medium, 0 Low, 0 Unknown) from 1 ecosystem.
-3 vulnerabilities can be fixed.
-
-+---------------------------------------+------+--------------+---------+-----------+---------------+------------------------------------------------+
-| OSV URL                               | CVSS | ECOSYSTEM    | PACKAGE | VERSION   | FIXED VERSION | SOURCE                                         |
-+---------------------------------------+------+--------------+---------+-----------+---------------+------------------------------------------------+
-| https://osv.dev/ALPINE-CVE-2025-26519 | 7.0  | Alpine:v3.17 | musl    | 1.2.3-r4  | 1.2.3-r6      | testdata/sbom-insecure/with-duplicates.cdx.xml |
-| https://osv.dev/ALPINE-CVE-2018-25032 | 7.5  | Alpine:v3.17 | zlib    | 1.2.10-r0 | 1.2.11-r4     | testdata/sbom-insecure/with-duplicates.cdx.xml |
-| https://osv.dev/ALPINE-CVE-2022-37434 | 9.8  | Alpine:v3.17 | zlib    | 1.2.10-r0 | 1.2.12-r2     | testdata/sbom-insecure/with-duplicates.cdx.xml |
-+---------------------------------------+------+--------------+---------+-----------+---------------+------------------------------------------------+
-
----
-
-[TestCommand/one_specific_supported_sbom_with_duplicate_PURLs_using_-L_flag - 2 - stderr]
-
----
-
 [TestCommand/one_specific_supported_sbom_with_invalid_PURLs - 1 - stdout]
-Warning: --sbom has been deprecated in favor of -L
 Scanned <rootdir>/testdata/sbom-insecure/bad-purls.cdx.xml file and found 15 packages
 Filtered 7 local/unscannable package/s from the scan.
 
@@ -1828,20 +1772,7 @@ No issues found
 
 ---
 
-[TestCommand/one_specific_supported_sbom_with_invalid_PURLs_using_-L_flag - 1 - stdout]
-Scanned <rootdir>/testdata/sbom-insecure/bad-purls.cdx.xml file and found 15 packages
-Filtered 7 local/unscannable package/s from the scan.
-
-No issues found
-
----
-
-[TestCommand/one_specific_supported_sbom_with_invalid_PURLs_using_-L_flag - 2 - stderr]
-
----
-
 [TestCommand/one_specific_supported_sbom_with_vulns - 1 - stdout]
-Warning: --sbom has been deprecated in favor of -L
 Scanned <rootdir>/testdata/sbom-insecure/alpine.cdx.xml file and found 15 packages
 Filtered 1 local/unscannable package/s from the scan.
 
@@ -1859,27 +1790,6 @@ Total 2 packages affected by 3 known vulnerabilities (1 Critical, 2 High, 0 Medi
 ---
 
 [TestCommand/one_specific_supported_sbom_with_vulns - 2 - stderr]
-
----
-
-[TestCommand/one_specific_supported_sbom_with_vulns_using_-L_flag - 1 - stdout]
-Scanned <rootdir>/testdata/sbom-insecure/alpine.cdx.xml file and found 15 packages
-Filtered 1 local/unscannable package/s from the scan.
-
-Total 2 packages affected by 3 known vulnerabilities (1 Critical, 2 High, 0 Medium, 0 Low, 0 Unknown) from 1 ecosystem.
-3 vulnerabilities can be fixed.
-
-+---------------------------------------+------+--------------+---------+-----------+---------------+---------------------------------------+
-| OSV URL                               | CVSS | ECOSYSTEM    | PACKAGE | VERSION   | FIXED VERSION | SOURCE                                |
-+---------------------------------------+------+--------------+---------+-----------+---------------+---------------------------------------+
-| https://osv.dev/ALPINE-CVE-2025-26519 | 7.0  | Alpine:v3.17 | musl    | 1.2.3-r4  | 1.2.3-r6      | testdata/sbom-insecure/alpine.cdx.xml |
-| https://osv.dev/ALPINE-CVE-2018-25032 | 7.5  | Alpine:v3.17 | zlib    | 1.2.10-r0 | 1.2.11-r4     | testdata/sbom-insecure/alpine.cdx.xml |
-| https://osv.dev/ALPINE-CVE-2022-37434 | 9.8  | Alpine:v3.17 | zlib    | 1.2.10-r0 | 1.2.12-r2     | testdata/sbom-insecure/alpine.cdx.xml |
-+---------------------------------------+------+--------------+---------+-----------+---------------+---------------------------------------+
-
----
-
-[TestCommand/one_specific_supported_sbom_with_vulns_using_-L_flag - 2 - stderr]
 
 ---
 
@@ -2948,27 +2858,6 @@ Total 5 packages affected by 7 known vulnerabilities (2 Critical, 2 High, 0 Medi
 
 ---
 
-[TestCommand_ExplicitExtractors_WithDefaults/deprecated_empty_plugins_flag_does_nothing - 1 - stdout]
-Warning: --experimental-plugins has been deprecated in favor of --x-plugins
-
----
-
-[TestCommand_ExplicitExtractors_WithDefaults/deprecated_empty_plugins_flag_does_nothing - 2 - stderr]
-No package sources found, --help for usage information.
-
----
-
-[TestCommand_ExplicitExtractors_WithDefaults/deprecated_extractors_cancelled_out_specified_individually - 1 - stdout]
-Warning: --experimental-plugins has been deprecated in favor of --x-plugins
-Warning: --experimental-disable-plugins has been deprecated in favor of --x-disable-plugins
-
----
-
-[TestCommand_ExplicitExtractors_WithDefaults/deprecated_extractors_cancelled_out_specified_individually - 2 - stderr]
-No package sources found, --help for usage information.
-
----
-
 [TestCommand_ExplicitExtractors_WithDefaults/empty_plugins_flag_does_default - 1 - stdout]
 
 ---
@@ -3119,29 +3008,6 @@ No issues found
 
 [TestCommand_ExplicitExtractors_WithDefaults/scanning_file_with_parse_as_but_specific_extractor_disabled - 2 - stderr]
 could not determine extractor, requested package-lock.json
-
----
-
-[TestCommand_ExplicitExtractors_WithoutDefaults/deprecated_empty_plugins_flag_does_nothing - 1 - stdout]
-Warning: --experimental-plugins has been deprecated in favor of --x-plugins
-Warning: --experimental-no-default-plugins has been deprecated in favor of --x-no-default-plugins
-
----
-
-[TestCommand_ExplicitExtractors_WithoutDefaults/deprecated_empty_plugins_flag_does_nothing - 2 - stderr]
-at least one extractor must be enabled
-
----
-
-[TestCommand_ExplicitExtractors_WithoutDefaults/deprecated_extractors_cancelled_out_specified_individually - 1 - stdout]
-Warning: --experimental-plugins has been deprecated in favor of --x-plugins
-Warning: --experimental-disable-plugins has been deprecated in favor of --x-disable-plugins
-Warning: --experimental-no-default-plugins has been deprecated in favor of --x-no-default-plugins
-
----
-
-[TestCommand_ExplicitExtractors_WithoutDefaults/deprecated_extractors_cancelled_out_specified_individually - 2 - stderr]
-at least one extractor must be enabled
 
 ---
 
@@ -3579,93 +3445,6 @@ Total 1 package deprecated.
 
 ---
 
-[TestCommand_FlagDeprecatedPackages/package_deprecated_true_with_vuln_table_and_new_flag_false - 1 - stdout]
-Warning: --experimental-flag-deprecated-packages has been deprecated in favor of --x-flag-deprecated-packages
-Scanning dir ./testdata/exp-plugins-pkgdeprecate/deprecated-vuln/Cargo.lock
-Scanned <rootdir>/testdata/exp-plugins-pkgdeprecate/deprecated-vuln/Cargo.lock file and found 6 packages
-
-Total 1 package affected by 2 known vulnerabilities (0 Critical, 0 High, 1 Medium, 0 Low, 1 Unknown) from 1 ecosystem.
-1 vulnerability can be fixed.
-
-+-------------------------------------+------+-----------+---------+---------+---------------+--------------------------------------------------------------+
-| OSV URL                             | CVSS | ECOSYSTEM | PACKAGE | VERSION | FIXED VERSION | SOURCE                                                       |
-+-------------------------------------+------+-----------+---------+---------+---------------+--------------------------------------------------------------+
-| https://osv.dev/RUSTSEC-2020-0016   |      | crates.io | net2    | 0.2.33  | --            | testdata/exp-plugins-pkgdeprecate/deprecated-vuln/Cargo.lock |
-| https://osv.dev/RUSTSEC-2020-0078   | 5.5  | crates.io | net2    | 0.2.33  | 0.2.36        | testdata/exp-plugins-pkgdeprecate/deprecated-vuln/Cargo.lock |
-| https://osv.dev/GHSA-458v-4hrf-g3m4 |      |           |         |         |               |                                                              |
-| https://osv.dev/GHSA-c79c-gwph-gqfm |      |           |         |         |               |                                                              |
-+-------------------------------------+------+-----------+---------+---------+---------------+--------------------------------------------------------------+
-
----
-
-[TestCommand_FlagDeprecatedPackages/package_deprecated_true_with_vuln_table_and_new_flag_false - 2 - stderr]
-
----
-
-[TestCommand_FlagDeprecatedPackages/package_deprecated_true_with_vuln_table_and_old_flag_false - 1 - stdout]
-Warning: --experimental-flag-deprecated-packages has been deprecated in favor of --x-flag-deprecated-packages
-Scanning dir ./testdata/exp-plugins-pkgdeprecate/deprecated-vuln/Cargo.lock
-Scanned <rootdir>/testdata/exp-plugins-pkgdeprecate/deprecated-vuln/Cargo.lock file and found 6 packages
-
-Total 1 package affected by 2 known vulnerabilities (0 Critical, 0 High, 1 Medium, 0 Low, 1 Unknown) from 1 ecosystem.
-1 vulnerability can be fixed.
-
-+-------------------------------------+------+-----------+---------+---------+---------------+--------------------------------------------------------------+
-| OSV URL                             | CVSS | ECOSYSTEM | PACKAGE | VERSION | FIXED VERSION | SOURCE                                                       |
-+-------------------------------------+------+-----------+---------+---------+---------------+--------------------------------------------------------------+
-| https://osv.dev/RUSTSEC-2020-0016   |      | crates.io | net2    | 0.2.33  | --            | testdata/exp-plugins-pkgdeprecate/deprecated-vuln/Cargo.lock |
-| https://osv.dev/RUSTSEC-2020-0078   | 5.5  | crates.io | net2    | 0.2.33  | 0.2.36        | testdata/exp-plugins-pkgdeprecate/deprecated-vuln/Cargo.lock |
-| https://osv.dev/GHSA-458v-4hrf-g3m4 |      |           |         |         |               |                                                              |
-| https://osv.dev/GHSA-c79c-gwph-gqfm |      |           |         |         |               |                                                              |
-+-------------------------------------+------+-----------+---------+---------+---------------+--------------------------------------------------------------+
-Total 1 package deprecated.
-
-+----------------------------------------------------------------------------------------------+
-| Deprecated packages                                                                          |
-+-----------+---------+---------+--------------------------------------------------------------+
-| ECOSYSTEM | PACKAGE | VERSION | SOURCE                                                       |
-+-----------+---------+---------+--------------------------------------------------------------+
-| crates.io | net2    | 0.2.33  | testdata/exp-plugins-pkgdeprecate/deprecated-vuln/Cargo.lock |
-+-----------+---------+---------+--------------------------------------------------------------+
-
----
-
-[TestCommand_FlagDeprecatedPackages/package_deprecated_true_with_vuln_table_and_old_flag_false - 2 - stderr]
-
----
-
-[TestCommand_FlagDeprecatedPackages/package_deprecated_true_with_vuln_table_using_old_flag - 1 - stdout]
-Warning: --experimental-flag-deprecated-packages has been deprecated in favor of --x-flag-deprecated-packages
-Scanning dir ./testdata/exp-plugins-pkgdeprecate/deprecated-vuln/Cargo.lock
-Scanned <rootdir>/testdata/exp-plugins-pkgdeprecate/deprecated-vuln/Cargo.lock file and found 6 packages
-
-Total 1 package affected by 2 known vulnerabilities (0 Critical, 0 High, 1 Medium, 0 Low, 1 Unknown) from 1 ecosystem.
-1 vulnerability can be fixed.
-
-+-------------------------------------+------+-----------+---------+---------+---------------+--------------------------------------------------------------+
-| OSV URL                             | CVSS | ECOSYSTEM | PACKAGE | VERSION | FIXED VERSION | SOURCE                                                       |
-+-------------------------------------+------+-----------+---------+---------+---------------+--------------------------------------------------------------+
-| https://osv.dev/RUSTSEC-2020-0016   |      | crates.io | net2    | 0.2.33  | --            | testdata/exp-plugins-pkgdeprecate/deprecated-vuln/Cargo.lock |
-| https://osv.dev/RUSTSEC-2020-0078   | 5.5  | crates.io | net2    | 0.2.33  | 0.2.36        | testdata/exp-plugins-pkgdeprecate/deprecated-vuln/Cargo.lock |
-| https://osv.dev/GHSA-458v-4hrf-g3m4 |      |           |         |         |               |                                                              |
-| https://osv.dev/GHSA-c79c-gwph-gqfm |      |           |         |         |               |                                                              |
-+-------------------------------------+------+-----------+---------+---------+---------------+--------------------------------------------------------------+
-Total 1 package deprecated.
-
-+----------------------------------------------------------------------------------------------+
-| Deprecated packages                                                                          |
-+-----------+---------+---------+--------------------------------------------------------------+
-| ECOSYSTEM | PACKAGE | VERSION | SOURCE                                                       |
-+-----------+---------+---------+--------------------------------------------------------------+
-| crates.io | net2    | 0.2.33  | testdata/exp-plugins-pkgdeprecate/deprecated-vuln/Cargo.lock |
-+-----------+---------+---------+--------------------------------------------------------------+
-
----
-
-[TestCommand_FlagDeprecatedPackages/package_deprecated_true_with_vuln_table_using_old_flag - 2 - stderr]
-
----
-
 [TestCommand_GithubActions/scanning_osv-scanner_custom_format - 1 - stdout]
 Scanned <rootdir>/testdata/locks-insecure/osv-scanner-flutter-deps.json file and found 3 packages
 
@@ -4012,19 +3791,6 @@ You can also view the full vulnerability list in your terminal with: `osv-scanne
 ---
 
 [TestCommand_HtmlFile - 2 - stderr]
-Scanning dir ./testdata/locks-many/composer.lock
-Scanned <rootdir>/testdata/locks-many/composer.lock file and found 1 package
-Loaded filter from: <rootdir>/testdata/locks-many/osv-scanner-test.toml
-HTML output available at: <tempdir>/report.html
-
----
-
-[TestCommand_HtmlFile_Deprecated - 1 - stdout]
-
----
-
-[TestCommand_HtmlFile_Deprecated - 2 - stderr]
-Warning: --output has been deprecated in favor of --output-file
 Scanning dir ./testdata/locks-many/composer.lock
 Scanned <rootdir>/testdata/locks-many/composer.lock file and found 1 package
 Loaded filter from: <rootdir>/testdata/locks-many/osv-scanner-test.toml

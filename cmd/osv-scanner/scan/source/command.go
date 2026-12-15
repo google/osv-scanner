@@ -8,7 +8,6 @@ import (
 
 	scalibrconfig "github.com/google/osv-scalibr/plugin/config"
 	"github.com/google/osv-scanner/v2/cmd/osv-scanner/internal/helper"
-	"github.com/google/osv-scanner/v2/internal/cmdlogger"
 	"github.com/google/osv-scanner/v2/internal/version"
 	"github.com/google/osv-scanner/v2/pkg/osvscanner"
 	"github.com/urfave/cli/v3"
@@ -26,17 +25,6 @@ func Command(stdout, stderr io.Writer, clientFactories scalibrconfig.ClientFacto
 				Usage:     "scan package lockfile on this path",
 				TakesFile: true,
 			},
-			&cli.StringSliceFlag{
-				Name:    "sbom",
-				Aliases: []string{"S"},
-				Usage:   "[DEPRECATED] scan sbom file on this path, the sbom file name must follow the relevant spec",
-				Action: func(_ context.Context, _ *cli.Command, _ []string) error {
-					cmdlogger.Warnf("Warning: --sbom has been deprecated in favor of -L")
-
-					return nil
-				},
-				TakesFile: true,
-			},
 			&cli.BoolFlag{
 				Name:    "recursive",
 				Aliases: []string{"r"},
@@ -52,15 +40,6 @@ func Command(stdout, stderr io.Writer, clientFactories scalibrconfig.ClientFacto
 				Name:  "include-git-root",
 				Usage: "include scanning git root (non-submoduled) repositories",
 				Value: false,
-			},
-			&cli.StringSliceFlag{
-				Name:  "experimental-exclude",
-				Usage: "[DEPRECATED] (use \"--x-exclude\" instead) exclude directory paths during scanning; use g:pattern for glob, r:pattern for regex, or just dirname for exact match (can be repeated)",
-				Action: func(_ context.Context, _ *cli.Command, _ []string) error {
-					cmdlogger.Warnf("Warning: --experimental-exclude has been deprecated in favor of --x-exclude")
-
-					return nil
-				},
 			},
 			&cli.StringSliceFlag{
 				Name:  "x-exclude",
@@ -99,13 +78,11 @@ func action(ctx context.Context, cmd *cli.Command, stdout, stderr io.Writer, cli
 			actions.RequestUserAgent = "osv-scanner_scan-source/" + version.OSVVersion
 
 			actions.LockfilePaths = cmd.StringSlice("lockfile")
-			//nolint:staticcheck // ignore our own deprecated field
-			actions.SBOMPaths = cmd.StringSlice("sbom")
 			actions.Recursive = cmd.Bool("recursive")
 			actions.NoIgnore = cmd.Bool("no-ignore")
 			actions.DirectoryPaths = cmd.Args().Slice()
 
-			actions.ExcludePatterns = cmd.StringSlice(helper.FallbackToDeprecatedName(cmd, "x-exclude", "experimental-exclude"))
+			actions.ExcludePatterns = cmd.StringSlice("x-exclude")
 			actions.TransitiveScanning = osvscanner.TransitiveScanningActions{
 				Disabled:         cmd.Bool("no-resolve"),
 				NativeDataSource: cmd.String("data-source") == "native",
