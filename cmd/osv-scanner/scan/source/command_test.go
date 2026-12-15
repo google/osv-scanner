@@ -52,41 +52,20 @@ func TestCommand(t *testing.T) {
 		// one specific supported sbom with vulns
 		{
 			Name: "one_specific_supported_sbom_with_vulns",
-			Args: []string{"", "source", "--sbom", "./testdata/sbom-insecure/alpine.cdx.xml"},
-			Exit: 1,
-		},
-		{
-			Name: "one_specific_supported_sbom_with_vulns_using_-L_flag",
 			Args: []string{"", "source", "-L", "./testdata/sbom-insecure/alpine.cdx.xml"},
 			Exit: 1,
-
-			CassetteName: "TestCommand_one_specific_supported_sbom_with_vulns",
 		},
 		// one specific supported sbom with vulns and invalid PURLs
 		{
 			Name: "one_specific_supported_sbom_with_invalid_PURLs",
-			Args: []string{"", "source", "--sbom", "./testdata/sbom-insecure/bad-purls.cdx.xml"},
-			Exit: 0,
-		},
-		{
-			Name: "one_specific_supported_sbom_with_invalid_PURLs_using_-L_flag",
 			Args: []string{"", "source", "-L", "./testdata/sbom-insecure/bad-purls.cdx.xml"},
 			Exit: 0,
-
-			CassetteName: "TestCommand_one_specific_supported_sbom_with_invalid_PURLs",
 		},
 		// one specific supported sbom with duplicate PURLs
 		{
 			Name: "one_specific_supported_sbom_with_duplicate_PURLs",
-			Args: []string{"", "source", "--sbom", "./testdata/sbom-insecure/with-duplicates.cdx.xml"},
-			Exit: 1,
-		},
-		{
-			Name: "one_specific_supported_sbom_with_duplicate_PURLs_using_-L_flag",
 			Args: []string{"", "source", "-L", "./testdata/sbom-insecure/with-duplicates.cdx.xml"},
 			Exit: 1,
-
-			CassetteName: "TestCommand_one_specific_supported_sbom_with_duplicate_PURLs",
 		},
 		// CycloneDX SBOM with Maven group namespace in PURL
 		{
@@ -109,13 +88,6 @@ func TestCommand(t *testing.T) {
 		// one file that does not match the supported sbom file names
 		{
 			Name: "one_file_that_does_not_match_the_supported_sbom_file_names",
-			Args: []string{"", "source", "--sbom", "./testdata/locks-many/composer.lock"},
-			Exit: 127,
-
-			CassetteName: testcmd.NoInteractions,
-		},
-		{
-			Name: "one_file_that_does_not_match_the_supported_sbom_file_names_using_-L_flag",
 			Args: []string{"", "source", "-L", "spdx:./testdata/locks-many/composer.lock"},
 			Exit: 127,
 
