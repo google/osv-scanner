@@ -8,9 +8,7 @@ import (
 	"io"
 
 	"github.com/CycloneDX/cyclonedx-go"
-	scalibr "github.com/google/osv-scalibr"
 	"github.com/google/osv-scalibr/converter"
-	"github.com/google/osv-scalibr/inventory"
 	"github.com/google/osv-scanner/v2/internal/output/sbom"
 	"github.com/google/osv-scanner/v2/internal/utility/purl"
 	"github.com/google/osv-scanner/v2/pkg/models"
@@ -19,34 +17,10 @@ import (
 // PrintCycloneDXResults writes results to the provided writer in CycloneDX format
 func PrintCycloneDXResults(vulnResult *models.VulnerabilityResults, cycloneDXVersion sbom.CycloneDXVersion, outputWriter io.Writer) error {
 	if cycloneDXVersion == sbom.CycloneDXVersion1 {
-		scanResult := &scalibr.ScanResult{}
+		scanResult, err := convertToScanResult(vulnResult)
 
-		for _, source := range vulnResult.Results {
-			for _, pkg := range source.Packages {
-				inv := pkg.Package.Inventory
-				if inv == nil {
-					var err error
-					inv, err = inventoryFromPackageInfo(pkg.Package)
-					if err != nil {
-						return err
-					}
-
-					inv.Licenses = make([]string, len(pkg.Licenses))
-					for i, license := range pkg.Licenses {
-						inv.Licenses[i] = string(license)
-					}
-				}
-				if inv != nil {
-					scanResult.Inventory.Packages = append(scanResult.Inventory.Packages, inv)
-
-					for _, vuln := range pkg.Vulnerabilities {
-						scanResult.Inventory.PackageVulns = append(scanResult.Inventory.PackageVulns, &inventory.PackageVuln{
-							Vulnerability: vuln,
-							Package:       inv,
-						})
-					}
-				}
-			}
+		if err != nil {
+			return err
 		}
 
 		// TODO(#1783): Allow user configuration
