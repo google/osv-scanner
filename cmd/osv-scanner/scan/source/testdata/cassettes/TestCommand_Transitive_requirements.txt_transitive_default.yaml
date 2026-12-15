@@ -12,7 +12,7 @@ interactions:
           "queries": [
             {
               "package": {"ecosystem": "PyPI", "name": "certifi"},
-              "version": "2026.10.23"
+              "version": "2026.11.20"
             },
             {"package": {"ecosystem": "PyPI", "name": "chardet"}, "version": "3.0.4"},
             {"package": {"ecosystem": "PyPI", "name": "click"}, "version": "8.5.1"},

@@ -35,7 +35,7 @@ interactions:
       proto: HTTP/2.0
       proto_major: 2
       proto_minor: 0
-      content_length: 940
+      content_length: 1010
       body: |
         {
           "results": [
@@ -48,6 +48,7 @@ interactions:
                 {"id": "GHSA-ccw9-q5h2-8c2w", "modified": "2026-07-08T06:29:25.820719Z"},
                 {"id": "GHSA-pgfx-g6rc-8cjv", "modified": "2026-07-08T06:28:19.107048Z"},
                 {"id": "GHSA-q36x-r5x4-h4q6", "modified": "2026-09-10T03:49:24.681193Z"},
+                {"id": "GHSA-q3g2-m552-3r9c", "modified": "2026-12-04T17:15:06.656330Z"},
                 {"id": "GHSA-qppj-fm5r-hxr3", "modified": "2026-09-10T03:50:04.757558Z"},
                 {"id": "GHSA-w3f6-pc54-gfw7", "modified": "2026-07-08T06:29:31.732565Z"},
                 {"id": "GHSA-xvr7-p2c6-j83w", "modified": "2025-08-13T23:54:02Z"}
@@ -70,7 +71,7 @@ interactions:
         }
       headers:
         Content-Length:
-          - "940"
+          - "1010"
         Content-Type:
           - application/json
       status: 200 OK
