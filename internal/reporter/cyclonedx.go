@@ -6,12 +6,13 @@ import (
 
 	"github.com/google/osv-scanner/v2/internal/cmdlogger"
 	"github.com/google/osv-scanner/v2/internal/output"
+	"github.com/google/osv-scanner/v2/internal/output/sbom"
 	"github.com/google/osv-scanner/v2/pkg/models"
 )
 
 type cycloneDXReporter struct {
 	writer  io.Writer
-	version models.CycloneDXVersion
+	version sbom.CycloneDXVersion
 }
 
 func (r *cycloneDXReporter) PrintResult(vulnerabilityResults *models.VulnerabilityResults) error {

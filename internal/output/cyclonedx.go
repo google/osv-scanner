@@ -17,8 +17,8 @@ import (
 )
 
 // PrintCycloneDXResults writes results to the provided writer in CycloneDX format
-func PrintCycloneDXResults(vulnResult *models.VulnerabilityResults, cycloneDXVersion models.CycloneDXVersion, outputWriter io.Writer) error {
-	if cycloneDXVersion == models.CycloneDXVersion1 {
+func PrintCycloneDXResults(vulnResult *models.VulnerabilityResults, cycloneDXVersion sbom.CycloneDXVersion, outputWriter io.Writer) error {
+	if cycloneDXVersion == sbom.CycloneDXVersion1 {
 		scanResult := &scalibr.ScanResult{}
 
 		for _, source := range vulnResult.Results {

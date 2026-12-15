@@ -6,8 +6,8 @@ import (
 
 	"github.com/google/osv-scanner/v2/internal/cachedregexp"
 	"github.com/google/osv-scanner/v2/internal/output"
+	"github.com/google/osv-scanner/v2/internal/output/sbom"
 	"github.com/google/osv-scanner/v2/internal/testutility"
-	"github.com/google/osv-scanner/v2/pkg/models"
 	"github.com/jedib0t/go-pretty/v6/text"
 )
 
@@ -22,7 +22,7 @@ func normalizeCycloneDXOutput(t *testing.T, str string) string {
 	return str
 }
 
-func testCycloneDXResults(t *testing.T, version models.CycloneDXVersion, testFunc func(*testing.T, func(*testing.T, outputTestCaseArgs))) {
+func testCycloneDXResults(t *testing.T, version sbom.CycloneDXVersion, testFunc func(*testing.T, func(*testing.T, outputTestCaseArgs))) {
 	t.Helper()
 	testFunc(t, func(t *testing.T, args outputTestCaseArgs) {
 		t.Helper()
@@ -43,24 +43,24 @@ func TestPrintCycloneDXResults(t *testing.T) {
 	t.Parallel()
 	tests := []struct {
 		name    string
-		version models.CycloneDXVersion
+		version sbom.CycloneDXVersion
 		testFn  func(*testing.T, func(*testing.T, outputTestCaseArgs))
 	}{
-		{"CycloneDX1_WithVulnerabilities", models.CycloneDXVersion1, testOutputWithVulnerabilities},
-		{"CycloneDX1_WithLicenseViolations", models.CycloneDXVersion1, testOutputWithLicenseViolations},
-		{"CycloneDX1_WithMixedIssues", models.CycloneDXVersion1, testOutputWithMixedIssues},
-		{"CycloneDX14_WithVulnerabilities", models.CycloneDXVersion14, testOutputWithVulnerabilities},
-		{"CycloneDX14_WithLicenseViolations", models.CycloneDXVersion14, testOutputWithLicenseViolations},
-		{"CycloneDX14_WithMixedIssues", models.CycloneDXVersion14, testOutputWithMixedIssues},
-		{"CycloneDX15_WithVulnerabilities", models.CycloneDXVersion15, testOutputWithVulnerabilities},
-		{"CycloneDX15_WithLicenseViolations", models.CycloneDXVersion15, testOutputWithLicenseViolations},
-		{"CycloneDX15_WithMixedIssues", models.CycloneDXVersion15, testOutputWithMixedIssues},
-		{"CycloneDX16_WithVulnerabilities", models.CycloneDXVersion16, testOutputWithVulnerabilities},
-		{"CycloneDX16_WithLicenseViolations", models.CycloneDXVersion16, testOutputWithLicenseViolations},
-		{"CycloneDX16_WithMixedIssues", models.CycloneDXVersion16, testOutputWithMixedIssues},
-		{"CycloneDX17_WithVulnerabilities", models.CycloneDXVersion17, testOutputWithVulnerabilities},
-		{"CycloneDX17_WithLicenseViolations", models.CycloneDXVersion17, testOutputWithLicenseViolations},
-		{"CycloneDX17_WithMixedIssues", models.CycloneDXVersion17, testOutputWithMixedIssues},
+		{"CycloneDX1_WithVulnerabilities", sbom.CycloneDXVersion1, testOutputWithVulnerabilities},
+		{"CycloneDX1_WithLicenseViolations", sbom.CycloneDXVersion1, testOutputWithLicenseViolations},
+		{"CycloneDX1_WithMixedIssues", sbom.CycloneDXVersion1, testOutputWithMixedIssues},
+		{"CycloneDX14_WithVulnerabilities", sbom.CycloneDXVersion14, testOutputWithVulnerabilities},
+		{"CycloneDX14_WithLicenseViolations", sbom.CycloneDXVersion14, testOutputWithLicenseViolations},
+		{"CycloneDX14_WithMixedIssues", sbom.CycloneDXVersion14, testOutputWithMixedIssues},
+		{"CycloneDX15_WithVulnerabilities", sbom.CycloneDXVersion15, testOutputWithVulnerabilities},
+		{"CycloneDX15_WithLicenseViolations", sbom.CycloneDXVersion15, testOutputWithLicenseViolations},
+		{"CycloneDX15_WithMixedIssues", sbom.CycloneDXVersion15, testOutputWithMixedIssues},
+		{"CycloneDX16_WithVulnerabilities", sbom.CycloneDXVersion16, testOutputWithVulnerabilities},
+		{"CycloneDX16_WithLicenseViolations", sbom.CycloneDXVersion16, testOutputWithLicenseViolations},
+		{"CycloneDX16_WithMixedIssues", sbom.CycloneDXVersion16, testOutputWithMixedIssues},
+		{"CycloneDX17_WithVulnerabilities", sbom.CycloneDXVersion17, testOutputWithVulnerabilities},
+		{"CycloneDX17_WithLicenseViolations", sbom.CycloneDXVersion17, testOutputWithLicenseViolations},
+		{"CycloneDX17_WithMixedIssues", sbom.CycloneDXVersion17, testOutputWithMixedIssues},
 	}
 
 	for _, tt := range tests {
