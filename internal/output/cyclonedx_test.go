@@ -4,10 +4,13 @@ import (
 	"bytes"
 	"testing"
 
+	"github.com/google/osv-scalibr/extractor"
+	"github.com/google/osv-scalibr/purl"
 	"github.com/google/osv-scanner/v2/internal/cachedregexp"
 	"github.com/google/osv-scanner/v2/internal/output"
 	"github.com/google/osv-scanner/v2/internal/output/sbom"
 	"github.com/google/osv-scanner/v2/internal/testutility"
+	"github.com/google/osv-scanner/v2/pkg/models"
 	"github.com/jedib0t/go-pretty/v6/text"
 )
 
@@ -67,6 +70,67 @@ func TestPrintCycloneDXResults(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
 			testCycloneDXResults(t, tt.version, tt.testFn)
+		})
+	}
+}
+
+func TestPrintCycloneDXResults_Licenses(t *testing.T) {
+	t.Parallel()
+
+	tests := []struct {
+		name string
+		pkg  models.PackageVulns
+	}{
+		{
+			name: "licenses_from_extractor_without_license_scanning",
+			pkg: models.PackageVulns{
+				Package: models.PackageInfo{
+					Name:      "left-pad",
+					Version:   "1.3.0",
+					Ecosystem: "npm",
+					Inventory: &extractor.Package{
+						Name:     "left-pad",
+						Version:  "1.3.0",
+						PURLType: purl.TypeNPM,
+						Licenses: []string{"MIT"},
+					},
+				},
+			},
+		},
+		{
+			name: "licenses_from_license_scanning_without_inventory",
+			pkg: models.PackageVulns{
+				Package: models.PackageInfo{
+					Name:      "left-pad",
+					Version:   "1.3.0",
+					Ecosystem: "npm",
+				},
+				Licenses: []models.License{"MIT"},
+			},
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+
+			vulnResult := &models.VulnerabilityResults{
+				Results: []models.PackageSource{
+					{
+						Source:   models.SourceInfo{Path: "/path/to/package-lock.json", Type: models.SourceTypeProjectPackage},
+						Packages: []models.PackageVulns{tt.pkg},
+					},
+				},
+			}
+
+			outputWriter := &bytes.Buffer{}
+			err := output.PrintCycloneDXResults(vulnResult, sbom.CycloneDXVersion1, outputWriter)
+
+			if err != nil {
+				t.Errorf("%v", err)
+			}
+
+			testutility.NewSnapshot().MatchText(t, normalizeCycloneDXOutput(t, outputWriter.String()))
 		})
 	}
 }
