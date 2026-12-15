@@ -33,6 +33,9 @@ func TestPrintCycloneDXResults(t *testing.T) {
 		version models.CycloneDXVersion
 		testFn  func(*testing.T, func(*testing.T, outputTestCaseArgs))
 	}{
+		{"CycloneDX1_WithVulnerabilities", models.CycloneDXVersion1, testOutputWithVulnerabilities},
+		{"CycloneDX1_WithLicenseViolations", models.CycloneDXVersion1, testOutputWithLicenseViolations},
+		{"CycloneDX1_WithMixedIssues", models.CycloneDXVersion1, testOutputWithMixedIssues},
 		{"CycloneDX14_WithVulnerabilities", models.CycloneDXVersion14, testOutputWithVulnerabilities},
 		{"CycloneDX14_WithLicenseViolations", models.CycloneDXVersion14, testOutputWithLicenseViolations},
 		{"CycloneDX14_WithMixedIssues", models.CycloneDXVersion14, testOutputWithMixedIssues},

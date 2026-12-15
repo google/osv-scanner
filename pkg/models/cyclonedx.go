@@ -8,4 +8,7 @@ const (
 	CycloneDXVersion15
 	CycloneDXVersion16
 	CycloneDXVersion17
+
+	// CycloneDXVersion1 means "latest 1.x version supported"
+	CycloneDXVersion1
 )

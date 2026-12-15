@@ -1,4 +1,3347 @@
 
+[TestPrintCycloneDXResults/CycloneDX1_WithLicenseViolations/multiple_sources_with_a_mixed_count_of_packages,_no_license_violations - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-15T18:50:13Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "047ee131-9e44-4ec6-8b20-a33b1dedbb2c",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "923db66c-e9fa-4ad4-855c-c4c44180ea00",
+      "type": "library",
+      "name": "mine2",
+      "version": "3.2.5",
+      "purl": "pkg:npm/mine2@3.2.5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/second/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "7e524ac4-cfb5-428c-aa08-030331c9fc90",
+      "type": "library",
+      "name": "mine3",
+      "version": "0.4.1",
+      "purl": "pkg:npm/mine3@0.4.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/second/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "fedc404f-c568-4b41-9f16-398cfd6d843a",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.3.5",
+      "purl": "pkg:npm/mine1@1.3.5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/third/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "962d73d0-8ac0-44a1-a4cf-9c2d1edb31ef",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/third/lockfile"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithLicenseViolations/multiple_sources_with_a_mixed_count_of_packages,_some_license_violations - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-15T18:50:13Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "5d30c091-f7cd-4a24-87e7-64d99393e7e5",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "11e436f7-65b7-46e8-bada-70c729b3b0a8",
+      "type": "library",
+      "name": "mine2",
+      "version": "3.2.5",
+      "purl": "pkg:npm/mine2@3.2.5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/second/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "d764ec19-8a06-46d3-8169-24fbdc7709d7",
+      "type": "library",
+      "name": "mine3",
+      "version": "0.4.1",
+      "purl": "pkg:npm/mine3@0.4.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/second/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "e5355938-94f5-4581-af4c-c5b711430896",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.3.5",
+      "purl": "pkg:npm/mine1@1.3.5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/third/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "e3e7c512-b361-4ab8-a5df-6eae5afbd021",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/third/lockfile"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithLicenseViolations/multiple_sources_with_a_mixed_count_of_packages,_some_license_violations#01 - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-15T18:50:13Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "791b03f0-64da-41c5-9ab8-4dff21c48b01",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "93b077f5-5e21-42c1-ac9a-2c6f31e8528a",
+      "type": "library",
+      "name": "mine2",
+      "version": "3.2.5",
+      "purl": "pkg:npm/mine2@3.2.5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/second/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "c7c28947-699e-4cda-9b83-6472f064f5c1",
+      "type": "library",
+      "name": "mine3",
+      "version": "0.4.1",
+      "purl": "pkg:npm/mine3@0.4.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/second/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "bd699dab-2e3f-450a-92ae-b981a2dd4274",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.3.5",
+      "purl": "pkg:npm/mine1@1.3.5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/third/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "8c30bdb7-c7b2-411c-ac89-6cbdc057995f",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/third/lockfile"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithLicenseViolations/multiple_sources_with_a_mixed_count_of_packages_across_ecosystems,_some_license_violations - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-15T18:50:13Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "06a615dc-81df-4155-8b5f-ac4cd545374a",
+      "type": "library",
+      "name": "author1/mine1",
+      "version": "1.2.3",
+      "purl": "pkg:composer/author1/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "cf4a0fb9-1347-46ba-b035-fcb0fc8e26da",
+      "type": "library",
+      "name": "mine2",
+      "version": "3.2.5",
+      "purl": "pkg:npm/mine2@3.2.5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/second/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "5cb23e1e-fbbb-4d67-ba24-277dc2ecdd6a",
+      "type": "library",
+      "name": "mine3",
+      "version": "0.4.1",
+      "purl": "pkg:npm/mine3@0.4.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/second/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "d9e30410-5d1a-4f3a-bbc2-1d0ef47a63f0",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.3.5",
+      "purl": "pkg:nuget/mine1@1.3.5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/third/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "ac0dea78-b460-46b3-af98-0d65162e7618",
+      "type": "library",
+      "name": "author1/mine1",
+      "version": "1.2.3",
+      "purl": "pkg:composer/author1/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/third/lockfile"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithLicenseViolations/multiple_sources_with_a_mixed_count_of_packages_and_groups,_some_license_violations - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-15T18:50:13Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "16be2db3-9e49-400a-b98f-00f4dd0c3a6f",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "5f8f64ec-fd50-482f-9e6b-6abcb7811754",
+      "type": "library",
+      "name": "mine2",
+      "version": "3.2.5",
+      "purl": "pkg:npm/mine2@3.2.5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/second/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "27175266-bedd-4475-bf16-ce88df56c48e",
+      "type": "library",
+      "name": "mine3",
+      "version": "0.4.1",
+      "purl": "pkg:npm/mine3@0.4.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/second/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "56d5669a-6bae-454a-bd33-6a52bb6acae7",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.3.5",
+      "purl": "pkg:npm/mine1@1.3.5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/third/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "a570370d-77a8-4603-93f9-61b90325f649",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/third/lockfile"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithLicenseViolations/multiple_sources_with_no_packages - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-15T18:50:13Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": []
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithLicenseViolations/no_sources - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-15T18:50:13Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": []
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithLicenseViolations/one_os_source_with_packages,_some_license_violations - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-15T18:50:13Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "d4ef7e6e-30c4-44bb-b504-9cce54e5ed28",
+      "type": "library",
+      "name": "libxml2",
+      "version": "2.9.14+dfsg-1.3",
+      "purl": "pkg:deb/libxml2@2.9.14%2Bdfsg-1.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/var/lib/dpkg/status"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "13a94ef6-5486-4b07-bdf2-f08648513f2f",
+      "type": "library",
+      "name": "zlib",
+      "version": "1:1.2.13.dfsg-1",
+      "purl": "pkg:deb/zlib@1:1.2.13.dfsg-1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/var/lib/dpkg/status"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithLicenseViolations/one_source_with_no_packages - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-15T18:50:13Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": []
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithLicenseViolations/one_source_with_one_package,_no_license_violations - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-15T18:50:13Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "4aa086dd-60d1-4042-97a6-873becc6fcfd",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithLicenseViolations/one_source_with_one_package,_no_licenses - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-15T18:50:13Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "42a30ef2-4798-4864-8e74-65f193fd5559",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithLicenseViolations/one_source_with_one_package_and_an_unknown_license - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-15T18:50:13Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "b22a668f-325c-4c58-ad45-4dbc242e2ad6",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithLicenseViolations/one_source_with_one_package_and_multiple_license_violations - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-15T18:50:13Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "cb023f89-cc9d-49a7-9cbe-27f8a36341b1",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithLicenseViolations/one_source_with_one_package_and_one_license_violation - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-15T18:50:13Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "91676ee2-3834-4149-bc6a-acf06c42eea1",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithLicenseViolations/one_source_with_one_package_and_one_license_violation_(dev) - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-15T18:50:13Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "c9f24243-dacf-4a88-8f94-02f633438b83",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithLicenseViolations/one_source_with_one_package_with_both_a_version_and_a_commit_and_one_license_violation - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-15T18:50:13Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "c51cdad0-07ff-4a3a-b733-4104271732ca",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithLicenseViolations/one_source_with_one_package_with_just_a_commit_and_one_license_violation - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-15T18:50:13Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "67e7982c-6d96-4bc6-a605-891c7ea48515",
+      "type": "library",
+      "name": "mine1",
+      "purl": "pkg:npm/mine1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithLicenseViolations/two_sources_with_packages,_one_license_violation - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-15T18:50:13Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "3f1fefe6-4090-472a-96f6-8ce0465654f6",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "fb16da01-d7f3-4a53-8a69-807a3d8df44b",
+      "type": "library",
+      "name": "mine2",
+      "version": "5.9.0",
+      "purl": "pkg:npm/mine2@5.9.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/second/lockfile"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithMixedIssues/multiple_sources_with_a_mixed_count_of_packages,_some_called_vulnerabilities_and_license_violations - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-15T18:50:13Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "1dd605e6-808e-4f24-984c-37e31cee493e",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "d72d8d8e-eb47-40e0-8e9a-5a5cb2cdfb40",
+      "type": "library",
+      "name": "mine2",
+      "version": "3.2.5",
+      "purl": "pkg:npm/mine2@3.2.5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/second/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "4e1cc059-d38f-4d95-9e41-0d410ae6133c",
+      "type": "library",
+      "name": "mine3",
+      "version": "0.4.1",
+      "purl": "pkg:npm/mine3@0.4.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/second/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "f48501d5-7376-4d7d-bac5-591cdc1e0419",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.3.5",
+      "purl": "pkg:npm/mine1@1.3.5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/third/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "f2a6af49-783f-40b7-9def-1c86107dd324",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/third/lockfile"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithMixedIssues/multiple_sources_with_a_mixed_count_of_packages,_some_vulnerabilities_and_license_violations - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-15T18:50:13Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "26f2e6fc-4e6e-45e9-af49-3d255f322144",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "dd8b0262-de24-4ab1-9914-0641dda900b0",
+      "type": "library",
+      "name": "mine2",
+      "version": "3.2.5",
+      "purl": "pkg:npm/mine2@3.2.5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/second/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "3061810c-f573-4889-964a-61caf4013115",
+      "type": "library",
+      "name": "mine3",
+      "version": "0.4.1",
+      "purl": "pkg:npm/mine3@0.4.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/second/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "5ebbd047-60fa-460a-be3d-7930aae2fc3a",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.3.5",
+      "purl": "pkg:npm/mine1@1.3.5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/third/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "937a088e-5642-44fe-9c19-83ee54cdc0a4",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/third/lockfile"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithMixedIssues/multiple_sources_with_a_mixed_count_of_packages_with_versions_and_commits,_some_vulnerabilities_and_license_violations - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-15T18:50:13Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "3db3f720-1d50-415b-b238-621e497faf18",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "ac95a5de-6995-4a49-a683-0d4ccada169a",
+      "type": "library",
+      "name": "mine2",
+      "purl": "pkg:npm/mine2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/second/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "0c2da037-1fc3-4bc3-ade7-024d5ee617c0",
+      "type": "library",
+      "name": "mine3",
+      "version": "0.4.1",
+      "purl": "pkg:npm/mine3@0.4.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/second/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "d234afad-ea46-4aeb-b913-17a046e6d474",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.3.5",
+      "purl": "pkg:npm/mine1@1.3.5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/third/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "4c84d151-5f68-4259-9acd-33a4b39b6427",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/third/lockfile"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithMixedIssues/one_source_in_working_directory_with_one_package,_one_vulnerability,_and_one_license_violation - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-15T18:50:13Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "99c4913e-19cc-4206-b971-a7bf31eb493f",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithMixedIssues/one_source_with_one_deprecated_package - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-15T18:50:13Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "e157d2b3-67d0-4706-a6fe-a01a11de9dea",
+      "type": "library",
+      "name": "deprecated-pkg",
+      "version": "1.0.0",
+      "purl": "pkg:npm/deprecated-pkg@1.0.0",
+      "properties": [
+        {
+          "name": "osv:deprecated",
+          "value": "true"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/lockfile"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithMixedIssues/one_source_with_one_package,_one_called_vulnerability,_and_one_license_violation - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-15T18:50:13Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "9193a51f-62ec-4123-9f54-736fdf4e86b9",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithMixedIssues/one_source_with_one_package,_one_uncalled_vulnerability,_and_one_license_violation - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-15T18:50:13Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "0ffaaf7b-b7fa-4685-aaaa-680581dbd084",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithMixedIssues/one_source_with_one_package,_one_vulnerability,_and_one_license_violation - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-15T18:50:13Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "1ef0693e-8bf4-42e0-95b1-b596d7966b38",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithMixedIssues/two_sources_with_packages,_one_vulnerability,_one_license_violation - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-15T18:50:13Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "d50b3d1d-1a75-4a22-aeaa-3f7f5b87b11a",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "6432d456-d08c-464d-baab-af45686534bb",
+      "type": "library",
+      "name": "mine2",
+      "version": "5.9.0",
+      "purl": "pkg:npm/mine2@5.9.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/second/lockfile"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithVulnerabilities/multiple_sources_with_a_mixed_count_of_grouped_packages,_and_multiple_vulnerabilities - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-15T18:50:13Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "4af162e8-25e0-405c-ac6d-a78dd1bbb2bc",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "a575e31f-c107-4833-952f-b423b68c3472",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.2",
+      "purl": "pkg:npm/mine1@1.2.2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "45faa469-018b-44c1-b484-076bf4abbae0",
+      "type": "library",
+      "name": "mine2",
+      "version": "3.2.5",
+      "purl": "pkg:npm/mine2@3.2.5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/second/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "d5cbbbf0-06ea-4a7e-b3d1-107a16e89852",
+      "type": "library",
+      "name": "mine3",
+      "version": "0.4.1",
+      "purl": "pkg:npm/mine3@0.4.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/second/lockfile"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithVulnerabilities/multiple_sources_with_a_mixed_count_of_packages,_and_multiple_vulnerabilities - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-15T18:50:13Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "5940a529-17c9-47b0-83fe-a047087741fa",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "ce20c102-33c3-4c52-9414-ee5b4072f5ba",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.2",
+      "purl": "pkg:npm/mine1@1.2.2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "4d58141f-97ea-4b2a-bb25-f20fdeb77cfc",
+      "type": "library",
+      "name": "mine2",
+      "version": "3.2.5",
+      "purl": "pkg:npm/mine2@3.2.5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/second/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "d63ed425-b628-46cd-845a-6082ae7c192b",
+      "type": "library",
+      "name": "mine3",
+      "version": "0.4.1",
+      "purl": "pkg:npm/mine3@0.4.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/second/lockfile"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithVulnerabilities/multiple_sources_with_a_mixed_count_of_packages,_no_vulnerabilities - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-15T18:50:13Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "a45252d4-4335-4826-9f81-1c66b3202291",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "7ba0f103-9a55-4c0f-b0d6-be191b9b518c",
+      "type": "library",
+      "name": "mine2",
+      "version": "3.2.5",
+      "purl": "pkg:npm/mine2@3.2.5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/second/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "a29dd7bc-f4ec-4d45-af18-7127cd5c7f5b",
+      "type": "library",
+      "name": "mine3",
+      "version": "0.4.1",
+      "purl": "pkg:npm/mine3@0.4.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/second/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "d960d7fc-c08b-433e-94be-c57a191bb99f",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.3.5",
+      "purl": "pkg:npm/mine1@1.3.5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/third/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "7920c948-84e2-4dc7-80b3-c5b3f03217ba",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/third/lockfile"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithVulnerabilities/multiple_sources_with_a_mixed_count_of_packages,_some_vulnerabilities - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-15T18:50:13Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "4e1d6b9c-9218-4a87-9589-18fa2d253a57",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "57defe51-1a69-4b3a-bdaf-2051a838c8d8",
+      "type": "library",
+      "name": "mine2",
+      "version": "3.2.5",
+      "purl": "pkg:npm/mine2@3.2.5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/second/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "2512be45-6ff3-4baa-a115-ba6cf18389d7",
+      "type": "library",
+      "name": "mine3",
+      "version": "0.4.1",
+      "purl": "pkg:npm/mine3@0.4.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/second/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "8beb41ff-7f7f-4301-8913-dbc7c99f0fe9",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.3.5",
+      "purl": "pkg:npm/mine1@1.3.5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/third/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "89a67813-f6d0-480d-81c1-ea9187ccab3e",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/third/lockfile"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithVulnerabilities/multiple_sources_with_a_mixed_count_of_packages_across_ecosystems,_and_multiple_vulnerabilities - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-15T18:50:13Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "326a975d-66df-4a11-a426-4af740db4dac",
+      "type": "library",
+      "name": "author1/mine1",
+      "version": "1.2.3",
+      "purl": "pkg:composer/author1/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "840b895b-a369-4907-a206-0cd5b90dca33",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.2",
+      "purl": "pkg:npm/mine1@1.2.2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "5773067b-545d-4f29-9ade-ccde542655d9",
+      "type": "library",
+      "name": "mine2",
+      "version": "3.2.5",
+      "purl": "pkg:nuget/mine2@3.2.5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/second/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "4135bf5a-a312-4d13-b196-2a705b68a388",
+      "type": "library",
+      "name": "author3/mine3",
+      "version": "0.4.1",
+      "purl": "pkg:composer/author3/mine3@0.4.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/second/lockfile"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithVulnerabilities/multiple_sources_with_a_mixed_count_of_packages_across_ecosystems,_and_multiple_vulnerabilities,_but_some_uncalled - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-15T18:50:13Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "b38ac016-9bf7-46b6-b5e3-7f10c26fc1dd",
+      "type": "library",
+      "name": "author1/mine1",
+      "version": "1.2.3",
+      "purl": "pkg:composer/author1/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "218a73e3-8313-4444-be39-e6540efe4d45",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.2",
+      "purl": "pkg:npm/mine1@1.2.2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "16f2aa6e-bd33-42bf-8f7e-1040da533dde",
+      "type": "library",
+      "name": "mine2",
+      "version": "3.2.5",
+      "purl": "pkg:nuget/mine2@3.2.5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/second/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "65bee7c6-1ca9-4317-9e8b-50ff89d5b7dc",
+      "type": "library",
+      "name": "author3/mine3",
+      "version": "0.4.1",
+      "purl": "pkg:composer/author3/mine3@0.4.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/second/lockfile"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithVulnerabilities/multiple_sources_with_a_mixed_count_of_packages_across_ecosystems_using_commits_and_version,_and_multiple_vulnerabilities - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-15T18:50:13Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "2ec2d523-59a6-4117-9617-bb34414a53c7",
+      "type": "library",
+      "name": "author1/mine1",
+      "version": "1.2.3",
+      "purl": "pkg:composer/author1/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "95220638-feda-4f44-9a07-63f61c2389ff",
+      "type": "library",
+      "name": "mine1",
+      "purl": "pkg:npm/mine1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "59deedd0-0862-4421-a981-05420e186681",
+      "type": "library",
+      "name": "mine2",
+      "version": "3.2.5",
+      "purl": "pkg:nuget/mine2@3.2.5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/second/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "3ac2cd6d-75c3-4838-a5de-653bdc5a9afe",
+      "type": "library",
+      "name": "author3/mine3",
+      "version": "0.4.1",
+      "purl": "pkg:composer/author3/mine3@0.4.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/second/lockfile"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithVulnerabilities/multiple_sources_with_no_packages - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-15T18:50:13Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": []
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithVulnerabilities/no_sources - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-15T18:50:13Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": []
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithVulnerabilities/one_os_source_with_debian_and_ubuntu_packages,_some_with_unimportant_vulnerabilities - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-15T18:50:13Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "8e305e7d-e28e-4c47-92d5-198b4f25efa9",
+      "type": "library",
+      "name": "libxml2",
+      "version": "2.9.14+dfsg-1.3",
+      "purl": "pkg:deb/libxml2@2.9.14%2Bdfsg-1.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/var/lib/dpkg/status"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "938d087f-a370-4952-acf3-17638cd32e45",
+      "type": "library",
+      "name": "openssl",
+      "version": "3.0.2-0ubuntu1.15",
+      "purl": "pkg:deb/openssl@3.0.2-0ubuntu1.15",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/var/lib/dpkg/status"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithVulnerabilities/one_sbom_source_with_an_ubuntu_package,_one_unimportant_vulnerability_with_an_ubuntu_priority,_and_one_regular_vulnerability - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-15T18:50:13Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "a6337cab-41d2-4422-a052-893fe1de0351",
+      "type": "library",
+      "name": "openssl",
+      "version": "3.0.2-0ubuntu1.15",
+      "purl": "pkg:deb/openssl@3.0.2-0ubuntu1.15",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/sbom.cdx.json"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithVulnerabilities/one_source_with_no_packages - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-15T18:50:13Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": []
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithVulnerabilities/one_source_with_one_package,_no_vulnerabilities - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-15T18:50:13Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "1a8e4cc4-e75d-4b77-ae86-f92c025a878c",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithVulnerabilities/one_source_with_one_package,_one_uncalled_vulnerability,_and_one_called_vulnerability - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-15T18:50:13Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "34640f5e-d40a-4476-a5bc-63ce4282f8c1",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithVulnerabilities/one_source_with_one_package,_one_uncalled_vulnerability_with_an_ubuntu_priority,_and_one_called_vulnerability - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-15T18:50:13Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "e1c132c6-4af6-4952-8519-2caa44681dbe",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithVulnerabilities/one_source_with_one_package,_one_vulnerability,_and_a_max_severity - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-15T18:50:13Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "e9d905e1-980a-4a70-b7d3-d13397c20eef",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithVulnerabilities/one_source_with_one_package_and_multiple_vulnerabilities,_some_fixable - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-15T18:50:13Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "9581d6d9-dd8a-43e1-ae31-45dd392dd976",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithVulnerabilities/one_source_with_one_package_and_one_called_vulnerability - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-15T18:50:13Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "f9949a9e-0f7f-4f05-9f60-ea2a57cd6c9f",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithVulnerabilities/one_source_with_one_package_and_one_uncalled_vulnerability - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-15T18:50:13Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "9b660701-dfb5-44c1-aa62-5aff016b4298",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithVulnerabilities/one_source_with_one_package_and_one_vulnerability - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-15T18:50:13Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "4b2dddc5-6352-4bf0-a440-64963b1907c4",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithVulnerabilities/one_source_with_one_package_and_one_vulnerability_(dev) - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-15T18:50:13Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "137d057c-375f-4098-869e-6093281d7008",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithVulnerabilities/one_source_with_one_package_and_one_vulnerability_tagged_as_unimportant_outside_of_a_debian_based_ecosystem - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-15T18:50:13Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "e26d9556-ea00-40d7-8c9c-35168b09bdf1",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithVulnerabilities/one_source_with_one_package_and_two_aliases_of_a_single_uncalled_vulnerability - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-15T18:50:13Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "43bc5098-446a-444d-b342-ec48d3402513",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithVulnerabilities/one_source_with_one_package_and_two_aliases_of_a_single_vulnerability_with_a_max_severity - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-15T18:50:13Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "523c4c1d-576c-4a60-a220-9e966f9a6c8f",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithVulnerabilities/one_source_with_one_package_and_two_aliases_of_a_single_vulnerability_without_a_max_severity - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-15T18:50:13Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "d1f699e5-c6bb-41de-b93e-cd0b6f2daab6",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithVulnerabilities/one_source_with_one_package_with_both_a_version_and_commit_and_one_vulnerability - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-15T18:50:13Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "cf422ab0-9bd0-49a0-b9ef-e12d43f5b56e",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithVulnerabilities/one_source_with_one_package_with_just_a_commit_and_one_vulnerability - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-15T18:50:13Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "ed0ff426-1242-4b92-942a-a00f790f34c8",
+      "type": "library",
+      "name": "mine1",
+      "purl": "pkg:npm/mine1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithVulnerabilities/one_source_with_same_package_at_distinct_commits - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-15T18:50:13Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "d15a27c0-5a0f-462d-a390-3fe858aaf8db",
+      "type": "library",
+      "name": "mine1",
+      "purl": "pkg:npm/mine1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "f2642c78-49dc-49d7-b470-9df0f62bbda4",
+      "type": "library",
+      "name": "mine1",
+      "purl": "pkg:npm/mine1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithVulnerabilities/one_source_with_two_packages_and_one_shared_vulnerability,_only_fixable_for_one_package - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-15T18:50:13Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "fd4b20f7-9616-4f3c-ab79-63ae881615e3",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "7798493a-332e-45c0-b1ee-94133d3e3319",
+      "type": "library",
+      "name": "mine2",
+      "version": "3.2.5",
+      "purl": "pkg:npm/mine2@3.2.5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithVulnerabilities/one_source_with_vulnerabilities,_some_missing_content - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-15T18:50:13Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "891e9825-836b-4cc4-89fa-c63c1f62144a",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "eaa2f95a-1b11-4c52-b4e7-01c29ddabd9e",
+      "type": "library",
+      "name": "mine3",
+      "version": "0.10.2-rc",
+      "purl": "pkg:npm/mine3@0.10.2-rc",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithVulnerabilities/two_sources_with_packages,_one_vulnerability - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-15T18:50:13Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "e30a372f-4393-46e0-aaba-a50f03c25101",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "71e151ed-fc0f-4aa2-b2bc-e57df23944c1",
+      "type": "library",
+      "name": "mine2",
+      "version": "5.9.0",
+      "purl": "pkg:npm/mine2@5.9.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/second/lockfile"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithVulnerabilities/two_sources_with_the_same_vulnerable_package - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-15T18:50:13Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "72d7381a-2a75-4d4d-a0cb-6419dafe8684",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "5c4538b6-785f-4b29-b09e-5d8b308a84c0",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/second/lockfile"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
 [TestPrintCycloneDXResults/CycloneDX14_WithLicenseViolations/multiple_sources_with_a_mixed_count_of_packages,_no_license_violations - 1]
 {
   "$schema": "http://cyclonedx.org/schema/bom-1.4.schema.json",

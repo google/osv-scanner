@@ -8,6 +8,8 @@ import (
 	"io"
 
 	"github.com/CycloneDX/cyclonedx-go"
+	scalibr "github.com/google/osv-scalibr"
+	"github.com/google/osv-scalibr/converter"
 	"github.com/google/osv-scanner/v2/internal/output/sbom"
 	"github.com/google/osv-scanner/v2/internal/utility/purl"
 	"github.com/google/osv-scanner/v2/pkg/models"
@@ -15,6 +17,34 @@ import (
 
 // PrintCycloneDXResults writes results to the provided writer in CycloneDX format
 func PrintCycloneDXResults(vulnResult *models.VulnerabilityResults, cycloneDXVersion models.CycloneDXVersion, outputWriter io.Writer) error {
+	if cycloneDXVersion == models.CycloneDXVersion1 {
+		scanResult := &scalibr.ScanResult{}
+
+		for _, source := range vulnResult.Results {
+			for _, pkg := range source.Packages {
+				inv := pkg.Package.Inventory
+				if inv == nil {
+					var err error
+					inv, err = inventoryFromPackageInfo(pkg.Package)
+					if err != nil {
+						return err
+					}
+				}
+				if inv != nil {
+					scanResult.Inventory.Packages = append(scanResult.Inventory.Packages, inv)
+				}
+			}
+		}
+
+		// TODO(#1783): Allow user configuration
+		doc := converter.ToCDX(scanResult.Inventory, converter.CDXConfig{})
+
+		encoder := json.NewEncoder(outputWriter)
+		encoder.SetIndent("", "  ")
+
+		return encoder.Encode(doc)
+	}
+
 	resultsByPurl, errs := purl.Group(vulnResult.Results)
 
 	bom, err := convertBOM(sbom.BuildCycloneDXBom(resultsByPurl), sbom.SpecVersionToSpecVersion[cycloneDXVersion])
