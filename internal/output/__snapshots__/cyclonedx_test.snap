@@ -3725,6 +3725,17 @@
         }
       ],
       "description": "Something scary!",
+      "credits": {
+        "individuals": [
+          {
+            "name": "Jane Doe",
+            "email": "jane@example.com"
+          },
+          {
+            "name": "Acme Security"
+          }
+        ]
+      },
       "affects": [
         {
           "ref": "<uuid>"
@@ -6664,7 +6675,26 @@ unable to determine purl type of openssl@3.0.2-0ubuntu1.15 (Ubuntu:22.04)
         }
       ],
       "description": "Something scary!",
-      "credits": {}
+      "credits": {
+        "organizations": [
+          {
+            "name": "Jane Doe",
+            "url": [
+              "https://example.com/jane",
+              "mailto:jane@example.com"
+            ]
+          },
+          {
+            "name": "Acme Security",
+            "url": [
+              "https://acme.example.com"
+            ]
+          },
+          {
+            "name": "fuzzbot"
+          }
+        ]
+      }
     }
   ]
 }
@@ -9191,7 +9221,26 @@ unable to determine purl type of openssl@3.0.2-0ubuntu1.15 (Ubuntu:22.04)
         }
       ],
       "description": "Something scary!",
-      "credits": {}
+      "credits": {
+        "organizations": [
+          {
+            "name": "Jane Doe",
+            "url": [
+              "https://example.com/jane",
+              "mailto:jane@example.com"
+            ]
+          },
+          {
+            "name": "Acme Security",
+            "url": [
+              "https://acme.example.com"
+            ]
+          },
+          {
+            "name": "fuzzbot"
+          }
+        ]
+      }
     }
   ]
 }
@@ -11718,7 +11767,26 @@ unable to determine purl type of openssl@3.0.2-0ubuntu1.15 (Ubuntu:22.04)
         }
       ],
       "description": "Something scary!",
-      "credits": {}
+      "credits": {
+        "organizations": [
+          {
+            "name": "Jane Doe",
+            "url": [
+              "https://example.com/jane",
+              "mailto:jane@example.com"
+            ]
+          },
+          {
+            "name": "Acme Security",
+            "url": [
+              "https://acme.example.com"
+            ]
+          },
+          {
+            "name": "fuzzbot"
+          }
+        ]
+      }
     }
   ]
 }
@@ -14245,7 +14313,26 @@ unable to determine purl type of openssl@3.0.2-0ubuntu1.15 (Ubuntu:22.04)
         }
       ],
       "description": "Something scary!",
-      "credits": {}
+      "credits": {
+        "organizations": [
+          {
+            "name": "Jane Doe",
+            "url": [
+              "https://example.com/jane",
+              "mailto:jane@example.com"
+            ]
+          },
+          {
+            "name": "Acme Security",
+            "url": [
+              "https://acme.example.com"
+            ]
+          },
+          {
+            "name": "fuzzbot"
+          }
+        ]
+      }
     }
   ]
 }

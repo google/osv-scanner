@@ -309,6 +309,22 @@ func testOutputWithVulnerabilities(t *testing.T, run outputTestRunner) {
 													Score: "medium",
 												},
 											},
+											Credits: []*osvschema.Credit{
+												{
+													Name:    "Jane Doe",
+													Contact: []string{"https://example.com/jane", "mailto:jane@example.com"},
+													Type:    osvschema.Credit_FINDER,
+												},
+												{
+													Name:    "Acme Security",
+													Contact: []string{"https://acme.example.com"},
+													Type:    osvschema.Credit_REMEDIATION_DEVELOPER,
+												},
+												{
+													Name: "fuzzbot",
+													Type: osvschema.Credit_TOOL,
+												},
+											},
 										},
 									},
 								},
