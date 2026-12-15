@@ -11,7 +11,7 @@ require (
 	github.com/go-git/go-git/v5 v5.19.4
 	github.com/gobwas/glob v1.1.0
 	github.com/google/go-cmp v0.7.0
-	github.com/google/osv-scalibr v0.5.5-0.20261211180421-d06d1737f98d
+	github.com/google/osv-scalibr v0.5.5-0.20261215123619-5246807f6ff8
 	github.com/ianlancetaylor/demangle v0.0.0-20261130012334-e0087895d102
 	github.com/jedib0t/go-pretty/v6 v6.9.5
 	github.com/modelcontextprotocol/go-sdk v1.9.0
@@ -155,6 +155,7 @@ require (
 	github.com/pkg/xattr v0.4.12 // indirect
 	github.com/planetscale/vtprotobuf v0.6.1-0.20240319094008-0393e58bdf10 // indirect
 	github.com/power-devops/perfstat v0.0.0-20210106213030-5aafc221ea8c // indirect
+	github.com/rabbitmq/amqp091-go v1.17.0 // indirect
 	github.com/remyoudompheng/bigfft v0.0.0-20230129092748-24d4a6f8daec // indirect
 	github.com/rivo/uniseg v0.4.7 // indirect
 	github.com/rogpeppe/go-internal v1.15.0 // indirect

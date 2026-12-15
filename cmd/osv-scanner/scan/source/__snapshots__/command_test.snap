@@ -3403,7 +3403,7 @@ Filtered 1 local/unscannable package/s from the scan.
 
 [TestCommand_FlagDeprecatedPackages/package_deprecated_false_no_vuln_json - 2 - stderr]
 Scanning dir ./testdata/exp-plugins-pkgdeprecate/clean/Cargo.lock
-Scanned <rootdir>/testdata/exp-plugins-pkgdeprecate/clean/Cargo.lock file and found 5 packages
+Scanned <rootdir>/testdata/exp-plugins-pkgdeprecate/clean/Cargo.lock file and found 4 packages
 
 ---
 
@@ -3477,13 +3477,13 @@ Scanned <rootdir>/testdata/exp-plugins-pkgdeprecate/deprecated-npm/package-lock.
 
 [TestCommand_FlagDeprecatedPackages/package_deprecated_true_no_vuln_json - 2 - stderr]
 Scanning dir ./testdata/exp-plugins-pkgdeprecate/deprecated-novuln/Cargo.lock
-Scanned <rootdir>/testdata/exp-plugins-pkgdeprecate/deprecated-novuln/Cargo.lock file and found 2 packages
+Scanned <rootdir>/testdata/exp-plugins-pkgdeprecate/deprecated-novuln/Cargo.lock file and found 1 package
 
 ---
 
 [TestCommand_FlagDeprecatedPackages/package_deprecated_true_no_vuln_table - 1 - stdout]
 Scanning dir ./testdata/exp-plugins-pkgdeprecate/deprecated-novuln/Cargo.lock
-Scanned <rootdir>/testdata/exp-plugins-pkgdeprecate/deprecated-novuln/Cargo.lock file and found 2 packages
+Scanned <rootdir>/testdata/exp-plugins-pkgdeprecate/deprecated-novuln/Cargo.lock file and found 1 package
 
 Total 0 packages affected by 0 known vulnerabilities (0 Critical, 0 High, 0 Medium, 0 Low, 0 Unknown) from 1 ecosystem.
 0 vulnerabilities can be fixed.
@@ -3544,13 +3544,13 @@ Total 1 package deprecated.
 
 [TestCommand_FlagDeprecatedPackages/package_deprecated_true_with_vuln_json - 2 - stderr]
 Scanning dir ./testdata/exp-plugins-pkgdeprecate/deprecated-vuln/Cargo.lock
-Scanned <rootdir>/testdata/exp-plugins-pkgdeprecate/deprecated-vuln/Cargo.lock file and found 7 packages
+Scanned <rootdir>/testdata/exp-plugins-pkgdeprecate/deprecated-vuln/Cargo.lock file and found 6 packages
 
 ---
 
 [TestCommand_FlagDeprecatedPackages/package_deprecated_true_with_vuln_table - 1 - stdout]
 Scanning dir ./testdata/exp-plugins-pkgdeprecate/deprecated-vuln/Cargo.lock
-Scanned <rootdir>/testdata/exp-plugins-pkgdeprecate/deprecated-vuln/Cargo.lock file and found 7 packages
+Scanned <rootdir>/testdata/exp-plugins-pkgdeprecate/deprecated-vuln/Cargo.lock file and found 6 packages
 
 Total 1 package affected by 2 known vulnerabilities (0 Critical, 0 High, 1 Medium, 0 Low, 1 Unknown) from 1 ecosystem.
 1 vulnerability can be fixed.
@@ -3582,7 +3582,7 @@ Total 1 package deprecated.
 [TestCommand_FlagDeprecatedPackages/package_deprecated_true_with_vuln_table_and_new_flag_false - 1 - stdout]
 Warning: --experimental-flag-deprecated-packages has been deprecated in favor of --x-flag-deprecated-packages
 Scanning dir ./testdata/exp-plugins-pkgdeprecate/deprecated-vuln/Cargo.lock
-Scanned <rootdir>/testdata/exp-plugins-pkgdeprecate/deprecated-vuln/Cargo.lock file and found 7 packages
+Scanned <rootdir>/testdata/exp-plugins-pkgdeprecate/deprecated-vuln/Cargo.lock file and found 6 packages
 
 Total 1 package affected by 2 known vulnerabilities (0 Critical, 0 High, 1 Medium, 0 Low, 1 Unknown) from 1 ecosystem.
 1 vulnerability can be fixed.
@@ -3605,7 +3605,7 @@ Total 1 package affected by 2 known vulnerabilities (0 Critical, 0 High, 1 Mediu
 [TestCommand_FlagDeprecatedPackages/package_deprecated_true_with_vuln_table_and_old_flag_false - 1 - stdout]
 Warning: --experimental-flag-deprecated-packages has been deprecated in favor of --x-flag-deprecated-packages
 Scanning dir ./testdata/exp-plugins-pkgdeprecate/deprecated-vuln/Cargo.lock
-Scanned <rootdir>/testdata/exp-plugins-pkgdeprecate/deprecated-vuln/Cargo.lock file and found 7 packages
+Scanned <rootdir>/testdata/exp-plugins-pkgdeprecate/deprecated-vuln/Cargo.lock file and found 6 packages
 
 Total 1 package affected by 2 known vulnerabilities (0 Critical, 0 High, 1 Medium, 0 Low, 1 Unknown) from 1 ecosystem.
 1 vulnerability can be fixed.
@@ -3637,7 +3637,7 @@ Total 1 package deprecated.
 [TestCommand_FlagDeprecatedPackages/package_deprecated_true_with_vuln_table_using_old_flag - 1 - stdout]
 Warning: --experimental-flag-deprecated-packages has been deprecated in favor of --x-flag-deprecated-packages
 Scanning dir ./testdata/exp-plugins-pkgdeprecate/deprecated-vuln/Cargo.lock
-Scanned <rootdir>/testdata/exp-plugins-pkgdeprecate/deprecated-vuln/Cargo.lock file and found 7 packages
+Scanned <rootdir>/testdata/exp-plugins-pkgdeprecate/deprecated-vuln/Cargo.lock file and found 6 packages
 
 Total 1 package affected by 2 known vulnerabilities (0 Critical, 0 High, 1 Medium, 0 Low, 1 Unknown) from 1 ecosystem.
 1 vulnerability can be fixed.
