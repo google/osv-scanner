@@ -34,7 +34,7 @@ jobs:
       actions: read
     if: ${{ github.event_name == 'push' || github.event_name == 'schedule' }}
     # If you want to copy this config, highly suggest pinning this to a release rather than tracking the nightly branch.
-    uses: "google/osv-scanner-action/.github/workflows/osv-scanner-reusable.yml@nightly"
+    uses: "google/osv-scanner-action/.github/workflows/osv-scanner-reusable.yml@933759f76f6d9db420e5adc9f59ef5825a5696ec"
   scan-pr:
     permissions:
       contents: read # to fetch code (actions/checkout)
@@ -42,4 +42,4 @@ jobs:
       actions: read
     if: ${{ github.event_name == 'pull_request' || github.event_name == 'merge_group' }}
     # If you want to copy this config, highly suggest pinning this to a release rather than tracking the nightly branch.
-    uses: "google/osv-scanner-action/.github/workflows/osv-scanner-reusable-pr.yml@nightly"
+    uses: "google/osv-scanner-action/.github/workflows/osv-scanner-reusable-pr.yml@933759f76f6d9db420e5adc9f59ef5825a5696ec"
