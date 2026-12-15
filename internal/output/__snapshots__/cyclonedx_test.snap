@@ -6,7 +6,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T18:50:13Z",
+    "timestamp": "2026-12-15T20:27:29Z",
     "tools": {
       "components": [
         {
@@ -24,10 +24,15 @@
   },
   "components": [
     {
-      "bom-ref": "047ee131-9e44-4ec6-8b20-a33b1dedbb2c",
+      "bom-ref": "ce31182c-1daf-4506-a5ba-3693593b2689",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
+      "licenses": [
+        {
+          "expression": "ISC"
+        }
+      ],
       "purl": "pkg:npm/mine1@1.2.3",
       "evidence": {
         "occurrences": [
@@ -38,10 +43,15 @@
       }
     },
     {
-      "bom-ref": "923db66c-e9fa-4ad4-855c-c4c44180ea00",
+      "bom-ref": "5b7b0d66-e94e-45ec-9ac4-7dd2c5f4d404",
       "type": "library",
       "name": "mine2",
       "version": "3.2.5",
+      "licenses": [
+        {
+          "expression": "ISC"
+        }
+      ],
       "purl": "pkg:npm/mine2@3.2.5",
       "evidence": {
         "occurrences": [
@@ -52,10 +62,15 @@
       }
     },
     {
-      "bom-ref": "7e524ac4-cfb5-428c-aa08-030331c9fc90",
+      "bom-ref": "53a6f8be-9851-446b-b2d4-e6c3d537e105",
       "type": "library",
       "name": "mine3",
       "version": "0.4.1",
+      "licenses": [
+        {
+          "expression": "ISC"
+        }
+      ],
       "purl": "pkg:npm/mine3@0.4.1",
       "evidence": {
         "occurrences": [
@@ -66,10 +81,15 @@
       }
     },
     {
-      "bom-ref": "fedc404f-c568-4b41-9f16-398cfd6d843a",
+      "bom-ref": "2c325ad4-08b7-4840-901e-7c3ec8b23684",
       "type": "library",
       "name": "mine1",
       "version": "1.3.5",
+      "licenses": [
+        {
+          "expression": "ISC"
+        }
+      ],
       "purl": "pkg:npm/mine1@1.3.5",
       "evidence": {
         "occurrences": [
@@ -80,10 +100,15 @@
       }
     },
     {
-      "bom-ref": "962d73d0-8ac0-44a1-a4cf-9c2d1edb31ef",
+      "bom-ref": "a0d263e8-0442-4b07-b30d-6c00f0db4839",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
+      "licenses": [
+        {
+          "expression": "ISC"
+        }
+      ],
       "purl": "pkg:npm/mine1@1.2.3",
       "evidence": {
         "occurrences": [
@@ -105,7 +130,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T18:50:13Z",
+    "timestamp": "2026-12-15T20:27:29Z",
     "tools": {
       "components": [
         {
@@ -123,10 +148,15 @@
   },
   "components": [
     {
-      "bom-ref": "5d30c091-f7cd-4a24-87e7-64d99393e7e5",
+      "bom-ref": "925821eb-fc46-4457-b32f-d795e483bf9a",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
       "purl": "pkg:npm/mine1@1.2.3",
       "evidence": {
         "occurrences": [
@@ -137,10 +167,15 @@
       }
     },
     {
-      "bom-ref": "11e436f7-65b7-46e8-bada-70c729b3b0a8",
+      "bom-ref": "fb4fdb8b-5b22-428e-87d9-0576346aba1c",
       "type": "library",
       "name": "mine2",
       "version": "3.2.5",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
       "purl": "pkg:npm/mine2@3.2.5",
       "evidence": {
         "occurrences": [
@@ -151,10 +186,15 @@
       }
     },
     {
-      "bom-ref": "d764ec19-8a06-46d3-8169-24fbdc7709d7",
+      "bom-ref": "c5f041e7-bdf3-42b3-a7d5-d012d8ebe52d",
       "type": "library",
       "name": "mine3",
       "version": "0.4.1",
+      "licenses": [
+        {
+          "expression": "ISC"
+        }
+      ],
       "purl": "pkg:npm/mine3@0.4.1",
       "evidence": {
         "occurrences": [
@@ -165,10 +205,15 @@
       }
     },
     {
-      "bom-ref": "e5355938-94f5-4581-af4c-c5b711430896",
+      "bom-ref": "d61120e6-a935-4862-b7d3-d0dcce840b1b",
       "type": "library",
       "name": "mine1",
       "version": "1.3.5",
+      "licenses": [
+        {
+          "expression": "ISC"
+        }
+      ],
       "purl": "pkg:npm/mine1@1.3.5",
       "evidence": {
         "occurrences": [
@@ -179,10 +224,15 @@
       }
     },
     {
-      "bom-ref": "e3e7c512-b361-4ab8-a5df-6eae5afbd021",
+      "bom-ref": "29f5f2a2-d52c-4b87-86da-c1322d3fc5fc",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
       "purl": "pkg:npm/mine1@1.2.3",
       "evidence": {
         "occurrences": [
@@ -204,7 +254,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T18:50:13Z",
+    "timestamp": "2026-12-15T20:27:29Z",
     "tools": {
       "components": [
         {
@@ -222,10 +272,15 @@
   },
   "components": [
     {
-      "bom-ref": "791b03f0-64da-41c5-9ab8-4dff21c48b01",
+      "bom-ref": "82e51b6f-3089-4a8c-b06b-2368d9177db6",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
+      "licenses": [
+        {
+          "expression": "Apache-2.0 AND MIT"
+        }
+      ],
       "purl": "pkg:npm/mine1@1.2.3",
       "evidence": {
         "occurrences": [
@@ -236,10 +291,17 @@
       }
     },
     {
-      "bom-ref": "93b077f5-5e21-42c1-ac9a-2c6f31e8528a",
+      "bom-ref": "11848798-500d-4a96-a6cc-66223caabf9a",
       "type": "library",
       "name": "mine2",
       "version": "3.2.5",
+      "licenses": [
+        {
+          "license": {
+            "name": "UNKNOWN"
+          }
+        }
+      ],
       "purl": "pkg:npm/mine2@3.2.5",
       "evidence": {
         "occurrences": [
@@ -250,10 +312,15 @@
       }
     },
     {
-      "bom-ref": "c7c28947-699e-4cda-9b83-6472f064f5c1",
+      "bom-ref": "170d7eb0-2004-49b9-9af4-dbad9e50681f",
       "type": "library",
       "name": "mine3",
       "version": "0.4.1",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
       "purl": "pkg:npm/mine3@0.4.1",
       "evidence": {
         "occurrences": [
@@ -264,10 +331,15 @@
       }
     },
     {
-      "bom-ref": "bd699dab-2e3f-450a-92ae-b981a2dd4274",
+      "bom-ref": "b54745a5-834e-4f1f-beb0-5f7887d73fc0",
       "type": "library",
       "name": "mine1",
       "version": "1.3.5",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
       "purl": "pkg:npm/mine1@1.3.5",
       "evidence": {
         "occurrences": [
@@ -278,10 +350,15 @@
       }
     },
     {
-      "bom-ref": "8c30bdb7-c7b2-411c-ac89-6cbdc057995f",
+      "bom-ref": "59ef20a8-dfc8-436a-91bd-adcd72553946",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
       "purl": "pkg:npm/mine1@1.2.3",
       "evidence": {
         "occurrences": [
@@ -303,7 +380,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T18:50:13Z",
+    "timestamp": "2026-12-15T20:27:29Z",
     "tools": {
       "components": [
         {
@@ -321,10 +398,15 @@
   },
   "components": [
     {
-      "bom-ref": "06a615dc-81df-4155-8b5f-ac4cd545374a",
+      "bom-ref": "0c14fc04-1906-482f-9545-3d4207025d81",
       "type": "library",
       "name": "author1/mine1",
       "version": "1.2.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
       "purl": "pkg:composer/author1/mine1@1.2.3",
       "evidence": {
         "occurrences": [
@@ -335,10 +417,15 @@
       }
     },
     {
-      "bom-ref": "cf4a0fb9-1347-46ba-b035-fcb0fc8e26da",
+      "bom-ref": "ecd469c5-f038-4cc5-b661-184620e18886",
       "type": "library",
       "name": "mine2",
       "version": "3.2.5",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
       "purl": "pkg:npm/mine2@3.2.5",
       "evidence": {
         "occurrences": [
@@ -349,10 +436,15 @@
       }
     },
     {
-      "bom-ref": "5cb23e1e-fbbb-4d67-ba24-277dc2ecdd6a",
+      "bom-ref": "21d51067-a5ea-4e1d-b544-37ab39b5b508",
       "type": "library",
       "name": "mine3",
       "version": "0.4.1",
+      "licenses": [
+        {
+          "expression": "ISC"
+        }
+      ],
       "purl": "pkg:npm/mine3@0.4.1",
       "evidence": {
         "occurrences": [
@@ -363,10 +455,15 @@
       }
     },
     {
-      "bom-ref": "d9e30410-5d1a-4f3a-bbc2-1d0ef47a63f0",
+      "bom-ref": "8a6d3b4d-afaf-4165-8ac7-b2cb6516e0de",
       "type": "library",
       "name": "mine1",
       "version": "1.3.5",
+      "licenses": [
+        {
+          "expression": "ISC"
+        }
+      ],
       "purl": "pkg:nuget/mine1@1.3.5",
       "evidence": {
         "occurrences": [
@@ -377,10 +474,15 @@
       }
     },
     {
-      "bom-ref": "ac0dea78-b460-46b3-af98-0d65162e7618",
+      "bom-ref": "87a08d03-8c41-4c33-bf30-be4848614bfb",
       "type": "library",
       "name": "author1/mine1",
       "version": "1.2.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
       "purl": "pkg:composer/author1/mine1@1.2.3",
       "evidence": {
         "occurrences": [
@@ -402,7 +504,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T18:50:13Z",
+    "timestamp": "2026-12-15T20:27:29Z",
     "tools": {
       "components": [
         {
@@ -420,10 +522,15 @@
   },
   "components": [
     {
-      "bom-ref": "16be2db3-9e49-400a-b98f-00f4dd0c3a6f",
+      "bom-ref": "be97fc78-cbc4-44b1-a2e6-ce25111d585d",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
       "purl": "pkg:npm/mine1@1.2.3",
       "evidence": {
         "occurrences": [
@@ -434,10 +541,15 @@
       }
     },
     {
-      "bom-ref": "5f8f64ec-fd50-482f-9e6b-6abcb7811754",
+      "bom-ref": "5d2b5a24-7918-4295-b9cf-885c4f098269",
       "type": "library",
       "name": "mine2",
       "version": "3.2.5",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
       "purl": "pkg:npm/mine2@3.2.5",
       "evidence": {
         "occurrences": [
@@ -448,10 +560,15 @@
       }
     },
     {
-      "bom-ref": "27175266-bedd-4475-bf16-ce88df56c48e",
+      "bom-ref": "8bba81e1-5f18-41bd-8f8b-d11c80e05214",
       "type": "library",
       "name": "mine3",
       "version": "0.4.1",
+      "licenses": [
+        {
+          "expression": "ISC"
+        }
+      ],
       "purl": "pkg:npm/mine3@0.4.1",
       "evidence": {
         "occurrences": [
@@ -462,10 +579,15 @@
       }
     },
     {
-      "bom-ref": "56d5669a-6bae-454a-bd33-6a52bb6acae7",
+      "bom-ref": "99fbe2e1-feee-45dc-b256-cda2384a5658",
       "type": "library",
       "name": "mine1",
       "version": "1.3.5",
+      "licenses": [
+        {
+          "expression": "ISC"
+        }
+      ],
       "purl": "pkg:npm/mine1@1.3.5",
       "evidence": {
         "occurrences": [
@@ -476,10 +598,15 @@
       }
     },
     {
-      "bom-ref": "a570370d-77a8-4603-93f9-61b90325f649",
+      "bom-ref": "c0375fed-be7f-42e1-91f1-f4b71621d43d",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
       "purl": "pkg:npm/mine1@1.2.3",
       "evidence": {
         "occurrences": [
@@ -501,7 +628,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T18:50:13Z",
+    "timestamp": "2026-12-15T20:27:29Z",
     "tools": {
       "components": [
         {
@@ -529,7 +656,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T18:50:13Z",
+    "timestamp": "2026-12-15T20:27:29Z",
     "tools": {
       "components": [
         {
@@ -557,7 +684,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T18:50:13Z",
+    "timestamp": "2026-12-15T20:27:29Z",
     "tools": {
       "components": [
         {
@@ -575,10 +702,15 @@
   },
   "components": [
     {
-      "bom-ref": "d4ef7e6e-30c4-44bb-b504-9cce54e5ed28",
+      "bom-ref": "1bae3dc2-a3eb-4003-95f8-dc349db93140",
       "type": "library",
       "name": "libxml2",
       "version": "2.9.14+dfsg-1.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
       "purl": "pkg:deb/libxml2@2.9.14%2Bdfsg-1.3",
       "evidence": {
         "occurrences": [
@@ -589,10 +721,15 @@
       }
     },
     {
-      "bom-ref": "13a94ef6-5486-4b07-bdf2-f08648513f2f",
+      "bom-ref": "53ca66e2-8e7e-4bfa-b90a-ab044a75f77b",
       "type": "library",
       "name": "zlib",
       "version": "1:1.2.13.dfsg-1",
+      "licenses": [
+        {
+          "expression": "ISC"
+        }
+      ],
       "purl": "pkg:deb/zlib@1:1.2.13.dfsg-1",
       "evidence": {
         "occurrences": [
@@ -614,7 +751,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T18:50:13Z",
+    "timestamp": "2026-12-15T20:27:29Z",
     "tools": {
       "components": [
         {
@@ -642,7 +779,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T18:50:13Z",
+    "timestamp": "2026-12-15T20:27:29Z",
     "tools": {
       "components": [
         {
@@ -660,10 +797,15 @@
   },
   "components": [
     {
-      "bom-ref": "4aa086dd-60d1-4042-97a6-873becc6fcfd",
+      "bom-ref": "35960ab3-dd1f-432a-87de-76720bbe994d",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
+      "licenses": [
+        {
+          "expression": "ISC"
+        }
+      ],
       "purl": "pkg:npm/mine1@1.2.3",
       "evidence": {
         "occurrences": [
@@ -685,7 +827,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T18:50:13Z",
+    "timestamp": "2026-12-15T20:27:29Z",
     "tools": {
       "components": [
         {
@@ -703,7 +845,7 @@
   },
   "components": [
     {
-      "bom-ref": "42a30ef2-4798-4864-8e74-65f193fd5559",
+      "bom-ref": "6ce40e34-443c-4e65-97db-7c1a50bd02a2",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -728,7 +870,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T18:50:13Z",
+    "timestamp": "2026-12-15T20:27:29Z",
     "tools": {
       "components": [
         {
@@ -746,10 +888,17 @@
   },
   "components": [
     {
-      "bom-ref": "b22a668f-325c-4c58-ad45-4dbc242e2ad6",
+      "bom-ref": "ac758094-20ff-409e-b2c6-7607317e0103",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
+      "licenses": [
+        {
+          "license": {
+            "name": "UNKNOWN"
+          }
+        }
+      ],
       "purl": "pkg:npm/mine1@1.2.3",
       "evidence": {
         "occurrences": [
@@ -771,7 +920,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T18:50:13Z",
+    "timestamp": "2026-12-15T20:27:29Z",
     "tools": {
       "components": [
         {
@@ -789,10 +938,15 @@
   },
   "components": [
     {
-      "bom-ref": "cb023f89-cc9d-49a7-9cbe-27f8a36341b1",
+      "bom-ref": "ec3d4a7a-6494-422b-badf-8aa06c8e39ac",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
+      "licenses": [
+        {
+          "expression": "Apache-2.0 AND MIT"
+        }
+      ],
       "purl": "pkg:npm/mine1@1.2.3",
       "evidence": {
         "occurrences": [
@@ -814,7 +968,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T18:50:13Z",
+    "timestamp": "2026-12-15T20:27:29Z",
     "tools": {
       "components": [
         {
@@ -832,10 +986,15 @@
   },
   "components": [
     {
-      "bom-ref": "91676ee2-3834-4149-bc6a-acf06c42eea1",
+      "bom-ref": "e6f61c59-8024-4874-a81b-317ccf39d0d7",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
       "purl": "pkg:npm/mine1@1.2.3",
       "evidence": {
         "occurrences": [
@@ -857,7 +1016,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T18:50:13Z",
+    "timestamp": "2026-12-15T20:27:29Z",
     "tools": {
       "components": [
         {
@@ -875,10 +1034,15 @@
   },
   "components": [
     {
-      "bom-ref": "c9f24243-dacf-4a88-8f94-02f633438b83",
+      "bom-ref": "9460e645-928c-4d6f-8cbc-b25a18ca5b6d",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
       "purl": "pkg:npm/mine1@1.2.3",
       "evidence": {
         "occurrences": [
@@ -900,7 +1064,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T18:50:13Z",
+    "timestamp": "2026-12-15T20:27:29Z",
     "tools": {
       "components": [
         {
@@ -918,10 +1082,15 @@
   },
   "components": [
     {
-      "bom-ref": "c51cdad0-07ff-4a3a-b733-4104271732ca",
+      "bom-ref": "6b586893-019e-4c44-9531-f845e044b259",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
       "purl": "pkg:npm/mine1@1.2.3",
       "evidence": {
         "occurrences": [
@@ -943,7 +1112,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T18:50:13Z",
+    "timestamp": "2026-12-15T20:27:29Z",
     "tools": {
       "components": [
         {
@@ -961,9 +1130,14 @@
   },
   "components": [
     {
-      "bom-ref": "67e7982c-6d96-4bc6-a605-891c7ea48515",
+      "bom-ref": "35939470-f5eb-4fb4-b753-49ca10b8ff4e",
       "type": "library",
       "name": "mine1",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
       "purl": "pkg:npm/mine1",
       "evidence": {
         "occurrences": [
@@ -985,7 +1159,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T18:50:13Z",
+    "timestamp": "2026-12-15T20:27:29Z",
     "tools": {
       "components": [
         {
@@ -1003,10 +1177,15 @@
   },
   "components": [
     {
-      "bom-ref": "3f1fefe6-4090-472a-96f6-8ce0465654f6",
+      "bom-ref": "cb9464c9-a7d7-49df-8f0a-927506bf9b0e",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
       "purl": "pkg:npm/mine1@1.2.3",
       "evidence": {
         "occurrences": [
@@ -1017,10 +1196,15 @@
       }
     },
     {
-      "bom-ref": "fb16da01-d7f3-4a53-8a69-807a3d8df44b",
+      "bom-ref": "24141018-4d18-44ea-9a70-b09694e66167",
       "type": "library",
       "name": "mine2",
       "version": "5.9.0",
+      "licenses": [
+        {
+          "expression": "ISC"
+        }
+      ],
       "purl": "pkg:npm/mine2@5.9.0",
       "evidence": {
         "occurrences": [
@@ -1042,7 +1226,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T18:50:13Z",
+    "timestamp": "2026-12-15T20:27:29Z",
     "tools": {
       "components": [
         {
@@ -1060,10 +1244,15 @@
   },
   "components": [
     {
-      "bom-ref": "1dd605e6-808e-4f24-984c-37e31cee493e",
+      "bom-ref": "d3524082-39fc-48d0-83bd-32c3cee0f7e7",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
       "purl": "pkg:npm/mine1@1.2.3",
       "evidence": {
         "occurrences": [
@@ -1074,10 +1263,15 @@
       }
     },
     {
-      "bom-ref": "d72d8d8e-eb47-40e0-8e9a-5a5cb2cdfb40",
+      "bom-ref": "ebfca1ec-7472-42bc-a935-cebbc18a36a8",
       "type": "library",
       "name": "mine2",
       "version": "3.2.5",
+      "licenses": [
+        {
+          "expression": "ISC"
+        }
+      ],
       "purl": "pkg:npm/mine2@3.2.5",
       "evidence": {
         "occurrences": [
@@ -1088,10 +1282,15 @@
       }
     },
     {
-      "bom-ref": "4e1cc059-d38f-4d95-9e41-0d410ae6133c",
+      "bom-ref": "f1881b77-42b9-4bbe-8b16-6596b9a42f40",
       "type": "library",
       "name": "mine3",
       "version": "0.4.1",
+      "licenses": [
+        {
+          "expression": "ISC"
+        }
+      ],
       "purl": "pkg:npm/mine3@0.4.1",
       "evidence": {
         "occurrences": [
@@ -1102,10 +1301,15 @@
       }
     },
     {
-      "bom-ref": "f48501d5-7376-4d7d-bac5-591cdc1e0419",
+      "bom-ref": "8ce295c8-d757-41ce-b4a2-d0077424a021",
       "type": "library",
       "name": "mine1",
       "version": "1.3.5",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
       "purl": "pkg:npm/mine1@1.3.5",
       "evidence": {
         "occurrences": [
@@ -1116,10 +1320,15 @@
       }
     },
     {
-      "bom-ref": "f2a6af49-783f-40b7-9def-1c86107dd324",
+      "bom-ref": "55113f8e-1ab9-4390-8683-40a5c8c0a7dd",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
       "purl": "pkg:npm/mine1@1.2.3",
       "evidence": {
         "occurrences": [
@@ -1141,7 +1350,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T18:50:13Z",
+    "timestamp": "2026-12-15T20:27:29Z",
     "tools": {
       "components": [
         {
@@ -1159,10 +1368,15 @@
   },
   "components": [
     {
-      "bom-ref": "26f2e6fc-4e6e-45e9-af49-3d255f322144",
+      "bom-ref": "90925055-72d9-47d5-9eb9-92cebd291c4c",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
       "purl": "pkg:npm/mine1@1.2.3",
       "evidence": {
         "occurrences": [
@@ -1173,10 +1387,15 @@
       }
     },
     {
-      "bom-ref": "dd8b0262-de24-4ab1-9914-0641dda900b0",
+      "bom-ref": "db282bfe-5d54-4344-b78f-78fdbc815003",
       "type": "library",
       "name": "mine2",
       "version": "3.2.5",
+      "licenses": [
+        {
+          "expression": "ISC"
+        }
+      ],
       "purl": "pkg:npm/mine2@3.2.5",
       "evidence": {
         "occurrences": [
@@ -1187,10 +1406,15 @@
       }
     },
     {
-      "bom-ref": "3061810c-f573-4889-964a-61caf4013115",
+      "bom-ref": "94480b3c-7fa9-4ebb-8468-98b80df5c473",
       "type": "library",
       "name": "mine3",
       "version": "0.4.1",
+      "licenses": [
+        {
+          "expression": "ISC"
+        }
+      ],
       "purl": "pkg:npm/mine3@0.4.1",
       "evidence": {
         "occurrences": [
@@ -1201,10 +1425,15 @@
       }
     },
     {
-      "bom-ref": "5ebbd047-60fa-460a-be3d-7930aae2fc3a",
+      "bom-ref": "50db8e01-d135-4fab-8fda-118881b5e750",
       "type": "library",
       "name": "mine1",
       "version": "1.3.5",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
       "purl": "pkg:npm/mine1@1.3.5",
       "evidence": {
         "occurrences": [
@@ -1215,10 +1444,15 @@
       }
     },
     {
-      "bom-ref": "937a088e-5642-44fe-9c19-83ee54cdc0a4",
+      "bom-ref": "3f37b5be-a157-42a0-8a84-3d0595e9cf55",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
       "purl": "pkg:npm/mine1@1.2.3",
       "evidence": {
         "occurrences": [
@@ -1240,7 +1474,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T18:50:13Z",
+    "timestamp": "2026-12-15T20:27:29Z",
     "tools": {
       "components": [
         {
@@ -1258,10 +1492,15 @@
   },
   "components": [
     {
-      "bom-ref": "3db3f720-1d50-415b-b238-621e497faf18",
+      "bom-ref": "cb123c7e-c748-42d8-bea3-efe004454a69",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
       "purl": "pkg:npm/mine1@1.2.3",
       "evidence": {
         "occurrences": [
@@ -1272,9 +1511,14 @@
       }
     },
     {
-      "bom-ref": "ac95a5de-6995-4a49-a683-0d4ccada169a",
+      "bom-ref": "623ce76b-e32e-4619-9c2e-dbddd493792f",
       "type": "library",
       "name": "mine2",
+      "licenses": [
+        {
+          "expression": "ISC"
+        }
+      ],
       "purl": "pkg:npm/mine2",
       "evidence": {
         "occurrences": [
@@ -1285,10 +1529,15 @@
       }
     },
     {
-      "bom-ref": "0c2da037-1fc3-4bc3-ade7-024d5ee617c0",
+      "bom-ref": "93da5d40-1713-4a88-aa93-82737b6cbeaf",
       "type": "library",
       "name": "mine3",
       "version": "0.4.1",
+      "licenses": [
+        {
+          "expression": "ISC"
+        }
+      ],
       "purl": "pkg:npm/mine3@0.4.1",
       "evidence": {
         "occurrences": [
@@ -1299,10 +1548,15 @@
       }
     },
     {
-      "bom-ref": "d234afad-ea46-4aeb-b913-17a046e6d474",
+      "bom-ref": "57921fdc-3662-4722-a371-7f22d6edf086",
       "type": "library",
       "name": "mine1",
       "version": "1.3.5",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
       "purl": "pkg:npm/mine1@1.3.5",
       "evidence": {
         "occurrences": [
@@ -1313,10 +1567,15 @@
       }
     },
     {
-      "bom-ref": "4c84d151-5f68-4259-9acd-33a4b39b6427",
+      "bom-ref": "dfd3802a-77e7-4a7e-bd3c-bfd46c5f9783",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
       "purl": "pkg:npm/mine1@1.2.3",
       "evidence": {
         "occurrences": [
@@ -1338,7 +1597,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T18:50:13Z",
+    "timestamp": "2026-12-15T20:27:29Z",
     "tools": {
       "components": [
         {
@@ -1356,10 +1615,15 @@
   },
   "components": [
     {
-      "bom-ref": "99c4913e-19cc-4206-b971-a7bf31eb493f",
+      "bom-ref": "4425c0e3-6934-421d-82c8-974ecd40b632",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
       "purl": "pkg:npm/mine1@1.2.3",
       "evidence": {
         "occurrences": [
@@ -1381,7 +1645,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T18:50:13Z",
+    "timestamp": "2026-12-15T20:27:29Z",
     "tools": {
       "components": [
         {
@@ -1399,7 +1663,7 @@
   },
   "components": [
     {
-      "bom-ref": "e157d2b3-67d0-4706-a6fe-a01a11de9dea",
+      "bom-ref": "8482072a-8dfc-44c8-968d-a78b512e0eb4",
       "type": "library",
       "name": "deprecated-pkg",
       "version": "1.0.0",
@@ -1430,7 +1694,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T18:50:13Z",
+    "timestamp": "2026-12-15T20:27:29Z",
     "tools": {
       "components": [
         {
@@ -1448,10 +1712,15 @@
   },
   "components": [
     {
-      "bom-ref": "9193a51f-62ec-4123-9f54-736fdf4e86b9",
+      "bom-ref": "2479beac-468e-4d8a-9ece-e50f6e59aee8",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
       "purl": "pkg:npm/mine1@1.2.3",
       "evidence": {
         "occurrences": [
@@ -1473,7 +1742,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T18:50:13Z",
+    "timestamp": "2026-12-15T20:27:29Z",
     "tools": {
       "components": [
         {
@@ -1491,10 +1760,15 @@
   },
   "components": [
     {
-      "bom-ref": "0ffaaf7b-b7fa-4685-aaaa-680581dbd084",
+      "bom-ref": "d653b01e-d926-421b-a130-d87022c2cd1d",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
       "purl": "pkg:npm/mine1@1.2.3",
       "evidence": {
         "occurrences": [
@@ -1516,7 +1790,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T18:50:13Z",
+    "timestamp": "2026-12-15T20:27:29Z",
     "tools": {
       "components": [
         {
@@ -1534,10 +1808,15 @@
   },
   "components": [
     {
-      "bom-ref": "1ef0693e-8bf4-42e0-95b1-b596d7966b38",
+      "bom-ref": "ef4a4534-93ef-454e-aa5b-deefa0e79ec1",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
       "purl": "pkg:npm/mine1@1.2.3",
       "evidence": {
         "occurrences": [
@@ -1559,7 +1838,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T18:50:13Z",
+    "timestamp": "2026-12-15T20:27:29Z",
     "tools": {
       "components": [
         {
@@ -1577,10 +1856,15 @@
   },
   "components": [
     {
-      "bom-ref": "d50b3d1d-1a75-4a22-aeaa-3f7f5b87b11a",
+      "bom-ref": "1400a35f-cde7-4aa2-80b2-9bd9bd6113d7",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
+      "licenses": [
+        {
+          "expression": "ISC"
+        }
+      ],
       "purl": "pkg:npm/mine1@1.2.3",
       "evidence": {
         "occurrences": [
@@ -1591,10 +1875,15 @@
       }
     },
     {
-      "bom-ref": "6432d456-d08c-464d-baab-af45686534bb",
+      "bom-ref": "1f189573-aa1c-41d1-8b60-c23fbe725d40",
       "type": "library",
       "name": "mine2",
       "version": "5.9.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
       "purl": "pkg:npm/mine2@5.9.0",
       "evidence": {
         "occurrences": [
@@ -1616,7 +1905,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T18:50:13Z",
+    "timestamp": "2026-12-15T20:27:29Z",
     "tools": {
       "components": [
         {
@@ -1634,7 +1923,7 @@
   },
   "components": [
     {
-      "bom-ref": "4af162e8-25e0-405c-ac6d-a78dd1bbb2bc",
+      "bom-ref": "52067703-24f7-4c61-8d5a-8c0ad9aa3e45",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -1648,7 +1937,7 @@
       }
     },
     {
-      "bom-ref": "a575e31f-c107-4833-952f-b423b68c3472",
+      "bom-ref": "c2f884ca-d8ec-4e62-95ec-e497250e1778",
       "type": "library",
       "name": "mine1",
       "version": "1.2.2",
@@ -1662,7 +1951,7 @@
       }
     },
     {
-      "bom-ref": "45faa469-018b-44c1-b484-076bf4abbae0",
+      "bom-ref": "2084c8ab-ba7d-4645-ac0d-f1a640ed183d",
       "type": "library",
       "name": "mine2",
       "version": "3.2.5",
@@ -1676,7 +1965,7 @@
       }
     },
     {
-      "bom-ref": "d5cbbbf0-06ea-4a7e-b3d1-107a16e89852",
+      "bom-ref": "1ca6ada7-53f7-4c75-b3c1-1fc98a551c13",
       "type": "library",
       "name": "mine3",
       "version": "0.4.1",
@@ -1701,7 +1990,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T18:50:13Z",
+    "timestamp": "2026-12-15T20:27:29Z",
     "tools": {
       "components": [
         {
@@ -1719,7 +2008,7 @@
   },
   "components": [
     {
-      "bom-ref": "5940a529-17c9-47b0-83fe-a047087741fa",
+      "bom-ref": "d3e27a16-27ba-4d4c-94a6-5eb2946b0193",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -1733,7 +2022,7 @@
       }
     },
     {
-      "bom-ref": "ce20c102-33c3-4c52-9414-ee5b4072f5ba",
+      "bom-ref": "41ca3e88-0222-45c3-9580-221baeb57d66",
       "type": "library",
       "name": "mine1",
       "version": "1.2.2",
@@ -1747,7 +2036,7 @@
       }
     },
     {
-      "bom-ref": "4d58141f-97ea-4b2a-bb25-f20fdeb77cfc",
+      "bom-ref": "5626b5fb-921c-460b-af91-c0eff1e60583",
       "type": "library",
       "name": "mine2",
       "version": "3.2.5",
@@ -1761,7 +2050,7 @@
       }
     },
     {
-      "bom-ref": "d63ed425-b628-46cd-845a-6082ae7c192b",
+      "bom-ref": "9f7c48fb-7e50-42ae-8b3f-f9337a69deec",
       "type": "library",
       "name": "mine3",
       "version": "0.4.1",
@@ -1786,7 +2075,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T18:50:13Z",
+    "timestamp": "2026-12-15T20:27:29Z",
     "tools": {
       "components": [
         {
@@ -1804,7 +2093,7 @@
   },
   "components": [
     {
-      "bom-ref": "a45252d4-4335-4826-9f81-1c66b3202291",
+      "bom-ref": "8c643d30-5c6c-45bb-82f6-02c4d570aee0",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -1818,7 +2107,7 @@
       }
     },
     {
-      "bom-ref": "7ba0f103-9a55-4c0f-b0d6-be191b9b518c",
+      "bom-ref": "c16dea58-2fed-4477-b8b8-eeae8aae020c",
       "type": "library",
       "name": "mine2",
       "version": "3.2.5",
@@ -1832,7 +2121,7 @@
       }
     },
     {
-      "bom-ref": "a29dd7bc-f4ec-4d45-af18-7127cd5c7f5b",
+      "bom-ref": "59de8ccb-b189-4bc7-b32d-6b384e2d6103",
       "type": "library",
       "name": "mine3",
       "version": "0.4.1",
@@ -1846,7 +2135,7 @@
       }
     },
     {
-      "bom-ref": "d960d7fc-c08b-433e-94be-c57a191bb99f",
+      "bom-ref": "e6240c57-b5d6-44ec-bd4b-ab60303b08a1",
       "type": "library",
       "name": "mine1",
       "version": "1.3.5",
@@ -1860,7 +2149,7 @@
       }
     },
     {
-      "bom-ref": "7920c948-84e2-4dc7-80b3-c5b3f03217ba",
+      "bom-ref": "a9062db3-1b2d-4a79-9a0c-a48b6b271e1b",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -1885,7 +2174,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T18:50:13Z",
+    "timestamp": "2026-12-15T20:27:29Z",
     "tools": {
       "components": [
         {
@@ -1903,7 +2192,7 @@
   },
   "components": [
     {
-      "bom-ref": "4e1d6b9c-9218-4a87-9589-18fa2d253a57",
+      "bom-ref": "8c712b5b-c074-4943-9891-1941b080f7ea",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -1917,7 +2206,7 @@
       }
     },
     {
-      "bom-ref": "57defe51-1a69-4b3a-bdaf-2051a838c8d8",
+      "bom-ref": "176bb3bb-cf87-46b5-af6c-93648a5cf1ec",
       "type": "library",
       "name": "mine2",
       "version": "3.2.5",
@@ -1931,7 +2220,7 @@
       }
     },
     {
-      "bom-ref": "2512be45-6ff3-4baa-a115-ba6cf18389d7",
+      "bom-ref": "f3f53826-2567-474f-a040-c5762de5a20d",
       "type": "library",
       "name": "mine3",
       "version": "0.4.1",
@@ -1945,7 +2234,7 @@
       }
     },
     {
-      "bom-ref": "8beb41ff-7f7f-4301-8913-dbc7c99f0fe9",
+      "bom-ref": "8edd6f50-3c32-4d78-ab80-7494370fba42",
       "type": "library",
       "name": "mine1",
       "version": "1.3.5",
@@ -1959,7 +2248,7 @@
       }
     },
     {
-      "bom-ref": "89a67813-f6d0-480d-81c1-ea9187ccab3e",
+      "bom-ref": "15d70046-1a90-42df-a7a8-f7ebb9f2fea7",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -1984,7 +2273,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T18:50:13Z",
+    "timestamp": "2026-12-15T20:27:29Z",
     "tools": {
       "components": [
         {
@@ -2002,7 +2291,7 @@
   },
   "components": [
     {
-      "bom-ref": "326a975d-66df-4a11-a426-4af740db4dac",
+      "bom-ref": "7343b226-db12-40f4-8e09-f2f018a0d65a",
       "type": "library",
       "name": "author1/mine1",
       "version": "1.2.3",
@@ -2016,7 +2305,7 @@
       }
     },
     {
-      "bom-ref": "840b895b-a369-4907-a206-0cd5b90dca33",
+      "bom-ref": "ebc832b9-e26b-4e51-bcdc-2679b4ec2a51",
       "type": "library",
       "name": "mine1",
       "version": "1.2.2",
@@ -2030,7 +2319,7 @@
       }
     },
     {
-      "bom-ref": "5773067b-545d-4f29-9ade-ccde542655d9",
+      "bom-ref": "b55c4168-640e-4a57-a3cb-6710f47300fd",
       "type": "library",
       "name": "mine2",
       "version": "3.2.5",
@@ -2044,7 +2333,7 @@
       }
     },
     {
-      "bom-ref": "4135bf5a-a312-4d13-b196-2a705b68a388",
+      "bom-ref": "68929edf-0f4e-408c-b117-7acb436759b0",
       "type": "library",
       "name": "author3/mine3",
       "version": "0.4.1",
@@ -2069,7 +2358,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T18:50:13Z",
+    "timestamp": "2026-12-15T20:27:29Z",
     "tools": {
       "components": [
         {
@@ -2087,7 +2376,7 @@
   },
   "components": [
     {
-      "bom-ref": "b38ac016-9bf7-46b6-b5e3-7f10c26fc1dd",
+      "bom-ref": "c9d18d04-d9f8-43f2-898b-55cc0fbeac07",
       "type": "library",
       "name": "author1/mine1",
       "version": "1.2.3",
@@ -2101,7 +2390,7 @@
       }
     },
     {
-      "bom-ref": "218a73e3-8313-4444-be39-e6540efe4d45",
+      "bom-ref": "31272ef7-696a-4a88-8b16-7230587c66a1",
       "type": "library",
       "name": "mine1",
       "version": "1.2.2",
@@ -2115,7 +2404,7 @@
       }
     },
     {
-      "bom-ref": "16f2aa6e-bd33-42bf-8f7e-1040da533dde",
+      "bom-ref": "3d80adfe-3542-4718-a543-a0006e373355",
       "type": "library",
       "name": "mine2",
       "version": "3.2.5",
@@ -2129,7 +2418,7 @@
       }
     },
     {
-      "bom-ref": "65bee7c6-1ca9-4317-9e8b-50ff89d5b7dc",
+      "bom-ref": "780f8b8d-6a21-47e6-aeda-2faac87fc7ea",
       "type": "library",
       "name": "author3/mine3",
       "version": "0.4.1",
@@ -2154,7 +2443,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T18:50:13Z",
+    "timestamp": "2026-12-15T20:27:29Z",
     "tools": {
       "components": [
         {
@@ -2172,7 +2461,7 @@
   },
   "components": [
     {
-      "bom-ref": "2ec2d523-59a6-4117-9617-bb34414a53c7",
+      "bom-ref": "6ef2816e-0a32-4a0f-bb81-7ef4a3dcabf9",
       "type": "library",
       "name": "author1/mine1",
       "version": "1.2.3",
@@ -2186,7 +2475,7 @@
       }
     },
     {
-      "bom-ref": "95220638-feda-4f44-9a07-63f61c2389ff",
+      "bom-ref": "0255faa0-f096-4828-bb62-710f45e8e6b1",
       "type": "library",
       "name": "mine1",
       "purl": "pkg:npm/mine1",
@@ -2199,7 +2488,7 @@
       }
     },
     {
-      "bom-ref": "59deedd0-0862-4421-a981-05420e186681",
+      "bom-ref": "8a0dd999-1927-4814-bae5-2d4130d337fd",
       "type": "library",
       "name": "mine2",
       "version": "3.2.5",
@@ -2213,7 +2502,7 @@
       }
     },
     {
-      "bom-ref": "3ac2cd6d-75c3-4838-a5de-653bdc5a9afe",
+      "bom-ref": "524edb75-2ef1-4ca0-8882-2781f2d75d90",
       "type": "library",
       "name": "author3/mine3",
       "version": "0.4.1",
@@ -2238,7 +2527,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T18:50:13Z",
+    "timestamp": "2026-12-15T20:27:29Z",
     "tools": {
       "components": [
         {
@@ -2266,7 +2555,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T18:50:13Z",
+    "timestamp": "2026-12-15T20:27:29Z",
     "tools": {
       "components": [
         {
@@ -2294,7 +2583,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T18:50:13Z",
+    "timestamp": "2026-12-15T20:27:29Z",
     "tools": {
       "components": [
         {
@@ -2312,7 +2601,7 @@
   },
   "components": [
     {
-      "bom-ref": "8e305e7d-e28e-4c47-92d5-198b4f25efa9",
+      "bom-ref": "a4a1a216-935d-4759-adfd-995b6b241d3e",
       "type": "library",
       "name": "libxml2",
       "version": "2.9.14+dfsg-1.3",
@@ -2326,7 +2615,7 @@
       }
     },
     {
-      "bom-ref": "938d087f-a370-4952-acf3-17638cd32e45",
+      "bom-ref": "cc00ce40-304b-4193-a035-0549a15bf24a",
       "type": "library",
       "name": "openssl",
       "version": "3.0.2-0ubuntu1.15",
@@ -2351,7 +2640,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T18:50:13Z",
+    "timestamp": "2026-12-15T20:27:29Z",
     "tools": {
       "components": [
         {
@@ -2369,7 +2658,7 @@
   },
   "components": [
     {
-      "bom-ref": "a6337cab-41d2-4422-a052-893fe1de0351",
+      "bom-ref": "b98c79bc-760a-438b-9b31-caa418eac114",
       "type": "library",
       "name": "openssl",
       "version": "3.0.2-0ubuntu1.15",
@@ -2394,7 +2683,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T18:50:13Z",
+    "timestamp": "2026-12-15T20:27:29Z",
     "tools": {
       "components": [
         {
@@ -2422,7 +2711,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T18:50:13Z",
+    "timestamp": "2026-12-15T20:27:29Z",
     "tools": {
       "components": [
         {
@@ -2440,7 +2729,7 @@
   },
   "components": [
     {
-      "bom-ref": "1a8e4cc4-e75d-4b77-ae86-f92c025a878c",
+      "bom-ref": "37447843-8c4d-4c50-9a3b-fcf55ffac5c6",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -2465,7 +2754,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T18:50:13Z",
+    "timestamp": "2026-12-15T20:27:29Z",
     "tools": {
       "components": [
         {
@@ -2483,7 +2772,7 @@
   },
   "components": [
     {
-      "bom-ref": "34640f5e-d40a-4476-a5bc-63ce4282f8c1",
+      "bom-ref": "5a2bb3d9-dbf0-4a76-aba9-fdf088b9e9bc",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -2508,7 +2797,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T18:50:13Z",
+    "timestamp": "2026-12-15T20:27:29Z",
     "tools": {
       "components": [
         {
@@ -2526,7 +2815,7 @@
   },
   "components": [
     {
-      "bom-ref": "e1c132c6-4af6-4952-8519-2caa44681dbe",
+      "bom-ref": "21356ee0-9ead-412c-835a-66dc75c6e9e5",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -2551,7 +2840,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T18:50:13Z",
+    "timestamp": "2026-12-15T20:27:29Z",
     "tools": {
       "components": [
         {
@@ -2569,7 +2858,7 @@
   },
   "components": [
     {
-      "bom-ref": "e9d905e1-980a-4a70-b7d3-d13397c20eef",
+      "bom-ref": "870e7a3c-a93b-4082-993d-ab5f4da02757",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -2594,7 +2883,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T18:50:13Z",
+    "timestamp": "2026-12-15T20:27:29Z",
     "tools": {
       "components": [
         {
@@ -2612,7 +2901,7 @@
   },
   "components": [
     {
-      "bom-ref": "9581d6d9-dd8a-43e1-ae31-45dd392dd976",
+      "bom-ref": "c47b6aa7-dcc7-4a3d-8f87-ad0fb19a3f75",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -2637,7 +2926,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T18:50:13Z",
+    "timestamp": "2026-12-15T20:27:29Z",
     "tools": {
       "components": [
         {
@@ -2655,7 +2944,7 @@
   },
   "components": [
     {
-      "bom-ref": "f9949a9e-0f7f-4f05-9f60-ea2a57cd6c9f",
+      "bom-ref": "f66bccaf-7c38-4f0b-a9f9-fa9e9dfcfe1d",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -2680,7 +2969,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T18:50:13Z",
+    "timestamp": "2026-12-15T20:27:29Z",
     "tools": {
       "components": [
         {
@@ -2698,7 +2987,7 @@
   },
   "components": [
     {
-      "bom-ref": "9b660701-dfb5-44c1-aa62-5aff016b4298",
+      "bom-ref": "b7e4b49a-9eec-4b28-b8d5-c59ea7a121e6",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -2723,7 +3012,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T18:50:13Z",
+    "timestamp": "2026-12-15T20:27:29Z",
     "tools": {
       "components": [
         {
@@ -2741,7 +3030,7 @@
   },
   "components": [
     {
-      "bom-ref": "4b2dddc5-6352-4bf0-a440-64963b1907c4",
+      "bom-ref": "36faeb0d-dcdf-494a-8e50-9ce45b5e98a7",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -2766,7 +3055,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T18:50:13Z",
+    "timestamp": "2026-12-15T20:27:29Z",
     "tools": {
       "components": [
         {
@@ -2784,7 +3073,7 @@
   },
   "components": [
     {
-      "bom-ref": "137d057c-375f-4098-869e-6093281d7008",
+      "bom-ref": "f9bc203d-774f-43ba-99bf-33a65d400e6c",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -2809,7 +3098,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T18:50:13Z",
+    "timestamp": "2026-12-15T20:27:29Z",
     "tools": {
       "components": [
         {
@@ -2827,7 +3116,7 @@
   },
   "components": [
     {
-      "bom-ref": "e26d9556-ea00-40d7-8c9c-35168b09bdf1",
+      "bom-ref": "aff87a5a-1306-4490-96f2-c91b9f1a1212",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -2852,7 +3141,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T18:50:13Z",
+    "timestamp": "2026-12-15T20:27:29Z",
     "tools": {
       "components": [
         {
@@ -2870,7 +3159,7 @@
   },
   "components": [
     {
-      "bom-ref": "43bc5098-446a-444d-b342-ec48d3402513",
+      "bom-ref": "06aab458-9b0f-442c-9e73-c6e789e4d763",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -2895,7 +3184,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T18:50:13Z",
+    "timestamp": "2026-12-15T20:27:29Z",
     "tools": {
       "components": [
         {
@@ -2913,7 +3202,7 @@
   },
   "components": [
     {
-      "bom-ref": "523c4c1d-576c-4a60-a220-9e966f9a6c8f",
+      "bom-ref": "43225758-af29-48fd-980c-988754be8eb5",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -2938,7 +3227,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T18:50:13Z",
+    "timestamp": "2026-12-15T20:27:29Z",
     "tools": {
       "components": [
         {
@@ -2956,7 +3245,7 @@
   },
   "components": [
     {
-      "bom-ref": "d1f699e5-c6bb-41de-b93e-cd0b6f2daab6",
+      "bom-ref": "fdfc90fd-57fe-42bb-b53b-97e88d9b2e1c",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -2981,7 +3270,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T18:50:13Z",
+    "timestamp": "2026-12-15T20:27:29Z",
     "tools": {
       "components": [
         {
@@ -2999,7 +3288,7 @@
   },
   "components": [
     {
-      "bom-ref": "cf422ab0-9bd0-49a0-b9ef-e12d43f5b56e",
+      "bom-ref": "df050fdc-0f25-4fcb-a8a4-ba102edbec16",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -3024,7 +3313,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T18:50:13Z",
+    "timestamp": "2026-12-15T20:27:29Z",
     "tools": {
       "components": [
         {
@@ -3042,7 +3331,7 @@
   },
   "components": [
     {
-      "bom-ref": "ed0ff426-1242-4b92-942a-a00f790f34c8",
+      "bom-ref": "b6c8d1da-feb3-4fdd-a8c5-a11ecac5b3d7",
       "type": "library",
       "name": "mine1",
       "purl": "pkg:npm/mine1",
@@ -3066,7 +3355,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T18:50:13Z",
+    "timestamp": "2026-12-15T20:27:29Z",
     "tools": {
       "components": [
         {
@@ -3084,7 +3373,7 @@
   },
   "components": [
     {
-      "bom-ref": "d15a27c0-5a0f-462d-a390-3fe858aaf8db",
+      "bom-ref": "7b442da9-dd03-4564-b5c8-43d72996e762",
       "type": "library",
       "name": "mine1",
       "purl": "pkg:npm/mine1",
@@ -3097,7 +3386,7 @@
       }
     },
     {
-      "bom-ref": "f2642c78-49dc-49d7-b470-9df0f62bbda4",
+      "bom-ref": "edfe57b7-bbfc-4a76-b008-453896835d49",
       "type": "library",
       "name": "mine1",
       "purl": "pkg:npm/mine1",
@@ -3121,7 +3410,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T18:50:13Z",
+    "timestamp": "2026-12-15T20:27:29Z",
     "tools": {
       "components": [
         {
@@ -3139,7 +3428,7 @@
   },
   "components": [
     {
-      "bom-ref": "fd4b20f7-9616-4f3c-ab79-63ae881615e3",
+      "bom-ref": "fb1772e9-d5e5-4630-aedd-5308971a7c5f",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -3153,7 +3442,7 @@
       }
     },
     {
-      "bom-ref": "7798493a-332e-45c0-b1ee-94133d3e3319",
+      "bom-ref": "f7cd71f7-f0b1-40d1-8cbe-0ac5600d3f26",
       "type": "library",
       "name": "mine2",
       "version": "3.2.5",
@@ -3178,7 +3467,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T18:50:13Z",
+    "timestamp": "2026-12-15T20:27:29Z",
     "tools": {
       "components": [
         {
@@ -3196,7 +3485,7 @@
   },
   "components": [
     {
-      "bom-ref": "891e9825-836b-4cc4-89fa-c63c1f62144a",
+      "bom-ref": "574de2eb-a178-4ccd-87f8-49e42c43b0f7",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -3210,7 +3499,7 @@
       }
     },
     {
-      "bom-ref": "eaa2f95a-1b11-4c52-b4e7-01c29ddabd9e",
+      "bom-ref": "932347d1-f081-4f7f-a153-4fde20a01b64",
       "type": "library",
       "name": "mine3",
       "version": "0.10.2-rc",
@@ -3235,7 +3524,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T18:50:13Z",
+    "timestamp": "2026-12-15T20:27:29Z",
     "tools": {
       "components": [
         {
@@ -3253,7 +3542,7 @@
   },
   "components": [
     {
-      "bom-ref": "e30a372f-4393-46e0-aaba-a50f03c25101",
+      "bom-ref": "e2f8eca5-5f76-4eb9-ba32-e13964047c4b",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -3267,7 +3556,7 @@
       }
     },
     {
-      "bom-ref": "71e151ed-fc0f-4aa2-b2bc-e57df23944c1",
+      "bom-ref": "d00bed30-1ab3-482e-853a-13b39e2142b7",
       "type": "library",
       "name": "mine2",
       "version": "5.9.0",
@@ -3292,7 +3581,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T18:50:13Z",
+    "timestamp": "2026-12-15T20:27:29Z",
     "tools": {
       "components": [
         {
@@ -3310,7 +3599,7 @@
   },
   "components": [
     {
-      "bom-ref": "72d7381a-2a75-4d4d-a0cb-6419dafe8684",
+      "bom-ref": "bf784572-59aa-47c8-be1d-a672fc8a281e",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -3324,7 +3613,7 @@
       }
     },
     {
-      "bom-ref": "5c4538b6-785f-4b29-b09e-5d8b308a84c0",
+      "bom-ref": "e689d5bd-aa4d-4661-b30c-2633e60ca382",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
