@@ -13,8 +13,4 @@ const (
 	CycloneDXVersion16
 	// Deprecated: this type is not used for anything
 	CycloneDXVersion17
-
-	// CycloneDXVersion1 means "latest 1.x version supported"
-	// Deprecated: this type is not used for anything
-	CycloneDXVersion1
 )
