@@ -92,10 +92,6 @@ func run(args []string, stdout, stderr io.Writer) int {
 				},
 			},
 			&cli.BoolFlag{
-				Name:  "gh-annotations",
-				Usage: "[DEPRECATED] (Use `--output-files=gh-annotations:#stderr`) prints github action annotations",
-			},
-			&cli.BoolFlag{
 				Name:        "fail-on-vuln",
 				Usage:       "whether to return 1 when vulnerabilities are found",
 				DefaultText: "true",
@@ -201,12 +197,6 @@ func run(args []string, stdout, stderr io.Writer) int {
 
 			if !stdoutTaken {
 				if errPrint := reporter.PrintResult(&diffVulns, "table", stdout, termWidth, showAllVulns); errPrint != nil {
-					return fmt.Errorf("failed to write output: %w", errPrint)
-				}
-			}
-
-			if cmd.Bool("gh-annotations") {
-				if errPrint := reporter.PrintResult(&diffVulns, "gh-annotations", stderr, termWidth, showAllVulns); errPrint != nil {
 					return fmt.Errorf("failed to write output: %w", errPrint)
 				}
 			}
