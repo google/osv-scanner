@@ -560,55 +560,88 @@ However, `osv-scanner` will still exit with a non-zero exit code (`1`) if any vu
 ### CycloneDX
 
 ```bash
-osv-scanner scan --format cyclonedx-1-5 --all-packages your/project/dir
+osv-scanner scan --format cyclonedx-1 --all-packages your/project/dir
 ```
 
-Outputs the result in the [CycloneDX](https://cyclonedx.org/) format.
+Outputs the result in the [CycloneDX](https://cyclonedx.org/) format, using the most recent 1.x version we support (currently v1.7). This matches OSV-Scalibr's CycloneDX output format.
 
-We support the following versions:
-
-- `cyclonedx-1-4`
-- `cyclonedx-1-5`
-- `cyclonedx-1-6`
-- `cyclonedx-1-7`
+{: .note }
+The CycloneDX version can move to a newer 1.x version in a minor release.
+If you need a specific version, convert the output using the [CycloneDX CLI](https://github.com/CycloneDX/cyclonedx-cli).
 
 <details markdown="1">
 <summary><b>Sample CycloneDX output</b></summary>
 
-```json
+````json
 {
-  "$schema": "http://cyclonedx.org/schema/bom-1.5.schema.json",
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
   "bomFormat": "CycloneDX",
-  "specVersion": "1.5",
+  "specVersion": "1.7",
   "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-15T20:40:40Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
   "components": [
     {
-      "bom-ref": "pkg:composer/league/flysystem@1.0.8",
-      "type": "library",
-      "name": "league/flysystem",
-      "version": "1.0.8",
-      "licenses": [],
-      "purl": "pkg:composer/league/flysystem@1.0.8"
-    },
-    {
-      "bom-ref": "pkg:npm/has-flag@4.0.0",
+      "bom-ref": "451476c6-c14c-480e-9b1d-1ac5efd3136f",
       "type": "library",
       "name": "has-flag",
       "version": "4.0.0",
-      "licenses": [],
-      "purl": "pkg:npm/has-flag@4.0.0"
+      "purl": "pkg:npm/has-flag@4.0.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "your/project/dir/bun.lock"
+          }
+        ]
+      }
     },
     {
-      "bom-ref": "pkg:npm/wrappy@1.0.2",
+      "bom-ref": "6fe37cb3-a717-4dd5-926c-7711ad291187",
       "type": "library",
       "name": "wrappy",
       "version": "1.0.2",
-      "licenses": [],
-      "purl": "pkg:npm/wrappy@1.0.2"
+      "purl": "pkg:npm/wrappy@1.0.2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "your/project/dir/bun.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "5bf8d0f0-356c-4b6a-9fa5-1c74a2df8ffe",
+      "type": "library",
+      "name": "league/flysystem",
+      "version": "1.0.8",
+      "purl": "pkg:composer/league/flysystem@1.0.8",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "your/project/dir/composer.lock"
+          }
+        ]
+      }
     }
   ],
   "vulnerabilities": [
     {
+      "bom-ref": "19bb04e5-a5e0-4455-bb30-04206cfddad4",
       "id": "GHSA-9f46-5r25-5wfm",
       "references": [
         {
@@ -618,6 +651,8 @@ We support the following versions:
       ],
       "ratings": [
         {
+          "score": 9.8,
+          "severity": "critical",
           "method": "CVSSv3",
           "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
         }
@@ -630,19 +665,48 @@ We support the following versions:
         }
       ],
       "published": "2021-06-29T03:13:28Z",
-      "updated": "2024-02-16T08:21:35Z",
-      "credits": {
-        "organizations": []
-      },
+      "updated": "2026-07-08T06:28:00Z",
       "affects": [
         {
-          "ref": "pkg:composer/league/flysystem"
+          "ref": "5bf8d0f0-356c-4b6a-9fa5-1c74a2df8ffe"
+        }
+      ]
+    },
+    {
+      "bom-ref": "d6cc2736-f5fd-4f9f-8001-f4b81d718d9a",
+      "id": "GHSA-cxf4-7mrp-vvpr",
+      "references": [
+        {
+          "id": "CVE-2026-102601",
+          "source": {}
+        }
+      ],
+      "ratings": [
+        {
+          "score": 3.5,
+          "severity": "low",
+          "method": "CVSSv3",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:U/C:N/I:L/A:N"
+        }
+      ],
+      "description": "Flysystem: WhitespacePathNormalizer's control-character (CorruptedPathDetected) check is bypassed by malformed UTF-8 in the path, affecting every adapter",
+      "detail": "## Related public issue (context, not a duplicate)\n\nClosed issue #1429 (\"Handle non-UTF-8 paths\", 2024-03-24) raised exactly this general concern and\neven suggested detection via `preg_match('//u', $path) !== 1` -- note the reporter's suggested check\nexplicitly compares `!== 1`, which *would* correctly treat PCRE's `false` return as \"reject.\" The\nmaintainer's reply pointed to the `PathNormalizer` interface as the place to implement this. The\ncontrol-character check that ended up shipping in `WhitespacePathNormalizer`\n(`if (preg_match('#\\p{C}+#u', $unixPath))`) addresses the general concern but does **not** use the\n`!== 1`-style comparison the original issue suggested -- it uses a bare truthy check, which is exactly\nthe gap this report demonstrates. So this is not a duplicate of #1429; it's a concrete bypass\nsurviving in the fix that issue's concern led to.\n\n## Vulnerability Details\n\n**File**: `src/WhitespacePathNormalizer.php`, lines 22-28 (`normalizePath()`) -- the **default**\n`PathNormalizer` used by `Filesystem` for every adapter (Local, FTP, SFTP, S3, AsyncAwsS3, Azure, GCS,\nZipArchive, GridFS, InMemory) unless the application supplies a custom one.\n\n### Root Cause\n\n```php\npublic function normalizePath(string $path): string\n{\n    $unixPath = str_replace('\\\\', '/', $path);\n\n    if (preg_match('#\\p{C}+#u', $unixPath)) {\n        throw CorruptedPathDetected::forPath($path);\n    }\n    ...\n```\n\n`preg_match()` returns `false` (a PHP engine error) rather than `0` when the subject string is not\nvalid UTF-8 and the pattern uses the `/u` modifier -- PCRE can't even attempt the match. `false` and\n`0` are both falsy in PHP, and `if (preg_match(...))` does not distinguish them. So a path containing\n**any single invalid UTF-8 byte anywhere in the string** makes `preg_match()` fail with a \"Malformed\nUTF-8 characters\" engine error, the `if` evaluates false, and `CorruptedPathDetected` is silently **not**\nthrown -- even when the same string also contains literal control characters this exact check exists\nto catch.\n\nthe identical payload IS correctly rejected once it's valid UTF-8:\n```php\n$n-\u003enormalizePath(\"foo\\x1bbar\");         // valid UTF-8, contains ESC -\u003e throws CorruptedPathDetected (correct)\n$n-\u003enormalizePath(\"foo\\x80\\x1bbar\");    // 0x80 = invalid lone UTF-8 continuation byte -\u003e NOT thrown (bypass)\n```\n\nThe path-traversal protection is **unaffected** -- it's exact byte-string comparison on\n`/`-delimited segments, independent of UTF-8 validity:\n```php\n$n-\u003enormalizePath(\"\\x80/../../etc/passwd\");   // still throws PathTraversalDetected\n```\n\n### Recommended Fix\n```php\npublic function normalizePath(string $path): string\n{\n    $unixPath = str_replace('\\\\', '/', $path);\n    $matched = preg_match('#\\p{C}+#u', $unixPath);\n\n    if ($matched !== 0) {\n        // $matched === false means malformed UTF-8 -- must also be treated as corrupted,\n        // not silently allowed through.\n        throw CorruptedPathDetected::forPath($path);\n    }\n    ...\n```\n\n### Verification\nDynamically confirmed on `league/flysystem` HEAD `6837e1d` / tag `3.35.2`, PHP 8.4.22 CLI, end-to-end\nthrough `LocalFilesystemAdapter`:\n```\n[1] write() succeeded -- normalizer did NOT reject the path.\n[2] Actual bytes on disk: ...801b5b386d6e6f726d616c2d6c6f6f6b696e672d66696c652e7478741b5b306d...\n[3] Filesystem::listContents() path contains raw ESC (0x1b): YES\n[4] Raw terminal output (via `cat -v`): M-^@^[[8mnormal-looking-file.txt^[[0m^[[2K^[[1Aurgent-invoice.pdf",
+      "advisories": [
+        {
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-102601"
+        }
+      ],
+      "published": "2026-09-29T18:10:14Z",
+      "updated": "2026-09-30T21:30:04Z",
+      "affects": [
+        {
+          "ref": "5bf8d0f0-356c-4b6a-9fa5-1c74a2df8ffe"
         }
       ]
     }
   ]
 }
-```
+````
 
 </details>
 
