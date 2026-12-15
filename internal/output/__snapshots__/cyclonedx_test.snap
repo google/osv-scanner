@@ -1338,6 +1338,39 @@
         ]
       }
     }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-1",
+      "ratings": [
+        {
+          "score": 7.8,
+          "severity": "high",
+          "method": "CVSSv3",
+          "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "description": "Something scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        },
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-2",
+      "description": "Something less scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    }
   ]
 }
 
@@ -1462,6 +1495,31 @@
         ]
       }
     }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-1",
+      "description": "Something scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        },
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-2",
+      "description": "Something less scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    }
   ]
 }
 
@@ -1585,6 +1643,31 @@
         ]
       }
     }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-1",
+      "description": "Something scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        },
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-2",
+      "description": "Something less scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    }
   ]
 }
 
@@ -1632,6 +1715,18 @@
           }
         ]
       }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-1",
+      "description": "Something scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
     }
   ]
 }
@@ -1730,6 +1825,18 @@
         ]
       }
     }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-1",
+      "description": "Something scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    }
   ]
 }
 
@@ -1778,6 +1885,18 @@
         ]
       }
     }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-1",
+      "description": "Something scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    }
   ]
 }
 
@@ -1825,6 +1944,18 @@
           }
         ]
       }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-1",
+      "description": "Something scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
     }
   ]
 }
@@ -1892,6 +2023,18 @@
           }
         ]
       }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-1",
+      "description": "Something scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
     }
   ]
 }
@@ -1978,6 +2121,54 @@
         ]
       }
     }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-1",
+      "description": "Something scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        },
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-2",
+      "description": "Something less scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-3",
+      "description": "Something mildly scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-5",
+      "description": "Something scarier!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        },
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    }
   ]
 }
 
@@ -2062,6 +2253,62 @@
           }
         ]
       }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-1",
+      "description": "Something scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        },
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-2",
+      "description": "Something less scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-3",
+      "ratings": [
+        {
+          "score": 0,
+          "severity": "none",
+          "method": "CVSSv3",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N"
+        }
+      ],
+      "description": "Something mildly scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-5",
+      "description": "Something scarier!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        },
+        {
+          "ref": "<uuid>"
+        }
+      ]
     }
   ]
 }
@@ -2261,6 +2508,31 @@
         ]
       }
     }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-1",
+      "description": "Something scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        },
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-2",
+      "description": "Something less scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    }
   ]
 }
 
@@ -2345,6 +2617,62 @@
           }
         ]
       }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-1",
+      "description": "Something scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        },
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-2",
+      "description": "Something less scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-3",
+      "ratings": [
+        {
+          "score": 4.3,
+          "severity": "medium",
+          "method": "CVSSv3",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N"
+        }
+      ],
+      "description": "Something mildly scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-5",
+      "description": "Something scarier!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        },
+        {
+          "ref": "<uuid>"
+        }
+      ]
     }
   ]
 }
@@ -2431,6 +2759,54 @@
         ]
       }
     }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-1",
+      "description": "Something scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        },
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-2",
+      "description": "Something less scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-3",
+      "description": "Something mildly scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-5",
+      "description": "Something scarier!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        },
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    }
   ]
 }
 
@@ -2514,6 +2890,54 @@
           }
         ]
       }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-1",
+      "description": "Something scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        },
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-2",
+      "description": "Something less scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-3",
+      "description": "Something mildly scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-5",
+      "description": "Something scarier!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        },
+        {
+          "ref": "<uuid>"
+        }
+      ]
     }
   ]
 }
@@ -2628,6 +3052,74 @@
         ]
       }
     }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "DEBIAN-CVE-2024-0001",
+      "description": "Something unimportant!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "DEBIAN-CVE-2024-0002",
+      "ratings": [
+        {
+          "score": 4.3,
+          "severity": "medium",
+          "method": "CVSSv3",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N"
+        }
+      ],
+      "description": "Something scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "UBUNTU-CVE-2024-0003",
+      "description": "Something negligible!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "UBUNTU-CVE-2024-0004",
+      "ratings": [
+        {
+          "score": 8.1,
+          "severity": "high",
+          "method": "CVSSv3",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N"
+        }
+      ],
+      "description": "Something scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "UBUNTU-CVE-2024-0005",
+      "description": "Something else negligible!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    }
   ]
 }
 
@@ -2670,6 +3162,36 @@
           }
         ]
       }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-1",
+      "ratings": [
+        {
+          "score": 8.1,
+          "severity": "high",
+          "method": "CVSSv3",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N"
+        }
+      ],
+      "description": "Something scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "UBUNTU-CVE-2024-0003",
+      "description": "Something negligible!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
     }
   ]
 }
@@ -2785,6 +3307,28 @@
         ]
       }
     }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "GHSA-123",
+      "description": "Something scarier!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-1",
+      "description": "Something scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    }
   ]
 }
 
@@ -2827,6 +3371,36 @@
           }
         ]
       }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "GHSA-123",
+      "description": "Something scarier!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-1",
+      "ratings": [
+        {
+          "score": 8.8,
+          "severity": "high",
+          "method": "CVSSv3",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "description": "Something scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
     }
   ]
 }
@@ -2871,6 +3445,26 @@
         ]
       }
     }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-1",
+      "ratings": [
+        {
+          "score": 9,
+          "severity": "critical",
+          "method": "CVSSv3",
+          "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H"
+        }
+      ],
+      "description": "Something scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    }
   ]
 }
 
@@ -2913,6 +3507,48 @@
           }
         ]
       }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-1",
+      "description": "Fixed in the next patch!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-2",
+      "description": "Fixed in the next major!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-3",
+      "description": "Not fixed yet!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-4",
+      "description": "Only fixed for another package!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
     }
   ]
 }
@@ -2957,6 +3593,26 @@
         ]
       }
     }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-1",
+      "ratings": [
+        {
+          "score": 7.5,
+          "severity": "high",
+          "method": "CVSSv2",
+          "vector": "AV:N/AC:L/Au:N/C:P/I:P/A:P"
+        }
+      ],
+      "description": "Something scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    }
   ]
 }
 
@@ -2999,6 +3655,18 @@
           }
         ]
       }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-1",
+      "description": "Something scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
     }
   ]
 }
@@ -3043,6 +3711,26 @@
         ]
       }
     }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-1",
+      "ratings": [
+        {
+          "score": 8.8,
+          "severity": "high",
+          "method": "CVSSv3",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "description": "Something scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    }
   ]
 }
 
@@ -3085,6 +3773,26 @@
           }
         ]
       }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-1",
+      "ratings": [
+        {
+          "score": 6.9,
+          "severity": "medium",
+          "method": "CVSSv4",
+          "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N"
+        }
+      ],
+      "description": "Something scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
     }
   ]
 }
@@ -3129,6 +3837,18 @@
         ]
       }
     }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-1",
+      "description": "Something scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    }
   ]
 }
 
@@ -3171,6 +3891,34 @@
           }
         ]
       }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "GHSA-123",
+      "references": [
+        {
+          "id": "OSV-1",
+          "source": {}
+        }
+      ],
+      "description": "Something scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-1",
+      "description": "Something scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
     }
   ]
 }
@@ -3215,6 +3963,50 @@
         ]
       }
     }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "GHSA-123",
+      "references": [
+        {
+          "id": "OSV-1",
+          "source": {}
+        }
+      ],
+      "ratings": [
+        {
+          "score": 8.3,
+          "severity": "high",
+          "method": "CVSSv3",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:L"
+        }
+      ],
+      "description": "Something scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-1",
+      "ratings": [
+        {
+          "score": 4.3,
+          "severity": "medium",
+          "method": "CVSSv3",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N"
+        }
+      ],
+      "description": "Something scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    }
   ]
 }
 
@@ -3257,6 +4049,34 @@
           }
         ]
       }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "GHSA-123",
+      "references": [
+        {
+          "id": "OSV-1",
+          "source": {}
+        }
+      ],
+      "description": "Something scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-1",
+      "description": "Something scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
     }
   ]
 }
@@ -3301,6 +4121,26 @@
         ]
       }
     }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-1",
+      "ratings": [
+        {
+          "score": 9.8,
+          "severity": "critical",
+          "method": "CVSSv3",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "description": "Something scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    }
   ]
 }
 
@@ -3342,6 +4182,26 @@
           }
         ]
       }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-1",
+      "ratings": [
+        {
+          "score": 7.5,
+          "severity": "high",
+          "method": "CVSSv3",
+          "vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+        }
+      ],
+      "description": "Something scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
     }
   ]
 }
@@ -3397,6 +4257,28 @@
           }
         ]
       }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-1",
+      "description": "First commit",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-2",
+      "description": "Second commit",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
     }
   ]
 }
@@ -3455,6 +4337,21 @@
         ]
       }
     }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-1",
+      "description": "Only fixed for one of the packages!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        },
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    }
   ]
 }
 
@@ -3511,6 +4408,57 @@
           }
         ]
       }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-1",
+      "detail": "This vulnerability allows for some very scary stuff to happen - seriously, you'd not believe it!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-2",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-3",
+      "detail": "界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-4",
+      "detail": "界界界界界界界界界界界界界界界界界界界界界界界界界界 語語語語語語語語語語語語語語語語語語語語語語語語語語語語語語語語語語",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-5",
+      "detail": "界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
     }
   ]
 }
@@ -3569,6 +4517,32 @@
         ]
       }
     }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-1",
+      "ratings": [
+        {
+          "score": 9.8,
+          "severity": "critical",
+          "method": "CVSSv3",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        },
+        {
+          "score": 9.3,
+          "severity": "critical",
+          "method": "CVSSv4",
+          "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N"
+        }
+      ],
+      "description": "Something scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    }
   ]
 }
 
@@ -3625,6 +4599,21 @@
           }
         ]
       }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-1",
+      "description": "Something scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        },
+        {
+          "ref": "<uuid>"
+        }
+      ]
     }
   ]
 }

@@ -10,6 +10,7 @@ import (
 	"github.com/CycloneDX/cyclonedx-go"
 	scalibr "github.com/google/osv-scalibr"
 	"github.com/google/osv-scalibr/converter"
+	"github.com/google/osv-scalibr/inventory"
 	"github.com/google/osv-scanner/v2/internal/output/sbom"
 	"github.com/google/osv-scanner/v2/internal/utility/purl"
 	"github.com/google/osv-scanner/v2/pkg/models"
@@ -32,6 +33,13 @@ func PrintCycloneDXResults(vulnResult *models.VulnerabilityResults, cycloneDXVer
 				}
 				if inv != nil {
 					scanResult.Inventory.Packages = append(scanResult.Inventory.Packages, inv)
+
+					for _, vuln := range pkg.Vulnerabilities {
+						scanResult.Inventory.PackageVulns = append(scanResult.Inventory.PackageVulns, &inventory.PackageVuln{
+							Vulnerability: vuln,
+							Package:       inv,
+						})
+					}
 				}
 			}
 		}
