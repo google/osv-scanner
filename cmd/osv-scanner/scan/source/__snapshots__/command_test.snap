@@ -153,6 +153,41 @@ Loaded filter from: <rootdir>/testdata/locks-many/osv-scanner-test.toml
 
 ---
 
+[TestCommand/Empty_cyclonedx_1_output - 1 - stdout]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-15T19:12:19Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": []
+}
+
+---
+
+[TestCommand/Empty_cyclonedx_1_output - 2 - stderr]
+Scanning dir ./testdata/locks-many/composer.lock
+Scanned <rootdir>/testdata/locks-many/composer.lock file and found 1 package
+Loaded filter from: <rootdir>/testdata/locks-many/osv-scanner-test.toml
+
+---
+
 [TestCommand/Empty_gh-annotations_output - 1 - stdout]
 
 ---
@@ -1215,6 +1250,113 @@ Scanned <rootdir>/testdata/locks-insecure/osv-scanner-custom.json file and found
 
 ---
 
+[TestCommand/cyclonedx_1_output - 1 - stdout]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-15T19:12:19Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "uuid-placeholder-0",
+      "type": "library",
+      "name": "has-flag",
+      "version": "4.0.0",
+      "purl": "pkg:npm/has-flag@4.0.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/testdata/locks-insecure/bun.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "uuid-placeholder-1",
+      "type": "library",
+      "name": "wrappy",
+      "version": "1.0.2",
+      "purl": "pkg:npm/wrappy@1.0.2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/testdata/locks-insecure/bun.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "uuid-placeholder-2",
+      "type": "library",
+      "name": "league/flysystem",
+      "version": "1.0.8",
+      "purl": "pkg:composer/league/flysystem@1.0.8",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/testdata/locks-insecure/composer.lock"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "uuid-placeholder-3",
+      "type": "library",
+      "name": "stdlib",
+      "version": "1.99.9",
+      "purl": "pkg:golang/stdlib@1.99.9",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/testdata/locks-insecure/osv-scanner-custom.json"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "uuid-placeholder-4",
+      "type": "library",
+      "name": "toolchain",
+      "version": "1.99.9",
+      "purl": "pkg:golang/toolchain@1.99.9",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/testdata/locks-insecure/osv-scanner-custom.json"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestCommand/cyclonedx_1_output - 2 - stderr]
+Scanning dir ./testdata/locks-insecure
+Scanned <rootdir>/testdata/locks-insecure/bun.lock file and found 2 packages
+Scanned <rootdir>/testdata/locks-insecure/composer.lock file and found 1 package
+Scanned <rootdir>/testdata/locks-insecure/osv-scanner-custom.json file and found 2 packages
+
+---
+
 [TestCommand/exclude_with_exact_directory_name - 1 - stdout]
 Scanning dir ./testdata/locks-one-with-nested
 Scanned <rootdir>/testdata/locks-one-with-nested/nested/composer.lock file and found 1 package
@@ -1524,7 +1666,7 @@ OPTIONS:
    --data-source string                                                             source to fetch package information from; value can be: deps.dev, native (default: "deps.dev")
    --maven-registry string                                                          URL of the default registry to fetch Maven metadata
    --config string                                                                  set/override config file
-   --format string, -f string                                                       sets the output format; value can be: table, html, vertical, json, markdown, sarif, gh-annotations, cyclonedx-1-4, cyclonedx-1-5, cyclonedx-1-6, cyclonedx-1-7, spdx-2-3 (default: "table")
+   --format string, -f string                                                       sets the output format; value can be: table, html, vertical, json, markdown, sarif, gh-annotations, cyclonedx-1, cyclonedx-1-4, cyclonedx-1-5, cyclonedx-1-6, cyclonedx-1-7, spdx-2-3 (default: "table")
    --serve                                                                          output as HTML result and serve it locally
    --port string                                                                    port number to use when serving HTML report (default: 8000)
    --output string                                                                  [DEPRECATED] (Use "--output-file" instead) saves the result to the given file path
@@ -1927,7 +2069,7 @@ Total 1 package affected by 1 known vulnerability (0 Critical, 1 High, 0 Medium,
 ---
 
 [TestCommand/output_format_unsupported - 2 - stderr]
-unsupported output format "unknown" - must be one of: table, html, vertical, json, markdown, sarif, gh-annotations, cyclonedx-1-4, cyclonedx-1-5, cyclonedx-1-6, cyclonedx-1-7, spdx-2-3
+unsupported output format "unknown" - must be one of: table, html, vertical, json, markdown, sarif, gh-annotations, cyclonedx-1, cyclonedx-1-4, cyclonedx-1-5, cyclonedx-1-6, cyclonedx-1-7, spdx-2-3
 
 ---
 

@@ -283,6 +283,17 @@ func TestCommand(t *testing.T) {
 			Args: []string{"", "source", "--format", "markdown", "./testdata/locks-many-with-insecure/package-lock.json"},
 			Exit: 1,
 		},
+		// output format: cyclonedx 1.x
+		{
+			Name: "Empty_cyclonedx_1_output",
+			Args: []string{"", "source", "--format", "cyclonedx-1", "./testdata/locks-many/composer.lock"},
+			Exit: 0,
+		},
+		{
+			Name: "cyclonedx_1_output",
+			Args: []string{"", "source", "--config=./testdata/osv-scanner-empty-config.toml", "--format", "cyclonedx-1", "--all-packages", "./testdata/locks-insecure"},
+			Exit: 1,
+		},
 		// output format: cyclonedx 1.4
 		{
 			Name: "Empty_cyclonedx_1.4_output",
