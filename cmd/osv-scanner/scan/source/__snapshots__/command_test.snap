@@ -96,6 +96,7 @@ Total 1 package affected by 1 known vulnerability (1 Critical, 0 High, 0 Medium,
 ---
 
 [TestCommand/Empty_cyclonedx_1.4_output - 2 - stderr]
+Warning: the cyclonedx-1-4 format has been deprecated in favor of cyclonedx-1
 Scanning dir ./testdata/locks-many/composer.lock
 Scanned <rootdir>/testdata/locks-many/composer.lock file and found 1 package
 Loaded filter from: <rootdir>/testdata/locks-many/osv-scanner-test.toml
@@ -113,6 +114,7 @@ Loaded filter from: <rootdir>/testdata/locks-many/osv-scanner-test.toml
 ---
 
 [TestCommand/Empty_cyclonedx_1.5_output - 2 - stderr]
+Warning: the cyclonedx-1-5 format has been deprecated in favor of cyclonedx-1
 Scanning dir ./testdata/locks-many/composer.lock
 Scanned <rootdir>/testdata/locks-many/composer.lock file and found 1 package
 Loaded filter from: <rootdir>/testdata/locks-many/osv-scanner-test.toml
@@ -130,6 +132,7 @@ Loaded filter from: <rootdir>/testdata/locks-many/osv-scanner-test.toml
 ---
 
 [TestCommand/Empty_cyclonedx_1.6_output - 2 - stderr]
+Warning: the cyclonedx-1-6 format has been deprecated in favor of cyclonedx-1
 Scanning dir ./testdata/locks-many/composer.lock
 Scanned <rootdir>/testdata/locks-many/composer.lock file and found 1 package
 Loaded filter from: <rootdir>/testdata/locks-many/osv-scanner-test.toml
@@ -147,6 +150,7 @@ Loaded filter from: <rootdir>/testdata/locks-many/osv-scanner-test.toml
 ---
 
 [TestCommand/Empty_cyclonedx_1.7_output - 2 - stderr]
+Warning: the cyclonedx-1-7 format has been deprecated in favor of cyclonedx-1
 Scanning dir ./testdata/locks-many/composer.lock
 Scanned <rootdir>/testdata/locks-many/composer.lock file and found 1 package
 Loaded filter from: <rootdir>/testdata/locks-many/osv-scanner-test.toml
@@ -880,6 +884,7 @@ No issues found
 ---
 
 [TestCommand/cyclonedx_1.4_output - 2 - stderr]
+Warning: the cyclonedx-1-4 format has been deprecated in favor of cyclonedx-1
 Scanning dir ./testdata/locks-insecure
 Scanned <rootdir>/testdata/locks-insecure/bun.lock file and found 2 packages
 Scanned <rootdir>/testdata/locks-insecure/composer.lock file and found 1 package
@@ -1001,6 +1006,7 @@ Scanned <rootdir>/testdata/locks-insecure/osv-scanner-custom.json file and found
 ---
 
 [TestCommand/cyclonedx_1.5_output - 2 - stderr]
+Warning: the cyclonedx-1-5 format has been deprecated in favor of cyclonedx-1
 Scanning dir ./testdata/locks-insecure
 Scanned <rootdir>/testdata/locks-insecure/bun.lock file and found 2 packages
 Scanned <rootdir>/testdata/locks-insecure/composer.lock file and found 1 package
@@ -1122,6 +1128,7 @@ Scanned <rootdir>/testdata/locks-insecure/osv-scanner-custom.json file and found
 ---
 
 [TestCommand/cyclonedx_1.6_output - 2 - stderr]
+Warning: the cyclonedx-1-6 format has been deprecated in favor of cyclonedx-1
 Scanning dir ./testdata/locks-insecure
 Scanned <rootdir>/testdata/locks-insecure/bun.lock file and found 2 packages
 Scanned <rootdir>/testdata/locks-insecure/composer.lock file and found 1 package
@@ -1243,6 +1250,7 @@ Scanned <rootdir>/testdata/locks-insecure/osv-scanner-custom.json file and found
 ---
 
 [TestCommand/cyclonedx_1.7_output - 2 - stderr]
+Warning: the cyclonedx-1-7 format has been deprecated in favor of cyclonedx-1
 Scanning dir ./testdata/locks-insecure
 Scanned <rootdir>/testdata/locks-insecure/bun.lock file and found 2 packages
 Scanned <rootdir>/testdata/locks-insecure/composer.lock file and found 1 package
@@ -1732,7 +1740,7 @@ OPTIONS:
    --data-source string                                                             source to fetch package information from; value can be: deps.dev, native (default: "deps.dev")
    --maven-registry string                                                          URL of the default registry to fetch Maven metadata
    --config string                                                                  set/override config file
-   --format string, -f string                                                       sets the output format; value can be: table, html, vertical, json, markdown, sarif, gh-annotations, cyclonedx-1, cyclonedx-1-4, cyclonedx-1-5, cyclonedx-1-6, cyclonedx-1-7, spdx-2-3 (default: "table")
+   --format string, -f string                                                       sets the output format; value can be: table, html, vertical, json, markdown, sarif, gh-annotations, cyclonedx-1, spdx-2-3 (default: "table")
    --serve                                                                          output as HTML result and serve it locally
    --port string                                                                    port number to use when serving HTML report (default: 8000)
    --output string                                                                  [DEPRECATED] (Use "--output-file" instead) saves the result to the given file path
@@ -2135,7 +2143,7 @@ Total 1 package affected by 1 known vulnerability (0 Critical, 1 High, 0 Medium,
 ---
 
 [TestCommand/output_format_unsupported - 2 - stderr]
-unsupported output format "unknown" - must be one of: table, html, vertical, json, markdown, sarif, gh-annotations, cyclonedx-1, cyclonedx-1-4, cyclonedx-1-5, cyclonedx-1-6, cyclonedx-1-7, spdx-2-3
+unsupported output format "unknown" - must be one of: table, html, vertical, json, markdown, sarif, gh-annotations, cyclonedx-1, spdx-2-3
 
 ---
 

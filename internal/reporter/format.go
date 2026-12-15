@@ -7,7 +7,7 @@ import (
 	"github.com/google/osv-scanner/v2/pkg/models"
 )
 
-var format = []string{"table", "html", "vertical", "json", "markdown", "sarif", "gh-annotations", "cyclonedx-1", "cyclonedx-1-4", "cyclonedx-1-5", "cyclonedx-1-6", "cyclonedx-1-7", "spdx-2-3"}
+var format = []string{"table", "html", "vertical", "json", "markdown", "sarif", "gh-annotations", "cyclonedx-1", "spdx-2-3"}
 
 func Format() []string {
 	return format
