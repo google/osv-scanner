@@ -81,16 +81,6 @@ func run(args []string, stdout, stderr io.Writer) int {
 					"In output paths, there are two special options to output to terminal - '#stdout' and '#stderr'.",
 				TakesFile: true,
 			},
-			&cli.StringSliceFlag{
-				Name:      "output",
-				Usage:     "[DEPRECATED] (Use \"--output-files\" instead)",
-				TakesFile: true,
-				Action: func(_ context.Context, _ *cli.Command, _ []string) error {
-					cmdlogger.Warnf("Warning: --output has been deprecated in favor of --output-files")
-
-					return nil
-				},
-			},
 			&cli.BoolFlag{
 				Name:        "fail-on-vuln",
 				Usage:       "whether to return 1 when vulnerabilities are found",
@@ -155,10 +145,6 @@ func run(args []string, stdout, stderr io.Writer) int {
 
 			stdoutTaken := false
 			outputPaths := cmd.StringSlice("output-files")
-
-			if len(outputPaths) == 0 {
-				outputPaths = cmd.StringSlice("output")
-			}
 
 			if len(outputPaths) != 0 {
 				for _, outputPath := range outputPaths {

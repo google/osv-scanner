@@ -1752,26 +1752,6 @@ func TestCommand_HtmlFile(t *testing.T) {
 	}
 }
 
-func TestCommand_HtmlFile_Deprecated(t *testing.T) {
-	t.Parallel()
-
-	testDir := testutility.CreateTestDir(t)
-
-	testcmd.RunAndMatchSnapshots(t, testcmd.Case{
-		Name: "one_specific_supported_lockfile",
-		Args: []string{"", "source", "--format=html", "--output", testDir + "/report.html", "./testdata/locks-many/composer.lock"},
-		Exit: 0,
-
-		CassetteName: "TestCommand_HtmlFile",
-	})
-
-	_, err := os.Stat(testDir + "/report.html")
-
-	if err != nil {
-		t.Errorf("Unexpected %v", err)
-	}
-}
-
 func TestCommand_WithDetector_OnLinux(t *testing.T) {
 	if runtime.GOOS != "linux" {
 		testutility.Skip(t, "The detector in this test only works on Linux")
