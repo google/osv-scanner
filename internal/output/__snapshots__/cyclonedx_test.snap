@@ -6,7 +6,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T20:27:29Z",
+    "timestamp": "<timestamp>",
     "tools": {
       "components": [
         {
@@ -24,7 +24,7 @@
   },
   "components": [
     {
-      "bom-ref": "ce31182c-1daf-4506-a5ba-3693593b2689",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -43,7 +43,7 @@
       }
     },
     {
-      "bom-ref": "5b7b0d66-e94e-45ec-9ac4-7dd2c5f4d404",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine2",
       "version": "3.2.5",
@@ -62,7 +62,7 @@
       }
     },
     {
-      "bom-ref": "53a6f8be-9851-446b-b2d4-e6c3d537e105",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine3",
       "version": "0.4.1",
@@ -81,7 +81,7 @@
       }
     },
     {
-      "bom-ref": "2c325ad4-08b7-4840-901e-7c3ec8b23684",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "version": "1.3.5",
@@ -100,7 +100,7 @@
       }
     },
     {
-      "bom-ref": "a0d263e8-0442-4b07-b30d-6c00f0db4839",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -130,7 +130,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T20:27:29Z",
+    "timestamp": "<timestamp>",
     "tools": {
       "components": [
         {
@@ -148,7 +148,7 @@
   },
   "components": [
     {
-      "bom-ref": "925821eb-fc46-4457-b32f-d795e483bf9a",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -167,7 +167,7 @@
       }
     },
     {
-      "bom-ref": "fb4fdb8b-5b22-428e-87d9-0576346aba1c",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine2",
       "version": "3.2.5",
@@ -186,7 +186,7 @@
       }
     },
     {
-      "bom-ref": "c5f041e7-bdf3-42b3-a7d5-d012d8ebe52d",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine3",
       "version": "0.4.1",
@@ -205,7 +205,7 @@
       }
     },
     {
-      "bom-ref": "d61120e6-a935-4862-b7d3-d0dcce840b1b",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "version": "1.3.5",
@@ -224,7 +224,7 @@
       }
     },
     {
-      "bom-ref": "29f5f2a2-d52c-4b87-86da-c1322d3fc5fc",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -254,7 +254,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T20:27:29Z",
+    "timestamp": "<timestamp>",
     "tools": {
       "components": [
         {
@@ -272,7 +272,7 @@
   },
   "components": [
     {
-      "bom-ref": "82e51b6f-3089-4a8c-b06b-2368d9177db6",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -291,7 +291,7 @@
       }
     },
     {
-      "bom-ref": "11848798-500d-4a96-a6cc-66223caabf9a",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine2",
       "version": "3.2.5",
@@ -312,7 +312,7 @@
       }
     },
     {
-      "bom-ref": "170d7eb0-2004-49b9-9af4-dbad9e50681f",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine3",
       "version": "0.4.1",
@@ -331,7 +331,7 @@
       }
     },
     {
-      "bom-ref": "b54745a5-834e-4f1f-beb0-5f7887d73fc0",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "version": "1.3.5",
@@ -350,7 +350,7 @@
       }
     },
     {
-      "bom-ref": "59ef20a8-dfc8-436a-91bd-adcd72553946",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -380,7 +380,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T20:27:29Z",
+    "timestamp": "<timestamp>",
     "tools": {
       "components": [
         {
@@ -398,7 +398,7 @@
   },
   "components": [
     {
-      "bom-ref": "0c14fc04-1906-482f-9545-3d4207025d81",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "author1/mine1",
       "version": "1.2.3",
@@ -417,7 +417,7 @@
       }
     },
     {
-      "bom-ref": "ecd469c5-f038-4cc5-b661-184620e18886",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine2",
       "version": "3.2.5",
@@ -436,7 +436,7 @@
       }
     },
     {
-      "bom-ref": "21d51067-a5ea-4e1d-b544-37ab39b5b508",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine3",
       "version": "0.4.1",
@@ -455,7 +455,7 @@
       }
     },
     {
-      "bom-ref": "8a6d3b4d-afaf-4165-8ac7-b2cb6516e0de",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "version": "1.3.5",
@@ -474,7 +474,7 @@
       }
     },
     {
-      "bom-ref": "87a08d03-8c41-4c33-bf30-be4848614bfb",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "author1/mine1",
       "version": "1.2.3",
@@ -504,7 +504,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T20:27:29Z",
+    "timestamp": "<timestamp>",
     "tools": {
       "components": [
         {
@@ -522,7 +522,7 @@
   },
   "components": [
     {
-      "bom-ref": "be97fc78-cbc4-44b1-a2e6-ce25111d585d",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -541,7 +541,7 @@
       }
     },
     {
-      "bom-ref": "5d2b5a24-7918-4295-b9cf-885c4f098269",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine2",
       "version": "3.2.5",
@@ -560,7 +560,7 @@
       }
     },
     {
-      "bom-ref": "8bba81e1-5f18-41bd-8f8b-d11c80e05214",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine3",
       "version": "0.4.1",
@@ -579,7 +579,7 @@
       }
     },
     {
-      "bom-ref": "99fbe2e1-feee-45dc-b256-cda2384a5658",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "version": "1.3.5",
@@ -598,7 +598,7 @@
       }
     },
     {
-      "bom-ref": "c0375fed-be7f-42e1-91f1-f4b71621d43d",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -628,7 +628,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T20:27:29Z",
+    "timestamp": "<timestamp>",
     "tools": {
       "components": [
         {
@@ -656,7 +656,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T20:27:29Z",
+    "timestamp": "<timestamp>",
     "tools": {
       "components": [
         {
@@ -684,7 +684,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T20:27:29Z",
+    "timestamp": "<timestamp>",
     "tools": {
       "components": [
         {
@@ -702,7 +702,7 @@
   },
   "components": [
     {
-      "bom-ref": "1bae3dc2-a3eb-4003-95f8-dc349db93140",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "libxml2",
       "version": "2.9.14+dfsg-1.3",
@@ -721,7 +721,7 @@
       }
     },
     {
-      "bom-ref": "53ca66e2-8e7e-4bfa-b90a-ab044a75f77b",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "zlib",
       "version": "1:1.2.13.dfsg-1",
@@ -751,7 +751,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T20:27:29Z",
+    "timestamp": "<timestamp>",
     "tools": {
       "components": [
         {
@@ -779,7 +779,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T20:27:29Z",
+    "timestamp": "<timestamp>",
     "tools": {
       "components": [
         {
@@ -797,7 +797,7 @@
   },
   "components": [
     {
-      "bom-ref": "35960ab3-dd1f-432a-87de-76720bbe994d",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -827,7 +827,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T20:27:29Z",
+    "timestamp": "<timestamp>",
     "tools": {
       "components": [
         {
@@ -845,7 +845,7 @@
   },
   "components": [
     {
-      "bom-ref": "6ce40e34-443c-4e65-97db-7c1a50bd02a2",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -870,7 +870,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T20:27:29Z",
+    "timestamp": "<timestamp>",
     "tools": {
       "components": [
         {
@@ -888,7 +888,7 @@
   },
   "components": [
     {
-      "bom-ref": "ac758094-20ff-409e-b2c6-7607317e0103",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -920,7 +920,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T20:27:29Z",
+    "timestamp": "<timestamp>",
     "tools": {
       "components": [
         {
@@ -938,7 +938,7 @@
   },
   "components": [
     {
-      "bom-ref": "ec3d4a7a-6494-422b-badf-8aa06c8e39ac",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -968,7 +968,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T20:27:29Z",
+    "timestamp": "<timestamp>",
     "tools": {
       "components": [
         {
@@ -986,7 +986,7 @@
   },
   "components": [
     {
-      "bom-ref": "e6f61c59-8024-4874-a81b-317ccf39d0d7",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -1016,7 +1016,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T20:27:29Z",
+    "timestamp": "<timestamp>",
     "tools": {
       "components": [
         {
@@ -1034,7 +1034,7 @@
   },
   "components": [
     {
-      "bom-ref": "9460e645-928c-4d6f-8cbc-b25a18ca5b6d",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -1064,7 +1064,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T20:27:29Z",
+    "timestamp": "<timestamp>",
     "tools": {
       "components": [
         {
@@ -1082,7 +1082,7 @@
   },
   "components": [
     {
-      "bom-ref": "6b586893-019e-4c44-9531-f845e044b259",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -1112,7 +1112,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T20:27:29Z",
+    "timestamp": "<timestamp>",
     "tools": {
       "components": [
         {
@@ -1130,7 +1130,7 @@
   },
   "components": [
     {
-      "bom-ref": "35939470-f5eb-4fb4-b753-49ca10b8ff4e",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "licenses": [
@@ -1159,7 +1159,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T20:27:29Z",
+    "timestamp": "<timestamp>",
     "tools": {
       "components": [
         {
@@ -1177,7 +1177,7 @@
   },
   "components": [
     {
-      "bom-ref": "cb9464c9-a7d7-49df-8f0a-927506bf9b0e",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -1196,7 +1196,7 @@
       }
     },
     {
-      "bom-ref": "24141018-4d18-44ea-9a70-b09694e66167",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine2",
       "version": "5.9.0",
@@ -1226,7 +1226,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T20:27:29Z",
+    "timestamp": "<timestamp>",
     "tools": {
       "components": [
         {
@@ -1244,7 +1244,7 @@
   },
   "components": [
     {
-      "bom-ref": "d3524082-39fc-48d0-83bd-32c3cee0f7e7",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -1263,7 +1263,7 @@
       }
     },
     {
-      "bom-ref": "ebfca1ec-7472-42bc-a935-cebbc18a36a8",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine2",
       "version": "3.2.5",
@@ -1282,7 +1282,7 @@
       }
     },
     {
-      "bom-ref": "f1881b77-42b9-4bbe-8b16-6596b9a42f40",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine3",
       "version": "0.4.1",
@@ -1301,7 +1301,7 @@
       }
     },
     {
-      "bom-ref": "8ce295c8-d757-41ce-b4a2-d0077424a021",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "version": "1.3.5",
@@ -1320,7 +1320,7 @@
       }
     },
     {
-      "bom-ref": "55113f8e-1ab9-4390-8683-40a5c8c0a7dd",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -1350,7 +1350,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T20:27:29Z",
+    "timestamp": "<timestamp>",
     "tools": {
       "components": [
         {
@@ -1368,7 +1368,7 @@
   },
   "components": [
     {
-      "bom-ref": "90925055-72d9-47d5-9eb9-92cebd291c4c",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -1387,7 +1387,7 @@
       }
     },
     {
-      "bom-ref": "db282bfe-5d54-4344-b78f-78fdbc815003",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine2",
       "version": "3.2.5",
@@ -1406,7 +1406,7 @@
       }
     },
     {
-      "bom-ref": "94480b3c-7fa9-4ebb-8468-98b80df5c473",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine3",
       "version": "0.4.1",
@@ -1425,7 +1425,7 @@
       }
     },
     {
-      "bom-ref": "50db8e01-d135-4fab-8fda-118881b5e750",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "version": "1.3.5",
@@ -1444,7 +1444,7 @@
       }
     },
     {
-      "bom-ref": "3f37b5be-a157-42a0-8a84-3d0595e9cf55",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -1474,7 +1474,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T20:27:29Z",
+    "timestamp": "<timestamp>",
     "tools": {
       "components": [
         {
@@ -1492,7 +1492,7 @@
   },
   "components": [
     {
-      "bom-ref": "cb123c7e-c748-42d8-bea3-efe004454a69",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -1511,7 +1511,7 @@
       }
     },
     {
-      "bom-ref": "623ce76b-e32e-4619-9c2e-dbddd493792f",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine2",
       "licenses": [
@@ -1529,7 +1529,7 @@
       }
     },
     {
-      "bom-ref": "93da5d40-1713-4a88-aa93-82737b6cbeaf",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine3",
       "version": "0.4.1",
@@ -1548,7 +1548,7 @@
       }
     },
     {
-      "bom-ref": "57921fdc-3662-4722-a371-7f22d6edf086",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "version": "1.3.5",
@@ -1567,7 +1567,7 @@
       }
     },
     {
-      "bom-ref": "dfd3802a-77e7-4a7e-bd3c-bfd46c5f9783",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -1597,7 +1597,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T20:27:29Z",
+    "timestamp": "<timestamp>",
     "tools": {
       "components": [
         {
@@ -1615,7 +1615,7 @@
   },
   "components": [
     {
-      "bom-ref": "4425c0e3-6934-421d-82c8-974ecd40b632",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -1645,7 +1645,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T20:27:29Z",
+    "timestamp": "<timestamp>",
     "tools": {
       "components": [
         {
@@ -1663,7 +1663,7 @@
   },
   "components": [
     {
-      "bom-ref": "8482072a-8dfc-44c8-968d-a78b512e0eb4",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "deprecated-pkg",
       "version": "1.0.0",
@@ -1694,7 +1694,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T20:27:29Z",
+    "timestamp": "<timestamp>",
     "tools": {
       "components": [
         {
@@ -1712,7 +1712,7 @@
   },
   "components": [
     {
-      "bom-ref": "2479beac-468e-4d8a-9ece-e50f6e59aee8",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -1742,7 +1742,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T20:27:29Z",
+    "timestamp": "<timestamp>",
     "tools": {
       "components": [
         {
@@ -1760,7 +1760,7 @@
   },
   "components": [
     {
-      "bom-ref": "d653b01e-d926-421b-a130-d87022c2cd1d",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -1790,7 +1790,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T20:27:29Z",
+    "timestamp": "<timestamp>",
     "tools": {
       "components": [
         {
@@ -1808,7 +1808,7 @@
   },
   "components": [
     {
-      "bom-ref": "ef4a4534-93ef-454e-aa5b-deefa0e79ec1",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -1838,7 +1838,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T20:27:29Z",
+    "timestamp": "<timestamp>",
     "tools": {
       "components": [
         {
@@ -1856,7 +1856,7 @@
   },
   "components": [
     {
-      "bom-ref": "1400a35f-cde7-4aa2-80b2-9bd9bd6113d7",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -1875,7 +1875,7 @@
       }
     },
     {
-      "bom-ref": "1f189573-aa1c-41d1-8b60-c23fbe725d40",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine2",
       "version": "5.9.0",
@@ -1905,7 +1905,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T20:27:29Z",
+    "timestamp": "<timestamp>",
     "tools": {
       "components": [
         {
@@ -1923,7 +1923,7 @@
   },
   "components": [
     {
-      "bom-ref": "52067703-24f7-4c61-8d5a-8c0ad9aa3e45",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -1937,7 +1937,7 @@
       }
     },
     {
-      "bom-ref": "c2f884ca-d8ec-4e62-95ec-e497250e1778",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "version": "1.2.2",
@@ -1951,7 +1951,7 @@
       }
     },
     {
-      "bom-ref": "2084c8ab-ba7d-4645-ac0d-f1a640ed183d",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine2",
       "version": "3.2.5",
@@ -1965,7 +1965,7 @@
       }
     },
     {
-      "bom-ref": "1ca6ada7-53f7-4c75-b3c1-1fc98a551c13",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine3",
       "version": "0.4.1",
@@ -1990,7 +1990,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T20:27:29Z",
+    "timestamp": "<timestamp>",
     "tools": {
       "components": [
         {
@@ -2008,7 +2008,7 @@
   },
   "components": [
     {
-      "bom-ref": "d3e27a16-27ba-4d4c-94a6-5eb2946b0193",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -2022,7 +2022,7 @@
       }
     },
     {
-      "bom-ref": "41ca3e88-0222-45c3-9580-221baeb57d66",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "version": "1.2.2",
@@ -2036,7 +2036,7 @@
       }
     },
     {
-      "bom-ref": "5626b5fb-921c-460b-af91-c0eff1e60583",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine2",
       "version": "3.2.5",
@@ -2050,7 +2050,7 @@
       }
     },
     {
-      "bom-ref": "9f7c48fb-7e50-42ae-8b3f-f9337a69deec",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine3",
       "version": "0.4.1",
@@ -2075,7 +2075,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T20:27:29Z",
+    "timestamp": "<timestamp>",
     "tools": {
       "components": [
         {
@@ -2093,7 +2093,7 @@
   },
   "components": [
     {
-      "bom-ref": "8c643d30-5c6c-45bb-82f6-02c4d570aee0",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -2107,7 +2107,7 @@
       }
     },
     {
-      "bom-ref": "c16dea58-2fed-4477-b8b8-eeae8aae020c",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine2",
       "version": "3.2.5",
@@ -2121,7 +2121,7 @@
       }
     },
     {
-      "bom-ref": "59de8ccb-b189-4bc7-b32d-6b384e2d6103",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine3",
       "version": "0.4.1",
@@ -2135,7 +2135,7 @@
       }
     },
     {
-      "bom-ref": "e6240c57-b5d6-44ec-bd4b-ab60303b08a1",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "version": "1.3.5",
@@ -2149,7 +2149,7 @@
       }
     },
     {
-      "bom-ref": "a9062db3-1b2d-4a79-9a0c-a48b6b271e1b",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -2174,7 +2174,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T20:27:29Z",
+    "timestamp": "<timestamp>",
     "tools": {
       "components": [
         {
@@ -2192,7 +2192,7 @@
   },
   "components": [
     {
-      "bom-ref": "8c712b5b-c074-4943-9891-1941b080f7ea",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -2206,7 +2206,7 @@
       }
     },
     {
-      "bom-ref": "176bb3bb-cf87-46b5-af6c-93648a5cf1ec",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine2",
       "version": "3.2.5",
@@ -2220,7 +2220,7 @@
       }
     },
     {
-      "bom-ref": "f3f53826-2567-474f-a040-c5762de5a20d",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine3",
       "version": "0.4.1",
@@ -2234,7 +2234,7 @@
       }
     },
     {
-      "bom-ref": "8edd6f50-3c32-4d78-ab80-7494370fba42",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "version": "1.3.5",
@@ -2248,7 +2248,7 @@
       }
     },
     {
-      "bom-ref": "15d70046-1a90-42df-a7a8-f7ebb9f2fea7",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -2273,7 +2273,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T20:27:29Z",
+    "timestamp": "<timestamp>",
     "tools": {
       "components": [
         {
@@ -2291,7 +2291,7 @@
   },
   "components": [
     {
-      "bom-ref": "7343b226-db12-40f4-8e09-f2f018a0d65a",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "author1/mine1",
       "version": "1.2.3",
@@ -2305,7 +2305,7 @@
       }
     },
     {
-      "bom-ref": "ebc832b9-e26b-4e51-bcdc-2679b4ec2a51",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "version": "1.2.2",
@@ -2319,7 +2319,7 @@
       }
     },
     {
-      "bom-ref": "b55c4168-640e-4a57-a3cb-6710f47300fd",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine2",
       "version": "3.2.5",
@@ -2333,7 +2333,7 @@
       }
     },
     {
-      "bom-ref": "68929edf-0f4e-408c-b117-7acb436759b0",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "author3/mine3",
       "version": "0.4.1",
@@ -2358,7 +2358,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T20:27:29Z",
+    "timestamp": "<timestamp>",
     "tools": {
       "components": [
         {
@@ -2376,7 +2376,7 @@
   },
   "components": [
     {
-      "bom-ref": "c9d18d04-d9f8-43f2-898b-55cc0fbeac07",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "author1/mine1",
       "version": "1.2.3",
@@ -2390,7 +2390,7 @@
       }
     },
     {
-      "bom-ref": "31272ef7-696a-4a88-8b16-7230587c66a1",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "version": "1.2.2",
@@ -2404,7 +2404,7 @@
       }
     },
     {
-      "bom-ref": "3d80adfe-3542-4718-a543-a0006e373355",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine2",
       "version": "3.2.5",
@@ -2418,7 +2418,7 @@
       }
     },
     {
-      "bom-ref": "780f8b8d-6a21-47e6-aeda-2faac87fc7ea",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "author3/mine3",
       "version": "0.4.1",
@@ -2443,7 +2443,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T20:27:29Z",
+    "timestamp": "<timestamp>",
     "tools": {
       "components": [
         {
@@ -2461,7 +2461,7 @@
   },
   "components": [
     {
-      "bom-ref": "6ef2816e-0a32-4a0f-bb81-7ef4a3dcabf9",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "author1/mine1",
       "version": "1.2.3",
@@ -2475,7 +2475,7 @@
       }
     },
     {
-      "bom-ref": "0255faa0-f096-4828-bb62-710f45e8e6b1",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "purl": "pkg:npm/mine1",
@@ -2488,7 +2488,7 @@
       }
     },
     {
-      "bom-ref": "8a0dd999-1927-4814-bae5-2d4130d337fd",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine2",
       "version": "3.2.5",
@@ -2502,7 +2502,7 @@
       }
     },
     {
-      "bom-ref": "524edb75-2ef1-4ca0-8882-2781f2d75d90",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "author3/mine3",
       "version": "0.4.1",
@@ -2527,7 +2527,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T20:27:29Z",
+    "timestamp": "<timestamp>",
     "tools": {
       "components": [
         {
@@ -2555,7 +2555,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T20:27:29Z",
+    "timestamp": "<timestamp>",
     "tools": {
       "components": [
         {
@@ -2583,7 +2583,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T20:27:29Z",
+    "timestamp": "<timestamp>",
     "tools": {
       "components": [
         {
@@ -2601,7 +2601,7 @@
   },
   "components": [
     {
-      "bom-ref": "a4a1a216-935d-4759-adfd-995b6b241d3e",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "libxml2",
       "version": "2.9.14+dfsg-1.3",
@@ -2615,7 +2615,7 @@
       }
     },
     {
-      "bom-ref": "cc00ce40-304b-4193-a035-0549a15bf24a",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "openssl",
       "version": "3.0.2-0ubuntu1.15",
@@ -2640,7 +2640,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T20:27:29Z",
+    "timestamp": "<timestamp>",
     "tools": {
       "components": [
         {
@@ -2658,7 +2658,7 @@
   },
   "components": [
     {
-      "bom-ref": "b98c79bc-760a-438b-9b31-caa418eac114",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "openssl",
       "version": "3.0.2-0ubuntu1.15",
@@ -2683,7 +2683,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T20:27:29Z",
+    "timestamp": "<timestamp>",
     "tools": {
       "components": [
         {
@@ -2711,7 +2711,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T20:27:29Z",
+    "timestamp": "<timestamp>",
     "tools": {
       "components": [
         {
@@ -2729,7 +2729,7 @@
   },
   "components": [
     {
-      "bom-ref": "37447843-8c4d-4c50-9a3b-fcf55ffac5c6",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -2754,7 +2754,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T20:27:29Z",
+    "timestamp": "<timestamp>",
     "tools": {
       "components": [
         {
@@ -2772,7 +2772,7 @@
   },
   "components": [
     {
-      "bom-ref": "5a2bb3d9-dbf0-4a76-aba9-fdf088b9e9bc",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -2797,7 +2797,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T20:27:29Z",
+    "timestamp": "<timestamp>",
     "tools": {
       "components": [
         {
@@ -2815,7 +2815,7 @@
   },
   "components": [
     {
-      "bom-ref": "21356ee0-9ead-412c-835a-66dc75c6e9e5",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -2840,7 +2840,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T20:27:29Z",
+    "timestamp": "<timestamp>",
     "tools": {
       "components": [
         {
@@ -2858,7 +2858,7 @@
   },
   "components": [
     {
-      "bom-ref": "870e7a3c-a93b-4082-993d-ab5f4da02757",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -2883,7 +2883,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T20:27:29Z",
+    "timestamp": "<timestamp>",
     "tools": {
       "components": [
         {
@@ -2901,7 +2901,7 @@
   },
   "components": [
     {
-      "bom-ref": "c47b6aa7-dcc7-4a3d-8f87-ad0fb19a3f75",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -2926,7 +2926,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T20:27:29Z",
+    "timestamp": "<timestamp>",
     "tools": {
       "components": [
         {
@@ -2944,7 +2944,7 @@
   },
   "components": [
     {
-      "bom-ref": "f66bccaf-7c38-4f0b-a9f9-fa9e9dfcfe1d",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -2969,7 +2969,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T20:27:29Z",
+    "timestamp": "<timestamp>",
     "tools": {
       "components": [
         {
@@ -2987,7 +2987,7 @@
   },
   "components": [
     {
-      "bom-ref": "b7e4b49a-9eec-4b28-b8d5-c59ea7a121e6",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -3012,7 +3012,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T20:27:29Z",
+    "timestamp": "<timestamp>",
     "tools": {
       "components": [
         {
@@ -3030,7 +3030,7 @@
   },
   "components": [
     {
-      "bom-ref": "36faeb0d-dcdf-494a-8e50-9ce45b5e98a7",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -3055,7 +3055,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T20:27:29Z",
+    "timestamp": "<timestamp>",
     "tools": {
       "components": [
         {
@@ -3073,7 +3073,7 @@
   },
   "components": [
     {
-      "bom-ref": "f9bc203d-774f-43ba-99bf-33a65d400e6c",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -3098,7 +3098,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T20:27:29Z",
+    "timestamp": "<timestamp>",
     "tools": {
       "components": [
         {
@@ -3116,7 +3116,7 @@
   },
   "components": [
     {
-      "bom-ref": "aff87a5a-1306-4490-96f2-c91b9f1a1212",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -3141,7 +3141,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T20:27:29Z",
+    "timestamp": "<timestamp>",
     "tools": {
       "components": [
         {
@@ -3159,7 +3159,7 @@
   },
   "components": [
     {
-      "bom-ref": "06aab458-9b0f-442c-9e73-c6e789e4d763",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -3184,7 +3184,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T20:27:29Z",
+    "timestamp": "<timestamp>",
     "tools": {
       "components": [
         {
@@ -3202,7 +3202,7 @@
   },
   "components": [
     {
-      "bom-ref": "43225758-af29-48fd-980c-988754be8eb5",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -3227,7 +3227,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T20:27:29Z",
+    "timestamp": "<timestamp>",
     "tools": {
       "components": [
         {
@@ -3245,7 +3245,7 @@
   },
   "components": [
     {
-      "bom-ref": "fdfc90fd-57fe-42bb-b53b-97e88d9b2e1c",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -3270,7 +3270,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T20:27:29Z",
+    "timestamp": "<timestamp>",
     "tools": {
       "components": [
         {
@@ -3288,7 +3288,7 @@
   },
   "components": [
     {
-      "bom-ref": "df050fdc-0f25-4fcb-a8a4-ba102edbec16",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -3313,7 +3313,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T20:27:29Z",
+    "timestamp": "<timestamp>",
     "tools": {
       "components": [
         {
@@ -3331,7 +3331,7 @@
   },
   "components": [
     {
-      "bom-ref": "b6c8d1da-feb3-4fdd-a8c5-a11ecac5b3d7",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "purl": "pkg:npm/mine1",
@@ -3355,7 +3355,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T20:27:29Z",
+    "timestamp": "<timestamp>",
     "tools": {
       "components": [
         {
@@ -3373,7 +3373,7 @@
   },
   "components": [
     {
-      "bom-ref": "7b442da9-dd03-4564-b5c8-43d72996e762",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "purl": "pkg:npm/mine1",
@@ -3386,7 +3386,7 @@
       }
     },
     {
-      "bom-ref": "edfe57b7-bbfc-4a76-b008-453896835d49",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "purl": "pkg:npm/mine1",
@@ -3410,7 +3410,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T20:27:29Z",
+    "timestamp": "<timestamp>",
     "tools": {
       "components": [
         {
@@ -3428,7 +3428,7 @@
   },
   "components": [
     {
-      "bom-ref": "fb1772e9-d5e5-4630-aedd-5308971a7c5f",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -3442,7 +3442,7 @@
       }
     },
     {
-      "bom-ref": "f7cd71f7-f0b1-40d1-8cbe-0ac5600d3f26",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine2",
       "version": "3.2.5",
@@ -3467,7 +3467,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T20:27:29Z",
+    "timestamp": "<timestamp>",
     "tools": {
       "components": [
         {
@@ -3485,7 +3485,7 @@
   },
   "components": [
     {
-      "bom-ref": "574de2eb-a178-4ccd-87f8-49e42c43b0f7",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -3499,7 +3499,7 @@
       }
     },
     {
-      "bom-ref": "932347d1-f081-4f7f-a153-4fde20a01b64",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine3",
       "version": "0.10.2-rc",
@@ -3524,7 +3524,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T20:27:29Z",
+    "timestamp": "<timestamp>",
     "tools": {
       "components": [
         {
@@ -3542,7 +3542,7 @@
   },
   "components": [
     {
-      "bom-ref": "e2f8eca5-5f76-4eb9-ba32-e13964047c4b",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -3556,7 +3556,7 @@
       }
     },
     {
-      "bom-ref": "d00bed30-1ab3-482e-853a-13b39e2142b7",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine2",
       "version": "5.9.0",
@@ -3581,7 +3581,7 @@
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T20:27:29Z",
+    "timestamp": "<timestamp>",
     "tools": {
       "components": [
         {
@@ -3599,7 +3599,7 @@
   },
   "components": [
     {
-      "bom-ref": "bf784572-59aa-47c8-be1d-a672fc8a281e",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",
@@ -3613,7 +3613,7 @@
       }
     },
     {
-      "bom-ref": "e689d5bd-aa4d-4661-b30c-2633e60ca382",
+      "bom-ref": "<uuid>",
       "type": "library",
       "name": "mine1",
       "version": "1.2.3",

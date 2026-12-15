@@ -160,7 +160,7 @@ Loaded filter from: <rootdir>/testdata/locks-many/osv-scanner-test.toml
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T19:12:19Z",
+    "timestamp": "2025-01-01T01:01:01Z",
     "tools": {
       "components": [
         {
@@ -1257,7 +1257,7 @@ Scanned <rootdir>/testdata/locks-insecure/osv-scanner-custom.json file and found
   "specVersion": "1.7",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T19:12:19Z",
+    "timestamp": "2025-01-01T01:01:01Z",
     "tools": {
       "components": [
         {

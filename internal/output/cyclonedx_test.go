@@ -4,10 +4,23 @@ import (
 	"bytes"
 	"testing"
 
+	"github.com/google/osv-scanner/v2/internal/cachedregexp"
 	"github.com/google/osv-scanner/v2/internal/output"
 	"github.com/google/osv-scanner/v2/internal/testutility"
 	"github.com/google/osv-scanner/v2/pkg/models"
+	"github.com/jedib0t/go-pretty/v6/text"
 )
+
+func normalizeCycloneDXOutput(t *testing.T, str string) string {
+	t.Helper()
+
+	str = text.StripEscape(str)
+	str = cachedregexp.MustCompile(`"timestamp": ".+T.+Z"`).ReplaceAllString(str, `"timestamp": "<timestamp>"`)
+
+	str = cachedregexp.MustCompile(`[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}`).ReplaceAllString(str, `<uuid>`)
+
+	return str
+}
 
 func testCycloneDXResults(t *testing.T, version models.CycloneDXVersion, testFunc func(*testing.T, func(*testing.T, outputTestCaseArgs))) {
 	t.Helper()
@@ -15,7 +28,7 @@ func testCycloneDXResults(t *testing.T, version models.CycloneDXVersion, testFun
 		t.Helper()
 		outputWriter := &bytes.Buffer{}
 		err := output.PrintCycloneDXResults(args.vulnResult, version, outputWriter)
-		testutility.NewSnapshot().MatchText(t, outputWriter.String())
+		testutility.NewSnapshot().MatchText(t, normalizeCycloneDXOutput(t, outputWriter.String()))
 
 		// some packages cannot currently be represented (such as those from OS
 		// ecosystems which we cannot determine a PURL for), which is reported as an

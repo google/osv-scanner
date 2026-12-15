@@ -287,11 +287,17 @@ func TestCommand(t *testing.T) {
 		{
 			Name: "Empty_cyclonedx_1_output",
 			Args: []string{"", "source", "--format", "cyclonedx-1", "./testdata/locks-many/composer.lock"},
+			ReplaceRules: []testutility.JSONReplaceRule{
+				testutility.NormalizeCreateDateCycloneDX,
+			},
 			Exit: 0,
 		},
 		{
 			Name: "cyclonedx_1_output",
 			Args: []string{"", "source", "--config=./testdata/osv-scanner-empty-config.toml", "--format", "cyclonedx-1", "--all-packages", "./testdata/locks-insecure"},
+			ReplaceRules: []testutility.JSONReplaceRule{
+				testutility.NormalizeCreateDateCycloneDX,
+			},
 			Exit: 1,
 		},
 		// output format: cyclonedx 1.4
