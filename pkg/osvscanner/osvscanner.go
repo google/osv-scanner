@@ -157,11 +157,8 @@ func DoScan(actions ScannerActions) (models.VulnerabilityResults, error) {
 	reattachUnscannablePackages(filterAnno, &scanResults.Inventory)
 
 	vulnResults, err := finalizeScanResult(scanResults, actions)
-	if scanErr != nil {
-		return vulnResults, scanErr
-	}
 
-	return vulnResults, err
+	return vulnResults, cmp.Or(scanErr, err)
 }
 
 func DoContainerScan(actions ScannerActions) (models.VulnerabilityResults, error) {

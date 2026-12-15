@@ -5954,6 +5954,16 @@ Total 1 package affected by 1 known vulnerability (0 Critical, 0 High, 0 Medium,
 
 ---
 
+[TestCommand_MoreLockfiles/every_file_without_a_suitable_extractor_is_reported - 1 - stdout]
+
+---
+
+[TestCommand_MoreLockfiles/every_file_without_a_suitable_extractor_is_reported - 2 - stderr]
+could not determine extractor suitable to this file: "<rootdir>/testdata/locks-scalibr/Podfile.lock"
+could not determine extractor suitable to this file: "<rootdir>/testdata/locks-scalibr/osv-scanner.toml"
+
+---
+
 [TestCommand_MoreLockfiles/gems.locked - 1 - stdout]
 Scanned <rootdir>/testdata/locks-scalibr/gems.locked file and found 26 packages
 

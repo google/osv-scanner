@@ -1742,6 +1742,18 @@ func TestCommand_MoreLockfiles(t *testing.T) {
 			CassetteName: "TestCommand_MoreLockfiles_packages.lock.json",
 		},
 		{
+			Name: "every_file_without_a_suitable_extractor_is_reported",
+			Args: []string{
+				"",
+				"source",
+				"-L", "./testdata/locks-scalibr/Podfile.lock",
+				"-L", "./testdata/locks-scalibr/osv-scanner.toml",
+			},
+			Exit: 127,
+
+			CassetteName: testcmd.NoInteractions,
+		},
+		{
 			Name: "Package.resolved_-_SwiftURL_ecosystem_vulnerabilities_detected",
 			Args: []string{"", "source", "-L", "./testdata/locks-scalibr/Package.resolved"},
 			Exit: 1,

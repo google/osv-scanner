@@ -404,8 +404,8 @@ SBOMLoop:
 	// Check if specific paths have been extracted.
 	// This allows us to error if a specific file provided by the user failed to extract, and return an error for them.
 	for _, path := range specificPaths {
-		if _, ok := statsCollector.filesExtracted[path]; !ok && specificPathErr == nil {
-			specificPathErr = fmt.Errorf("%w: %q", ErrExtractorNotFound, path)
+		if _, ok := statsCollector.filesExtracted[path]; !ok {
+			specificPathErr = errors.Join(specificPathErr, fmt.Errorf("%w: %q", ErrExtractorNotFound, path))
 		}
 	}
 
