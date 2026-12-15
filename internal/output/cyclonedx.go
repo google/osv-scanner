@@ -30,6 +30,11 @@ func PrintCycloneDXResults(vulnResult *models.VulnerabilityResults, cycloneDXVer
 					if err != nil {
 						return err
 					}
+
+					inv.Licenses = make([]string, len(pkg.Licenses))
+					for i, license := range pkg.Licenses {
+						inv.Licenses[i] = string(license)
+					}
 				}
 				if inv != nil {
 					scanResult.Inventory.Packages = append(scanResult.Inventory.Packages, inv)
