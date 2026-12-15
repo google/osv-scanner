@@ -50,21 +50,11 @@ func GetCommonScannerActions(cmd *cli.Command, scanLicensesAllowlist []string) o
 	}
 }
 
-// FallbackToDeprecatedName returns the preferred cli flag name if set,
-// otherwise falling back to the deprecated name
-func FallbackToDeprecatedName(cmd *cli.Command, name, old string) string {
-	if cmd.IsSet(name) {
-		return name
-	}
-
-	return old
-}
-
 func getExperimentalScannerActions(cmd *cli.Command) osvscanner.ExperimentalScannerActions {
 	return osvscanner.ExperimentalScannerActions{
-		PluginsEnabled:         cmd.StringSlice(FallbackToDeprecatedName(cmd, "x-plugins", "experimental-plugins")),
-		PluginsDisabled:        cmd.StringSlice(FallbackToDeprecatedName(cmd, "x-disable-plugins", "experimental-disable-plugins")),
-		PluginsNoDefaults:      cmd.Bool(FallbackToDeprecatedName(cmd, "x-no-default-plugins", "experimental-no-default-plugins")),
-		FlagDeprecatedPackages: cmd.Bool(FallbackToDeprecatedName(cmd, "x-flag-deprecated-packages", "experimental-flag-deprecated-packages")),
+		PluginsEnabled:         cmd.StringSlice("x-plugins"),
+		PluginsDisabled:        cmd.StringSlice("x-disable-plugins"),
+		PluginsNoDefaults:      cmd.Bool("x-no-default-plugins"),
+		FlagDeprecatedPackages: cmd.Bool("x-flag-deprecated-packages"),
 	}
 }

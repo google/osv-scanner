@@ -183,13 +183,6 @@ func TestCommand(t *testing.T) {
 			Exit: 0,
 		},
 		{
-			Name: "exclude_with_exact_directory_name_using_deprecated_flag",
-			Args: []string{"", "source", "--recursive", "--experimental-exclude=nested", "./testdata/locks-one-with-nested"},
-			Exit: 0,
-
-			CassetteName: "TestCommand_exclude_with_exact_directory_name",
-		},
-		{
 			Name: "exclude_with_glob_pattern",
 			Args: []string{"", "source", "--recursive", "--x-exclude=g:**/nested/**", "./testdata/locks-one-with-nested"},
 			Exit: 0,
@@ -736,26 +729,6 @@ func TestCommand_ExplicitExtractors_WithDefaults(t *testing.T) {
 
 			CassetteName: testcmd.NoInteractions,
 		},
-		// when using deprecated versions of the flags
-		{
-			Name: "deprecated_empty_plugins_flag_does_nothing",
-			Args: []string{"", "source", "--experimental-plugins="},
-			Exit: 128,
-
-			CassetteName: testcmd.NoInteractions,
-		},
-		{
-			Name: "deprecated_extractors_cancelled_out_specified_individually",
-			Args: []string{
-				"", "source",
-				"--experimental-plugins=sbom/spdx",
-				"--x-plugins=sbom/cdx",
-				"--experimental-disable-plugins=sbom",
-			},
-			Exit: 128,
-
-			CassetteName: testcmd.NoInteractions,
-		},
 	}
 	for _, tt := range tests {
 		t.Run(tt.Name, func(t *testing.T) {
@@ -911,27 +884,6 @@ func TestCommand_ExplicitExtractors_WithoutDefaults(t *testing.T) {
 				"--x-disable-plugins=javascript/packagelockjson",
 				"--x-no-default-plugins",
 				"-L", "package-lock.json:./testdata/locks-many/composer.lock",
-			},
-			Exit: 127,
-
-			CassetteName: testcmd.NoInteractions,
-		},
-		// when using deprecated versions of the flags
-		{
-			Name: "deprecated_empty_plugins_flag_does_nothing",
-			Args: []string{"", "source", "--experimental-no-default-plugins", "--experimental-plugins="},
-			Exit: 127,
-
-			CassetteName: testcmd.NoInteractions,
-		},
-		{
-			Name: "deprecated_extractors_cancelled_out_specified_individually",
-			Args: []string{
-				"", "source",
-				"--experimental-plugins=sbom/spdx",
-				"--x-plugins=sbom/cdx",
-				"--experimental-disable-plugins=sbom",
-				"--experimental-no-default-plugins",
 			},
 			Exit: 127,
 
@@ -2006,42 +1958,6 @@ func TestCommand_FlagDeprecatedPackages(t *testing.T) {
 			},
 
 			CassetteName: testcmd.NoInteractions,
-		},
-		// covers both the deprecated flag, and the general logic for deprecated (bool) flags
-		{
-			Name: "package_deprecated_true_with_vuln_table_using_old_flag",
-			Args: []string{
-				"", "source", "--format=table",
-				"--experimental-flag-deprecated-packages",
-				"./testdata/exp-plugins-pkgdeprecate/deprecated-vuln/Cargo.lock",
-			},
-			Exit: 1,
-
-			CassetteName: "TestCommand_FlagDeprecatedPackages_package_deprecated_true_with_vuln_table",
-		},
-		{
-			Name: "package_deprecated_true_with_vuln_table_and_new_flag_false",
-			Args: []string{
-				"", "source", "--format=table",
-				"--x-flag-deprecated-packages=false",
-				"--experimental-flag-deprecated-packages",
-				"./testdata/exp-plugins-pkgdeprecate/deprecated-vuln/Cargo.lock",
-			},
-			Exit: 1,
-
-			CassetteName: "TestCommand_FlagDeprecatedPackages_package_deprecated_true_with_vuln_table",
-		},
-		{
-			Name: "package_deprecated_true_with_vuln_table_and_old_flag_false",
-			Args: []string{
-				"", "source", "--format=table",
-				"--experimental-flag-deprecated-packages=false",
-				"--x-flag-deprecated-packages",
-				"./testdata/exp-plugins-pkgdeprecate/deprecated-vuln/Cargo.lock",
-			},
-			Exit: 1,
-
-			CassetteName: "TestCommand_FlagDeprecatedPackages_package_deprecated_true_with_vuln_table",
 		},
 	}
 	for _, tt := range tests {
