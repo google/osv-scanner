@@ -141,3 +141,54 @@ func TestSeverity_FindUbuntuSeverity(t *testing.T) {
 		})
 	}
 }
+
+func TestSeverity_CalculateScore_UnsupportedCVSSv3(t *testing.T) {
+	t.Parallel()
+
+	score, rating, err := severity.CalculateScore(&osvschema.Severity{
+		Type:  osvschema.Severity_CVSS_V3,
+		Score: "not-a-cvss-v3-vector",
+	})
+	if err == nil {
+		t.Fatal("expected error for unsupported CVSS v3 vector, got nil")
+	}
+	if score != -1 || rating != string(severity.UnknownRating) {
+		t.Fatalf("got (%.1f, %s), want (-1.0, %s)", score, rating, severity.UnknownRating)
+	}
+}
+
+func TestSeverity_CalculateOverallScore(t *testing.T) {
+	t.Parallel()
+
+	t.Run("preserves_valid_max_when_another_entry_fails", func(t *testing.T) {
+		t.Parallel()
+
+		severities := []*osvschema.Severity{
+			{Type: osvschema.Severity_CVSS_V3, Score: "invalid"},
+			{Type: osvschema.Severity_CVSS_V3, Score: "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"},
+		}
+		score, rating, err := severity.CalculateOverallScore(severities)
+		if err == nil {
+			t.Fatal("expected joined error for malformed entry, got nil")
+		}
+		if math.Round(10*score) != 75 || rating != string(severity.HighRating) {
+			t.Fatalf("got (%.1f, %s), want (7.5, %s)", score, rating, severity.HighRating)
+		}
+	})
+
+	t.Run("returns_unknown_when_all_entries_fail", func(t *testing.T) {
+		t.Parallel()
+
+		severities := []*osvschema.Severity{
+			{Type: osvschema.Severity_CVSS_V3, Score: "invalid"},
+			{Type: osvschema.Severity_CVSS_V4, Score: "invalid"},
+		}
+		score, rating, err := severity.CalculateOverallScore(severities)
+		if err == nil {
+			t.Fatal("expected error when all entries fail, got nil")
+		}
+		if score != -1 || rating != string(severity.UnknownRating) {
+			t.Fatalf("got (%.1f, %s), want (-1.0, %s)", score, rating, severity.UnknownRating)
+		}
+	})
+}
