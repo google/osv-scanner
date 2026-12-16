@@ -4483,6 +4483,27 @@
           ],
           "vulnerabilities": [
             {
+              "credits": [
+                {
+                  "contact": [
+                    "https://example.com/jane",
+                    "mailto:jane@example.com"
+                  ],
+                  "name": "Jane Doe",
+                  "type": "FINDER"
+                },
+                {
+                  "contact": [
+                    "https://acme.example.com"
+                  ],
+                  "name": "Acme Security",
+                  "type": "REMEDIATION_DEVELOPER"
+                },
+                {
+                  "name": "fuzzbot",
+                  "type": "TOOL"
+                }
+              ],
               "id": "OSV-1",
               "severity": [
                 {
