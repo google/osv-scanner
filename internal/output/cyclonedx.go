@@ -8,13 +8,30 @@ import (
 	"io"
 
 	"github.com/CycloneDX/cyclonedx-go"
+	"github.com/google/osv-scalibr/converter"
 	"github.com/google/osv-scanner/v2/internal/output/sbom"
 	"github.com/google/osv-scanner/v2/internal/utility/purl"
 	"github.com/google/osv-scanner/v2/pkg/models"
 )
 
 // PrintCycloneDXResults writes results to the provided writer in CycloneDX format
-func PrintCycloneDXResults(vulnResult *models.VulnerabilityResults, cycloneDXVersion models.CycloneDXVersion, outputWriter io.Writer) error {
+func PrintCycloneDXResults(vulnResult *models.VulnerabilityResults, cycloneDXVersion sbom.CycloneDXVersion, outputWriter io.Writer) error {
+	if cycloneDXVersion == sbom.CycloneDXVersion1 {
+		scanResult, err := convertToScanResult(vulnResult)
+
+		if err != nil {
+			return err
+		}
+
+		// TODO(#1783): Allow user configuration
+		doc := converter.ToCDX(scanResult.Inventory, converter.CDXConfig{})
+
+		encoder := json.NewEncoder(outputWriter)
+		encoder.SetIndent("", "  ")
+
+		return encoder.Encode(doc)
+	}
+
 	resultsByPurl, errs := purl.Group(vulnResult.Results)
 
 	bom, err := convertBOM(sbom.BuildCycloneDXBom(resultsByPurl), sbom.SpecVersionToSpecVersion[cycloneDXVersion])

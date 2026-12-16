@@ -82,6 +82,14 @@ var (
 		},
 	}
 
+	// NormalizeCreateDateCycloneDX replaces the created date with a placeholder date
+	NormalizeCreateDateCycloneDX = JSONReplaceRule{
+		Path: "metadata.timestamp",
+		ReplaceFunc: func(_ gjson.Result) any {
+			return "2025-01-01T01:01:01Z"
+		},
+	}
+
 	// NormalizeCreateDateSPDX replaces the created date with a placeholder date
 	NormalizeCreateDateSPDX = JSONReplaceRule{
 		Path: "creationInfo.created",

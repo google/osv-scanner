@@ -9,13 +9,6 @@ interactions:
                 "system": "CARGO",
                 "version": "1.0.2"
               }
-            },
-            {
-              "versionKey": {
-                "name": "rust_novuln_deprecated",
-                "system": "CARGO",
-                "version": "0.1.0"
-              }
             }
           ]
         }
@@ -76,15 +69,6 @@ interactions:
                   "name": "cfg-if",
                   "system": "CARGO",
                   "version": "1.0.2"
-                }
-              }
-            },
-            {
-              "request": {
-                "versionKey": {
-                  "name": "rust_novuln_deprecated",
-                  "system": "CARGO",
-                  "version": "0.1.0"
                 }
               }
             }
