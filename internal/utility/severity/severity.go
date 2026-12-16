@@ -2,6 +2,8 @@
 package severity
 
 import (
+	"errors"
+	"fmt"
 	"slices"
 	"strconv"
 	"strings"
@@ -55,6 +57,8 @@ func CalculateScore(severity *osvschema.Severity) (float64, string, error) {
 				score = vec.BaseScore()
 				rating, err = gocvss31.Rating(score)
 			}
+		default:
+			err = fmt.Errorf("unsupported CVSS v3 vector: %q", severity.GetScore())
 		}
 	case osvschema.Severity_CVSS_V4:
 		var vec *gocvss40.CVSS40
@@ -73,11 +77,13 @@ func CalculateScore(severity *osvschema.Severity) (float64, string, error) {
 func CalculateOverallScore(severities []*osvschema.Severity) (float64, string, error) {
 	maxScore := -1.0
 	maxRating := string(UnknownRating)
+	var errs []error
 
 	for _, severity := range severities {
 		score, rating, err := CalculateScore(severity)
 		if err != nil {
-			return -1, string(UnknownRating), err
+			errs = append(errs, err)
+			continue
 		}
 		if score > maxScore {
 			maxScore = score
@@ -85,7 +91,7 @@ func CalculateOverallScore(severities []*osvschema.Severity) (float64, string, e
 		}
 	}
 
-	return maxScore, maxRating, nil
+	return maxScore, maxRating, errors.Join(errs...)
 }
 
 func CalculateRating(score string) (Rating, error) {
