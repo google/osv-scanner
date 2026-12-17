@@ -63,6 +63,9 @@ func Action(
 	var vulnResult models.VulnerabilityResults
 	vulnResult, err = runScanner(scannerActions)
 
+	// runScanner returns nil Results only when it failed before scanning
+	hasResults := vulnResult.Results != nil
+
 	// ensure that the results property is always an array
 	//goland:noinspection GoDfaErrorMayBeNotNil // false positive
 	if vulnResult.Results == nil {
@@ -74,7 +77,7 @@ func Action(
 		err = nil
 	}
 
-	if err != nil && !errors.Is(err, osvscanner.ErrVulnerabilitiesFound) {
+	if err != nil && !errors.Is(err, osvscanner.ErrVulnerabilitiesFound) && !hasResults {
 		return err
 	}
 

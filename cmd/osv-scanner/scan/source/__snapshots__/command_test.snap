@@ -5893,12 +5893,42 @@ failed to resolve path: stat <rootdir>/path/to/my:project/package-lock.json: no 
 
 ---
 
-[TestCommand_LockfileWithExplicitParseAs/files_that_error_on_parsing_stop_parsable_files_from_being_checked - 1 - stdout]
-Scanning dir ./testdata/locks-insecure
-Scanning dir ./testdata/locks-many
+[TestCommand_LockfileWithExplicitParseAs/every_file_that_errors_on_parsing_is_logged - 1 - stdout]
+
 ---
 
-[TestCommand_LockfileWithExplicitParseAs/files_that_error_on_parsing_stop_parsable_files_from_being_checked - 2 - stderr]
+[TestCommand_LockfileWithExplicitParseAs/every_file_that_errors_on_parsing_is_logged - 2 - stderr]
+Error running javascript/packagelockjson extractor: <rootdir>/testdata/locks-insecure/my-yarn.lock: could not extract: invalid character '#' looking for beginning of value
+Error running rust/cargolock extractor: <rootdir>/testdata/locks-insecure/my-package-lock.json: could not extract: toml: line 1: expected '.' or '=', but got '{' instead
+extraction failed on specified lockfile
+
+---
+
+[TestCommand_LockfileWithExplicitParseAs/files_that_error_on_parsing_do_not_stop_parsable_files_from_being_reported - 1 - stdout]
+Scanning dir ./testdata/locks-insecure
+Scanning dir ./testdata/locks-many
+Scanned <rootdir>/testdata/locks-insecure/bun.lock file and found 2 packages
+Scanned <rootdir>/testdata/locks-insecure/composer.lock file and found 1 package
+Scanned <rootdir>/testdata/locks-insecure/osv-scanner-custom.json file and found 2 packages
+Scanned <rootdir>/testdata/locks-many/Gemfile.lock file and found 1 package
+Scanned <rootdir>/testdata/locks-many/composer.lock file and found 1 package
+Scanned <rootdir>/testdata/locks-many/package-lock.json file and found 1 package
+Scanned <rootdir>/testdata/locks-many/yarn.lock file and found 1 package
+Loaded filter from: <rootdir>/testdata/locks-many/osv-scanner-test.toml
+
+Total 1 package affected by 2 known vulnerabilities (1 Critical, 0 High, 0 Medium, 1 Low, 0 Unknown) from 1 ecosystem.
+2 vulnerabilities can be fixed.
+
++-------------------------------------+------+-----------+------------------+---------+---------------+---------------------------------------+
+| OSV URL                             | CVSS | ECOSYSTEM | PACKAGE          | VERSION | FIXED VERSION | SOURCE                                |
++-------------------------------------+------+-----------+------------------+---------+---------------+---------------------------------------+
+| https://osv.dev/GHSA-9f46-5r25-5wfm | 9.8  | Packagist | league/flysystem | 1.0.8   | 1.1.4         | testdata/locks-insecure/composer.lock |
+| https://osv.dev/GHSA-cxf4-7mrp-vvpr | 3.5  | Packagist | league/flysystem | 1.0.8   | 3.35.3        | testdata/locks-insecure/composer.lock |
++-------------------------------------+------+-----------+------------------+---------+---------------+---------------------------------------+
+
+---
+
+[TestCommand_LockfileWithExplicitParseAs/files_that_error_on_parsing_do_not_stop_parsable_files_from_being_reported - 2 - stderr]
 Error running rust/cargolock extractor: <rootdir>/testdata/locks-insecure/my-package-lock.json: could not extract: toml: line 1: expected '.' or '=', but got '{' instead
 extraction failed on specified lockfile
 
@@ -6052,6 +6082,49 @@ Total 2 packages affected by 13 known vulnerabilities (5 Critical, 5 High, 3 Med
 
 ---
 
+[TestCommand_MoreLockfiles/Podfile.lock_-_Unsupported_ecosystem_does_not_hide_other_lockfiles_without_vulnerabilities - 1 - stdout]
+Scanned <rootdir>/testdata/locks-scalibr/packages.lock.json file and found 1 package
+
+No issues found
+
+---
+
+[TestCommand_MoreLockfiles/Podfile.lock_-_Unsupported_ecosystem_does_not_hide_other_lockfiles_without_vulnerabilities - 2 - stderr]
+could not determine extractor suitable to this file: "<rootdir>/testdata/locks-scalibr/Podfile.lock"
+
+---
+
+[TestCommand_MoreLockfiles/Podfile.lock_-_Unsupported_ecosystem_does_not_hide_results_of_other_lockfiles - 1 - stdout]
+Scanned <rootdir>/testdata/locks-scalibr/Package.resolved file and found 2 packages
+
+Total 2 packages affected by 13 known vulnerabilities (5 Critical, 5 High, 3 Medium, 0 Low, 0 Unknown) from 1 ecosystem.
+13 vulnerabilities can be fixed.
+
++-------------------------------------+------+-----------+----------------------------------+---------+---------------+-----------------------------------------+
+| OSV URL                             | CVSS | ECOSYSTEM | PACKAGE                          | VERSION | FIXED VERSION | SOURCE                                  |
++-------------------------------------+------+-----------+----------------------------------+---------+---------------+-----------------------------------------+
+| https://osv.dev/GHSA-4px2-pw77-vc85 | 5.3  | SwiftURL  | github.com/apple/swift-nio-http2 | 1.19.1  | 1.44.0        | testdata/locks-scalibr/Package.resolved |
+| https://osv.dev/GHSA-ccw9-q5h2-8c2w | 7.5  | SwiftURL  | github.com/apple/swift-nio-http2 | 1.19.1  | 1.19.2        | testdata/locks-scalibr/Package.resolved |
+| https://osv.dev/GHSA-pgfx-g6rc-8cjv | 7.5  | SwiftURL  | github.com/apple/swift-nio-http2 | 1.19.1  | 1.19.2        | testdata/locks-scalibr/Package.resolved |
+| https://osv.dev/GHSA-q36x-r5x4-h4q6 | 7.5  | SwiftURL  | github.com/apple/swift-nio-http2 | 1.19.1  | 1.20          | testdata/locks-scalibr/Package.resolved |
+| https://osv.dev/GHSA-qppj-fm5r-hxr3 | 6.9  | SwiftURL  | github.com/apple/swift-nio-http2 | 1.19.1  | 1.28.0        | testdata/locks-scalibr/Package.resolved |
+| https://osv.dev/GHSA-w3f6-pc54-gfw7 | 7.5  | SwiftURL  | github.com/apple/swift-nio-http2 | 1.19.1  | 1.19.2        | testdata/locks-scalibr/Package.resolved |
+| https://osv.dev/GHSA-xvr7-p2c6-j83w | 6.3  | SwiftURL  | github.com/apple/swift-nio-http2 | 1.19.1  | 1.38.0        | testdata/locks-scalibr/Package.resolved |
+| https://osv.dev/GHSA-84m3-f99p-cqx5 | 9.8  | SwiftURL  | github.com/pytorch/executorch    | 0.6.0   | 0.7.0         | testdata/locks-scalibr/Package.resolved |
+| https://osv.dev/GHSA-9m39-3mf3-xwch | 9.8  | SwiftURL  | github.com/pytorch/executorch    | 0.6.0   | 0.7.0         | testdata/locks-scalibr/Package.resolved |
+| https://osv.dev/GHSA-f9hx-c6jf-3qxm | 9.8  | SwiftURL  | github.com/pytorch/executorch    | 0.6.0   | 0.7.0         | testdata/locks-scalibr/Package.resolved |
+| https://osv.dev/GHSA-h952-963h-rv99 | 8.1  | SwiftURL  | github.com/pytorch/executorch    | 0.6.0   | 0.7.0-rc1     | testdata/locks-scalibr/Package.resolved |
+| https://osv.dev/GHSA-hj95-mhgf-jxc4 | 9.8  | SwiftURL  | github.com/pytorch/executorch    | 0.6.0   | 0.7.0         | testdata/locks-scalibr/Package.resolved |
+| https://osv.dev/GHSA-xc7w-r669-48pf | 9.8  | SwiftURL  | github.com/pytorch/executorch    | 0.6.0   | 0.7.0         | testdata/locks-scalibr/Package.resolved |
++-------------------------------------+------+-----------+----------------------------------+---------+---------------+-----------------------------------------+
+
+---
+
+[TestCommand_MoreLockfiles/Podfile.lock_-_Unsupported_ecosystem_does_not_hide_results_of_other_lockfiles - 2 - stderr]
+could not determine extractor suitable to this file: "<rootdir>/testdata/locks-scalibr/Podfile.lock"
+
+---
+
 [TestCommand_MoreLockfiles/Podfile.lock_-_Unsupported_ecosystem_should_not_be_scanned - 1 - stdout]
 
 ---
@@ -6094,6 +6167,16 @@ Total 1 package affected by 1 known vulnerability (0 Critical, 0 High, 0 Medium,
 ---
 
 [TestCommand_MoreLockfiles/depsjson - 2 - stderr]
+
+---
+
+[TestCommand_MoreLockfiles/every_file_without_a_suitable_extractor_is_reported - 1 - stdout]
+
+---
+
+[TestCommand_MoreLockfiles/every_file_without_a_suitable_extractor_is_reported - 2 - stderr]
+could not determine extractor suitable to this file: "<rootdir>/testdata/locks-scalibr/Podfile.lock"
+could not determine extractor suitable to this file: "<rootdir>/testdata/locks-scalibr/osv-scanner.toml"
 
 ---
 
