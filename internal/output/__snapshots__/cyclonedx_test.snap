@@ -1,4 +1,4636 @@
 
+[TestPrintCycloneDXResults/CycloneDX1_WithLicenseViolations/multiple_sources_with_a_mixed_count_of_packages,_no_license_violations - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "<timestamp>",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "licenses": [
+        {
+          "expression": "ISC"
+        }
+      ],
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine2",
+      "version": "3.2.5",
+      "licenses": [
+        {
+          "expression": "ISC"
+        }
+      ],
+      "purl": "pkg:npm/mine2@3.2.5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/second/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine3",
+      "version": "0.4.1",
+      "licenses": [
+        {
+          "expression": "ISC"
+        }
+      ],
+      "purl": "pkg:npm/mine3@0.4.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/second/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.3.5",
+      "licenses": [
+        {
+          "expression": "ISC"
+        }
+      ],
+      "purl": "pkg:npm/mine1@1.3.5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/third/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "licenses": [
+        {
+          "expression": "ISC"
+        }
+      ],
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/third/lockfile"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithLicenseViolations/multiple_sources_with_a_mixed_count_of_packages,_some_license_violations - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "<timestamp>",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine2",
+      "version": "3.2.5",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "purl": "pkg:npm/mine2@3.2.5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/second/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine3",
+      "version": "0.4.1",
+      "licenses": [
+        {
+          "expression": "ISC"
+        }
+      ],
+      "purl": "pkg:npm/mine3@0.4.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/second/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.3.5",
+      "licenses": [
+        {
+          "expression": "ISC"
+        }
+      ],
+      "purl": "pkg:npm/mine1@1.3.5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/third/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/third/lockfile"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithLicenseViolations/multiple_sources_with_a_mixed_count_of_packages,_some_license_violations#01 - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "<timestamp>",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "licenses": [
+        {
+          "expression": "Apache-2.0 AND MIT"
+        }
+      ],
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine2",
+      "version": "3.2.5",
+      "licenses": [
+        {
+          "license": {
+            "name": "UNKNOWN"
+          }
+        }
+      ],
+      "purl": "pkg:npm/mine2@3.2.5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/second/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine3",
+      "version": "0.4.1",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "purl": "pkg:npm/mine3@0.4.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/second/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.3.5",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "purl": "pkg:npm/mine1@1.3.5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/third/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/third/lockfile"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithLicenseViolations/multiple_sources_with_a_mixed_count_of_packages_across_ecosystems,_some_license_violations - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "<timestamp>",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "author1/mine1",
+      "version": "1.2.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:composer/author1/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine2",
+      "version": "3.2.5",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "purl": "pkg:npm/mine2@3.2.5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/second/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine3",
+      "version": "0.4.1",
+      "licenses": [
+        {
+          "expression": "ISC"
+        }
+      ],
+      "purl": "pkg:npm/mine3@0.4.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/second/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.3.5",
+      "licenses": [
+        {
+          "expression": "ISC"
+        }
+      ],
+      "purl": "pkg:nuget/mine1@1.3.5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/third/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "author1/mine1",
+      "version": "1.2.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:composer/author1/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/third/lockfile"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithLicenseViolations/multiple_sources_with_a_mixed_count_of_packages_and_groups,_some_license_violations - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "<timestamp>",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine2",
+      "version": "3.2.5",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "purl": "pkg:npm/mine2@3.2.5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/second/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine3",
+      "version": "0.4.1",
+      "licenses": [
+        {
+          "expression": "ISC"
+        }
+      ],
+      "purl": "pkg:npm/mine3@0.4.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/second/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.3.5",
+      "licenses": [
+        {
+          "expression": "ISC"
+        }
+      ],
+      "purl": "pkg:npm/mine1@1.3.5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/third/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/third/lockfile"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithLicenseViolations/multiple_sources_with_no_packages - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "<timestamp>",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": []
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithLicenseViolations/no_sources - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "<timestamp>",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": []
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithLicenseViolations/one_os_source_with_packages,_some_license_violations - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "<timestamp>",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "libxml2",
+      "version": "2.9.14+dfsg-1.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:deb/libxml2@2.9.14%2Bdfsg-1.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/var/lib/dpkg/status"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "zlib",
+      "version": "1:1.2.13.dfsg-1",
+      "licenses": [
+        {
+          "expression": "ISC"
+        }
+      ],
+      "purl": "pkg:deb/zlib@1:1.2.13.dfsg-1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/var/lib/dpkg/status"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithLicenseViolations/one_source_with_no_packages - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "<timestamp>",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": []
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithLicenseViolations/one_source_with_one_package,_no_license_violations - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "<timestamp>",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "licenses": [
+        {
+          "expression": "ISC"
+        }
+      ],
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithLicenseViolations/one_source_with_one_package,_no_licenses - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "<timestamp>",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithLicenseViolations/one_source_with_one_package_and_an_unknown_license - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "<timestamp>",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "licenses": [
+        {
+          "license": {
+            "name": "UNKNOWN"
+          }
+        }
+      ],
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithLicenseViolations/one_source_with_one_package_and_multiple_license_violations - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "<timestamp>",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "licenses": [
+        {
+          "expression": "Apache-2.0 AND MIT"
+        }
+      ],
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithLicenseViolations/one_source_with_one_package_and_one_license_violation - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "<timestamp>",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithLicenseViolations/one_source_with_one_package_and_one_license_violation_(dev) - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "<timestamp>",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithLicenseViolations/one_source_with_one_package_with_both_a_version_and_a_commit_and_one_license_violation - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "<timestamp>",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithLicenseViolations/one_source_with_one_package_with_just_a_commit_and_one_license_violation - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "<timestamp>",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:npm/mine1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithLicenseViolations/two_sources_with_packages,_one_license_violation - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "<timestamp>",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine2",
+      "version": "5.9.0",
+      "licenses": [
+        {
+          "expression": "ISC"
+        }
+      ],
+      "purl": "pkg:npm/mine2@5.9.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/second/lockfile"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithMixedIssues/multiple_sources_with_a_mixed_count_of_packages,_some_called_vulnerabilities_and_license_violations - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "<timestamp>",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine2",
+      "version": "3.2.5",
+      "licenses": [
+        {
+          "expression": "ISC"
+        }
+      ],
+      "purl": "pkg:npm/mine2@3.2.5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/second/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine3",
+      "version": "0.4.1",
+      "licenses": [
+        {
+          "expression": "ISC"
+        }
+      ],
+      "purl": "pkg:npm/mine3@0.4.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/second/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.3.5",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:npm/mine1@1.3.5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/third/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/third/lockfile"
+          }
+        ]
+      }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-1",
+      "ratings": [
+        {
+          "score": 7.8,
+          "severity": "high",
+          "method": "CVSSv3",
+          "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "description": "Something scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        },
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-2",
+      "description": "Something less scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithMixedIssues/multiple_sources_with_a_mixed_count_of_packages,_some_vulnerabilities_and_license_violations - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "<timestamp>",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine2",
+      "version": "3.2.5",
+      "licenses": [
+        {
+          "expression": "ISC"
+        }
+      ],
+      "purl": "pkg:npm/mine2@3.2.5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/second/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine3",
+      "version": "0.4.1",
+      "licenses": [
+        {
+          "expression": "ISC"
+        }
+      ],
+      "purl": "pkg:npm/mine3@0.4.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/second/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.3.5",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:npm/mine1@1.3.5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/third/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/third/lockfile"
+          }
+        ]
+      }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-1",
+      "description": "Something scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        },
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-2",
+      "description": "Something less scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithMixedIssues/multiple_sources_with_a_mixed_count_of_packages_with_versions_and_commits,_some_vulnerabilities_and_license_violations - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "<timestamp>",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine2",
+      "licenses": [
+        {
+          "expression": "ISC"
+        }
+      ],
+      "purl": "pkg:npm/mine2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/second/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine3",
+      "version": "0.4.1",
+      "licenses": [
+        {
+          "expression": "ISC"
+        }
+      ],
+      "purl": "pkg:npm/mine3@0.4.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/second/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.3.5",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:npm/mine1@1.3.5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/third/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/third/lockfile"
+          }
+        ]
+      }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-1",
+      "description": "Something scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        },
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-2",
+      "description": "Something less scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithMixedIssues/one_source_in_working_directory_with_one_package,_one_vulnerability,_and_one_license_violation - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "<timestamp>",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-1",
+      "description": "Something scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithMixedIssues/one_source_with_one_deprecated_package - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "<timestamp>",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "deprecated-pkg",
+      "version": "1.0.0",
+      "purl": "pkg:npm/deprecated-pkg@1.0.0",
+      "properties": [
+        {
+          "name": "osv:deprecated",
+          "value": "true"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/lockfile"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithMixedIssues/one_source_with_one_package,_one_called_vulnerability,_and_one_license_violation - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "<timestamp>",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-1",
+      "description": "Something scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithMixedIssues/one_source_with_one_package,_one_uncalled_vulnerability,_and_one_license_violation - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "<timestamp>",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-1",
+      "description": "Something scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithMixedIssues/one_source_with_one_package,_one_vulnerability,_and_one_license_violation - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "<timestamp>",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-1",
+      "description": "Something scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithMixedIssues/two_sources_with_packages,_one_vulnerability,_one_license_violation - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "<timestamp>",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "licenses": [
+        {
+          "expression": "ISC"
+        }
+      ],
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine2",
+      "version": "5.9.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:npm/mine2@5.9.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/second/lockfile"
+          }
+        ]
+      }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-1",
+      "description": "Something scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithVulnerabilities/multiple_sources_with_a_mixed_count_of_grouped_packages,_and_multiple_vulnerabilities - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "<timestamp>",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.2",
+      "purl": "pkg:npm/mine1@1.2.2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine2",
+      "version": "3.2.5",
+      "purl": "pkg:npm/mine2@3.2.5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/second/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine3",
+      "version": "0.4.1",
+      "purl": "pkg:npm/mine3@0.4.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/second/lockfile"
+          }
+        ]
+      }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-1",
+      "description": "Something scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        },
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-2",
+      "description": "Something less scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-3",
+      "description": "Something mildly scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-5",
+      "description": "Something scarier!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        },
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithVulnerabilities/multiple_sources_with_a_mixed_count_of_packages,_and_multiple_vulnerabilities - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "<timestamp>",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.2",
+      "purl": "pkg:npm/mine1@1.2.2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine2",
+      "version": "3.2.5",
+      "purl": "pkg:npm/mine2@3.2.5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/second/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine3",
+      "version": "0.4.1",
+      "purl": "pkg:npm/mine3@0.4.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/second/lockfile"
+          }
+        ]
+      }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-1",
+      "description": "Something scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        },
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-2",
+      "description": "Something less scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-3",
+      "ratings": [
+        {
+          "score": 0,
+          "severity": "none",
+          "method": "CVSSv3",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:N"
+        }
+      ],
+      "description": "Something mildly scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-5",
+      "description": "Something scarier!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        },
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithVulnerabilities/multiple_sources_with_a_mixed_count_of_packages,_no_vulnerabilities - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "<timestamp>",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine2",
+      "version": "3.2.5",
+      "purl": "pkg:npm/mine2@3.2.5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/second/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine3",
+      "version": "0.4.1",
+      "purl": "pkg:npm/mine3@0.4.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/second/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.3.5",
+      "purl": "pkg:npm/mine1@1.3.5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/third/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/third/lockfile"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithVulnerabilities/multiple_sources_with_a_mixed_count_of_packages,_some_vulnerabilities - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "<timestamp>",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine2",
+      "version": "3.2.5",
+      "purl": "pkg:npm/mine2@3.2.5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/second/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine3",
+      "version": "0.4.1",
+      "purl": "pkg:npm/mine3@0.4.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/second/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.3.5",
+      "purl": "pkg:npm/mine1@1.3.5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/third/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/third/lockfile"
+          }
+        ]
+      }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-1",
+      "description": "Something scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        },
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-2",
+      "description": "Something less scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithVulnerabilities/multiple_sources_with_a_mixed_count_of_packages_across_ecosystems,_and_multiple_vulnerabilities - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "<timestamp>",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "author1/mine1",
+      "version": "1.2.3",
+      "purl": "pkg:composer/author1/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.2",
+      "purl": "pkg:npm/mine1@1.2.2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine2",
+      "version": "3.2.5",
+      "purl": "pkg:nuget/mine2@3.2.5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/second/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "author3/mine3",
+      "version": "0.4.1",
+      "purl": "pkg:composer/author3/mine3@0.4.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/second/lockfile"
+          }
+        ]
+      }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-1",
+      "description": "Something scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        },
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-2",
+      "description": "Something less scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-3",
+      "ratings": [
+        {
+          "score": 4.3,
+          "severity": "medium",
+          "method": "CVSSv3",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N"
+        }
+      ],
+      "description": "Something mildly scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-5",
+      "description": "Something scarier!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        },
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithVulnerabilities/multiple_sources_with_a_mixed_count_of_packages_across_ecosystems,_and_multiple_vulnerabilities,_but_some_uncalled - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "<timestamp>",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "author1/mine1",
+      "version": "1.2.3",
+      "purl": "pkg:composer/author1/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.2",
+      "purl": "pkg:npm/mine1@1.2.2",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine2",
+      "version": "3.2.5",
+      "purl": "pkg:nuget/mine2@3.2.5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/second/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "author3/mine3",
+      "version": "0.4.1",
+      "purl": "pkg:composer/author3/mine3@0.4.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/second/lockfile"
+          }
+        ]
+      }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-1",
+      "description": "Something scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        },
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-2",
+      "description": "Something less scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-3",
+      "description": "Something mildly scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-5",
+      "description": "Something scarier!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        },
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithVulnerabilities/multiple_sources_with_a_mixed_count_of_packages_across_ecosystems_using_commits_and_version,_and_multiple_vulnerabilities - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "<timestamp>",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "author1/mine1",
+      "version": "1.2.3",
+      "purl": "pkg:composer/author1/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "purl": "pkg:npm/mine1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine2",
+      "version": "3.2.5",
+      "purl": "pkg:nuget/mine2@3.2.5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/second/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "author3/mine3",
+      "version": "0.4.1",
+      "purl": "pkg:composer/author3/mine3@0.4.1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/second/lockfile"
+          }
+        ]
+      }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-1",
+      "description": "Something scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        },
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-2",
+      "description": "Something less scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-3",
+      "description": "Something mildly scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-5",
+      "description": "Something scarier!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        },
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithVulnerabilities/multiple_sources_with_no_packages - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "<timestamp>",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": []
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithVulnerabilities/no_sources - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "<timestamp>",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": []
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithVulnerabilities/one_os_source_with_debian_and_ubuntu_packages,_some_with_unimportant_vulnerabilities - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "<timestamp>",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "libxml2",
+      "version": "2.9.14+dfsg-1.3",
+      "purl": "pkg:deb/libxml2@2.9.14%2Bdfsg-1.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/var/lib/dpkg/status"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "openssl",
+      "version": "3.0.2-0ubuntu1.15",
+      "purl": "pkg:deb/openssl@3.0.2-0ubuntu1.15",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/var/lib/dpkg/status"
+          }
+        ]
+      }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "DEBIAN-CVE-2024-0001",
+      "description": "Something unimportant!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "DEBIAN-CVE-2024-0002",
+      "ratings": [
+        {
+          "score": 4.3,
+          "severity": "medium",
+          "method": "CVSSv3",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N"
+        }
+      ],
+      "description": "Something scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "UBUNTU-CVE-2024-0003",
+      "description": "Something negligible!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "UBUNTU-CVE-2024-0004",
+      "ratings": [
+        {
+          "score": 8.1,
+          "severity": "high",
+          "method": "CVSSv3",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N"
+        }
+      ],
+      "description": "Something scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "UBUNTU-CVE-2024-0005",
+      "description": "Something else negligible!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithVulnerabilities/one_sbom_source_with_an_ubuntu_package,_one_unimportant_vulnerability_with_an_ubuntu_priority,_and_one_regular_vulnerability - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "<timestamp>",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "openssl",
+      "version": "3.0.2-0ubuntu1.15",
+      "purl": "pkg:deb/openssl@3.0.2-0ubuntu1.15",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/sbom.cdx.json"
+          }
+        ]
+      }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-1",
+      "ratings": [
+        {
+          "score": 8.1,
+          "severity": "high",
+          "method": "CVSSv3",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N"
+        }
+      ],
+      "description": "Something scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "UBUNTU-CVE-2024-0003",
+      "description": "Something negligible!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithVulnerabilities/one_source_with_no_packages - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "<timestamp>",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": []
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithVulnerabilities/one_source_with_one_package,_no_vulnerabilities - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "<timestamp>",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithVulnerabilities/one_source_with_one_package,_one_uncalled_vulnerability,_and_one_called_vulnerability - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "<timestamp>",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "GHSA-123",
+      "description": "Something scarier!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-1",
+      "description": "Something scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithVulnerabilities/one_source_with_one_package,_one_uncalled_vulnerability_with_an_ubuntu_priority,_and_one_called_vulnerability - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "<timestamp>",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "GHSA-123",
+      "description": "Something scarier!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-1",
+      "ratings": [
+        {
+          "score": 8.8,
+          "severity": "high",
+          "method": "CVSSv3",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "description": "Something scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithVulnerabilities/one_source_with_one_package,_one_vulnerability,_and_a_max_severity - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "<timestamp>",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-1",
+      "ratings": [
+        {
+          "score": 9,
+          "severity": "critical",
+          "method": "CVSSv3",
+          "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H"
+        }
+      ],
+      "description": "Something scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithVulnerabilities/one_source_with_one_package_and_multiple_vulnerabilities,_some_fixable - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "<timestamp>",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-1",
+      "description": "Fixed in the next patch!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-2",
+      "description": "Fixed in the next major!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-3",
+      "description": "Not fixed yet!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-4",
+      "description": "Only fixed for another package!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithVulnerabilities/one_source_with_one_package_and_one_called_vulnerability - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "<timestamp>",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-1",
+      "ratings": [
+        {
+          "score": 7.5,
+          "severity": "high",
+          "method": "CVSSv2",
+          "vector": "AV:N/AC:L/Au:N/C:P/I:P/A:P"
+        }
+      ],
+      "description": "Something scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithVulnerabilities/one_source_with_one_package_and_one_uncalled_vulnerability - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "<timestamp>",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-1",
+      "description": "Something scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithVulnerabilities/one_source_with_one_package_and_one_vulnerability - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "<timestamp>",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-1",
+      "ratings": [
+        {
+          "score": 8.8,
+          "severity": "high",
+          "method": "CVSSv3",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "description": "Something scary!",
+      "credits": {
+        "individuals": [
+          {
+            "name": "Jane Doe",
+            "email": "jane@example.com"
+          },
+          {
+            "name": "Acme Security"
+          }
+        ]
+      },
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithVulnerabilities/one_source_with_one_package_and_one_vulnerability_(dev) - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "<timestamp>",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-1",
+      "ratings": [
+        {
+          "score": 6.9,
+          "severity": "medium",
+          "method": "CVSSv4",
+          "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N"
+        }
+      ],
+      "description": "Something scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithVulnerabilities/one_source_with_one_package_and_one_vulnerability_tagged_as_unimportant_outside_of_a_debian_based_ecosystem - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "<timestamp>",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-1",
+      "description": "Something scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithVulnerabilities/one_source_with_one_package_and_two_aliases_of_a_single_uncalled_vulnerability - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "<timestamp>",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "GHSA-123",
+      "references": [
+        {
+          "id": "OSV-1",
+          "source": {}
+        }
+      ],
+      "description": "Something scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-1",
+      "description": "Something scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithVulnerabilities/one_source_with_one_package_and_two_aliases_of_a_single_vulnerability_with_a_max_severity - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "<timestamp>",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "GHSA-123",
+      "references": [
+        {
+          "id": "OSV-1",
+          "source": {}
+        }
+      ],
+      "ratings": [
+        {
+          "score": 8.3,
+          "severity": "high",
+          "method": "CVSSv3",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:L"
+        }
+      ],
+      "description": "Something scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-1",
+      "ratings": [
+        {
+          "score": 4.3,
+          "severity": "medium",
+          "method": "CVSSv3",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N"
+        }
+      ],
+      "description": "Something scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithVulnerabilities/one_source_with_one_package_and_two_aliases_of_a_single_vulnerability_without_a_max_severity - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "<timestamp>",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "GHSA-123",
+      "references": [
+        {
+          "id": "OSV-1",
+          "source": {}
+        }
+      ],
+      "description": "Something scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-1",
+      "description": "Something scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithVulnerabilities/one_source_with_one_package_with_both_a_version_and_commit_and_one_vulnerability - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "<timestamp>",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-1",
+      "ratings": [
+        {
+          "score": 9.8,
+          "severity": "critical",
+          "method": "CVSSv3",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        }
+      ],
+      "description": "Something scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithVulnerabilities/one_source_with_one_package_with_just_a_commit_and_one_vulnerability - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "<timestamp>",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "purl": "pkg:npm/mine1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-1",
+      "ratings": [
+        {
+          "score": 7.5,
+          "severity": "high",
+          "method": "CVSSv3",
+          "vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+        }
+      ],
+      "description": "Something scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithVulnerabilities/one_source_with_same_package_at_distinct_commits - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "<timestamp>",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "purl": "pkg:npm/mine1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "purl": "pkg:npm/mine1",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-1",
+      "description": "First commit",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-2",
+      "description": "Second commit",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithVulnerabilities/one_source_with_two_packages_and_one_shared_vulnerability,_only_fixable_for_one_package - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "<timestamp>",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine2",
+      "version": "3.2.5",
+      "purl": "pkg:npm/mine2@3.2.5",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-1",
+      "description": "Only fixed for one of the packages!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        },
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithVulnerabilities/one_source_with_vulnerabilities,_some_missing_content - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "<timestamp>",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine3",
+      "version": "0.10.2-rc",
+      "purl": "pkg:npm/mine3@0.10.2-rc",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-1",
+      "detail": "This vulnerability allows for some very scary stuff to happen - seriously, you'd not believe it!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-2",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-3",
+      "detail": "界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-4",
+      "detail": "界界界界界界界界界界界界界界界界界界界界界界界界界界 語語語語語語語語語語語語語語語語語語語語語語語語語語語語語語語語語語",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    },
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-5",
+      "detail": "界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithVulnerabilities/two_sources_with_packages,_one_vulnerability - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "<timestamp>",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine2",
+      "version": "5.9.0",
+      "purl": "pkg:npm/mine2@5.9.0",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/second/lockfile"
+          }
+        ]
+      }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-1",
+      "ratings": [
+        {
+          "score": 9.8,
+          "severity": "critical",
+          "method": "CVSSv3",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+        },
+        {
+          "score": 9.3,
+          "severity": "critical",
+          "method": "CVSSv4",
+          "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N"
+        }
+      ],
+      "description": "Something scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults/CycloneDX1_WithVulnerabilities/two_sources_with_the_same_vulnerable_package - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "<timestamp>",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/first/lockfile"
+          }
+        ]
+      }
+    },
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "mine1",
+      "version": "1.2.3",
+      "purl": "pkg:npm/mine1@1.2.3",
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "<rootdir>/path/to/my/second/lockfile"
+          }
+        ]
+      }
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "bom-ref": "<uuid>",
+      "id": "OSV-1",
+      "description": "Something scary!",
+      "affects": [
+        {
+          "ref": "<uuid>"
+        },
+        {
+          "ref": "<uuid>"
+        }
+      ]
+    }
+  ]
+}
+
+---
+
 [TestPrintCycloneDXResults/CycloneDX14_WithLicenseViolations/multiple_sources_with_a_mixed_count_of_packages,_no_license_violations - 1]
 {
   "$schema": "http://cyclonedx.org/schema/bom-1.4.schema.json",
@@ -2043,7 +6675,26 @@ unable to determine purl type of openssl@3.0.2-0ubuntu1.15 (Ubuntu:22.04)
         }
       ],
       "description": "Something scary!",
-      "credits": {}
+      "credits": {
+        "organizations": [
+          {
+            "name": "Jane Doe",
+            "url": [
+              "https://example.com/jane",
+              "mailto:jane@example.com"
+            ]
+          },
+          {
+            "name": "Acme Security",
+            "url": [
+              "https://acme.example.com"
+            ]
+          },
+          {
+            "name": "fuzzbot"
+          }
+        ]
+      }
     }
   ]
 }
@@ -4570,7 +9221,26 @@ unable to determine purl type of openssl@3.0.2-0ubuntu1.15 (Ubuntu:22.04)
         }
       ],
       "description": "Something scary!",
-      "credits": {}
+      "credits": {
+        "organizations": [
+          {
+            "name": "Jane Doe",
+            "url": [
+              "https://example.com/jane",
+              "mailto:jane@example.com"
+            ]
+          },
+          {
+            "name": "Acme Security",
+            "url": [
+              "https://acme.example.com"
+            ]
+          },
+          {
+            "name": "fuzzbot"
+          }
+        ]
+      }
     }
   ]
 }
@@ -7097,7 +11767,26 @@ unable to determine purl type of openssl@3.0.2-0ubuntu1.15 (Ubuntu:22.04)
         }
       ],
       "description": "Something scary!",
-      "credits": {}
+      "credits": {
+        "organizations": [
+          {
+            "name": "Jane Doe",
+            "url": [
+              "https://example.com/jane",
+              "mailto:jane@example.com"
+            ]
+          },
+          {
+            "name": "Acme Security",
+            "url": [
+              "https://acme.example.com"
+            ]
+          },
+          {
+            "name": "fuzzbot"
+          }
+        ]
+      }
     }
   ]
 }
@@ -9624,7 +14313,26 @@ unable to determine purl type of openssl@3.0.2-0ubuntu1.15 (Ubuntu:22.04)
         }
       ],
       "description": "Something scary!",
-      "credits": {}
+      "credits": {
+        "organizations": [
+          {
+            "name": "Jane Doe",
+            "url": [
+              "https://example.com/jane",
+              "mailto:jane@example.com"
+            ]
+          },
+          {
+            "name": "Acme Security",
+            "url": [
+              "https://acme.example.com"
+            ]
+          },
+          {
+            "name": "fuzzbot"
+          }
+        ]
+      }
     }
   ]
 }
@@ -10101,6 +14809,88 @@ unable to determine purl type of openssl@3.0.2-0ubuntu1.15 (Ubuntu:22.04)
       ],
       "description": "Something scary!",
       "credits": {}
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults_Licenses/licenses_from_extractor_without_license_scanning - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "<timestamp>",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "left-pad",
+      "version": "1.3.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:npm/left-pad@1.3.0"
+    }
+  ]
+}
+
+---
+
+[TestPrintCycloneDXResults_Licenses/licenses_from_license_scanning_without_inventory - 1]
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.7",
+  "version": 1,
+  "metadata": {
+    "timestamp": "<timestamp>",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "SCALIBR",
+          "externalReferences": [
+            {
+              "url": "https://github.com/google/osv-scalibr",
+              "type": "website"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "<uuid>",
+      "type": "library",
+      "name": "left-pad",
+      "version": "1.3.0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "purl": "pkg:npm/left-pad@1.3.0"
     }
   ]
 }
