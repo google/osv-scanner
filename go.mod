@@ -11,7 +11,7 @@ require (
 	github.com/go-git/go-git/v5 v5.19.4
 	github.com/gobwas/glob v1.1.0
 	github.com/google/go-cmp v0.7.0
-	github.com/google/osv-scalibr v0.5.5-0.20261215123619-5246807f6ff8
+	github.com/google/osv-scalibr v0.5.5-0.20261218153649-4fd974ab503f
 	github.com/ianlancetaylor/demangle v0.0.0-20261130012334-e0087895d102
 	github.com/jedib0t/go-pretty/v6 v6.9.5
 	github.com/modelcontextprotocol/go-sdk v1.9.0
