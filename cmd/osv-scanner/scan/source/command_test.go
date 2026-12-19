@@ -1620,6 +1620,20 @@ func TestCommand_Transitive(t *testing.T) {
 			CassetteName: testcmd.NoInteractions,
 		},
 		{
+			Name: "pom.xml_ignore_transitive",
+			Args: []string{"", "source", "--config", "./testdata/osv-scanner-ignore-log4j-core.toml", "./testdata/maven-transitive/pom.xml"},
+			Exit: 1,
+
+			CassetteName: "TestCommand_Transitive/pom.xml_transitive_default",
+		},
+		{
+			Name: "pom.xml_ignore_direct_with_other_dependencies",
+			Args: []string{"", "source", "--config", "./testdata/osv-scanner-ignore-log4j-core.toml", "-L", "pom.xml:./testdata/maven-transitive/web-and-core.xml"},
+			Exit: 1,
+
+			CassetteName: "TestCommand_Transitive/pom.xml_transitive_default",
+		},
+		{
 			Name: "pom.xml_enricher_requires_extractor",
 			Args: []string{"", "source", "--x-disable-plugins=java/pomxml", "./testdata/maven-transitive/abc.xml"},
 			Exit: 128,

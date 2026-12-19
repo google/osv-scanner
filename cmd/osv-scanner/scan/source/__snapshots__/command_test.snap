@@ -6330,6 +6330,49 @@ No issues found
 
 ---
 
+[TestCommand_Transitive/pom.xml_ignore_direct_with_other_dependencies - 1 - stdout]
+Scanned <rootdir>/testdata/maven-transitive/web-and-core.xml file and found 2 packages
+Package Maven/org.apache.logging.log4j:log4j-core/2.14.1 has been filtered out because: testing transitive ignore
+Filtered 1 ignored package/s from the scan.
+Warning: enricher transitivedependency/pomxml may be risky when run on untrusted artifacts. Please ensure you trust the source code and artifacts.
+
+Total 1 package affected by 1 known vulnerability (0 Critical, 0 High, 1 Medium, 0 Low, 0 Unknown) from 1 ecosystem.
+1 vulnerability can be fixed.
+
++-------------------------------------+------+-----------+------------------------------------+---------+---------------+--------------------------------------------+
+| OSV URL                             | CVSS | ECOSYSTEM | PACKAGE                            | VERSION | FIXED VERSION | SOURCE                                     |
++-------------------------------------+------+-----------+------------------------------------+---------+---------------+--------------------------------------------+
+| https://osv.dev/GHSA-qv9r-c865-cp47 | 6.3  | Maven     | org.apache.logging.log4j:log4j-api | 2.14.1  | 2.25.5        | testdata/maven-transitive/web-and-core.xml |
++-------------------------------------+------+-----------+------------------------------------+---------+---------------+--------------------------------------------+
+
+---
+
+[TestCommand_Transitive/pom.xml_ignore_direct_with_other_dependencies - 2 - stderr]
+
+---
+
+[TestCommand_Transitive/pom.xml_ignore_transitive - 1 - stdout]
+Scanning dir ./testdata/maven-transitive/pom.xml
+Scanned <rootdir>/testdata/maven-transitive/pom.xml file and found 1 package
+Warning: enricher transitivedependency/pomxml may be risky when run on untrusted artifacts. Please ensure you trust the source code and artifacts.
+Package Maven/org.apache.logging.log4j:log4j-core/2.14.1 has been filtered out because: testing transitive ignore
+Filtered 1 ignored package/s from the scan.
+
+Total 1 package affected by 1 known vulnerability (0 Critical, 0 High, 1 Medium, 0 Low, 0 Unknown) from 1 ecosystem.
+1 vulnerability can be fixed.
+
++-------------------------------------+------+-----------+------------------------------------+---------+---------------+-----------------------------------+
+| OSV URL                             | CVSS | ECOSYSTEM | PACKAGE                            | VERSION | FIXED VERSION | SOURCE                            |
++-------------------------------------+------+-----------+------------------------------------+---------+---------------+-----------------------------------+
+| https://osv.dev/GHSA-qv9r-c865-cp47 | 6.3  | Maven     | org.apache.logging.log4j:log4j-api | 2.14.1  | 2.25.5        | testdata/maven-transitive/pom.xml |
++-------------------------------------+------+-----------+------------------------------------+---------+---------------+-----------------------------------+
+
+---
+
+[TestCommand_Transitive/pom.xml_ignore_transitive - 2 - stderr]
+
+---
+
 [TestCommand_Transitive/pom.xml_multiple_registries - 1 - stdout]
 Scanned <rootdir>/testdata/maven-transitive/registry.xml file and found 2 packages
 Warning: enricher transitivedependency/pomxml may be risky when run on untrusted artifacts. Please ensure you trust the source code and artifacts.

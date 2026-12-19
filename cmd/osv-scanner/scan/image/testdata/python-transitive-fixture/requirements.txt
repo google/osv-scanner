@@ -1,0 +1,2 @@
+# requests pulls in urllib3, idna, chardet and certifi transitively
+requests==2.20.0
