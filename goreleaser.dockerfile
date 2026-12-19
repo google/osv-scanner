@@ -12,13 +12,23 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-FROM golang:1.27.4-alpine3.23@sha256:f70850ef6ce341e8b6427f677049145d63c0b7ce002d4d7e3d464828b1b96dcd AS base
+FROM golang:1.27.4-alpine3.23@sha256:f70850ef6ce341e8b6427f677049145d63c0b7ce002d4d7e3d464828b1b96dcd AS goroot
+RUN cd /usr/local/go && rm -rf doc && find src -type f -name '*_test.go' -delete
+
+FROM alpine:3.23@sha256:469c9ea410b9215eaee7976ba6c0639039b444be8e5d638f7abbada189971eb2 AS base
 RUN apk add --no-cache \
     ca-certificates \
     git
 
 # Allow git to run on mounted directories
 RUN git config --global --add safe.directory '*'
+
+COPY --from=goroot /usr/local/go /usr/local/go
+RUN mkdir -p /go/src /go/bin && chmod 1777 /go /go/src /go/bin
+
+ENV GOTOOLCHAIN=local
+ENV GOPATH=/go
+ENV PATH=/go/bin:/usr/local/go/bin:$PATH
 
 FROM base AS cli
 WORKDIR /
