@@ -5,7 +5,7 @@ interactions:
       proto: HTTP/1.1
       proto_major: 1
       proto_minor: 1
-      content_length: 2778
+      content_length: 2662
       host: api.osv.dev
       body: |
         {
@@ -45,10 +45,6 @@ interactions:
                 "name": "ca-certificates-bundle"
               },
               "version": "20220614-r4"
-            },
-            {
-              "package": {"ecosystem": "Packagist", "name": "drupal/simple_sitemap"},
-              "version": "4.2.1"
             },
             {"package": {"ecosystem": "npm", "name": "has-flag"}, "version": "4.0.0"},
             {
@@ -113,7 +109,7 @@ interactions:
       proto: HTTP/2.0
       proto_major: 2
       proto_minor: 0
-      content_length: 632
+      content_length: 546
       body: |
         {
           "results": [
@@ -133,14 +129,6 @@ interactions:
             {},
             {},
             {},
-            {
-              "vulns": [
-                {
-                  "id": "DRUPAL-CONTRIB-2025-083",
-                  "modified": "2026-09-10T03:46:13.130902Z"
-                }
-              ]
-            },
             {},
             {
               "vulns": [
@@ -184,7 +172,7 @@ interactions:
         }
       headers:
         Content-Length:
-          - "632"
+          - "546"
         Content-Type:
           - application/json
       status: 200 OK
