@@ -379,7 +379,9 @@ func PrintSARIFReport(vulnResult *models.VulnerabilityResults, outputWriter io.W
 	if err != nil {
 		return err
 	}
-	fmt.Fprintln(outputWriter)
+	if _, err := fmt.Fprintln(outputWriter); err != nil {
+		return err
+	}
 
 	return nil
 }

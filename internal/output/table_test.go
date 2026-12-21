@@ -16,7 +16,10 @@ func TestPrintTableResults_StandardTerminalWidth_WithVulnerabilities(t *testing.
 		t.Helper()
 
 		outputWriter := &bytes.Buffer{}
-		output.PrintTableResults(args.vulnResult, outputWriter, 80, true)
+		err := output.PrintTableResults(args.vulnResult, outputWriter, 80, true)
+		if err != nil {
+			t.Errorf("Error writing output: %s", err)
+		}
 
 		testutility.NewSnapshot().MatchText(t, text.StripEscape(outputWriter.String()))
 	})
@@ -29,7 +32,10 @@ func TestPrintTableResults_StandardTerminalWidth_WithVulnerabilities_WithoutAllV
 		t.Helper()
 
 		outputWriter := &bytes.Buffer{}
-		output.PrintTableResults(args.vulnResult, outputWriter, 80, false)
+		err := output.PrintTableResults(args.vulnResult, outputWriter, 80, false)
+		if err != nil {
+			t.Errorf("Error writing output: %s", err)
+		}
 
 		testutility.NewSnapshot().MatchText(t, text.StripEscape(outputWriter.String()))
 	})
@@ -42,7 +48,10 @@ func TestPrintTableResults_StandardTerminalWidth_WithLicenseViolations(t *testin
 		t.Helper()
 
 		outputWriter := &bytes.Buffer{}
-		output.PrintTableResults(args.vulnResult, outputWriter, 80, false)
+		err := output.PrintTableResults(args.vulnResult, outputWriter, 80, false)
+		if err != nil {
+			t.Errorf("Error writing output: %s", err)
+		}
 
 		testutility.NewSnapshot().MatchText(t, text.StripEscape(outputWriter.String()))
 	})
@@ -55,7 +64,10 @@ func TestPrintTableResults_StandardTerminalWidth_WithLicenseSummary(t *testing.T
 		t.Helper()
 
 		outputWriter := &bytes.Buffer{}
-		output.PrintTableResults(args.vulnResult, outputWriter, 80, false)
+		err := output.PrintTableResults(args.vulnResult, outputWriter, 80, false)
+		if err != nil {
+			t.Errorf("Error writing output: %s", err)
+		}
 
 		testutility.NewSnapshot().MatchText(t, text.StripEscape(outputWriter.String()))
 	})
@@ -68,7 +80,10 @@ func TestPrintTableResults_StandardTerminalWidth_WithMixedIssues(t *testing.T) {
 		t.Helper()
 
 		outputWriter := &bytes.Buffer{}
-		output.PrintTableResults(args.vulnResult, outputWriter, 80, true)
+		err := output.PrintTableResults(args.vulnResult, outputWriter, 80, true)
+		if err != nil {
+			t.Errorf("Error writing output: %s", err)
+		}
 
 		testutility.NewSnapshot().MatchText(t, text.StripEscape(outputWriter.String()))
 	})
@@ -81,7 +96,10 @@ func TestPrintTableResults_LongTerminalWidth_WithVulnerabilities(t *testing.T) {
 		t.Helper()
 
 		outputWriter := &bytes.Buffer{}
-		output.PrintTableResults(args.vulnResult, outputWriter, 800, true)
+		err := output.PrintTableResults(args.vulnResult, outputWriter, 800, true)
+		if err != nil {
+			t.Errorf("Error writing output: %s", err)
+		}
 
 		testutility.NewSnapshot().MatchText(t, text.StripEscape(outputWriter.String()))
 	})
@@ -94,7 +112,10 @@ func TestPrintTableResults_LongTerminalWidth_WithLicenseViolations(t *testing.T)
 		t.Helper()
 
 		outputWriter := &bytes.Buffer{}
-		output.PrintTableResults(args.vulnResult, outputWriter, 800, false)
+		err := output.PrintTableResults(args.vulnResult, outputWriter, 800, false)
+		if err != nil {
+			t.Errorf("Error writing output: %s", err)
+		}
 
 		testutility.NewSnapshot().MatchText(t, text.StripEscape(outputWriter.String()))
 	})
@@ -107,7 +128,10 @@ func TestPrintTableResults_LongTerminalWidth_WithMixedIssues(t *testing.T) {
 		t.Helper()
 
 		outputWriter := &bytes.Buffer{}
-		output.PrintTableResults(args.vulnResult, outputWriter, 800, true)
+		err := output.PrintTableResults(args.vulnResult, outputWriter, 800, true)
+		if err != nil {
+			t.Errorf("Error writing output: %s", err)
+		}
 
 		testutility.NewSnapshot().MatchText(t, text.StripEscape(outputWriter.String()))
 	})
@@ -120,7 +144,10 @@ func TestPrintTableResults_NoTerminalWidth_WithVulnerabilities(t *testing.T) {
 		t.Helper()
 
 		outputWriter := &bytes.Buffer{}
-		output.PrintTableResults(args.vulnResult, outputWriter, -1, true)
+		err := output.PrintTableResults(args.vulnResult, outputWriter, -1, true)
+		if err != nil {
+			t.Errorf("Error writing output: %s", err)
+		}
 
 		testutility.NewSnapshot().MatchText(t, outputWriter.String())
 	})
@@ -133,7 +160,10 @@ func TestPrintTableResults_NoTerminalWidth_WithLicenseViolations(t *testing.T) {
 		t.Helper()
 
 		outputWriter := &bytes.Buffer{}
-		output.PrintTableResults(args.vulnResult, outputWriter, -1, false)
+		err := output.PrintTableResults(args.vulnResult, outputWriter, -1, false)
+		if err != nil {
+			t.Errorf("Error writing output: %s", err)
+		}
 
 		testutility.NewSnapshot().MatchText(t, outputWriter.String())
 	})
@@ -146,7 +176,10 @@ func TestPrintTableResults_NoTerminalWidth_WithMixedIssues(t *testing.T) {
 		t.Helper()
 
 		outputWriter := &bytes.Buffer{}
-		output.PrintTableResults(args.vulnResult, outputWriter, -1, true)
+		err := output.PrintTableResults(args.vulnResult, outputWriter, -1, true)
+		if err != nil {
+			t.Errorf("Error writing output: %s", err)
+		}
 
 		testutility.NewSnapshot().MatchText(t, outputWriter.String())
 	})

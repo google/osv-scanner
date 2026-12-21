@@ -4,7 +4,6 @@ package output
 import (
 	"bytes"
 	"encoding/json"
-	"errors"
 	"io"
 
 	"github.com/CycloneDX/cyclonedx-go"
@@ -14,13 +13,17 @@ import (
 	"github.com/google/osv-scanner/v2/pkg/models"
 )
 
-// PrintCycloneDXResults writes results to the provided writer in CycloneDX format
-func PrintCycloneDXResults(vulnResult *models.VulnerabilityResults, cycloneDXVersion sbom.CycloneDXVersion, outputWriter io.Writer) error {
+// PrintCycloneDXResults writes results to the provided writer in CycloneDX format.
+//
+// Any warnings about packages that could not be represented as a PURL are
+// returned separately from errors encountered while writing or encoding the
+// report.
+func PrintCycloneDXResults(vulnResult *models.VulnerabilityResults, cycloneDXVersion sbom.CycloneDXVersion, outputWriter io.Writer) (warnings []error, err error) {
 	if cycloneDXVersion == sbom.CycloneDXVersion1 {
 		scanResult, err := convertToScanResult(vulnResult)
 
 		if err != nil {
-			return err
+			return nil, err
 		}
 
 		// TODO(#1783): Allow user configuration
@@ -29,21 +32,20 @@ func PrintCycloneDXResults(vulnResult *models.VulnerabilityResults, cycloneDXVer
 		encoder := json.NewEncoder(outputWriter)
 		encoder.SetIndent("", "  ")
 
-		return encoder.Encode(doc)
+		return nil, encoder.Encode(doc)
 	}
 
-	resultsByPurl, errs := purl.Group(vulnResult.Results)
+	resultsByPurl, warnings := purl.Group(vulnResult.Results)
 
 	bom, err := convertBOM(sbom.BuildCycloneDXBom(resultsByPurl), sbom.SpecVersionToSpecVersion[cycloneDXVersion])
-
-	if err == nil {
-		encoder := cyclonedx.NewBOMEncoder(outputWriter, cyclonedx.BOMFileFormatJSON)
-		encoder.SetPretty(true)
-
-		err = encoder.Encode(bom)
+	if err != nil {
+		return warnings, err
 	}
 
-	return errors.Join(err, errors.Join(errs...))
+	encoder := cyclonedx.NewBOMEncoder(outputWriter, cyclonedx.BOMFileFormatJSON)
+	encoder.SetPretty(true)
+
+	return warnings, encoder.Encode(bom)
 }
 
 // convertBOM returns a copy of the given BOM that adheres to the given spec version.

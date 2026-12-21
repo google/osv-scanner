@@ -77,6 +77,8 @@ func createDeprecationTable(source models.PackageSource) (table.Writer, bool) {
 
 // PrintGHAnnotationReport prints GitHub specific annotations to outputWriter
 func PrintGHAnnotationReport(vulnResult *models.VulnerabilityResults, outputWriter io.Writer) error {
+	writer := &errorWriter{writer: outputWriter}
+
 	flattened := vulnResult.Flatten()
 
 	// TODO: Also support last affected
@@ -103,7 +105,7 @@ func PrintGHAnnotationReport(vulnResult *models.VulnerabilityResults, outputWrit
 			renderedTable := remediationTable.Render()
 
 			// Prepend the table with a new line to look nicer in the output
-			fmt.Fprintf(outputWriter, "::error file=%s,line=1::%s\n",
+			fmt.Fprintf(writer, "::error file=%s,line=1::%s\n",
 				escapeGHProperty.Replace(artifactPath),
 				escapeGHData.Replace(artifactPath+"\n"+renderedTable),
 			)
@@ -114,12 +116,12 @@ func PrintGHAnnotationReport(vulnResult *models.VulnerabilityResults, outputWrit
 		if hasDeprecationTable {
 			renderedDeprecationTable := deprecationTable.Render()
 
-			fmt.Fprintf(outputWriter, "::error file=%s,line=1::%s\n",
+			fmt.Fprintf(writer, "::error file=%s,line=1::%s\n",
 				escapeGHProperty.Replace(artifactPath),
 				escapeGHData.Replace(artifactPath+"\n"+renderedDeprecationTable),
 			)
 		}
 	}
 
-	return nil
+	return writer.err
 }

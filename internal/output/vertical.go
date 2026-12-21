@@ -11,7 +11,10 @@ import (
 	"github.com/jedib0t/go-pretty/v6/text"
 )
 
-func PrintVerticalResults(vulnResult *models.VulnerabilityResults, outputWriter io.Writer, showAllVulns bool) {
+func PrintVerticalResults(vulnResult *models.VulnerabilityResults, outputWriter io.Writer, showAllVulns bool) error {
+	writer := &errorWriter{writer: outputWriter}
+	outputWriter = writer
+
 	// Add a newline to separate results from logs.
 	fmt.Fprintln(outputWriter)
 	outputResult := BuildResults(vulnResult)
@@ -51,7 +54,7 @@ func PrintVerticalResults(vulnResult *models.VulnerabilityResults, outputWriter 
 		}
 	}
 
-	fmt.Fprint(outputWriter)
+	return writer.err
 }
 
 func printVerticalLicenseSummary(licenseSummary LicenseSummary, out io.Writer) {

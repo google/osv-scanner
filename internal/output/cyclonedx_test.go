@@ -2,6 +2,7 @@ package output_test
 
 import (
 	"bytes"
+	"errors"
 	"testing"
 
 	"github.com/google/osv-scalibr/extractor"
@@ -30,12 +31,16 @@ func testCycloneDXResults(t *testing.T, version sbom.CycloneDXVersion, testFunc 
 	testFunc(t, func(t *testing.T, args outputTestCaseArgs) {
 		t.Helper()
 		outputWriter := &bytes.Buffer{}
-		err := output.PrintCycloneDXResults(args.vulnResult, version, outputWriter)
+		warnings, err := output.PrintCycloneDXResults(args.vulnResult, version, outputWriter)
 		testutility.NewSnapshot().MatchText(t, normalizeCycloneDXOutput(t, outputWriter.String()))
 
 		// some packages cannot currently be represented (such as those from OS
-		// ecosystems which we cannot determine a PURL for), which is reported as an
-		// error after the rest of the output has been written
+		// ecosystems which we cannot determine a PURL for), which is reported as a
+		// warning after the rest of the output has been written
+		if len(warnings) > 0 {
+			testutility.NewSnapshot().MatchText(t, errors.Join(warnings...).Error())
+		}
+
 		if err != nil {
 			testutility.NewSnapshot().MatchText(t, err.Error())
 		}
@@ -71,6 +76,55 @@ func TestPrintCycloneDXResults(t *testing.T) {
 			t.Parallel()
 			testCycloneDXResults(t, tt.version, tt.testFn)
 		})
+	}
+}
+
+type failingCycloneDXWriter struct {
+	err error
+}
+
+func (w failingCycloneDXWriter) Write([]byte) (int, error) {
+	return 0, w.err
+}
+
+func TestPrintCycloneDXResults_PURLWarningsSeparateFromWriteErrors(t *testing.T) {
+	t.Parallel()
+
+	vulnResult := &models.VulnerabilityResults{
+		Results: []models.PackageSource{
+			{
+				Source: models.SourceInfo{
+					Path: "/var/lib/dpkg/status",
+					Type: models.SourceTypeOSPackage,
+				},
+				Packages: []models.PackageVulns{
+					{
+						Package: models.PackageInfo{
+							Name:      "libxml2",
+							Version:   "2.9.14+dfsg-1.3",
+							Ecosystem: "Debian:12",
+						},
+					},
+				},
+			},
+		},
+	}
+
+	warnings, err := output.PrintCycloneDXResults(vulnResult, sbom.CycloneDXVersion16, &bytes.Buffer{})
+	if err != nil {
+		t.Errorf("expected no write error, got %v", err)
+	}
+	if len(warnings) != 1 {
+		t.Fatalf("expected 1 package URL warning, got %d", len(warnings))
+	}
+
+	writeErr := errors.New("write failed")
+	warnings, err = output.PrintCycloneDXResults(vulnResult, sbom.CycloneDXVersion16, failingCycloneDXWriter{err: writeErr})
+	if !errors.Is(err, writeErr) {
+		t.Errorf("expected write error %v, got %v", writeErr, err)
+	}
+	if len(warnings) != 1 {
+		t.Errorf("expected 1 package URL warning, got %d", len(warnings))
 	}
 }
 
@@ -124,7 +178,7 @@ func TestPrintCycloneDXResults_Licenses(t *testing.T) {
 			}
 
 			outputWriter := &bytes.Buffer{}
-			err := output.PrintCycloneDXResults(vulnResult, sbom.CycloneDXVersion1, outputWriter)
+			_, err := output.PrintCycloneDXResults(vulnResult, sbom.CycloneDXVersion1, outputWriter)
 
 			if err != nil {
 				t.Errorf("%v", err)

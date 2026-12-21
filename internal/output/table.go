@@ -19,49 +19,51 @@ import (
 const OSVBaseVulnerabilityURL = "https://osv.dev/"
 
 // PrintTableResults prints the osv scan results into a human friendly table.
-func PrintTableResults(vulnResult *models.VulnerabilityResults, outputWriter io.Writer, terminalWidth int, showAllVulns bool) {
+func PrintTableResults(vulnResult *models.VulnerabilityResults, outputWriter io.Writer, terminalWidth int, showAllVulns bool) error {
 	if terminalWidth <= 0 {
 		text.DisableColors()
 	}
 
+	writer := &errorWriter{writer: outputWriter}
 	outputResult := BuildResults(vulnResult)
 
 	// Add a newline to separate results from logs.
-	fmt.Fprintln(outputWriter)
+	fmt.Fprintln(writer)
 
 	// Render the vulnerabilities.
 	if containsOSResult(outputResult) {
-		printSummaryResult(outputResult, outputWriter, terminalWidth, showAllVulns)
+		printSummaryResult(outputResult, writer, terminalWidth, showAllVulns)
 	} else {
 		// Print summary at the top
-		printSummary(outputResult, outputWriter)
+		printSummary(outputResult, writer)
 
-		outputTable := newTable(outputWriter, terminalWidth)
+		outputTable := newTable(terminalWidth)
 		outputTable = tableBuilder(outputTable, outputResult, showAllVulns)
 		if outputTable.Length() != 0 {
-			outputTable.Render()
+			renderTable(writer, outputTable)
 		}
 
 		// Render the licenses if any.
 		licenseConfig := vulnResult.ExperimentalAnalysisConfig.Licenses
 		if licenseConfig.Summary {
-			buildLicenseSummaryTable(outputWriter, terminalWidth, vulnResult)
+			buildLicenseSummaryTable(writer, terminalWidth, vulnResult)
 		}
 		if len(licenseConfig.Allowlist) > 0 {
-			buildLicenseViolationsTable(outputWriter, terminalWidth, vulnResult)
+			buildLicenseViolationsTable(writer, terminalWidth, vulnResult)
 		}
 
 		// Render deprecated packages if any.
 		if outputResult.PkgDeprecatedCount > 0 {
-			printPkgDeprecatedSummary(outputResult, outputWriter)
-			buildDeprecatedPackagesTable(outputWriter, terminalWidth, vulnResult)
+			printPkgDeprecatedSummary(outputResult, writer)
+			buildDeprecatedPackagesTable(writer, terminalWidth, vulnResult)
 		}
 	}
+
+	return writer.err
 }
 
-func newTable(outputWriter io.Writer, terminalWidth int) table.Writer {
+func newTable(terminalWidth int) table.Writer {
 	outputTable := table.NewWriter()
-	outputTable.SetOutputMirror(outputWriter)
 
 	// use fancy characters if we're outputting to a terminal
 	if terminalWidth > 0 {
@@ -74,6 +76,13 @@ func newTable(outputWriter io.Writer, terminalWidth int) table.Writer {
 	outputTable.Style().Color.RowAlternate = text.Colors{text.Reset, text.BgBlack}
 
 	return outputTable
+}
+
+func renderTable(outputWriter io.Writer, outputTable table.Writer) {
+	rendered := outputTable.Render()
+	if rendered != "" {
+		_, _ = io.WriteString(outputWriter, rendered+"\n")
+	}
 }
 
 func tableBuilder(outputTable table.Writer, result Result, showAllVulns bool) table.Writer {
@@ -150,7 +159,7 @@ func printSummaryResult(result Result, outputWriter io.Writer, terminalWidth int
 			if source.PackageTypeCount.Regular == 0 && source.PkgDeprecatedCount == 0 && source.LicenseViolationsCount == 0 {
 				continue
 			}
-			outputTable := newTable(outputWriter, terminalWidth)
+			outputTable := newTable(terminalWidth)
 			outputTable.SetTitle("Source:" + simplifySourcePath(source.Name, source.Type))
 			sourcePackageHeader := "Package"
 			if isOSResult(source.Type) {
@@ -228,7 +237,7 @@ func printSummaryResult(result Result, outputWriter io.Writer, terminalWidth int
 
 				outputTable.AppendRow(outputRow)
 			}
-			outputTable.Render()
+			renderTable(outputWriter, outputTable)
 		}
 	}
 
@@ -236,7 +245,7 @@ func printSummaryResult(result Result, outputWriter io.Writer, terminalWidth int
 		// Add a newline
 		fmt.Fprintln(outputWriter)
 		fmt.Fprintln(outputWriter, "Filtered Vulnerabilities:")
-		outputTable := newTable(outputWriter, terminalWidth)
+		outputTable := newTable(terminalWidth)
 		outputTable.AppendHeader(table.Row{"Package", "Ecosystem", "Installed Version", "Filtered Vuln Count", "Filter Reasons"})
 		for _, eco := range result.Ecosystems {
 			for _, source := range eco.Sources {
@@ -252,7 +261,7 @@ func printSummaryResult(result Result, outputWriter io.Writer, terminalWidth int
 				}
 			}
 		}
-		outputTable.Render()
+		renderTable(outputWriter, outputTable)
 	}
 
 	// Add a newline
@@ -271,13 +280,13 @@ func printSummaryResult(result Result, outputWriter io.Writer, terminalWidth int
 }
 
 func printLicenseSummary(licenseSummary LicenseSummary, outputWriter io.Writer, terminalWidth int) {
-	outputTable := newTable(outputWriter, terminalWidth)
+	outputTable := newTable(terminalWidth)
 	outputTable.AppendHeader(table.Row{"License", "No. of package versions"})
 	for _, license := range licenseSummary.LicenseCount {
 		outputTable.AppendRow(table.Row{license.Name, license.Count})
 	}
 
-	outputTable.Render()
+	renderTable(outputWriter, outputTable)
 
 	fmt.Fprintln(outputWriter)
 }
@@ -378,12 +387,12 @@ func tableBuilderInner(result Result, vulnAnalysisType VulnAnalysisType) ([]tbIn
 }
 
 func buildLicenseSummaryTable(outputWriter io.Writer, terminalWidth int, vulnResult *models.VulnerabilityResults) {
-	outputTable := newTable(outputWriter, terminalWidth)
+	outputTable := newTable(terminalWidth)
 	licenseSummaryTableBuilder(outputTable, vulnResult)
 	if outputTable.Length() == 0 {
 		return
 	}
-	outputTable.Render()
+	renderTable(outputWriter, outputTable)
 }
 
 func licenseSummaryTableBuilder(outputTable table.Writer, vulnResult *models.VulnerabilityResults) table.Writer {
@@ -396,13 +405,13 @@ func licenseSummaryTableBuilder(outputTable table.Writer, vulnResult *models.Vul
 }
 
 func buildLicenseViolationsTable(outputWriter io.Writer, terminalWidth int, vulnResult *models.VulnerabilityResults) {
-	outputTable := newTable(outputWriter, terminalWidth)
+	outputTable := newTable(terminalWidth)
 
 	outputTable = licenseViolationsTableBuilder(outputTable, vulnResult)
 	if outputTable.Length() == 0 {
 		return
 	}
-	outputTable.Render()
+	renderTable(outputWriter, outputTable)
 }
 
 func licenseViolationsTableBuilder(outputTable table.Writer, vulnResult *models.VulnerabilityResults) table.Writer {
@@ -435,13 +444,13 @@ func licenseViolationsTableBuilder(outputTable table.Writer, vulnResult *models.
 }
 
 func buildDeprecatedPackagesTable(outputWriter io.Writer, terminalWidth int, vulnResult *models.VulnerabilityResults) {
-	outputTable := newTable(outputWriter, terminalWidth)
+	outputTable := newTable(terminalWidth)
 	outputTable = deprecatedPackagesTableBuilder(outputTable, vulnResult)
 
 	if outputTable.Length() == 0 {
 		return
 	}
-	outputTable.Render()
+	renderTable(outputWriter, outputTable)
 }
 
 func deprecatedPackagesTableBuilder(outputTable table.Writer, vulnResult *models.VulnerabilityResults) table.Writer {

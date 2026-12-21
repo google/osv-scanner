@@ -16,7 +16,10 @@ func TestPrintVerticalResults_WithVulnerabilities(t *testing.T) {
 		t.Helper()
 
 		outputWriter := &bytes.Buffer{}
-		output.PrintVerticalResults(args.vulnResult, outputWriter, true)
+		err := output.PrintVerticalResults(args.vulnResult, outputWriter, true)
+		if err != nil {
+			t.Errorf("Error writing output: %s", err)
+		}
 
 		testutility.NewSnapshot().MatchText(t, text.StripEscape(outputWriter.String()))
 	})
@@ -29,7 +32,10 @@ func TestPrintVerticalResults_WithVulnerabilities_WithoutAllVulns(t *testing.T) 
 		t.Helper()
 
 		outputWriter := &bytes.Buffer{}
-		output.PrintVerticalResults(args.vulnResult, outputWriter, false)
+		err := output.PrintVerticalResults(args.vulnResult, outputWriter, false)
+		if err != nil {
+			t.Errorf("Error writing output: %s", err)
+		}
 
 		testutility.NewSnapshot().MatchText(t, text.StripEscape(outputWriter.String()))
 	})
@@ -42,7 +48,10 @@ func TestPrintVerticalResults_WithLicenseViolations(t *testing.T) {
 		t.Helper()
 
 		outputWriter := &bytes.Buffer{}
-		output.PrintVerticalResults(args.vulnResult, outputWriter, false)
+		err := output.PrintVerticalResults(args.vulnResult, outputWriter, false)
+		if err != nil {
+			t.Errorf("Error writing output: %s", err)
+		}
 
 		testutility.NewSnapshot().MatchText(t, text.StripEscape(outputWriter.String()))
 	})
@@ -55,7 +64,10 @@ func TestPrintVerticalResults_WithLicenseSummary(t *testing.T) {
 		t.Helper()
 
 		outputWriter := &bytes.Buffer{}
-		output.PrintVerticalResults(args.vulnResult, outputWriter, false)
+		err := output.PrintVerticalResults(args.vulnResult, outputWriter, false)
+		if err != nil {
+			t.Errorf("Error writing output: %s", err)
+		}
 
 		testutility.NewSnapshot().MatchText(t, text.StripEscape(outputWriter.String()))
 	})
@@ -68,7 +80,10 @@ func TestPrintVerticalResults_WithMixedIssues(t *testing.T) {
 		t.Helper()
 
 		outputWriter := &bytes.Buffer{}
-		output.PrintVerticalResults(args.vulnResult, outputWriter, false)
+		err := output.PrintVerticalResults(args.vulnResult, outputWriter, false)
+		if err != nil {
+			t.Errorf("Error writing output: %s", err)
+		}
 
 		testutility.NewSnapshot().MatchText(t, text.StripEscape(outputWriter.String()))
 	})

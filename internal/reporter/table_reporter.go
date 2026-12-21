@@ -20,15 +20,14 @@ type tableReporter struct {
 func (r *tableReporter) PrintResult(vulnResult *models.VulnerabilityResults) error {
 	if len(vulnResult.Results) == 0 && vulnResult.LicenseSummary == nil && !cmdlogger.HasErrored() {
 		// Include a starting newline to separate results from logs.
-		fmt.Fprintf(r.writer, "\nNo issues found\n")
-		return nil
+		_, err := fmt.Fprintf(r.writer, "\nNo issues found\n")
+
+		return err
 	}
 
 	if r.markdown {
-		output.PrintMarkdownTableResults(vulnResult, r.writer, r.showAllVulns)
-	} else {
-		output.PrintTableResults(vulnResult, r.writer, r.terminalWidth, r.showAllVulns)
+		return output.PrintMarkdownTableResults(vulnResult, r.writer, r.showAllVulns)
 	}
 
-	return nil
+	return output.PrintTableResults(vulnResult, r.writer, r.terminalWidth, r.showAllVulns)
 }
