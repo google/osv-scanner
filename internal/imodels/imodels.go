@@ -21,14 +21,6 @@ var gitExtractors = map[string]struct{}{
 	gitrepo.Name: {},
 }
 
-// ParsePackage parses SCALIBR package metadata into OSV normalized package.
-// This does not affect matching. It is only used for reporting and filtering.
-func ParsePackage(pkg *extractor.Package) osvutil.NormalizedPackage {
-	parsed := osvutil.ParsePackage(pkg)
-
-	return parsed
-}
-
 func Location(pkg *extractor.Package) string {
 	// Use the scan root, defaulting to / for virtual filesystems (e.g. container images)
 	scanRoot := pkg.ScanRoot
@@ -84,7 +76,7 @@ func PackageVulns(p *extractor.Package) models.PackageVulns {
 }
 
 func PackageInfo(p *extractor.Package) models.PackageInfo {
-	parsedPkg := ParsePackage(p)
+	parsedPkg := osvutil.ParsePackage(p)
 
 	pi := models.PackageInfo{
 		Name:          parsedPkg.Name,
