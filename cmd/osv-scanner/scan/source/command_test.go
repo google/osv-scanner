@@ -495,6 +495,11 @@ func TestCommand(t *testing.T) {
 			Exit: 1,
 		},
 		{
+			Name: "unknown_ecosystems_in_osv-scanner.json_format",
+			Args: []string{"", "source", "-L", "osv-scanner:./testdata/locks-insecure/osv-scanner-unknown-ecosystems.json"},
+			Exit: 1,
+		},
+		{
 			Name: "Scan_locks-dotnet",
 			Args: []string{"", "source", "./testdata/locks-dotnet"},
 			Exit: 1,

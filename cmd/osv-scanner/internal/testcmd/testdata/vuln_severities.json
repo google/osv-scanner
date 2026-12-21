@@ -4706,6 +4706,12 @@
       "type": "CVSS_V3"
     }
   ],
+  "GHSA-x84v-xcm2-53pg": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "type": "CVSS_V3"
+    }
+  ],
   "GHSA-x92r-3vfx-4cv3": [
     {
       "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H",
@@ -4997,6 +5003,7 @@
   "OSV-2025-433": [],
   "OSV-2025-90": [],
   "OSV-2025-92": [],
+  "PYSEC-2018-28": [],
   "PYSEC-2018-66": [],
   "PYSEC-2019-179": [],
   "PYSEC-2020-148": [],

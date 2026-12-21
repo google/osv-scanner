@@ -2625,6 +2625,35 @@ Scanned <rootdir>/testdata/locks-insecure/osv-scanner-custom.json file and found
 
 ---
 
+[TestCommand/unknown_ecosystems_in_osv-scanner.json_format - 1 - stdout]
+Scanned <rootdir>/testdata/locks-insecure/osv-scanner-unknown-ecosystems.json file and found 2 packages
+<rootdir>/testdata/locks-insecure/osv-scanner-unknown-ecosystems.json: package "openssl" has unknown ecosystem "Debain:12" and will not be checked
+Filtered 1 local/unscannable package/s from the scan.
+
+Total 1 package affected by 5 known vulnerabilities (0 Critical, 1 High, 4 Medium, 0 Low, 0 Unknown) from 1 ecosystem.
+5 vulnerabilities can be fixed.
+
++-------------------------------------+------+-----------+----------+---------+---------------+-------------------------------------------------------------+
+| OSV URL                             | CVSS | ECOSYSTEM | PACKAGE  | VERSION | FIXED VERSION | SOURCE                                                      |
++-------------------------------------+------+-----------+----------+---------+---------------+-------------------------------------------------------------+
+| https://osv.dev/PYSEC-2018-28       | 7.5  | PyPI      | requests | 2.19.0  | 2.20.0        | testdata/locks-insecure/osv-scanner-unknown-ecosystems.json |
+| https://osv.dev/GHSA-x84v-xcm2-53pg |      |           |          |         |               |                                                             |
+| https://osv.dev/PYSEC-2023-74       | 6.1  | PyPI      | requests | 2.19.0  | 2.31.0        | testdata/locks-insecure/osv-scanner-unknown-ecosystems.json |
+| https://osv.dev/GHSA-j8r2-6x86-q33q |      |           |          |         |               |                                                             |
+| https://osv.dev/PYSEC-2026-1872     | 5.3  | PyPI      | requests | 2.19.0  | 2.32.4        | testdata/locks-insecure/osv-scanner-unknown-ecosystems.json |
+| https://osv.dev/GHSA-9hjg-9r4m-mvj7 |      |           |          |         |               |                                                             |
+| https://osv.dev/PYSEC-2026-1873     | 5.6  | PyPI      | requests | 2.19.0  | 2.32.0        | testdata/locks-insecure/osv-scanner-unknown-ecosystems.json |
+| https://osv.dev/GHSA-9wx4-h78v-vm56 |      |           |          |         |               |                                                             |
+| https://osv.dev/PYSEC-2026-2275     | 5.5  | PyPI      | requests | 2.19.0  | 2.33.0        | testdata/locks-insecure/osv-scanner-unknown-ecosystems.json |
+| https://osv.dev/GHSA-gc5v-m9x4-r6x2 |      |           |          |         |               |                                                             |
++-------------------------------------+------+-----------+----------+---------+---------------+-------------------------------------------------------------+
+
+---
+
+[TestCommand/unknown_ecosystems_in_osv-scanner.json_format - 2 - stderr]
+
+---
+
 [TestCommand/verbosity_level_error - 1 - stdout]
 
 No issues found
