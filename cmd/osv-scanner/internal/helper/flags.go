@@ -254,7 +254,7 @@ func BuildCommonScanFlags(defaultExtractors []string) []cli.Flag {
 func ValidateUpgradeConfig(_ context.Context, _ *cli.Command, entries []string) error {
 	for _, entry := range entries {
 		if len(upgrade.NewConfigFromStrings([]string{entry})) == 0 {
-			return fmt.Errorf("unsupported upgrade-config \"%s\" - level must be one of: major, minor, patch, none", entry)
+			return fmt.Errorf("unsupported upgrade-config %q - level must be one of: major, minor, patch, none", entry)
 		}
 	}
 
