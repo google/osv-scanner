@@ -67,16 +67,10 @@ func (c *Config) FindVulnIgnore(vulnID string) *IgnoreEntry {
 }
 
 func (c *Config) findFirstRelevantPackageOverride(pkg *extractor.Package, condition func(*PackageOverrideEntry) bool) *PackageOverrideEntry {
-	index := slices.IndexFunc(c.PackageOverrides, func(e *PackageOverrideEntry) bool {
-		return e.matches(pkg) && condition(e)
-	})
-	if index == -1 {
-		return nil
-	}
-	ignoredLine := c.PackageOverrides[index]
-
-	if isInEffect(ignoredLine.EffectiveUntil) {
-		return ignoredLine
+	for _, entry := range c.PackageOverrides {
+		if entry.matches(pkg) && condition(entry) && isInEffect(entry.EffectiveUntil) {
+			return entry
+		}
 	}
 
 	return nil

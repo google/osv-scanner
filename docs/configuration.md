@@ -65,6 +65,8 @@ effectiveUntil = 2022-11-09 # Optional exception expiry date, after which the ov
 reason = "abc" # Optional reason for the override, to explain why it was added
 ```
 
+OSV-Scanner checks entries in file order and skips expired overrides. It uses the first matching entry for each type of override: package, vulnerability, or license.
+
 Overrides are applied if all the configured fields match, enabling you to create very broad or very specific overrides based on your needs:
 
 ```toml

@@ -435,6 +435,30 @@ func TestConfig_FindIgnorePackageOverride(t *testing.T) {
 		want   *PackageOverrideEntry
 	}{
 		{
+			name: "First_active_match_after_expired_override",
+			config: Config{
+				PackageOverrides: []*PackageOverrideEntry{
+					{Ignore: true, EffectiveUntil: time.Now().Add(-time.Hour)},
+					{Name: "lib1", Vulnerability: Vulnerability{Ignore: true}},
+					{Name: "lib1", Ignore: true},
+					{Ignore: true},
+				},
+			},
+			args: &extractor.Package{Name: "lib1"},
+			want: &PackageOverrideEntry{Name: "lib1", Ignore: true},
+		},
+		{
+			name: "Only_matching_override_has_expired",
+			config: Config{
+				PackageOverrides: []*PackageOverrideEntry{
+					{Name: "lib1", Ignore: true, EffectiveUntil: time.Now().Add(-time.Hour)},
+					{Name: "lib2", Ignore: true},
+				},
+			},
+			args: &extractor.Package{Name: "lib1"},
+			want: nil,
+		},
+		{
 			name: "Everything-level_entry_exists",
 			config: Config{
 				PackageOverrides: []*PackageOverrideEntry{
