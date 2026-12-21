@@ -13,8 +13,8 @@ require (
 	github.com/google/go-cmp v0.7.0
 	github.com/google/osv-scalibr v0.5.5-0.20261218153649-4fd974ab503f
 	github.com/ianlancetaylor/demangle v0.0.0-20261130012334-e0087895d102
-	github.com/jedib0t/go-pretty/v6 v6.9.5
-	github.com/modelcontextprotocol/go-sdk v1.9.0
+	github.com/jedib0t/go-pretty/v6 v6.9.6
+	github.com/modelcontextprotocol/go-sdk v1.9.1
 	github.com/opencontainers/go-digest v1.0.0
 	github.com/ossf/osv-schema/bindings/go v0.0.0-20261204043741-55b2125a1ad8
 	github.com/owenrumney/go-sarif/v3 v3.3.2
@@ -23,11 +23,11 @@ require (
 	github.com/tidwall/gjson v1.21.3
 	github.com/tidwall/pretty v1.3.1
 	github.com/tidwall/sjson v1.2.12
-	github.com/urfave/cli/v3 v3.14.0
+	github.com/urfave/cli/v3 v3.15.1
 	go.yaml.in/yaml/v4 v4.0.0
-	golang.org/x/term v0.48.0
+	golang.org/x/term v0.49.0
 	golang.org/x/vuln v1.6.0
-	google.golang.org/grpc v1.85.0
+	google.golang.org/grpc v1.86.0
 	google.golang.org/protobuf v1.36.12
 	gopkg.in/dnaeon/go-vcr.v4 v4.0.8
 	osv.dev/bindings/go v0.0.0-20261104004344-f40ffd96500c
@@ -35,7 +35,7 @@ require (
 
 require (
 	bitbucket.org/creachadair/stringset v0.0.14 // indirect
-	cloud.google.com/go/compute/metadata v0.9.0 // indirect
+	cloud.google.com/go/compute/metadata v0.10.0 // indirect
 	dario.cat/mergo v1.0.2 // indirect
 	deps.dev/api/v3 v3.0.0-20261124225914-319c5d33029f // indirect
 	deps.dev/api/v3alpha v0.0.0-20261124225914-319c5d33029f // indirect
@@ -208,14 +208,14 @@ require (
 	golang.org/x/net v0.64.0 // indirect
 	golang.org/x/oauth2 v0.37.0 // indirect
 	golang.org/x/sync v0.25.0 // indirect
-	golang.org/x/sys v0.50.0 // indirect
+	golang.org/x/sys v0.51.0 // indirect
 	golang.org/x/telemetry v0.0.0-20261009151841-97e8ea77aa2a // indirect
 	golang.org/x/text v0.44.0 // indirect
 	golang.org/x/time v0.15.0 // indirect
 	golang.org/x/tools v0.52.0 // indirect
 	golang.org/x/xerrors v0.0.0-20240903120638-7835f813f4da // indirect
-	google.golang.org/genproto/googleapis/api v0.0.0-20260825221802-da73d73af1c5 // indirect
-	google.golang.org/genproto/googleapis/rpc v0.0.0-20260825221802-da73d73af1c5 // indirect
+	google.golang.org/genproto/googleapis/api v0.0.0-20260921155816-b14227669459 // indirect
+	google.golang.org/genproto/googleapis/rpc v0.0.0-20260921155816-b14227669459 // indirect
 	gopkg.in/ini.v1 v1.67.3 // indirect
 	gopkg.in/warnings.v0 v0.1.2 // indirect
 	gopkg.in/yaml.v3 v3.0.1 // indirect
