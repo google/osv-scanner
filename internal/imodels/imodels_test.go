@@ -34,7 +34,7 @@ func Test_Name(t *testing.T) {
 					Repo: "github.com/openssl/openssl",
 				},
 				Metadata: &osvscannerjson.Metadata{
-					Ecosystem: "GIT",
+					EcosystemRaw: "GIT",
 				},
 			},
 			want: "github.com/openssl/openssl",
@@ -47,7 +47,7 @@ func Test_Name(t *testing.T) {
 					Repo: "",
 				},
 				Metadata: &osvscannerjson.Metadata{
-					Ecosystem: "GIT",
+					EcosystemRaw: "GIT",
 				},
 			},
 			want: "openssl@3.5",
@@ -76,6 +76,64 @@ func Test_Name(t *testing.T) {
 			t.Parallel()
 			if got := ParsePackage(tt.pkg).Name; got != tt.want {
 				t.Errorf("ParsePackage(*extractor.Package).Name = %v, want %v", got, tt.want)
+			}
+		})
+	}
+}
+
+func Test_Ecosystem(t *testing.T) {
+	t.Parallel()
+
+	tests := []struct {
+		name string
+		pkg  *extractor.Package
+		want string
+	}{
+		{
+			name: "osvscannerjson_language_ecosystem",
+			pkg: &extractor.Package{
+				Name:     "lodash",
+				Version:  "4.17.16",
+				PURLType: purl.TypeNPM,
+				Metadata: &osvscannerjson.Metadata{EcosystemRaw: "npm"},
+			},
+			want: "npm",
+		},
+		{
+			name: "osvscannerjson_debian_ecosystem",
+			pkg: &extractor.Package{
+				Name:     "openssl",
+				Version:  "3.0.11-1~deb12u1",
+				Metadata: &osvscannerjson.Metadata{EcosystemRaw: "Debian:12"},
+			},
+			want: "Debian:12",
+		},
+		{
+			name: "osvscannerjson_alpine_ecosystem",
+			pkg: &extractor.Package{
+				Name:     "openssl",
+				Version:  "3.1.4-r0",
+				Metadata: &osvscannerjson.Metadata{EcosystemRaw: "Alpine:v3.18"},
+			},
+			want: "Alpine:v3.18",
+		},
+		{
+			name: "osvscannerjson_empty_ecosystem_falls_back_to_purl_type",
+			pkg: &extractor.Package{
+				Name:     "lodash",
+				Version:  "4.17.16",
+				PURLType: purl.TypeNPM,
+				Metadata: &osvscannerjson.Metadata{EcosystemRaw: ""},
+			},
+			want: "npm",
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			if got := ParsePackage(tt.pkg).Ecosystem.String(); got != tt.want {
+				t.Errorf("ParsePackage(*extractor.Package).Ecosystem = %q, want %q", got, tt.want)
 			}
 		})
 	}

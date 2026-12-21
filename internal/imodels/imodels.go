@@ -10,9 +10,6 @@ import (
 	apkmetadata "github.com/google/osv-scalibr/extractor/filesystem/os/apk/metadata"
 	dpkgmetadata "github.com/google/osv-scalibr/extractor/filesystem/os/dpkg/metadata"
 	rpmmetadata "github.com/google/osv-scalibr/extractor/filesystem/os/rpm/metadata"
-	"github.com/google/osv-scalibr/inventory/osvecosystem"
-	"github.com/google/osv-scanner/v2/internal/cmdlogger"
-	"github.com/google/osv-scanner/v2/internal/scalibrextract/language/osv/osvscannerjson"
 	"github.com/google/osv-scanner/v2/internal/scalibrextract/vcs/gitrepo"
 	"github.com/google/osv-scanner/v2/internal/scalibrplugin"
 
@@ -28,15 +25,6 @@ var gitExtractors = map[string]struct{}{
 // This does not affect matching. It is only used for reporting and filtering.
 func ParsePackage(pkg *extractor.Package) osvutil.NormalizedPackage {
 	parsed := osvutil.ParsePackage(pkg)
-
-	if metadata, ok := pkg.Metadata.(*osvscannerjson.Metadata); ok {
-		newEco, err := osvecosystem.Parse(metadata.Ecosystem)
-		if err != nil {
-			cmdlogger.Warnf("Warning: error parsing osvscanner.json ecosystem: %s", err.Error())
-		} else if !newEco.IsEmpty() {
-			parsed.Ecosystem = newEco
-		}
-	}
 
 	return parsed
 }

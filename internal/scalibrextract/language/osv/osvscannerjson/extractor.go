@@ -61,8 +61,8 @@ func (e Extractor) Extract(_ context.Context, input *filesystem.ScanInput) (inve
 				Name:    pkg.Package.Name,
 				Version: pkg.Package.Version,
 				Metadata: &Metadata{
-					Ecosystem:  pkg.Package.Ecosystem,
-					SourceInfo: res.Source,
+					EcosystemRaw: pkg.Package.Ecosystem,
+					SourceInfo:   res.Source,
 				},
 				PURLType: ecosystemToPURLType(pkg.Package.Ecosystem),
 				Location: extractor.LocationFromPath(input.Path),
