@@ -107,6 +107,8 @@ reason = "internal packages should not be checked"
 
 When `nameIsRegex` is set to `true`, the `name` field is treated as a regular expression pattern. The pattern is automatically anchored to match the full package name (i.e. `^pattern$`). Standard [Go regular expression syntax](https://pkg.go.dev/regexp/syntax) is supported. An invalid regex pattern will cause a config loading error.
 
+For image scans, if `ignore = true` removes all scannable packages and there are no other findings, OSV-Scanner exits with code 0. An image with no scannable packages to begin with still returns exit code 128 by default.
+
 ### OS packages
 
 Use `nameType` to choose which package name an override matches. If you set `nameType`, you must also set `name`. The same selection applies to exact names and regular expressions, for both vulnerability and license overrides.

@@ -72,6 +72,7 @@ func TestAnnotator_Annotate(t *testing.T) {
 		inputPackages        []*extractor.Package
 		wantPackages         []*extractor.Package
 		wantFilteredPackages []*extractor.Package
+		wantIgnored          bool
 	}{
 		{
 			name:            "basic_scannable_packages",
@@ -127,6 +128,7 @@ func TestAnnotator_Annotate(t *testing.T) {
 			},
 			inputPackages: []*extractor.Package{pkgScannable, pkgIgnored},
 			wantPackages:  []*extractor.Package{pkgScannable},
+			wantIgnored:   true,
 		},
 		{
 			name:            "sbom_with_version_and_versionless_purl_is_scannable",
@@ -152,6 +154,10 @@ func TestAnnotator_Annotate(t *testing.T) {
 			opt := cmpopts.SortSlices(func(a, b *extractor.Package) bool { return a.Name < b.Name })
 			if diff := cmp.Diff(tt.wantPackages, results.Packages, opt); diff != "" {
 				t.Errorf("Annotate() packages mismatch (-want +got):\n%s", diff)
+			}
+
+			if got := a.HasIgnoredPackages(); got != tt.wantIgnored {
+				t.Errorf("HasIgnoredPackages() = %t, want %t", got, tt.wantIgnored)
 			}
 
 			if diff := cmp.Diff(tt.wantFilteredPackages, a.FilteredPackages(), opt); diff != "" {

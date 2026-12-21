@@ -39,6 +39,7 @@ type Annotator struct {
 	showAllPackages         bool
 	filteredPackages        []*extractor.Package
 	preFilteredPackageCount int
+	hasIgnoredPackages      bool
 }
 
 var _ annotator.Annotator = (*Annotator)(nil)
@@ -196,6 +197,7 @@ func (a *Annotator) Annotate(_ context.Context, _ *annotator.ScanInput, results 
 		cmdlogger.Infof("Filtered %d non container relevant package/s from the scan.", nonContainerRelevantCount)
 	}
 	if ignoredCount > 0 {
+		a.hasIgnoredPackages = true
 		cmdlogger.Infof("Filtered %d ignored package/s from the scan.", ignoredCount)
 	}
 
@@ -224,6 +226,14 @@ func (a *Annotator) FilteredPackages() []*extractor.Package {
 	defer a.mu.Unlock()
 
 	return a.filteredPackages
+}
+
+// HasIgnoredPackages reports whether a package override removed any scannable packages.
+func (a *Annotator) HasIgnoredPackages() bool {
+	a.mu.Lock()
+	defer a.mu.Unlock()
+
+	return a.hasIgnoredPackages
 }
 
 // PreFilteredPackageCount returns the number of packages found before filtering.
