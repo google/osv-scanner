@@ -1908,8 +1908,8 @@ Filtered 1 ignored package/s from the scan after enrichment.
 
 
 Container Scanning Result (Ubuntu 26.04 LTS):
-Total 14 packages affected by 348 known vulnerabilities (5 Critical, 26 High, 10 Medium, 2 Low, 305 Unknown) from 2 ecosystems.
-302 vulnerabilities can be fixed.
+Total 13 packages affected by 347 known vulnerabilities (5 Critical, 26 High, 9 Medium, 2 Low, 305 Unknown) from 2 ecosystems.
+301 vulnerabilities can be fixed.
 
 
 Go
@@ -1956,20 +1956,19 @@ Go
 | stdlib  | 1.26.0            | Fix Available |         48 | # 0 Layer        | --            |
 +---------+-------------------+---------------+------------+------------------+---------------+
 Ubuntu:26.04
-+------------------------------------------------------------------------------------------------------------------------------------------------------+
-| Source:os:/var/lib/chisel/manifest.wall                                                                                                              |
-+----------------+-----------------------------+-------------------------+------------+-----------------------------+------------------+---------------+
-| SOURCE PACKAGE | INSTALLED VERSION           | FIX AVAILABLE           | VULN COUNT | BINARY PACKAGES (COUNT)     | INTRODUCED LAYER | IN BASE IMAGE |
-+----------------+-----------------------------+-------------------------+------------+-----------------------------+------------------+---------------+
-| acl            | 2.3.2-2                     | No fix available        |          2 | libacl1                     | # 0 Layer        | --            |
-| attr           | 1:2.5.2-4                   | Fix Available           |          1 | libattr1                    | # 0 Layer        | --            |
-| coreutils      | 9.5-1ubuntu2+0.0.0~ubuntu25 | Fix Available           |          1 | coreutils                   | # 0 Layer        | --            |
-| coreutils      | 9.7-3ubuntu2                | Fix Available           |          1 | gnu-coreutils               | # 0 Layer        | --            |
-| golang-1.26    | 1.26.0-1                    | No fix available        |         41 | golang-1.26-go... (2)       | # 0 Layer        | --            |
-| openssl        | 3.5.5-1ubuntu3              | Partial fixes Available |         10 | openssl-provider-leg... (1) | # 0 Layer        | --            |
-| pcre2          | 10.46-1build1               | Fix Available           |          1 | libpcre2-8-0                | # 0 Layer        | --            |
-| systemd        | 259.5-0ubuntu3              | Partial fixes Available |          3 | libsystemd0                 | # 0 Layer        | --            |
-+----------------+-----------------------------+-------------------------+------------+-----------------------------+------------------+---------------+
++--------------------------------------------------------------------------------------------------------------------------------------------+
+| Source:os:/var/lib/chisel/manifest.wall                                                                                                    |
++----------------+-------------------+-------------------------+------------+-----------------------------+------------------+---------------+
+| SOURCE PACKAGE | INSTALLED VERSION | FIX AVAILABLE           | VULN COUNT | BINARY PACKAGES (COUNT)     | INTRODUCED LAYER | IN BASE IMAGE |
++----------------+-------------------+-------------------------+------------+-----------------------------+------------------+---------------+
+| acl            | 2.3.2-2           | No fix available        |          2 | libacl1                     | # 0 Layer        | --            |
+| attr           | 1:2.5.2-4         | Fix Available           |          1 | libattr1                    | # 0 Layer        | --            |
+| coreutils      | 9.7-3ubuntu2      | Fix Available           |          1 | gnu-coreutils               | # 0 Layer        | --            |
+| golang-1.26    | 1.26.0-1          | No fix available        |         41 | golang-1.26-go... (2)       | # 0 Layer        | --            |
+| openssl        | 3.5.5-1ubuntu3    | Partial fixes Available |         10 | openssl-provider-leg... (1) | # 0 Layer        | --            |
+| pcre2          | 10.46-1build1     | Fix Available           |          1 | libpcre2-8-0                | # 0 Layer        | --            |
+| systemd        | 259.5-0ubuntu3    | Partial fixes Available |          3 | libsystemd0                 | # 0 Layer        | --            |
++----------------+-------------------+-------------------------+------------+-----------------------------+------------------+---------------+
 
 For the most comprehensive scan results, we recommend using the HTML output: `osv-scanner scan image --serve <image_name>`.
 You can also view the full vulnerability list in your terminal with: `osv-scanner scan image --format vertical <image_name>`.

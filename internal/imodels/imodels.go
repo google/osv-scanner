@@ -96,6 +96,19 @@ func OSPackageName(pkg *extractor.Package) string {
 	return ""
 }
 
+// OSSourcePackageName returns the explicit source name, without ParsePackage's
+// fallback to the binary name when the source is unknown.
+func OSSourcePackageName(pkg *extractor.Package) string {
+	switch metadata := pkg.Metadata.(type) {
+	case *dpkgmetadata.Metadata:
+		return metadata.SourceName
+	case *apkmetadata.Metadata:
+		return metadata.OriginName
+	default:
+		return ""
+	}
+}
+
 // Names returns the names a package can be referred to by: the binary package
 // name first (for OS packages), followed by the (source) package name if it differs.
 func Names(pkg *extractor.Package) []string {

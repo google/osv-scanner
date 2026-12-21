@@ -1,6 +1,7 @@
 package config
 
 import (
+	"fmt"
 	"slices"
 	"strings"
 	"time"
@@ -10,8 +11,27 @@ import (
 	"github.com/google/osv-scanner/v2/internal/imodels"
 )
 
+type packageNameType string
+
+const (
+	nameTypeAny    packageNameType = "any"
+	nameTypeBinary packageNameType = "binary"
+	nameTypeSource packageNameType = "source"
+)
+
+func (n *packageNameType) UnmarshalText(text []byte) error {
+	switch value := packageNameType(text); value {
+	case nameTypeAny, nameTypeBinary, nameTypeSource:
+		*n = value
+		return nil
+	default:
+		return fmt.Errorf("invalid nameType %q in package override: expected any, binary, or source", text)
+	}
+}
+
 type PackageOverrideEntry struct {
-	Name string `toml:"name"`
+	Name     string          `toml:"name"`
+	NameType packageNameType `toml:"nameType"`
 	// If the version is empty, the entry applies to all versions.
 	Version        string        `toml:"version"`
 	Ecosystem      string        `toml:"ecosystem"`
@@ -39,6 +59,9 @@ func (e *PackageOverrideEntry) Describe() string {
 	if e.Name != "" {
 		parts = append(parts, "Name: "+e.Name)
 	}
+	if e.NameType != "" {
+		parts = append(parts, "Name type: "+string(e.NameType))
+	}
 	if e.Version != "" {
 		parts = append(parts, "Version: "+e.Version)
 	}
@@ -58,8 +81,7 @@ func (e *PackageOverrideEntry) Describe() string {
 
 func (e *PackageOverrideEntry) matches(pkg *extractor.Package) bool {
 	parsedPkg := imodels.ParsePackage(pkg)
-	// OS packages can be referred to by either their binary or source package name
-	if e.Name != "" && !slices.ContainsFunc(imodels.NamesWithParsedName(pkg, parsedPkg.Name), e.matchesName) {
+	if e.Name != "" && !e.matchesPackageName(pkg, parsedPkg.Name) {
 		return false
 	}
 	if e.Version != "" && e.Version != parsedPkg.Version {
@@ -76,6 +98,21 @@ func (e *PackageOverrideEntry) matches(pkg *extractor.Package) bool {
 	}
 
 	return true
+}
+
+func (e *PackageOverrideEntry) matchesPackageName(pkg *extractor.Package, parsedName string) bool {
+	switch e.NameType {
+	case "", nameTypeAny:
+		return slices.ContainsFunc(imodels.NamesWithParsedName(pkg, parsedName), e.matchesName)
+	case nameTypeBinary:
+		name := imodels.OSPackageName(pkg)
+		return name != "" && e.matchesName(name)
+	case nameTypeSource:
+		name := imodels.OSSourcePackageName(pkg)
+		return name != "" && e.matchesName(name)
+	default:
+		return false
+	}
 }
 
 func (e *PackageOverrideEntry) matchesName(name string) bool {

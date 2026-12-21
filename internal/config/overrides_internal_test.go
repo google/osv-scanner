@@ -1,6 +1,9 @@
 package config
 
 import (
+	"os"
+	"path/filepath"
+	"strings"
 	"testing"
 
 	"github.com/google/osv-scalibr/extractor"
@@ -36,6 +39,55 @@ func TestPackageOverrideEntry_matches_OSPackageNames(t *testing.T) {
 		pkg   *extractor.Package
 		want  bool
 	}{
+		{
+			name:  "binary_selects_installed_package",
+			entry: PackageOverrideEntry{Name: "coreutils", NameType: "binary"},
+			pkg:   newDpkgPackage("coreutils", ""),
+			want:  true,
+		},
+		{
+			name:  "binary_excludes_matching_source",
+			entry: PackageOverrideEntry{Name: "coreutils", NameType: "binary"},
+			pkg:   newDpkgPackage("gnu-coreutils", "coreutils"),
+		},
+		{
+			name:  "any_includes_matching_source",
+			entry: PackageOverrideEntry{Name: "coreutils", NameType: "any"},
+			pkg:   newDpkgPackage("gnu-coreutils", "coreutils"),
+			want:  true,
+		},
+		{
+			name:  "source_excludes_binary_fallback",
+			entry: PackageOverrideEntry{Name: "coreutils", NameType: "source"},
+			pkg:   newDpkgPackage("coreutils", ""),
+		},
+		{
+			name:  "source_accepts_explicit_identical_name",
+			entry: PackageOverrideEntry{Name: "coreutils", NameType: "source"},
+			pkg:   newDpkgPackage("coreutils", "coreutils"),
+			want:  true,
+		},
+		{
+			name:  "source_regex_excludes_unknown_source",
+			entry: PackageOverrideEntry{Name: ".*", NameType: "source", NameIsRegex: true},
+			pkg:   newDpkgPackage("coreutils", ""),
+		},
+		{
+			name:  "source_regex_excludes_matching_binary",
+			entry: PackageOverrideEntry{Name: "libc[0-9]+", NameType: "source", NameIsRegex: true},
+			pkg:   newDpkgPackage("libc6", "glibc"),
+		},
+		{
+			name:  "binary_regex_does_not_match_project_package",
+			entry: PackageOverrideEntry{Name: ".*", NameType: "binary", NameIsRegex: true},
+			pkg:   &extractor.Package{Name: "lodash", PURLType: purl.TypeNPM},
+		},
+		{
+			name:  "any_matches_project_package",
+			entry: PackageOverrideEntry{Name: "lodash", NameType: "any"},
+			pkg:   &extractor.Package{Name: "lodash", PURLType: purl.TypeNPM},
+			want:  true,
+		},
 		{
 			name:  "dpkg_binary_name_matches",
 			entry: PackageOverrideEntry{Name: "libc6"},
@@ -114,7 +166,7 @@ func TestPackageOverrideEntry_matches_OSPackageNames(t *testing.T) {
 		},
 		{
 			name:  "apk_origin_name_matches",
-			entry: PackageOverrideEntry{Name: "openssl"},
+			entry: PackageOverrideEntry{Name: "openssl", NameType: "source"},
 			pkg: &extractor.Package{
 				Name:     "libcrypto3",
 				Version:  "3.1.4-r5",
@@ -136,6 +188,50 @@ func TestPackageOverrideEntry_matches_OSPackageNames(t *testing.T) {
 
 			if got := tt.entry.matches(tt.pkg); got != tt.want {
 				t.Errorf("matches() = %v, want %v", got, tt.want)
+			}
+		})
+	}
+}
+
+func TestPackageOverrideNameType(t *testing.T) {
+	t.Parallel()
+
+	for _, tt := range []struct {
+		name    string
+		fields  string
+		wantErr string
+	}{
+		{"unknown", `nameType = "installed"`, "invalid nameType"},
+		{"empty", `nameType = ""`, "invalid nameType"},
+		{"missing_name", `nameType = "binary"`, "requires a non-empty name"},
+		{"any_without_name", `nameType = "any"`, "requires a non-empty name"},
+		{"source_regex", `nameType = "source"
+name = "glibc|openssl"
+nameIsRegex = true`, ""},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+
+			path := filepath.Join(t.TempDir(), OSVScannerConfigName)
+			if err := os.WriteFile(path, []byte("[[PackageOverrides]]\nlicense.ignore = true\n"+tt.fields), 0o600); err != nil {
+				t.Fatal(err)
+			}
+			cfg, err := tryLoadConfig(path)
+			if tt.wantErr != "" {
+				if err == nil || !strings.Contains(err.Error(), tt.wantErr) {
+					t.Fatalf("tryLoadConfig() error = %v, want %q", err, tt.wantErr)
+				}
+
+				return
+			}
+			if err != nil {
+				t.Fatal(err)
+			}
+			if cfg.FindPackageLicenseOverride(newDpkgPackage("libc6", "glibc")) == nil {
+				t.Error("expected source regex to match glibc")
+			}
+			if cfg.FindPackageLicenseOverride(newDpkgPackage("openssl", "")) != nil {
+				t.Error("source regex matched the binary fallback")
 			}
 		})
 	}

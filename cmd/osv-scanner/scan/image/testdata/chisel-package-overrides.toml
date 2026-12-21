@@ -4,13 +4,16 @@
 # Matched by source name, so this is only applied after enrichment
 [[PackageOverrides]]
 name = "glibc"
+nameType = "source"
 ecosystem = "Ubuntu"
 ignore = true
 reason = "ignored by source name"
 
 # Matched by binary name, so this is applied before enrichment
 [[PackageOverrides]]
-name = "libssl3t64"
+name = "libssl3t[0-9]+"
+nameType = "binary"
+nameIsRegex = true
 ecosystem = "Ubuntu"
 ignore = true
 reason = "ignored by binary name"
@@ -21,3 +24,10 @@ name = "zlib1g"
 ecosystem = "Ubuntu"
 vulnerability.ignore = true
 reason = "vulnerabilities ignored by binary name"
+
+# Keep gnu-coreutils, whose source is also named coreutils.
+[[PackageOverrides]]
+name = "coreutils"
+nameType = "binary"
+ecosystem = "Ubuntu"
+vulnerability.ignore = true

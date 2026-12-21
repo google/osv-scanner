@@ -50,6 +50,7 @@ You can specify overrides for particular packages to have them either ignored en
 [[PackageOverrides]]
 # One or more fields to match each package against:
 name = "lib"
+# nameType = "any" # Optional: match any name, only the binary name, or only the source name
 # nameIsRegex = true # Optional: treat name as a regular expression pattern
 version = "1.0.0"
 ecosystem = "Go"
@@ -108,23 +109,34 @@ When `nameIsRegex` is set to `true`, the `name` field is treated as a regular ex
 
 ### OS packages
 
-OS packages (such as Debian, Ubuntu, and Alpine packages) can be matched by either their binary (installed) package name or their source package name:
+Use `nameType` to choose which package name an override matches. If you set `nameType`, you must also set `name`. The same selection applies to exact names and regular expressions, for both vulnerability and license overrides.
+
+- `"any"` (default): match either the installed binary name or the name used for OSV lookups. For non-OS packages, this matches the usual package name.
+- `"binary"`: match only the installed OS package name (dpkg, APK, or RPM).
+- `"source"`: match only an explicit source name (dpkg source or APK origin). If the source is unknown, this rule does not match, even if OSV-Scanner uses the binary name for lookups.
+
+For example, an Ubuntu image can contain a `coreutils` binary and a `gnu-coreutils` binary built from the `coreutils` source. By default, `name = "coreutils"` matches both. Use `"binary"` to select just the first:
 
 ```toml
-# ignore the "libc6" binary package
 [[PackageOverrides]]
-name = "libc6"
+name = "coreutils"
+nameType = "binary"
 ecosystem = "Ubuntu"
 ignore = true
+```
 
-# ignore vulnerabilities for all binary packages built from the "openssl" source package (e.g. "libssl3t64")
+To ignore vulnerabilities for binaries built from either the `openssl` or `glibc` source package while still checking licenses:
+
+```toml
 [[PackageOverrides]]
-name = "openssl"
+name = "openssl|glibc"
+nameType = "source"
+nameIsRegex = true
 ecosystem = "Ubuntu"
 vulnerability.ignore = true
 ```
 
-For some packages, such as those in chiseled Ubuntu images, the source package name is only determined after vulnerability matching has started, so packages ignored by their source package name might still be queried for vulnerabilities before being removed from the results.
+Chiseled Ubuntu images record only binary names. OSV-Scanner may already have queried OSV for vulnerabilities before it applies a source-name ignore. With `--offline`, or when the lookup returns no mapping, a source-only rule cannot match these packages.
 
 ## Scan Go Mod Version
 
