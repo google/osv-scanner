@@ -3,14 +3,17 @@ package imodels
 
 import (
 	"path/filepath"
+	"slices"
 	"strings"
 
 	"github.com/google/osv-scalibr/enricher/vulnmatch/osvutil"
 	"github.com/google/osv-scalibr/extractor"
 	apkmetadata "github.com/google/osv-scalibr/extractor/filesystem/os/apk/metadata"
+	"github.com/google/osv-scalibr/extractor/filesystem/os/dpkg"
 	dpkgmetadata "github.com/google/osv-scalibr/extractor/filesystem/os/dpkg/metadata"
 	rpmmetadata "github.com/google/osv-scalibr/extractor/filesystem/os/rpm/metadata"
 	"github.com/google/osv-scalibr/inventory/osvecosystem"
+	"github.com/google/osv-scalibr/purl"
 	"github.com/google/osv-scanner/v2/internal/cmdlogger"
 	"github.com/google/osv-scanner/v2/internal/scalibrextract/language/osv/osvscannerjson"
 	"github.com/google/osv-scanner/v2/internal/scalibrextract/vcs/gitrepo"
@@ -96,11 +99,15 @@ func OSPackageName(pkg *extractor.Package) string {
 	return ""
 }
 
-// OSSourcePackageName returns the explicit source name, without ParsePackage's
-// fallback to the binary name when the source is unknown.
+// OSSourcePackageName returns the OS source package name or an empty string if unknown.
 func OSSourcePackageName(pkg *extractor.Package) string {
 	switch metadata := pkg.Metadata.(type) {
 	case *dpkgmetadata.Metadata:
+		// An omitted Source means the binary name for dpkg, but an unknown source for Chisel.
+		if metadata.SourceName == "" && pkg.PURLType == purl.TypeDebian && slices.Contains(pkg.Plugins, dpkg.Name) {
+			return metadata.PackageName
+		}
+
 		return metadata.SourceName
 	case *apkmetadata.Metadata:
 		return metadata.OriginName

@@ -113,7 +113,9 @@ Use `nameType` to choose which package name an override matches. If you set `nam
 
 - `"any"` (default): match either the installed binary name or the name used for OSV lookups. For non-OS packages, this matches the usual package name.
 - `"binary"`: match only the installed OS package name (dpkg, APK, or RPM).
-- `"source"`: match only an explicit source name (dpkg source or APK origin). If the source is unknown, this rule does not match, even if OSV-Scanner uses the binary name for lookups.
+- `"source"`: match only the dpkg source or APK origin. When a Debian or Ubuntu dpkg record omits `Source`, the source name is the binary name. If the source is unknown, the rule does not match.
+
+`nameType` changes only how OSV-Scanner matches `name`. The `version` field always matches the version used for OSV lookups, which can differ from the installed binary version.
 
 For example, an Ubuntu image can contain a `coreutils` binary and a `gnu-coreutils` binary built from the `coreutils` source. By default, `name = "coreutils"` matches both. Use `"binary"` to select just the first:
 

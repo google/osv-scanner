@@ -8,6 +8,8 @@ import (
 
 	"github.com/google/osv-scalibr/extractor"
 	apkmetadata "github.com/google/osv-scalibr/extractor/filesystem/os/apk/metadata"
+	"github.com/google/osv-scalibr/extractor/filesystem/os/chisel"
+	"github.com/google/osv-scalibr/extractor/filesystem/os/dpkg"
 	dpkgmetadata "github.com/google/osv-scalibr/extractor/filesystem/os/dpkg/metadata"
 	"github.com/google/osv-scalibr/purl"
 )
@@ -18,6 +20,7 @@ import (
 func newDpkgPackage(binaryName, sourceName string) *extractor.Package {
 	return &extractor.Package{
 		Name:     binaryName,
+		Plugins:  []string{chisel.Name},
 		Version:  "2.43-2ubuntu2",
 		PURLType: purl.TypeDebian,
 		Metadata: &dpkgmetadata.Metadata{
@@ -33,12 +36,21 @@ func newDpkgPackage(binaryName, sourceName string) *extractor.Package {
 func TestPackageOverrideEntry_matches_OSPackageNames(t *testing.T) {
 	t.Parallel()
 
+	implicitSource := newDpkgPackage("openssl", "")
+	implicitSource.Plugins = []string{dpkg.Name}
+
 	tests := []struct {
 		name  string
 		entry PackageOverrideEntry
 		pkg   *extractor.Package
 		want  bool
 	}{
+		{
+			name:  "dpkg_implicit_source",
+			entry: PackageOverrideEntry{Name: "openssl", NameType: "source"},
+			pkg:   implicitSource,
+			want:  true,
+		},
 		{
 			name:  "binary_selects_installed_package",
 			entry: PackageOverrideEntry{Name: "coreutils", NameType: "binary"},
