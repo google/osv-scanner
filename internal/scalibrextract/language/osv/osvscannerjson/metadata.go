@@ -35,6 +35,7 @@ func ToProto(m *Metadata) *pb.OSVScannerJsonMetadata {
 // IsProtoable marks the struct as a metadata type.
 func (m *Metadata) IsProtoable() {}
 
+// Ecosystem returns the parsed ecosystem, or an empty value if it is not a known OSV ecosystem.
 func (m *Metadata) Ecosystem() osvecosystem.Parsed {
 	eco, err := osvecosystem.Parse(m.EcosystemRaw)
 	if err != nil {
