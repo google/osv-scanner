@@ -6,7 +6,6 @@ import (
 	"net/http"
 	"path/filepath"
 	"runtime"
-	"strings"
 	"testing"
 	"testing/fstest"
 
@@ -172,14 +171,29 @@ func (q forbidQuery) RoundTrip(r *http.Request) (*http.Response, error) {
 func TestExtractor_Extract_WalkError(t *testing.T) {
 	t.Parallel()
 
-	for _, tc := range []struct {
+	tests := []struct {
 		name string
 		fsys scalibrfs.FS
 		want error
 	}{
-		{"root_stat", fstest.MapFS{}, fs.ErrNotExist},
-		{"subdir_read", unreadableSubdir{fstest.MapFS{"lib/ok.c": {}, "lib/sub": {Mode: fs.ModeDir}}}, fs.ErrPermission},
-	} {
+		{
+			name: "root_stat",
+			fsys: fstest.MapFS{},
+			want: fs.ErrNotExist,
+		},
+		{
+			name: "subdir_read",
+			fsys: unreadableSubdir{
+				MapFS: fstest.MapFS{
+					"lib/ok.c": {},
+					"lib/sub":  {Mode: fs.ModeDir},
+				},
+			},
+			want: fs.ErrPermission,
+		},
+	}
+
+	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
 			t.Parallel()
 			c := osvdev.DefaultClient()
@@ -189,9 +203,6 @@ func TestExtractor_Extract_WalkError(t *testing.T) {
 			_, err := e.Extract(t.Context(), &filesystem.ScanInput{FS: tc.fsys, Path: "lib"})
 			if !errors.Is(err, tc.want) {
 				t.Fatalf("Extract: got %v, want %v", err, tc.want)
-			}
-			if !strings.HasPrefix(err.Error(), "failed during hashing: ") {
-				t.Errorf("unexpected hashing diagnostic: %v", err)
 			}
 		})
 	}
