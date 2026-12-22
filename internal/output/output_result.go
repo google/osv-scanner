@@ -394,8 +394,10 @@ func processSource(packageSource models.PackageSource) map[string]SourceResult {
 	}
 
 	for _, vulnPkg := range packageSource.Packages {
-		if _, exists := sourceResults[vulnPkg.Package.Ecosystem]; !exists {
-			sourceResults[vulnPkg.Package.Ecosystem] = SourceResult{
+		pkg := osvutil.ParsePackage(vulnPkg.Package.Inventory)
+
+		if _, exists := sourceResults[pkg.Ecosystem.String()]; !exists {
+			sourceResults[pkg.Ecosystem.String()] = SourceResult{
 				Name: packageSource.Source.String(),
 				Type: packageSource.Source.Type,
 			}
@@ -403,10 +405,10 @@ func processSource(packageSource models.PackageSource) map[string]SourceResult {
 
 		// Keep distinct commits separate even when the package names and versions match.
 		key := packageKey{
-			ecosystem: vulnPkg.Package.Ecosystem,
-			name:      vulnPkg.Package.Name,
-			version:   vulnPkg.Package.Version,
-			commit:    vulnPkg.Package.Commit,
+			ecosystem: pkg.Ecosystem.String(),
+			name:      pkg.Name,
+			version:   pkg.Version,
+			commit:    pkg.Commit,
 		}
 		if _, exist := packageMap[key]; exist {
 			pkgTemp := packageMap[key]
@@ -416,7 +418,7 @@ func processSource(packageSource models.PackageSource) map[string]SourceResult {
 			continue // Skip processing this vulnPkg as it was already added
 		}
 
-		packageResult := processPackage(vulnPkg)
+		packageResult := processPackage(vulnPkg, pkg)
 		if vulnPkg.Package.ImageOrigin != nil {
 			packageResult.LayerDetail = PackageContainerInfo{
 				LayerIndex: vulnPkg.Package.ImageOrigin.Index,
@@ -469,9 +471,7 @@ func processSource(packageSource models.PackageSource) map[string]SourceResult {
 // This function processes the vulnerability groups, updates vulnerability details,
 // and constructs the final output result for the package, including details about
 // called and uncalled vulnerabilities, fixable counts, and layer information (if available).
-func processPackage(vulnPkg models.PackageVulns) PackageResult {
-	pkg := osvutil.ParsePackage(vulnPkg.Package.Inventory)
-
+func processPackage(vulnPkg models.PackageVulns, pkg osvutil.NormalizedPackage) PackageResult {
 	regularVulnMap, hiddenVulnMap := processVulnGroups(vulnPkg)
 	updateVuln(regularVulnMap, pkg, vulnPkg.Vulnerabilities)
 	updateVuln(hiddenVulnMap, pkg, vulnPkg.Vulnerabilities)
