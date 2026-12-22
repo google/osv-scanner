@@ -495,7 +495,7 @@ func processPackage(vulnPkg models.PackageVulns) PackageResult {
 		Licenses:          vulnPkg.Licenses,
 		LicenseViolations: vulnPkg.LicenseViolations,
 		DepGroups:         vulnPkg.DepGroups,
-		Deprecated:        vulnPkg.Package.Deprecated,
+		Deprecated:        vulnPkg.Package.Inventory.Deprecated,
 	}
 
 	return packageResult
