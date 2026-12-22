@@ -65,7 +65,8 @@ Run the following in the project directory:
 ./scripts/build.sh
 ```
 
-Produces `osv-scanner` binary in the project directory.
+The script builds `osv-scanner` in the project directory with cgo disabled by default, like the release binaries.
+To enable cgo, run `CGO_ENABLED=1 ./scripts/build.sh`.
 
 #### Build using `goreleaser`
 

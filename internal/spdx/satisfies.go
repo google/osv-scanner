@@ -168,7 +168,16 @@ func tokenise(license models.License) tokens {
 
 // parse constructs an ast tree from the given tokens
 func parse(tokens *tokens) (node, error) {
-	return parseOr(tokens)
+	nod, err := parseOr(tokens)
+	if err != nil {
+		return nil, err
+	}
+
+	if len(tokens.tokens) > 0 {
+		return nil, fmt.Errorf("unexpected %s", tokens.peek())
+	}
+
+	return nod, nil
 }
 
 func parseOr(tokens *tokens) (node, error) {
@@ -253,6 +262,11 @@ func parseExpression(tokens *tokens) (node, error) {
 		}
 
 		return expr, nil
+	}
+
+	switch next {
+	case ")", "AND", "OR", "WITH":
+		return nil, fmt.Errorf("unexpected %s", next)
 	}
 
 	// currently WITH expressions are just treated as part of the license

@@ -329,6 +329,8 @@ SBOMLoop:
 
 	filteredPlugins := append(plugin.FilterByCapabilities(plugins, &capabilities), gitDirectPlugin)
 
+	var specificPathErr error
+
 	// For each root, run scalibr's scan() once.
 	for root, paths := range rootMap {
 		sr := scanner.Scan(context.Background(), &scalibr.ScanConfig{
@@ -363,8 +365,8 @@ SBOMLoop:
 			return nil, nil, errors.New(sr.Status.FailureReason)
 		}
 
-		if err := logPluginStatus(sr.PluginStatus, specificPaths, root, filteredPlugins); err != nil {
-			return nil, nil, err
+		if err := logPluginStatus(sr.PluginStatus, specificPaths, root, filteredPlugins); err != nil && specificPathErr == nil {
+			specificPathErr = err
 		}
 
 		slices.SortFunc(sr.Inventory.Packages, inventorySort)
@@ -403,7 +405,7 @@ SBOMLoop:
 	// This allows us to error if a specific file provided by the user failed to extract, and return an error for them.
 	for _, path := range specificPaths {
 		if _, ok := statsCollector.filesExtracted[path]; !ok {
-			return nil, nil, fmt.Errorf("%w: %q", ErrExtractorNotFound, path)
+			specificPathErr = errors.Join(specificPathErr, fmt.Errorf("%w: %q", ErrExtractorNotFound, path))
 		}
 	}
 
@@ -417,10 +419,14 @@ SBOMLoop:
 	}
 
 	if packagesExtracted == 0 {
+		if specificPathErr != nil {
+			return nil, nil, specificPathErr
+		}
+
 		return nil, nil, ErrNoPackagesFound
 	}
 
-	return &inv, filterAnno, nil
+	return &inv, filterAnno, specificPathErr
 }
 
 // pathToRootMap saves the absolute path into the root map, and returns the absolute path.
@@ -588,9 +594,10 @@ func logPluginStatus(statuses []*plugin.Status, specificPaths []string, root str
 		}
 
 		cmdlogger.Errorf("Error running %s %s: %s", status.Name, scalibrplugin.DeterminePluginType(loadedPlugins, status.Name), msg)
-		if criticalError {
-			return errors.New("extraction failed on specified lockfile")
-		}
+	}
+
+	if criticalError {
+		return errors.New("extraction failed on specified lockfile")
 	}
 
 	return nil

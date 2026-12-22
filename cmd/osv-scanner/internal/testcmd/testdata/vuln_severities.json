@@ -221,6 +221,12 @@
       "type": "CVSS_V3"
     }
   ],
+  "ALPINE-CVE-2023-6129": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:H",
+      "type": "CVSS_V3"
+    }
+  ],
   "ALPINE-CVE-2023-6237": [
     {
       "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
@@ -2192,6 +2198,342 @@
       "type": "CVSS_V3"
     }
   ],
+  "DEBIAN-CVE-2023-5363": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "type": "CVSS_V3"
+    }
+  ],
+  "DEBIAN-CVE-2023-5678": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+      "type": "CVSS_V3"
+    }
+  ],
+  "DEBIAN-CVE-2023-6129": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:H",
+      "type": "CVSS_V3"
+    }
+  ],
+  "DEBIAN-CVE-2023-6237": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "type": "CVSS_V3"
+    }
+  ],
+  "DEBIAN-CVE-2024-0727": [
+    {
+      "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H",
+      "type": "CVSS_V3"
+    }
+  ],
+  "DEBIAN-CVE-2024-13176": [
+    {
+      "score": "CVSS:3.1/AV:P/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "type": "CVSS_V3"
+    }
+  ],
+  "DEBIAN-CVE-2024-2511": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "type": "CVSS_V3"
+    }
+  ],
+  "DEBIAN-CVE-2024-4603": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+      "type": "CVSS_V3"
+    }
+  ],
+  "DEBIAN-CVE-2024-4741": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "type": "CVSS_V3"
+    }
+  ],
+  "DEBIAN-CVE-2024-5535": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H",
+      "type": "CVSS_V3"
+    }
+  ],
+  "DEBIAN-CVE-2024-6119": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "type": "CVSS_V3"
+    }
+  ],
+  "DEBIAN-CVE-2024-9143": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "type": "CVSS_V3"
+    }
+  ],
+  "DEBIAN-CVE-2025-15467": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+      "type": "CVSS_V3"
+    }
+  ],
+  "DEBIAN-CVE-2025-27587": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N",
+      "type": "CVSS_V3"
+    }
+  ],
+  "DEBIAN-CVE-2025-68160": [
+    {
+      "score": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:N/I:N/A:H",
+      "type": "CVSS_V3"
+    }
+  ],
+  "DEBIAN-CVE-2025-69418": [
+    {
+      "score": "CVSS:3.1/AV:L/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N",
+      "type": "CVSS_V3"
+    }
+  ],
+  "DEBIAN-CVE-2025-69419": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+      "type": "CVSS_V3"
+    }
+  ],
+  "DEBIAN-CVE-2025-69420": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "type": "CVSS_V3"
+    }
+  ],
+  "DEBIAN-CVE-2025-69421": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "type": "CVSS_V3"
+    }
+  ],
+  "DEBIAN-CVE-2025-9230": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "type": "CVSS_V3"
+    }
+  ],
+  "DEBIAN-CVE-2025-9232": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "type": "CVSS_V3"
+    }
+  ],
+  "DEBIAN-CVE-2026-107493": [
+    {
+      "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H",
+      "type": "CVSS_V3"
+    }
+  ],
+  "DEBIAN-CVE-2026-107496": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "type": "CVSS_V3"
+    }
+  ],
+  "DEBIAN-CVE-2026-120666": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+      "type": "CVSS_V3"
+    }
+  ],
+  "DEBIAN-CVE-2026-121481": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "type": "CVSS_V3"
+    }
+  ],
+  "DEBIAN-CVE-2026-22795": [
+    {
+      "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H",
+      "type": "CVSS_V3"
+    }
+  ],
+  "DEBIAN-CVE-2026-22796": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+      "type": "CVSS_V3"
+    }
+  ],
+  "DEBIAN-CVE-2026-28387": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "type": "CVSS_V3"
+    }
+  ],
+  "DEBIAN-CVE-2026-28388": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "type": "CVSS_V3"
+    }
+  ],
+  "DEBIAN-CVE-2026-28389": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "type": "CVSS_V3"
+    }
+  ],
+  "DEBIAN-CVE-2026-28390": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "type": "CVSS_V3"
+    }
+  ],
+  "DEBIAN-CVE-2026-31789": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "type": "CVSS_V3"
+    }
+  ],
+  "DEBIAN-CVE-2026-31790": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "type": "CVSS_V3"
+    }
+  ],
+  "DEBIAN-CVE-2026-34180": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "type": "CVSS_V3"
+    }
+  ],
+  "DEBIAN-CVE-2026-34182": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+      "type": "CVSS_V3"
+    }
+  ],
+  "DEBIAN-CVE-2026-35189": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+      "type": "CVSS_V3"
+    }
+  ],
+  "DEBIAN-CVE-2026-42766": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "type": "CVSS_V3"
+    }
+  ],
+  "DEBIAN-CVE-2026-42767": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "type": "CVSS_V3"
+    }
+  ],
+  "DEBIAN-CVE-2026-42770": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "type": "CVSS_V3"
+    }
+  ],
+  "DEBIAN-CVE-2026-45445": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "type": "CVSS_V3"
+    }
+  ],
+  "DEBIAN-CVE-2026-45446": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N",
+      "type": "CVSS_V3"
+    }
+  ],
+  "DEBIAN-CVE-2026-45447": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "type": "CVSS_V3"
+    }
+  ],
+  "DEBIAN-CVE-2026-54872": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "type": "CVSS_V3"
+    }
+  ],
+  "DEBIAN-CVE-2026-54874": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "type": "CVSS_V3"
+    }
+  ],
+  "DEBIAN-CVE-2026-63072": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "type": "CVSS_V3"
+    }
+  ],
+  "DEBIAN-CVE-2026-63074": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "type": "CVSS_V3"
+    }
+  ],
+  "DEBIAN-CVE-2026-63076": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "type": "CVSS_V3"
+    }
+  ],
+  "DEBIAN-CVE-2026-7383": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "type": "CVSS_V3"
+    }
+  ],
+  "DEBIAN-CVE-2026-75803": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+      "type": "CVSS_V3"
+    }
+  ],
+  "DEBIAN-CVE-2026-75805": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+      "type": "CVSS_V3"
+    }
+  ],
+  "DEBIAN-CVE-2026-75806": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+      "type": "CVSS_V3"
+    }
+  ],
+  "DEBIAN-CVE-2026-77696": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "type": "CVSS_V3"
+    }
+  ],
+  "DEBIAN-CVE-2026-84782": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:H",
+      "type": "CVSS_V3"
+    }
+  ],
+  "DEBIAN-CVE-2026-84786": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "type": "CVSS_V3"
+    }
+  ],
+  "DEBIAN-CVE-2026-9076": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "type": "CVSS_V3"
+    }
+  ],
+  "DEBIAN-CVE-2026-95690": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+      "type": "CVSS_V3"
+    }
+  ],
   "DLA-3008-1": [],
   "DLA-3012-1": [],
   "DLA-3022-1": [],
@@ -2210,6 +2552,8 @@
   "DLA-3788-1": [],
   "DLA-3807-1": [],
   "DLA-3850-1": [],
+  "DLA-4795-1": [],
+  "DLA-4859-1": [],
   "DRUPAL-CONTRIB-2025-083": [],
   "DRUPAL-CORE-2025-005": [],
   "DRUPAL-CORE-2025-006": [],
@@ -2228,6 +2572,12 @@
   "DRUPAL-CORE-2026-014": [],
   "DRUPAL-CORE-2026-015": [],
   "DRUPAL-CORE-2026-016": [],
+  "DSA-5532-1": [],
+  "DSA-5764-1": [],
+  "DSA-6015-1": [],
+  "DSA-6113-1": [],
+  "DSA-6201-1": [],
+  "DSA-6335-1": [],
   "GHSA-23c5-xmqv-rm74": [
     {
       "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
@@ -4356,6 +4706,12 @@
       "type": "CVSS_V3"
     }
   ],
+  "GHSA-x84v-xcm2-53pg": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "type": "CVSS_V3"
+    }
+  ],
   "GHSA-x92r-3vfx-4cv3": [
     {
       "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H",
@@ -4632,6 +4988,12 @@
   "GO-2026-6613": [],
   "GO-2026-6617": [],
   "GO-2026-6809": [],
+  "GO-2026-6859": [],
+  "GO-2026-7037": [],
+  "GO-2026-7039": [],
+  "GO-2026-7049": [],
+  "GO-2026-7051": [],
+  "GO-2026-7052": [],
   "HSEC-2024-0009": [],
   "OSV-2018-389": [],
   "OSV-2022-24": [],
@@ -4641,6 +5003,7 @@
   "OSV-2025-433": [],
   "OSV-2025-90": [],
   "OSV-2025-92": [],
+  "PYSEC-2018-28": [],
   "PYSEC-2018-66": [],
   "PYSEC-2019-179": [],
   "PYSEC-2020-148": [],
@@ -6645,6 +7008,18 @@
       "type": "Ubuntu"
     }
   ],
+  "UBUNTU-CVE-2026-100290": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L",
+      "source": "CNA",
+      "type": "CVSS_V3"
+    },
+    {
+      "score": "medium",
+      "source": "SELF",
+      "type": "Ubuntu"
+    }
+  ],
   "UBUNTU-CVE-2026-102010": [
     {
       "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:H",
@@ -6685,6 +7060,18 @@
       "type": "Ubuntu"
     }
   ],
+  "UBUNTU-CVE-2026-104357": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N",
+      "source": "CNA",
+      "type": "CVSS_V3"
+    },
+    {
+      "score": "medium",
+      "source": "SELF",
+      "type": "Ubuntu"
+    }
+  ],
   "UBUNTU-CVE-2026-105712": [
     {
       "score": "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:N/I:L/A:L",
@@ -6692,6 +7079,35 @@
     },
     {
       "score": "low",
+      "type": "Ubuntu"
+    }
+  ],
+  "UBUNTU-CVE-2026-107364": [
+    {
+      "score": "medium",
+      "source": "SELF",
+      "type": "Ubuntu"
+    }
+  ],
+  "UBUNTU-CVE-2026-107493": [
+    {
+      "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H",
+      "type": "CVSS_V3"
+    },
+    {
+      "score": "medium",
+      "source": "SELF",
+      "type": "Ubuntu"
+    }
+  ],
+  "UBUNTU-CVE-2026-107496": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "type": "CVSS_V3"
+    },
+    {
+      "score": "medium",
+      "source": "SELF",
       "type": "Ubuntu"
     }
   ],
@@ -6723,6 +7139,13 @@
       "type": "Ubuntu"
     }
   ],
+  "UBUNTU-CVE-2026-107884": [
+    {
+      "score": "medium",
+      "source": "SELF",
+      "type": "Ubuntu"
+    }
+  ],
   "UBUNTU-CVE-2026-109518": [
     {
       "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
@@ -6730,6 +7153,176 @@
     },
     {
       "score": "high",
+      "type": "Ubuntu"
+    }
+  ],
+  "UBUNTU-CVE-2026-112314": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "source": "CNA",
+      "type": "CVSS_V3"
+    },
+    {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "source": "CNA",
+      "type": "CVSS_V3"
+    },
+    {
+      "score": "medium",
+      "source": "SELF",
+      "type": "Ubuntu"
+    }
+  ],
+  "UBUNTU-CVE-2026-112315": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+      "source": "CNA",
+      "type": "CVSS_V3"
+    },
+    {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+      "source": "CNA",
+      "type": "CVSS_V3"
+    },
+    {
+      "score": "medium",
+      "source": "SELF",
+      "type": "Ubuntu"
+    }
+  ],
+  "UBUNTU-CVE-2026-112316": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+      "source": "CNA",
+      "type": "CVSS_V3"
+    },
+    {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+      "source": "CNA",
+      "type": "CVSS_V3"
+    },
+    {
+      "score": "medium",
+      "source": "SELF",
+      "type": "Ubuntu"
+    }
+  ],
+  "UBUNTU-CVE-2026-112317": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+      "source": "CNA",
+      "type": "CVSS_V3"
+    },
+    {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+      "source": "CNA",
+      "type": "CVSS_V3"
+    },
+    {
+      "score": "medium",
+      "source": "SELF",
+      "type": "Ubuntu"
+    }
+  ],
+  "UBUNTU-CVE-2026-112318": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+      "source": "CNA",
+      "type": "CVSS_V3"
+    },
+    {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+      "source": "CNA",
+      "type": "CVSS_V3"
+    },
+    {
+      "score": "medium",
+      "source": "SELF",
+      "type": "Ubuntu"
+    }
+  ],
+  "UBUNTU-CVE-2026-112319": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+      "source": "CNA",
+      "type": "CVSS_V3"
+    },
+    {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+      "source": "CNA",
+      "type": "CVSS_V3"
+    },
+    {
+      "score": "medium",
+      "source": "SELF",
+      "type": "Ubuntu"
+    }
+  ],
+  "UBUNTU-CVE-2026-112320": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "source": "CNA",
+      "type": "CVSS_V3"
+    },
+    {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "source": "CNA",
+      "type": "CVSS_V3"
+    },
+    {
+      "score": "medium",
+      "source": "SELF",
+      "type": "Ubuntu"
+    }
+  ],
+  "UBUNTU-CVE-2026-112321": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "source": "CNA",
+      "type": "CVSS_V3"
+    },
+    {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "source": "CNA",
+      "type": "CVSS_V3"
+    },
+    {
+      "score": "medium",
+      "source": "SELF",
+      "type": "Ubuntu"
+    }
+  ],
+  "UBUNTU-CVE-2026-112322": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "source": "CNA",
+      "type": "CVSS_V3"
+    },
+    {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "source": "CNA",
+      "type": "CVSS_V3"
+    },
+    {
+      "score": "medium",
+      "source": "SELF",
+      "type": "Ubuntu"
+    }
+  ],
+  "UBUNTU-CVE-2026-112323": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "source": "CNA",
+      "type": "CVSS_V3"
+    },
+    {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "source": "CNA",
+      "type": "CVSS_V3"
+    },
+    {
+      "score": "medium",
+      "source": "SELF",
       "type": "Ubuntu"
     }
   ],
@@ -6787,6 +7380,18 @@
       "type": "Ubuntu"
     }
   ],
+  "UBUNTU-CVE-2026-115819": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:L",
+      "source": "CNA",
+      "type": "CVSS_V3"
+    },
+    {
+      "score": "medium",
+      "source": "SELF",
+      "type": "Ubuntu"
+    }
+  ],
   "UBUNTU-CVE-2026-118131": [
     {
       "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
@@ -6794,6 +7399,13 @@
     },
     {
       "score": "medium",
+      "type": "Ubuntu"
+    }
+  ],
+  "UBUNTU-CVE-2026-118380": [
+    {
+      "score": "medium",
+      "source": "SELF",
       "type": "Ubuntu"
     }
   ],
@@ -6807,6 +7419,34 @@
       "type": "Ubuntu"
     }
   ],
+  "UBUNTU-CVE-2026-119079": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "source": "CNA",
+      "type": "CVSS_V3"
+    },
+    {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "source": "CNA",
+      "type": "CVSS_V3"
+    },
+    {
+      "score": "medium",
+      "source": "SELF",
+      "type": "Ubuntu"
+    }
+  ],
+  "UBUNTU-CVE-2026-120666": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+      "type": "CVSS_V3"
+    },
+    {
+      "score": "medium",
+      "source": "SELF",
+      "type": "Ubuntu"
+    }
+  ],
   "UBUNTU-CVE-2026-12087": [
     {
       "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H",
@@ -6814,6 +7454,136 @@
     },
     {
       "score": "medium",
+      "type": "Ubuntu"
+    }
+  ],
+  "UBUNTU-CVE-2026-121481": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "type": "CVSS_V3"
+    },
+    {
+      "score": "medium",
+      "source": "SELF",
+      "type": "Ubuntu"
+    }
+  ],
+  "UBUNTU-CVE-2026-121482": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "type": "CVSS_V3"
+    },
+    {
+      "score": "medium",
+      "source": "SELF",
+      "type": "Ubuntu"
+    }
+  ],
+  "UBUNTU-CVE-2026-121716": [
+    {
+      "score": "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
+      "source": "CNA",
+      "type": "CVSS_V3"
+    },
+    {
+      "score": "medium",
+      "source": "SELF",
+      "type": "Ubuntu"
+    }
+  ],
+  "UBUNTU-CVE-2026-121717": [
+    {
+      "score": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:L/I:H/A:N",
+      "source": "CNA",
+      "type": "CVSS_V3"
+    },
+    {
+      "score": "medium",
+      "source": "SELF",
+      "type": "Ubuntu"
+    }
+  ],
+  "UBUNTU-CVE-2026-121757": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "source": "CNA",
+      "type": "CVSS_V3"
+    },
+    {
+      "score": "medium",
+      "source": "SELF",
+      "type": "Ubuntu"
+    }
+  ],
+  "UBUNTU-CVE-2026-121758": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "source": "CNA",
+      "type": "CVSS_V3"
+    },
+    {
+      "score": "medium",
+      "source": "SELF",
+      "type": "Ubuntu"
+    }
+  ],
+  "UBUNTU-CVE-2026-121876": [
+    {
+      "score": "CVSS:3.1/AV:L/AC:L/PR:H/UI:N/S:C/C:H/I:H/A:N",
+      "source": "CNA",
+      "type": "CVSS_V3"
+    },
+    {
+      "score": "medium",
+      "source": "SELF",
+      "type": "Ubuntu"
+    }
+  ],
+  "UBUNTU-CVE-2026-124024": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "source": "CNA",
+      "type": "CVSS_V3"
+    },
+    {
+      "score": "medium",
+      "source": "SELF",
+      "type": "Ubuntu"
+    }
+  ],
+  "UBUNTU-CVE-2026-125709": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:L/A:L",
+      "source": "CNA",
+      "type": "CVSS_V3"
+    },
+    {
+      "score": "medium",
+      "source": "SELF",
+      "type": "Ubuntu"
+    }
+  ],
+  "UBUNTU-CVE-2026-126765": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L",
+      "source": "CNA",
+      "type": "CVSS_V3"
+    },
+    {
+      "score": "medium",
+      "source": "SELF",
+      "type": "Ubuntu"
+    }
+  ],
+  "UBUNTU-CVE-2026-127039": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "source": "CNA",
+      "type": "CVSS_V3"
+    },
+    {
+      "score": "medium",
+      "source": "SELF",
       "type": "Ubuntu"
     }
   ],
@@ -6845,6 +7615,18 @@
       "type": "Ubuntu"
     }
   ],
+  "UBUNTU-CVE-2026-136270": [
+    {
+      "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "source": "CNA",
+      "type": "CVSS_V3"
+    },
+    {
+      "score": "high",
+      "source": "SELF",
+      "type": "Ubuntu"
+    }
+  ],
   "UBUNTU-CVE-2026-13757": [
     {
       "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
@@ -6852,6 +7634,67 @@
     },
     {
       "score": "medium",
+      "type": "Ubuntu"
+    }
+  ],
+  "UBUNTU-CVE-2026-141999": [
+    {
+      "score": "medium",
+      "source": "SELF",
+      "type": "Ubuntu"
+    }
+  ],
+  "UBUNTU-CVE-2026-145112": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L",
+      "source": "CNA",
+      "type": "CVSS_V3"
+    },
+    {
+      "score": "medium",
+      "source": "SELF",
+      "type": "Ubuntu"
+    }
+  ],
+  "UBUNTU-CVE-2026-146837": [
+    {
+      "score": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "source": "CNA",
+      "type": "CVSS_V3"
+    },
+    {
+      "score": "medium",
+      "source": "SELF",
+      "type": "Ubuntu"
+    }
+  ],
+  "UBUNTU-CVE-2026-146838": [
+    {
+      "score": "CVSS:3.1/AV:L/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "source": "CNA",
+      "type": "CVSS_V3"
+    },
+    {
+      "score": "medium",
+      "source": "SELF",
+      "type": "Ubuntu"
+    }
+  ],
+  "UBUNTU-CVE-2026-148636": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "type": "CVSS_V3"
+    },
+    {
+      "score": "medium",
+      "source": "SELF",
+      "type": "Ubuntu"
+    }
+  ],
+  "UBUNTU-CVE-2026-148716": [
+    {
+      "score": "medium",
+      "source": "SELF",
       "type": "Ubuntu"
     }
   ],
@@ -7226,6 +8069,17 @@
     },
     {
       "score": "medium",
+      "type": "Ubuntu"
+    }
+  ],
+  "UBUNTU-CVE-2026-40558": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "type": "CVSS_V3"
+    },
+    {
+      "score": "medium",
+      "source": "SELF",
       "type": "Ubuntu"
     }
   ],
@@ -7819,6 +8673,20 @@
       "type": "Ubuntu"
     }
   ],
+  "UBUNTU-CVE-2026-71199": [
+    {
+      "score": "medium",
+      "source": "SELF",
+      "type": "Ubuntu"
+    }
+  ],
+  "UBUNTU-CVE-2026-71200": [
+    {
+      "score": "medium",
+      "source": "SELF",
+      "type": "Ubuntu"
+    }
+  ],
   "UBUNTU-CVE-2026-7383": [
     {
       "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
@@ -7974,6 +8842,17 @@
     },
     {
       "score": "high",
+      "type": "Ubuntu"
+    }
+  ],
+  "UBUNTU-CVE-2026-84786": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "type": "CVSS_V3"
+    },
+    {
+      "score": "medium",
+      "source": "SELF",
       "type": "Ubuntu"
     }
   ],
@@ -8165,6 +9044,17 @@
       "type": "Ubuntu"
     }
   ],
+  "UBUNTU-CVE-2026-91094": [
+    {
+      "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:N",
+      "type": "CVSS_V3"
+    },
+    {
+      "score": "medium",
+      "source": "SELF",
+      "type": "Ubuntu"
+    }
+  ],
   "UBUNTU-CVE-2026-95184": [
     {
       "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
@@ -8216,6 +9106,17 @@
     },
     {
       "score": "medium",
+      "type": "Ubuntu"
+    }
+  ],
+  "UBUNTU-CVE-2026-95690": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+      "type": "CVSS_V3"
+    },
+    {
+      "score": "medium",
+      "source": "SELF",
       "type": "Ubuntu"
     }
   ],
@@ -8300,5 +9201,16 @@
   "USN-8847-1": [],
   "USN-8945-1": [],
   "USN-8974-1": [],
-  "USN-8996-1": []
+  "USN-8996-1": [],
+  "USN-9006-1": [],
+  "USN-9065-1": [],
+  "USN-9202-1": [],
+  "USN-9466-1": [],
+  "USN-9471-1": [],
+  "USN-9684-1": [],
+  "USN-9718-1": [],
+  "USN-9730-1": [],
+  "USN-9755-1": [],
+  "USN-9787-1": [],
+  "USN-9793-1": []
 }

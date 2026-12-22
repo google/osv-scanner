@@ -63,6 +63,15 @@ func BuildCommonScanFlags(defaultExtractors []string) []cli.Flag {
 			Usage:   "sets the output format; value can be: " + strings.Join(reporter.Format(), ", "),
 			Value:   "table",
 			Action: func(_ context.Context, _ *cli.Command, s string) error {
+				if s == "cyclonedx-1-4" ||
+					s == "cyclonedx-1-5" ||
+					s == "cyclonedx-1-6" ||
+					s == "cyclonedx-1-7" {
+					cmdlogger.Warnf("Warning: the %s format has been deprecated in favor of cyclonedx-1", s)
+
+					return nil
+				}
+
 				if slices.Contains(reporter.Format(), s) {
 					return nil
 				}
@@ -72,6 +81,17 @@ func BuildCommonScanFlags(defaultExtractors []string) []cli.Flag {
 			// todo: ideally this should be an action, but we need to ensure it is done first
 			//  currently for some reason flag actions are not always invoked in the same order
 			Validator: func(s string) error {
+				// this duplicates the below condition since it'll get removed
+				// entirely when these deprecated formats are dropped
+				if s == "cyclonedx-1-4" ||
+					s == "cyclonedx-1-5" ||
+					s == "cyclonedx-1-6" ||
+					s == "cyclonedx-1-7" {
+					cmdlogger.SendEverythingToStderr()
+
+					return nil
+				}
+
 				if slices.Contains(reporter.Format(), s) && (s != "vertical" && s != "table" && s != "markdown") {
 					cmdlogger.SendEverythingToStderr()
 				}
