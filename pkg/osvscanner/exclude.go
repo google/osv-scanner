@@ -8,7 +8,7 @@ import (
 	"strings"
 
 	"github.com/gobwas/glob"
-	"github.com/google/osv-scanner/v2/internal/cachedregexp"
+	"github.com/gobwas/glob/syntax"
 	"github.com/google/osv-scanner/v2/internal/cmdlogger"
 )
 
@@ -20,7 +20,7 @@ import (
 type excludePatterns struct {
 	dirsToSkip   []string       // Exact directory names to skip
 	globPattern  *glob.Pattern  // Combined glob pattern using {p1,p2,...} syntax
-	regexPattern *regexp.Regexp // Combined regex pattern using (p1|p2|...) syntax
+	regexPattern *regexp.Regexp // Combined regex pattern using (?:p1)|(?:p2)|... syntax
 }
 
 // parseExcludePatterns parses the exclude patterns from command line.
@@ -57,35 +57,107 @@ func parseExcludePatterns(patterns []string) (*excludePatterns, error) {
 
 	// Compile glob patterns using {p1,p2,...} syntax
 	if len(globPatterns) > 0 {
-		var combined string
-		if len(globPatterns) == 1 {
-			combined = globPatterns[0]
-		} else {
-			combined = "{" + strings.Join(globPatterns, ",") + "}"
-		}
-		g, err := glob.Compile(combined, '/')
+		g, err := compileGlobPatterns(globPatterns)
 		if err != nil {
-			return nil, fmt.Errorf("invalid glob pattern %q: %w", combined, err)
+			return nil, err
 		}
 		result.globPattern = g
 	}
 
-	// Compile regex patterns using (p1|p2|...) syntax
+	// Compile regex patterns using (?:p1)|(?:p2)|... syntax
 	if len(regexPatterns) > 0 {
-		var combined string
-		if len(regexPatterns) == 1 {
-			combined = regexPatterns[0]
-		} else {
-			combined = "(" + strings.Join(regexPatterns, "|") + ")"
-		}
-		r, err := cachedregexp.Compile(combined)
+		r, err := compileRegexPatterns(regexPatterns)
 		if err != nil {
-			return nil, fmt.Errorf("invalid regex pattern %q: %w", combined, err)
+			return nil, err
 		}
 		result.regexPattern = r
 	}
 
 	return result, nil
+}
+
+func compileGlobPatterns(patterns []string) (*glob.Pattern, error) {
+	escaped := make([]string, len(patterns))
+	for i, p := range patterns {
+		g, err := glob.Compile(p, '/')
+		if err != nil {
+			return nil, fmt.Errorf("invalid glob pattern %q: %w", p, err)
+		}
+		if len(patterns) == 1 {
+			return g, nil
+		}
+		escaped[i] = escapeGlobForGroup(p)
+	}
+
+	combined := "{" + strings.Join(escaped, ",") + "}"
+	g, err := glob.Compile(combined, '/')
+	if err != nil {
+		return nil, fmt.Errorf("invalid glob pattern %q: %w", combined, err)
+	}
+
+	return g, nil
+}
+
+// escapeGlobForGroup escapes top-level literal ',' and '}' in a validated
+// gobwas/glob pattern so it can be safely embedded in an outer {...} group.
+func escapeGlobForGroup(pattern string) string {
+	if !strings.ContainsAny(pattern, ",}") {
+		return pattern
+	}
+
+	var b strings.Builder
+	b.Grow(len(pattern))
+
+	lex := syntax.NewLexer(pattern)
+	for braceDepth, inRange, prev := 0, false, 0; ; {
+		tok := lex.Next()
+		if tok.Type == syntax.EOF || tok.Type == syntax.Error {
+			return b.String()
+		}
+		if inRange {
+			inRange = tok.Type != syntax.RangeClose
+			continue
+		}
+
+		end := lex.Offset()
+		if tok.Type == syntax.Text && braceDepth == 0 {
+			b.WriteString(strings.ReplaceAll(glob.QuoteMeta(tok.Data), ",", `\,`))
+		} else {
+			b.WriteString(pattern[prev:end])
+			switch tok.Type {
+			case syntax.RangeOpen:
+				inRange = true
+			case syntax.TermsOpen:
+				braceDepth++
+			case syntax.TermsClose:
+				braceDepth--
+			default:
+			}
+		}
+		prev = end
+	}
+}
+
+func compileRegexPatterns(patterns []string) (*regexp.Regexp, error) {
+	wrapped := make([]string, len(patterns))
+	for i, p := range patterns {
+		r, err := regexp.Compile(p)
+		if err != nil {
+			return nil, fmt.Errorf("invalid regex pattern %q: %w", p, err)
+		}
+		if len(patterns) == 1 {
+			return r, nil
+		}
+		wrapped[i] = "(?:" + p + ")"
+	}
+
+	combined := strings.Join(wrapped, "|")
+	r, err := regexp.Compile(combined)
+	if err != nil {
+		return nil, fmt.Errorf("invalid regex pattern %q: %w", combined, err)
+	}
+
+	return r, nil
 }
 
 // parseExcludeArg parses a single exclude argument.
