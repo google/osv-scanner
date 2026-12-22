@@ -9,6 +9,7 @@ import (
 	"strings"
 
 	"github.com/google/osv-scalibr/enricher/vulnmatch/osvutil"
+	"github.com/google/osv-scalibr/inventory/osvecosystem"
 	"github.com/google/osv-scalibr/inventory/vex"
 	"github.com/google/osv-scalibr/semantic"
 	"github.com/google/osv-scanner/v2/internal/cachedregexp"
@@ -469,18 +470,18 @@ func processSource(packageSource models.PackageSource) map[string]SourceResult {
 // and constructs the final output result for the package, including details about
 // called and uncalled vulnerabilities, fixable counts, and layer information (if available).
 func processPackage(vulnPkg models.PackageVulns) PackageResult {
+	pkg := osvutil.ParsePackage(vulnPkg.Package.Inventory)
+
 	regularVulnMap, hiddenVulnMap := processVulnGroups(vulnPkg)
-	updateVuln(regularVulnMap, vulnPkg)
-	updateVuln(hiddenVulnMap, vulnPkg)
+	updateVuln(regularVulnMap, pkg, vulnPkg.Vulnerabilities)
+	updateVuln(hiddenVulnMap, pkg, vulnPkg.Vulnerabilities)
 
 	regularVulnList := getVulnList(regularVulnMap)
 	hiddenVulnList := getVulnList(hiddenVulnMap)
 
 	count := calculateCount(regularVulnList, hiddenVulnList)
 
-	packageFixedVersion := calculatePackageFixedVersion(vulnPkg.Package.Ecosystem, regularVulnList)
-
-	pkg := osvutil.ParsePackage(vulnPkg.Package.Inventory)
+	packageFixedVersion := calculatePackageFixedVersion(pkg.Ecosystem, regularVulnList)
 
 	packageResult := PackageResult{
 		Name:              pkg.Name,
@@ -550,9 +551,9 @@ func processVulnGroups(vulnPkg models.PackageVulns) (map[string]VulnResult, map[
 }
 
 // updateVuln updates each vulnerability info in vulnMap from the details of vulnPkg.Vulnerabilities.
-func updateVuln(vulnMap map[string]VulnResult, vulnPkg models.PackageVulns) {
-	for _, vuln := range vulnPkg.Vulnerabilities {
-		fixable, fixedVersion := getNextFixVersion(vuln.GetAffected(), vulnPkg.Package.Version, vulnPkg.Package.Name, vulnPkg.Package.Ecosystem)
+func updateVuln(vulnMap map[string]VulnResult, pkg osvutil.NormalizedPackage, vulns []*osvschema.Vulnerability) {
+	for _, vuln := range vulns {
+		fixable, fixedVersion := getNextFixVersion(vuln.GetAffected(), pkg.Version, pkg.Name, pkg.Ecosystem.String())
 		if outputVuln, exist := vulnMap[vuln.GetId()]; exist {
 			outputVuln.FixedVersion = fixedVersion
 			outputVuln.IsFixable = fixable
@@ -616,8 +617,7 @@ func getNextFixVersion(allAffected []*osvschema.Affected, installedVersion strin
 }
 
 // calculatePackageFixedVersion determines the highest version that resolves the most known vulnerabilities for a package.
-func calculatePackageFixedVersion(ecosystem string, allVulns []VulnResult) string {
-	ecosystemPrefix, _, _ := strings.Cut(ecosystem, ":")
+func calculatePackageFixedVersion(ecosystem osvecosystem.Parsed, allVulns []VulnResult) string {
 	maxFixVersion := ""
 	var vp semantic.Version
 	for _, vuln := range allVulns {
@@ -630,7 +630,7 @@ func calculatePackageFixedVersion(ecosystem string, allVulns []VulnResult) strin
 			maxFixVersion = vuln.FixedVersion
 			// maxFixVersion will always be valid as it comes from a parsable vulnerability fixed version.
 			// If the fixed version was invalid, 'IsFixable' will be marked as false and will be skipped.
-			vp = semantic.MustParse(maxFixVersion, ecosystemPrefix)
+			vp = semantic.MustParse(maxFixVersion, string(ecosystem.Ecosystem))
 
 			continue
 		}
@@ -639,7 +639,7 @@ func calculatePackageFixedVersion(ecosystem string, allVulns []VulnResult) strin
 		// Update if the current vulnerability's fixed version is higher
 		if order < 0 {
 			maxFixVersion = vuln.FixedVersion
-			vp = semantic.MustParse(maxFixVersion, ecosystemPrefix)
+			vp = semantic.MustParse(maxFixVersion, string(ecosystem.Ecosystem))
 		}
 	}
 
