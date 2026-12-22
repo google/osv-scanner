@@ -5,7 +5,10 @@ import (
 	"time"
 
 	"github.com/google/go-cmp/cmp"
+	"github.com/google/osv-scalibr/extractor"
+	"github.com/google/osv-scalibr/purl"
 	"github.com/google/osv-scanner/v2/internal/ci"
+	"github.com/google/osv-scanner/v2/internal/scalibrextract/language/osv/osvscannerjson"
 	"github.com/google/osv-scanner/v2/pkg/models"
 	"github.com/ossf/osv-schema/bindings/go/osvschema"
 	"google.golang.org/protobuf/testing/protocmp"
@@ -78,6 +81,21 @@ func TestLoadVulnResults(t *testing.T) {
 									Name:      "github.com/gogo/protobuf",
 									Version:   "1.3.1",
 									Ecosystem: "Go",
+									Inventory: &extractor.Package{
+										Name:    "github.com/gogo/protobuf",
+										Version: "1.3.1",
+										Metadata: &osvscannerjson.Metadata{
+											EcosystemRaw: "Go",
+											SourceInfo: models.SourceInfo{
+												Path: "/path/to/different-dir/go.mod",
+												Type: "lockfile",
+											},
+										},
+										PURLType: purl.TypeGolang,
+										Location: extractor.LocationFromPath("./testdata/results-some.json"),
+										Plugins:  []string{osvscannerjson.Name},
+										Licenses: []string{"BSD-3-Clause"},
+									},
 								},
 								Vulnerabilities: []*osvschema.Vulnerability{
 									{
@@ -171,7 +189,7 @@ func TestLoadVulnResults(t *testing.T) {
 									},
 								},
 								Groups:            []models.GroupInfo{{IDs: []string{"GO-2021-0053"}}},
-								Licenses:          nil,
+								Licenses:          []models.License{"BSD-3-Clause"},
 								LicenseViolations: nil,
 							},
 						},

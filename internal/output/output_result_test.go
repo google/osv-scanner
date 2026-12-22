@@ -5,6 +5,7 @@ import (
 	"testing"
 
 	"github.com/google/go-cmp/cmp"
+	"github.com/google/osv-scalibr/extractor"
 	"github.com/google/osv-scanner/v2/internal/output"
 	"github.com/google/osv-scanner/v2/internal/testutility"
 	"github.com/google/osv-scanner/v2/pkg/models"
@@ -37,6 +38,7 @@ func TestBuildResults_ExactEcosystemGrouping(t *testing.T) {
 				Name:      name,
 				Version:   "1.0.0",
 				Ecosystem: ecosystem,
+				Inventory: &extractor.Package{Name: name, Version: "1.0.0"},
 			},
 			Vulnerabilities: []*osvschema.Vulnerability{{Id: vulnID}},
 			Groups:          []models.GroupInfo{{IDs: []string{vulnID}}},
