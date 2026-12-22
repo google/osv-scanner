@@ -42,7 +42,7 @@ func TestExtractor_Extract(t *testing.T) {
 					PURLType: "gem",
 					Plugins:  []string{"osv/osvscannerjson"},
 					Metadata: &osvscannerjson.Metadata{
-						Ecosystem: "RubyGems",
+						EcosystemRaw: "RubyGems",
 						SourceInfo: models.SourceInfo{
 							Path: "/path/to/Gemfile.lock",
 							Type: "lockfile",
@@ -85,7 +85,7 @@ func TestExtractor_Extract(t *testing.T) {
 					PURLType: "cargo",
 					Plugins:  []string{"osv/osvscannerjson"},
 					Metadata: &osvscannerjson.Metadata{
-						Ecosystem: "crates.io",
+						EcosystemRaw: "crates.io",
 						SourceInfo: models.SourceInfo{
 							Path: "/path/to/Cargo.lock",
 							Type: "lockfile",
@@ -99,7 +99,7 @@ func TestExtractor_Extract(t *testing.T) {
 					PURLType: "cargo",
 					Plugins:  []string{"osv/osvscannerjson"},
 					Metadata: &osvscannerjson.Metadata{
-						Ecosystem: "crates.io",
+						EcosystemRaw: "crates.io",
 						SourceInfo: models.SourceInfo{
 							Path: "/path/to/Cargo.lock",
 							Type: "lockfile",
@@ -113,7 +113,7 @@ func TestExtractor_Extract(t *testing.T) {
 					PURLType: "cargo",
 					Plugins:  []string{"osv/osvscannerjson"},
 					Metadata: &osvscannerjson.Metadata{
-						Ecosystem: "crates.io",
+						EcosystemRaw: "crates.io",
 						SourceInfo: models.SourceInfo{
 							Path: "/path/to/Cargo.lock",
 							Type: "lockfile",

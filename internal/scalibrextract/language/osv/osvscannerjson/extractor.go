@@ -12,7 +12,9 @@ import (
 	"github.com/google/osv-scalibr/extractor"
 	"github.com/google/osv-scalibr/extractor/filesystem"
 	"github.com/google/osv-scalibr/inventory"
+	"github.com/google/osv-scalibr/inventory/osvecosystem"
 	"github.com/google/osv-scalibr/plugin"
+	"github.com/google/osv-scanner/v2/internal/cmdlogger"
 	"github.com/google/osv-scanner/v2/pkg/models"
 )
 
@@ -57,14 +59,23 @@ func (e Extractor) Extract(_ context.Context, input *filesystem.ScanInput) (inve
 	packages := []*extractor.Package{}
 	for _, res := range parsedResults.Results {
 		for _, pkg := range res.Packages {
+			purlType := ecosystemToPURLType(pkg.Package.Ecosystem)
+
+			if _, err := osvecosystem.Parse(pkg.Package.Ecosystem); err != nil && purlType == "" {
+				cmdlogger.Warnf(
+					"%s: package %q has unknown ecosystem %q and will not be checked",
+					input.Path, pkg.Package.Name, pkg.Package.Ecosystem,
+				)
+			}
+
 			inv := extractor.Package{
 				Name:    pkg.Package.Name,
 				Version: pkg.Package.Version,
 				Metadata: &Metadata{
-					Ecosystem:  pkg.Package.Ecosystem,
-					SourceInfo: res.Source,
+					EcosystemRaw: pkg.Package.Ecosystem,
+					SourceInfo:   res.Source,
 				},
-				PURLType: ecosystemToPURLType(pkg.Package.Ecosystem),
+				PURLType: purlType,
 				Location: extractor.LocationFromPath(input.Path),
 				Plugins:  []string{"osv/osvscannerjson"},
 			}
