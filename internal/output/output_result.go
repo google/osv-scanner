@@ -8,6 +8,7 @@ import (
 	"slices"
 	"strings"
 
+	"github.com/google/osv-scalibr/enricher/vulnmatch/osvutil"
 	"github.com/google/osv-scalibr/inventory/vex"
 	"github.com/google/osv-scalibr/semantic"
 	"github.com/google/osv-scanner/v2/internal/cachedregexp"
@@ -479,11 +480,13 @@ func processPackage(vulnPkg models.PackageVulns) PackageResult {
 
 	packageFixedVersion := calculatePackageFixedVersion(vulnPkg.Package.Ecosystem, regularVulnList)
 
+	pkg := osvutil.ParsePackage(vulnPkg.Package.Inventory)
+
 	packageResult := PackageResult{
-		Name:              vulnPkg.Package.Name,
+		Name:              pkg.Name,
 		OSPackageNames:    []string{vulnPkg.Package.OSPackageName},
-		InstalledVersion:  vulnPkg.Package.Version,
-		Commit:            vulnPkg.Package.Commit,
+		InstalledVersion:  pkg.Version,
+		Commit:            pkg.Commit,
 		FixedVersion:      packageFixedVersion,
 		RegularVulns:      regularVulnList,
 		HiddenVulns:       hiddenVulnList,
