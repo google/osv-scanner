@@ -711,7 +711,7 @@
           "expression": "MIT"
         }
       ],
-      "purl": "pkg:deb/libxml2@2.9.14%2Bdfsg-1.3",
+      "purl": "pkg:deb/debian/libxml2@2.9.14%2Bdfsg-1.3?distro=12/u0026source=libxml2",
       "evidence": {
         "occurrences": [
           {
@@ -723,14 +723,14 @@
     {
       "bom-ref": "<uuid>",
       "type": "library",
-      "name": "zlib",
+      "name": "zlib1g",
       "version": "1:1.2.13.dfsg-1",
       "licenses": [
         {
           "expression": "ISC"
         }
       ],
-      "purl": "pkg:deb/zlib@1:1.2.13.dfsg-1",
+      "purl": "pkg:deb/debian/zlib1g@1:1.2.13.dfsg-1?distro=12/u0026source=zlib",
       "evidence": {
         "occurrences": [
           {
@@ -3029,7 +3029,7 @@
       "type": "library",
       "name": "libxml2",
       "version": "2.9.14+dfsg-1.3",
-      "purl": "pkg:deb/libxml2@2.9.14%2Bdfsg-1.3",
+      "purl": "pkg:deb/debian/libxml2@2.9.14%2Bdfsg-1.3?distro=12/u0026source=libxml2",
       "evidence": {
         "occurrences": [
           {
@@ -3043,7 +3043,7 @@
       "type": "library",
       "name": "openssl",
       "version": "3.0.2-0ubuntu1.15",
-      "purl": "pkg:deb/openssl@3.0.2-0ubuntu1.15",
+      "purl": "pkg:deb/ubuntu/openssl@3.0.2-0ubuntu1.15?distro=22.04/u0026source=openssl",
       "evidence": {
         "occurrences": [
           {
@@ -3154,7 +3154,7 @@
       "type": "library",
       "name": "openssl",
       "version": "3.0.2-0ubuntu1.15",
-      "purl": "pkg:deb/openssl@3.0.2-0ubuntu1.15",
+      "purl": "pkg:deb/ubuntu/openssl@3.0.2-0ubuntu1.15?distro=22.04/u0026source=openssl",
       "evidence": {
         "occurrences": [
           {
