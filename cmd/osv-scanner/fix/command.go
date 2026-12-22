@@ -26,6 +26,7 @@ import (
 	"github.com/google/osv-scalibr/guidedremediation/strategy"
 	"github.com/google/osv-scalibr/guidedremediation/upgrade"
 	"github.com/google/osv-scalibr/plugin/config"
+	"github.com/google/osv-scanner/v2/cmd/osv-scanner/internal/helper"
 	"github.com/google/osv-scanner/v2/internal/cmdlogger"
 	"github.com/google/osv-scanner/v2/internal/version"
 	"github.com/google/osv-scanner/v2/pkg/osvscanner"
@@ -161,6 +162,7 @@ func Command(stdout, _ io.Writer, clientFactories config.ClientFactories) *cli.C
 				Name:        "upgrade-config",
 				Usage:       "the allowed package upgrades, in the format `[package-name:]level`. If package-name is omitted, level is applied to all packages. level must be one of (major, minor, patch, none).",
 				DefaultText: "major",
+				Action:      helper.ValidateUpgradeConfig,
 			},
 			&cli.IntFlag{
 				Category: vulnCategory,

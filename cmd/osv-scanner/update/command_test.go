@@ -44,6 +44,16 @@ func TestCommand(t *testing.T) {
 			Args: []string{"", "update", "-M", "./testdata/does_not_exist.xml"},
 			Exit: 127,
 		},
+		{
+			Name: "errors_with_invalid_upgrade_config_level",
+			Args: []string{"", "update", "--upgrade-config=Minor", "-M", "./testdata/pom.xml"},
+			Exit: 127,
+		},
+		{
+			Name: "errors_with_invalid_package_upgrade_config_level",
+			Args: []string{"", "update", "--upgrade-config=junit:junit:minr", "-M", "./testdata/pom.xml"},
+			Exit: 127,
+		},
 		// TODO: add other test cases.
 	}
 
