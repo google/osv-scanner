@@ -7646,25 +7646,25 @@ Scanning local image tarball "./testdata/test-opensuse-leap-15.5.tar"
         "diff_id": "",
         "command": "/bin/sh -c #(nop)  ARG RELEASE",
         "is_empty": true,
-        "base_image_index": 3
+        "base_image_index": 4
       },
       {
         "diff_id": "",
         "command": "/bin/sh -c #(nop)  ARG LAUNCHPAD_BUILD_ARCH",
         "is_empty": true,
-        "base_image_index": 3
+        "base_image_index": 4
       },
       {
         "diff_id": "",
         "command": "/bin/sh -c #(nop)  LABEL org.opencontainers.image.ref.name=ubuntu",
         "is_empty": true,
-        "base_image_index": 2
+        "base_image_index": 3
       },
       {
         "diff_id": "",
         "command": "/bin/sh -c #(nop)  LABEL org.opencontainers.image.version=22.04",
         "is_empty": true,
-        "base_image_index": 1
+        "base_image_index": 2
       },
       {
         "diff_id": "sha256:...",
@@ -7683,6 +7683,10 @@ Scanning local image tarball "./testdata/test-opensuse-leap-15.5.tar"
       {},
       {
         "name": "ubuntu",
+        "tags": null
+      },
+      {
+        "name": "dainisl/pgvectorscale",
         "tags": null
       },
       {
@@ -9306,25 +9310,25 @@ Scanning local image tarball "./testdata/test-ubuntu.tar"
         "diff_id": "",
         "command": "/bin/sh -c #(nop)  ARG RELEASE",
         "is_empty": true,
-        "base_image_index": 3
+        "base_image_index": 4
       },
       {
         "diff_id": "",
         "command": "/bin/sh -c #(nop)  ARG LAUNCHPAD_BUILD_ARCH",
         "is_empty": true,
-        "base_image_index": 3
+        "base_image_index": 4
       },
       {
         "diff_id": "",
         "command": "/bin/sh -c #(nop)  LABEL org.opencontainers.image.ref.name=ubuntu",
         "is_empty": true,
-        "base_image_index": 2
+        "base_image_index": 3
       },
       {
         "diff_id": "",
         "command": "/bin/sh -c #(nop)  LABEL org.opencontainers.image.version=22.04",
         "is_empty": true,
-        "base_image_index": 1
+        "base_image_index": 2
       },
       {
         "diff_id": "sha256:...",
@@ -9355,6 +9359,10 @@ Scanning local image tarball "./testdata/test-ubuntu.tar"
       {},
       {
         "name": "ubuntu",
+        "tags": null
+      },
+      {
+        "name": "dainisl/pgvectorscale",
         "tags": null
       },
       {
