@@ -419,9 +419,9 @@ func processSource(packageSource models.PackageSource) map[string]SourceResult {
 		}
 
 		packageResult := processPackage(vulnPkg, pkg)
-		if vulnPkg.Package.ImageOrigin != nil {
+		if vulnPkg.Package.Inventory.LayerMetadata != nil {
 			packageResult.LayerDetail = PackageContainerInfo{
-				LayerIndex: vulnPkg.Package.ImageOrigin.Index,
+				LayerIndex: vulnPkg.Package.Inventory.LayerMetadata.Index,
 			}
 		}
 		packageMap[key] = packageResult
