@@ -9,7 +9,6 @@ import (
 
 	"github.com/gobwas/glob"
 	"github.com/gobwas/glob/syntax"
-	"github.com/google/osv-scanner/v2/internal/cachedregexp"
 	"github.com/google/osv-scanner/v2/internal/cmdlogger"
 )
 
@@ -142,7 +141,7 @@ func escapeGlobForGroup(pattern string) string {
 func compileRegexPatterns(patterns []string) (*regexp.Regexp, error) {
 	wrapped := make([]string, len(patterns))
 	for i, p := range patterns {
-		r, err := cachedregexp.Compile(p)
+		r, err := regexp.Compile(p)
 		if err != nil {
 			return nil, fmt.Errorf("invalid regex pattern %q: %w", p, err)
 		}
@@ -153,7 +152,7 @@ func compileRegexPatterns(patterns []string) (*regexp.Regexp, error) {
 	}
 
 	combined := strings.Join(wrapped, "|")
-	r, err := cachedregexp.Compile(combined)
+	r, err := regexp.Compile(combined)
 	if err != nil {
 		return nil, fmt.Errorf("invalid regex pattern %q: %w", combined, err)
 	}
