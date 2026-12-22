@@ -15,6 +15,7 @@ import (
 	"github.com/google/osv-scalibr/extractor/filesystem/language/javascript/packagelockjson"
 	"github.com/google/osv-scalibr/extractor/filesystem/language/php/composerlock"
 	"github.com/google/osv-scalibr/extractor/filesystem/os/dpkg"
+	dpkgmeta "github.com/google/osv-scalibr/extractor/filesystem/os/dpkg/metadata"
 	scalibrosv "github.com/google/osv-scalibr/extractor/filesystem/osv"
 	"github.com/google/osv-scalibr/inventory/vex"
 	"github.com/google/osv-scalibr/purl"
@@ -101,10 +102,18 @@ func newPackageInfo(source string, pi pkginfo) models.PackageInfo {
 		pkg.Metadata = &scalibrosv.DepGroupMetadata{DepGroupVals: pi.DepGroups}
 	}
 
-	info := imodels.PackageInfo(pkg)
+	if pkg.PURLType == purl.TypeDebian {
+		osID, osVersionID, _ := strings.Cut(pi.Ecosystem, ":")
+		pkg.Name = pi.OSPackageName
+		pkg.Metadata = &dpkgmeta.Metadata{
+			PackageName: pi.OSPackageName,
+			SourceName:  pi.Name,
+			OSID:        strings.ToLower(osID),
+			OSVersionID: osVersionID,
+		}
+	}
 
-	info.OSPackageName = pi.OSPackageName
-	info.Ecosystem = pi.Ecosystem
+	info := imodels.PackageInfo(pkg)
 
 	if pi.Uncalled {
 		info.Inventory.ExploitabilitySignals = []*vex.PackageExploitabilitySignal{{
