@@ -59,39 +59,44 @@ func (e Extractor) Extract(_ context.Context, input *filesystem.ScanInput) (inve
 	packages := []*extractor.Package{}
 	for _, res := range parsedResults.Results {
 		for _, pkg := range res.Packages {
-			purlType := ecosystemToPURLType(pkg.Package.Ecosystem)
+			inv := PackageFromResult(input.Path, res.Source, pkg.Package)
 
-			if _, err := osvecosystem.Parse(pkg.Package.Ecosystem); err != nil && purlType == "" {
-				cmdlogger.Warnf(
-					"%s: package %q has unknown ecosystem %q and will not be checked",
-					input.Path, pkg.Package.Name, pkg.Package.Ecosystem,
-				)
-			}
-
-			inv := extractor.Package{
-				Name:    pkg.Package.Name,
-				Version: pkg.Package.Version,
-				Metadata: &Metadata{
-					EcosystemRaw: pkg.Package.Ecosystem,
-					SourceInfo:   res.Source,
-				},
-				PURLType: purlType,
-				Location: extractor.LocationFromPath(input.Path),
-				Plugins:  []string{"osv/osvscannerjson"},
-			}
-			if pkg.Package.Commit != "" {
-				inv.SourceCode = &extractor.SourceCodeIdentifier{
-					Commit: pkg.Package.Commit,
-				}
-			}
-
-			packages = append(packages, &inv)
+			packages = append(packages, inv)
 		}
 	}
 
 	return inventory.Inventory{
 		Packages: packages,
 	}, nil
+}
+
+// PackageFromResult builds the inventory for a package from osv-scanner JSON output found at path.
+func PackageFromResult(path string, source models.SourceInfo, pkg models.PackageInfo) *extractor.Package {
+	purlType := ecosystemToPURLType(pkg.Ecosystem)
+
+	if _, err := osvecosystem.Parse(pkg.Ecosystem); err != nil && purlType == "" {
+		cmdlogger.Warnf(
+			"%s: package %q has unknown ecosystem %q and will not be checked",
+			path, pkg.Name, pkg.Ecosystem,
+		)
+	}
+
+	inv := &extractor.Package{
+		Name:    pkg.Name,
+		Version: pkg.Version,
+		Metadata: &Metadata{
+			EcosystemRaw: pkg.Ecosystem,
+			SourceInfo:   source,
+		},
+		PURLType: purlType,
+		Location: extractor.LocationFromPath(path),
+		Plugins:  []string{Name},
+	}
+	if pkg.Commit != "" {
+		inv.SourceCode = &extractor.SourceCodeIdentifier{Commit: pkg.Commit}
+	}
+
+	return inv
 }
 
 func ecosystemToPURLType(eco string) string {
