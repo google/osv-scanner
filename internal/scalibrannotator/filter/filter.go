@@ -38,7 +38,18 @@ type Annotator struct {
 	isContainerScan         bool
 	showAllPackages         bool
 	filteredPackages        []*extractor.Package
+	ignoredPackages         map[packageKey]struct{}
 	preFilteredPackageCount int
+}
+
+type packageKey struct {
+	ecosystem, name, version, location string
+}
+
+func newPackageKey(psr *extractor.Package) packageKey {
+	parsedPkg := imodels.ParsePackage(psr)
+
+	return packageKey{parsedPkg.Ecosystem.String(), parsedPkg.Name, parsedPkg.Version, imodels.Location(psr)}
 }
 
 var _ annotator.Annotator = (*Annotator)(nil)
@@ -49,6 +60,7 @@ func NewAnnotator(configManager *config.Manager, isContainerScan bool, showAllPa
 		configManager:   configManager,
 		isContainerScan: isContainerScan,
 		showAllPackages: showAllPackages,
+		ignoredPackages: make(map[packageKey]struct{}),
 	}
 }
 
@@ -145,17 +157,10 @@ func (a *Annotator) Annotate(_ context.Context, _ *annotator.ScanInput, results 
 
 		// 3. Filter Ignored Packages according to config
 		if a.configManager != nil {
-			configToUse := a.configManager.Get(imodels.Location(psr))
-			if ignoreLine := configToUse.FindIgnorePackageOverride(psr); ignoreLine != nil {
+			if info, ok := IgnoredPackageMessage(a.configManager, psr); ok {
 				ignoredCount++
-				pkgString := fmt.Sprintf("%s/%s/%s", parsedPkg.Ecosystem.String(), parsedPkg.Name, parsedPkg.Version)
-				reason := ignoreLine.Reason
-				if reason == "" {
-					reason = "(no reason given)"
-				}
-				infos = append(infos, fmt.Sprintf("Package %s has been filtered out because: %s", pkgString, reason))
-
-				ignoreLine.MarkAsUsed()
+				infos = append(infos, info)
+				a.ignoredPackages[newPackageKey(psr)] = struct{}{}
 
 				continue
 			}
@@ -221,6 +226,37 @@ func isLocalGoReplacement(pkg *extractor.Package) bool {
 	meta, ok := pkg.Metadata.(*golangmeta.Metadata)
 
 	return ok && meta != nil && meta.LocalReplacePath != ""
+}
+
+// IgnoredPackageMessage reports whether config ignores psr, returning the message to log
+// and marking the matching override as used.
+func IgnoredPackageMessage(configManager *config.Manager, psr *extractor.Package) (string, bool) {
+	configToUse := configManager.Get(imodels.Location(psr))
+	ignoreLine := configToUse.FindIgnorePackageOverride(psr)
+	if ignoreLine == nil {
+		return "", false
+	}
+
+	ignoreLine.MarkAsUsed()
+
+	reason := ignoreLine.Reason
+	if reason == "" {
+		reason = "(no reason given)"
+	}
+	parsedPkg := imodels.ParsePackage(psr)
+
+	return fmt.Sprintf("Package %s/%s/%s has been filtered out because: %s", parsedPkg.Ecosystem.String(), parsedPkg.Name, parsedPkg.Version, reason), true
+}
+
+// WasIgnored reports whether a package matching psr was already filtered out
+// because config ignores it.
+func (a *Annotator) WasIgnored(psr *extractor.Package) bool {
+	a.mu.Lock()
+	defer a.mu.Unlock()
+
+	_, ok := a.ignoredPackages[newPackageKey(psr)]
+
+	return ok
 }
 
 // FilteredPackages returns the list of packages filtered out that should be preserved.
