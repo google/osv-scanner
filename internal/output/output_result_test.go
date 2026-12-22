@@ -6,6 +6,9 @@ import (
 
 	"github.com/google/go-cmp/cmp"
 	"github.com/google/osv-scalibr/extractor"
+	apkmeta "github.com/google/osv-scalibr/extractor/filesystem/os/apk/metadata"
+	"github.com/google/osv-scalibr/purl"
+	"github.com/google/osv-scanner/v2/internal/imodels"
 	"github.com/google/osv-scanner/v2/internal/output"
 	"github.com/google/osv-scanner/v2/internal/testutility"
 	"github.com/google/osv-scanner/v2/pkg/models"
@@ -32,14 +35,18 @@ func TestPrintOutputResults_WithVulnerabilities(t *testing.T) {
 func TestBuildResults_ExactEcosystemGrouping(t *testing.T) {
 	t.Parallel()
 
-	packageWithVuln := func(name, ecosystem, vulnID string) models.PackageVulns {
+	packageWithVuln := func(name, osVersionID, vulnID string) models.PackageVulns {
 		return models.PackageVulns{
-			Package: models.PackageInfo{
-				Name:      name,
-				Version:   "1.0.0",
-				Ecosystem: ecosystem,
-				Inventory: &extractor.Package{Name: name, Version: "1.0.0"},
-			},
+			Package: imodels.PackageInfo(&extractor.Package{
+				Name:     name,
+				Version:  "1.0.0",
+				PURLType: purl.TypeApk,
+				Metadata: &apkmeta.Metadata{
+					PackageName: name,
+					OSID:        "alpine",
+					OSVersionID: osVersionID,
+				},
+			}),
 			Vulnerabilities: []*osvschema.Vulnerability{{Id: vulnID}},
 			Groups:          []models.GroupInfo{{IDs: []string{vulnID}}},
 		}
@@ -49,8 +56,8 @@ func TestBuildResults_ExactEcosystemGrouping(t *testing.T) {
 		Results: []models.PackageSource{{
 			Source: models.SourceInfo{Path: "mixed.sbom", Type: models.SourceTypeSBOM},
 			Packages: []models.PackageVulns{
-				packageWithVuln("base-package", "Alpine", "OSV-BASE"),
-				packageWithVuln("versioned-package", "Alpine:v3.18", "OSV-VERSIONED"),
+				packageWithVuln("base-package", "", "OSV-BASE"),
+				packageWithVuln("versioned-package", "3.18.0", "OSV-VERSIONED"),
 			},
 		}},
 	}
