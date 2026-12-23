@@ -1,7 +1,6 @@
 package config
 
 import (
-	"fmt"
 	"slices"
 	"strings"
 	"time"
@@ -12,27 +11,8 @@ import (
 	"github.com/google/osv-scanner/v2/internal/imodels"
 )
 
-type packageNameType string
-
-const (
-	nameTypeAny    packageNameType = "any"
-	nameTypeBinary packageNameType = "binary"
-	nameTypeSource packageNameType = "source"
-)
-
-func (n *packageNameType) UnmarshalText(text []byte) error {
-	switch value := packageNameType(text); value {
-	case nameTypeAny, nameTypeBinary, nameTypeSource:
-		*n = value
-		return nil
-	default:
-		return fmt.Errorf("invalid nameType %q in package override: expected any, binary, or source", text)
-	}
-}
-
 type PackageOverrideEntry struct {
-	Name     string          `toml:"name"`
-	NameType packageNameType `toml:"nameType"`
+	Name string `toml:"name"`
 	// If the version is empty, the entry applies to all versions.
 	Version        string        `toml:"version"`
 	Ecosystem      string        `toml:"ecosystem"`
@@ -60,9 +40,6 @@ func (e *PackageOverrideEntry) Describe() string {
 	if e.Name != "" {
 		parts = append(parts, "Name: "+e.Name)
 	}
-	if e.NameType != "" {
-		parts = append(parts, "Name type: "+string(e.NameType))
-	}
 	if e.Version != "" {
 		parts = append(parts, "Version: "+e.Version)
 	}
@@ -82,8 +59,19 @@ func (e *PackageOverrideEntry) Describe() string {
 
 func (e *PackageOverrideEntry) matches(pkg *extractor.Package) bool {
 	parsedPkg := osvutil.ParsePackage(pkg)
-	if e.Name != "" && !e.matchesPackageName(pkg, parsedPkg.Name) {
-		return false
+	if e.Name != "" {
+		if e.NameIsRegex {
+			re, err := cachedregexp.Compile("^(?:" + e.Name + ")$")
+			if err != nil {
+				// This should not happen as regex is validated at config load time
+				return false
+			}
+			if !re.MatchString(parsedPkg.Name) {
+				return false
+			}
+		} else if e.Name != parsedPkg.Name {
+			return false
+		}
 	}
 	if e.Version != "" && e.Version != parsedPkg.Version {
 		return false
@@ -99,35 +87,6 @@ func (e *PackageOverrideEntry) matches(pkg *extractor.Package) bool {
 	}
 
 	return true
-}
-
-func (e *PackageOverrideEntry) matchesPackageName(pkg *extractor.Package, parsedName string) bool {
-	switch e.NameType {
-	case "", nameTypeAny:
-		return slices.ContainsFunc(imodels.NamesWithParsedName(pkg, parsedName), e.matchesName)
-	case nameTypeBinary:
-		name := imodels.OSPackageName(pkg)
-		return name != "" && e.matchesName(name)
-	case nameTypeSource:
-		name := imodels.OSSourcePackageName(pkg)
-		return name != "" && e.matchesName(name)
-	default:
-		return false
-	}
-}
-
-func (e *PackageOverrideEntry) matchesName(name string) bool {
-	if !e.NameIsRegex {
-		return e.Name == name
-	}
-
-	re, err := cachedregexp.Compile("^(?:" + e.Name + ")$")
-	if err != nil {
-		// This should not happen as regex is validated at config load time
-		return false
-	}
-
-	return re.MatchString(name)
 }
 
 type Vulnerability struct {

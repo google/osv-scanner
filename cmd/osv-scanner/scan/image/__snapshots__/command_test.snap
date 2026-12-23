@@ -345,56 +345,56 @@ You can also view the full vulnerability list in your terminal with: `osv-scanne
 
 [TestCommand_OCIImage/Empty_Ubuntu_20.04_image_tar_with_no_vulns_shown - 1 - stdout]
 Scanning local image tarball "./testdata/test-ubuntu-20-04.tar"
+Package Ubuntu:20.04/acl/2.2.53-6 has been filtered out because: Just want to test only unimportant vulns
 Package Ubuntu:20.04/apt/2.0.10 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/bsdutils (source: util-linux)/2.34-0.1ubuntu9.6 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/apt/2.0.10 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/attr/1:2.4.48-5 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/bzip2/1.0.8-2 has been filtered out because: Just want to test only unimportant vulns
 Package Ubuntu:20.04/bzip2/1.0.8-2 has been filtered out because: Just want to test only unimportant vulns
 Package Ubuntu:20.04/coreutils/8.30-3ubuntu2 has been filtered out because: Just want to test only unimportant vulns
 Package Ubuntu:20.04/dash/0.5.10.2-6 has been filtered out because: Just want to test only unimportant vulns
 Package Ubuntu:20.04/diffutils/1:3.7-3 has been filtered out because: Just want to test only unimportant vulns
 Package Ubuntu:20.04/dpkg/1.19.7ubuntu3.2 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/fdisk (source: util-linux)/2.34-0.1ubuntu9.6 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/gcc-10-base (source: gcc-10)/10.5.0-1ubuntu1~20.04 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/gpgv (source: gnupg2)/2.2.19-3ubuntu2.4 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/gcc-10/10.5.0-1ubuntu1~20.04 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/gcc-10/10.5.0-1ubuntu1~20.04 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/gcc-10/10.5.0-1ubuntu1~20.04 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/glibc/2.31-0ubuntu9.17 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/glibc/2.31-0ubuntu9.17 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/gnupg2/2.2.19-3ubuntu2.4 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/gnutls28/3.6.13-2ubuntu1.12 has been filtered out because: Just want to test only unimportant vulns
 Package Ubuntu:20.04/gzip/1.10-0ubuntu4.1 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/libacl1 (source: acl)/2.2.53-6 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/libapt-pkg6.0 (source: apt)/2.0.10 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/libattr1 (source: attr)/1:2.4.48-5 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/libblkid1 (source: util-linux)/2.34-0.1ubuntu9.6 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/libbz2-1.0 (source: bzip2)/1.0.8-2 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/libc-bin (source: glibc)/2.31-0ubuntu9.17 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/libc6 (source: glibc)/2.31-0ubuntu9.17 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/libfdisk1 (source: util-linux)/2.34-0.1ubuntu9.6 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/libgcc-s1 (source: gcc-10)/10.5.0-1ubuntu1~20.04 has been filtered out because: Just want to test only unimportant vulns
 Package Ubuntu:20.04/libgcrypt20/1.8.5-5ubuntu1.1 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/libgnutls30 (source: gnutls28)/3.6.13-2ubuntu1.12 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/liblz4-1 (source: lz4)/1.9.2-2ubuntu0.20.04.1 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/liblzma5 (source: xz-utils)/5.2.4-1ubuntu1.1 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/libmount1 (source: util-linux)/2.34-0.1ubuntu9.6 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/libncurses6 (source: ncurses)/6.2-0ubuntu2.1 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/libncursesw6 (source: ncurses)/6.2-0ubuntu2.1 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/libp11-kit0 (source: p11-kit)/0.23.20-1ubuntu0.1 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/libpam-modules (source: pam)/1.3.1-5ubuntu4.7 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/libpam-modules-bin (source: pam)/1.3.1-5ubuntu4.7 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/libpam-runtime (source: pam)/1.3.1-5ubuntu4.7 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/libpam0g (source: pam)/1.3.1-5ubuntu4.7 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/libpcre2-8-0 (source: pcre2)/10.34-7ubuntu0.1 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/libsmartcols1 (source: util-linux)/2.34-0.1ubuntu9.6 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/libstdc++6 (source: gcc-10)/10.5.0-1ubuntu1~20.04 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/libsystemd0 (source: systemd)/245.4-4ubuntu3.24 has been filtered out because: Just want to test only unimportant vulns
 Package Ubuntu:20.04/libtasn1-6/4.16.0-2ubuntu0.1 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/libtinfo6 (source: ncurses)/6.2-0ubuntu2.1 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/libudev1 (source: systemd)/245.4-4ubuntu3.24 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/libuuid1 (source: util-linux)/2.34-0.1ubuntu9.6 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/login (source: shadow)/1:4.8.1-1ubuntu5.20.04.5 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/mount (source: util-linux)/2.34-0.1ubuntu9.6 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/ncurses-base (source: ncurses)/6.2-0ubuntu2.1 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/ncurses-bin (source: ncurses)/6.2-0ubuntu2.1 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/passwd (source: shadow)/1:4.8.1-1ubuntu5.20.04.5 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/perl-base (source: perl)/5.30.0-9ubuntu0.5 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/lz4/1.9.2-2ubuntu0.20.04.1 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/ncurses/6.2-0ubuntu2.1 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/ncurses/6.2-0ubuntu2.1 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/ncurses/6.2-0ubuntu2.1 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/ncurses/6.2-0ubuntu2.1 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/ncurses/6.2-0ubuntu2.1 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/p11-kit/0.23.20-1ubuntu0.1 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/pam/1.3.1-5ubuntu4.7 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/pam/1.3.1-5ubuntu4.7 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/pam/1.3.1-5ubuntu4.7 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/pam/1.3.1-5ubuntu4.7 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/pcre2/10.34-7ubuntu0.1 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/perl/5.30.0-9ubuntu0.5 has been filtered out because: Just want to test only unimportant vulns
 Package Ubuntu:20.04/sed/4.7-1 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/shadow/1:4.8.1-1ubuntu5.20.04.5 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/shadow/1:4.8.1-1ubuntu5.20.04.5 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/systemd/245.4-4ubuntu3.24 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/systemd/245.4-4ubuntu3.24 has been filtered out because: Just want to test only unimportant vulns
 Package Ubuntu:20.04/tar/1.30+dfsg-7ubuntu0.20.04.4 has been filtered out because: Just want to test only unimportant vulns
 Package Ubuntu:20.04/util-linux/2.34-0.1ubuntu9.6 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/zlib1g (source: zlib)/1:1.2.11.dfsg-2ubuntu1.5 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/util-linux/2.34-0.1ubuntu9.6 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/util-linux/2.34-0.1ubuntu9.6 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/util-linux/2.34-0.1ubuntu9.6 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/util-linux/2.34-0.1ubuntu9.6 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/util-linux/2.34-0.1ubuntu9.6 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/util-linux/2.34-0.1ubuntu9.6 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/util-linux/2.34-0.1ubuntu9.6 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/util-linux/2.34-0.1ubuntu9.6 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/xz-utils/5.2.4-1ubuntu1.1 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/zlib/1:1.2.11.dfsg-2ubuntu1.5 has been filtered out because: Just want to test only unimportant vulns
 Filtered 50 ignored package/s from the scan.
 
 
@@ -416,56 +416,56 @@ You can also view the full vulnerability list in your terminal with: `osv-scanne
 
 [TestCommand_OCIImage/Empty_Ubuntu_20.04_image_tar_with_only_unimportant_vulns_shown - 1 - stdout]
 Scanning local image tarball "./testdata/test-ubuntu-20-04.tar"
+Package Ubuntu:20.04/acl/2.2.53-6 has been filtered out because: Just want to test only unimportant vulns
 Package Ubuntu:20.04/apt/2.0.10 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/bsdutils (source: util-linux)/2.34-0.1ubuntu9.6 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/apt/2.0.10 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/attr/1:2.4.48-5 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/bzip2/1.0.8-2 has been filtered out because: Just want to test only unimportant vulns
 Package Ubuntu:20.04/bzip2/1.0.8-2 has been filtered out because: Just want to test only unimportant vulns
 Package Ubuntu:20.04/coreutils/8.30-3ubuntu2 has been filtered out because: Just want to test only unimportant vulns
 Package Ubuntu:20.04/dash/0.5.10.2-6 has been filtered out because: Just want to test only unimportant vulns
 Package Ubuntu:20.04/diffutils/1:3.7-3 has been filtered out because: Just want to test only unimportant vulns
 Package Ubuntu:20.04/dpkg/1.19.7ubuntu3.2 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/fdisk (source: util-linux)/2.34-0.1ubuntu9.6 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/gcc-10-base (source: gcc-10)/10.5.0-1ubuntu1~20.04 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/gpgv (source: gnupg2)/2.2.19-3ubuntu2.4 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/gcc-10/10.5.0-1ubuntu1~20.04 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/gcc-10/10.5.0-1ubuntu1~20.04 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/gcc-10/10.5.0-1ubuntu1~20.04 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/glibc/2.31-0ubuntu9.17 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/glibc/2.31-0ubuntu9.17 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/gnupg2/2.2.19-3ubuntu2.4 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/gnutls28/3.6.13-2ubuntu1.12 has been filtered out because: Just want to test only unimportant vulns
 Package Ubuntu:20.04/gzip/1.10-0ubuntu4.1 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/libacl1 (source: acl)/2.2.53-6 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/libapt-pkg6.0 (source: apt)/2.0.10 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/libattr1 (source: attr)/1:2.4.48-5 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/libblkid1 (source: util-linux)/2.34-0.1ubuntu9.6 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/libbz2-1.0 (source: bzip2)/1.0.8-2 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/libc-bin (source: glibc)/2.31-0ubuntu9.17 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/libc6 (source: glibc)/2.31-0ubuntu9.17 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/libfdisk1 (source: util-linux)/2.34-0.1ubuntu9.6 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/libgcc-s1 (source: gcc-10)/10.5.0-1ubuntu1~20.04 has been filtered out because: Just want to test only unimportant vulns
 Package Ubuntu:20.04/libgcrypt20/1.8.5-5ubuntu1.1 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/libgnutls30 (source: gnutls28)/3.6.13-2ubuntu1.12 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/liblz4-1 (source: lz4)/1.9.2-2ubuntu0.20.04.1 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/liblzma5 (source: xz-utils)/5.2.4-1ubuntu1.1 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/libmount1 (source: util-linux)/2.34-0.1ubuntu9.6 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/libncurses6 (source: ncurses)/6.2-0ubuntu2.1 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/libncursesw6 (source: ncurses)/6.2-0ubuntu2.1 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/libp11-kit0 (source: p11-kit)/0.23.20-1ubuntu0.1 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/libpam-modules (source: pam)/1.3.1-5ubuntu4.7 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/libpam-modules-bin (source: pam)/1.3.1-5ubuntu4.7 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/libpam-runtime (source: pam)/1.3.1-5ubuntu4.7 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/libpam0g (source: pam)/1.3.1-5ubuntu4.7 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/libpcre2-8-0 (source: pcre2)/10.34-7ubuntu0.1 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/libsmartcols1 (source: util-linux)/2.34-0.1ubuntu9.6 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/libstdc++6 (source: gcc-10)/10.5.0-1ubuntu1~20.04 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/libsystemd0 (source: systemd)/245.4-4ubuntu3.24 has been filtered out because: Just want to test only unimportant vulns
 Package Ubuntu:20.04/libtasn1-6/4.16.0-2ubuntu0.1 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/libtinfo6 (source: ncurses)/6.2-0ubuntu2.1 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/libudev1 (source: systemd)/245.4-4ubuntu3.24 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/libuuid1 (source: util-linux)/2.34-0.1ubuntu9.6 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/login (source: shadow)/1:4.8.1-1ubuntu5.20.04.5 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/mount (source: util-linux)/2.34-0.1ubuntu9.6 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/ncurses-base (source: ncurses)/6.2-0ubuntu2.1 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/ncurses-bin (source: ncurses)/6.2-0ubuntu2.1 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/passwd (source: shadow)/1:4.8.1-1ubuntu5.20.04.5 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/perl-base (source: perl)/5.30.0-9ubuntu0.5 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/lz4/1.9.2-2ubuntu0.20.04.1 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/ncurses/6.2-0ubuntu2.1 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/ncurses/6.2-0ubuntu2.1 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/ncurses/6.2-0ubuntu2.1 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/ncurses/6.2-0ubuntu2.1 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/ncurses/6.2-0ubuntu2.1 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/p11-kit/0.23.20-1ubuntu0.1 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/pam/1.3.1-5ubuntu4.7 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/pam/1.3.1-5ubuntu4.7 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/pam/1.3.1-5ubuntu4.7 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/pam/1.3.1-5ubuntu4.7 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/pcre2/10.34-7ubuntu0.1 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/perl/5.30.0-9ubuntu0.5 has been filtered out because: Just want to test only unimportant vulns
 Package Ubuntu:20.04/sed/4.7-1 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/shadow/1:4.8.1-1ubuntu5.20.04.5 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/shadow/1:4.8.1-1ubuntu5.20.04.5 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/systemd/245.4-4ubuntu3.24 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/systemd/245.4-4ubuntu3.24 has been filtered out because: Just want to test only unimportant vulns
 Package Ubuntu:20.04/tar/1.30+dfsg-7ubuntu0.20.04.4 has been filtered out because: Just want to test only unimportant vulns
 Package Ubuntu:20.04/util-linux/2.34-0.1ubuntu9.6 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/zlib1g (source: zlib)/1:1.2.11.dfsg-2ubuntu1.5 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/util-linux/2.34-0.1ubuntu9.6 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/util-linux/2.34-0.1ubuntu9.6 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/util-linux/2.34-0.1ubuntu9.6 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/util-linux/2.34-0.1ubuntu9.6 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/util-linux/2.34-0.1ubuntu9.6 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/util-linux/2.34-0.1ubuntu9.6 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/util-linux/2.34-0.1ubuntu9.6 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/util-linux/2.34-0.1ubuntu9.6 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/xz-utils/5.2.4-1ubuntu1.1 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/zlib/1:1.2.11.dfsg-2ubuntu1.5 has been filtered out because: Just want to test only unimportant vulns
 Filtered 50 ignored package/s from the scan.
 
 
@@ -1896,86 +1896,6 @@ You can also view the full vulnerability list in your terminal with: `osv-scanne
 ---
 
 [TestCommand_OCIImage_ChiselBinaryToSource/offline_vulnerabilities - 2 - stderr]
-
----
-
-[TestCommand_OCIImage_ChiselBinaryToSource/package_overrides_match_binary_and_source_names - 1 - stdout]
-Scanning local image tarball "./testdata/test-chisel.tar"
-Package Ubuntu:26.04/libssl3t64/3.5.5-1ubuntu3 has been filtered out because: ignored by binary name
-Filtered 1 ignored package/s from the scan.
-Package Ubuntu:26.04/libc6 (source: glibc)/2.43-2ubuntu2 has been filtered out because: ignored by source name
-Filtered 1 ignored package/s from the scan after enrichment.
-
-
-Container Scanning Result (Ubuntu 26.04 LTS):
-Total 13 packages affected by 347 known vulnerabilities (5 Critical, 26 High, 9 Medium, 2 Low, 305 Unknown) from 2 ecosystems.
-301 vulnerabilities can be fixed.
-
-
-Go
-+---------------------------------------------------------------------------------------------+
-| Source:artifact:/usr/lib/go-1.26/bin/go                                                     |
-+---------+-------------------+---------------+------------+------------------+---------------+
-| PACKAGE | INSTALLED VERSION | FIX AVAILABLE | VULN COUNT | INTRODUCED LAYER | IN BASE IMAGE |
-+---------+-------------------+---------------+------------+------------------+---------------+
-| stdlib  | 1.26.0            | Fix Available |         48 | # 0 Layer        | --            |
-+---------+-------------------+---------------+------------+------------------+---------------+
-+---------------------------------------------------------------------------------------------+
-| Source:artifact:/usr/lib/go-1.26/bin/gofmt                                                  |
-+---------+-------------------+---------------+------------+------------------+---------------+
-| PACKAGE | INSTALLED VERSION | FIX AVAILABLE | VULN COUNT | INTRODUCED LAYER | IN BASE IMAGE |
-+---------+-------------------+---------------+------------+------------------+---------------+
-| stdlib  | 1.26.0            | Fix Available |         48 | # 0 Layer        | --            |
-+---------+-------------------+---------------+------------+------------------+---------------+
-+---------------------------------------------------------------------------------------------+
-| Source:artifact:/usr/lib/go-1.26/pkg/tool/linux_amd64/asm                                   |
-+---------+-------------------+---------------+------------+------------------+---------------+
-| PACKAGE | INSTALLED VERSION | FIX AVAILABLE | VULN COUNT | INTRODUCED LAYER | IN BASE IMAGE |
-+---------+-------------------+---------------+------------+------------------+---------------+
-| stdlib  | 1.26.0            | Fix Available |         48 | # 0 Layer        | --            |
-+---------+-------------------+---------------+------------+------------------+---------------+
-+---------------------------------------------------------------------------------------------+
-| Source:artifact:/usr/lib/go-1.26/pkg/tool/linux_amd64/compile                               |
-+---------+-------------------+---------------+------------+------------------+---------------+
-| PACKAGE | INSTALLED VERSION | FIX AVAILABLE | VULN COUNT | INTRODUCED LAYER | IN BASE IMAGE |
-+---------+-------------------+---------------+------------+------------------+---------------+
-| stdlib  | 1.26.0            | Fix Available |         48 | # 0 Layer        | --            |
-+---------+-------------------+---------------+------------+------------------+---------------+
-+---------------------------------------------------------------------------------------------+
-| Source:artifact:/usr/lib/go-1.26/pkg/tool/linux_amd64/link                                  |
-+---------+-------------------+---------------+------------+------------------+---------------+
-| PACKAGE | INSTALLED VERSION | FIX AVAILABLE | VULN COUNT | INTRODUCED LAYER | IN BASE IMAGE |
-+---------+-------------------+---------------+------------+------------------+---------------+
-| stdlib  | 1.26.0            | Fix Available |         48 | # 0 Layer        | --            |
-+---------+-------------------+---------------+------------+------------------+---------------+
-+---------------------------------------------------------------------------------------------+
-| Source:artifact:/usr/lib/go-1.26/pkg/tool/linux_amd64/vet                                   |
-+---------+-------------------+---------------+------------+------------------+---------------+
-| PACKAGE | INSTALLED VERSION | FIX AVAILABLE | VULN COUNT | INTRODUCED LAYER | IN BASE IMAGE |
-+---------+-------------------+---------------+------------+------------------+---------------+
-| stdlib  | 1.26.0            | Fix Available |         48 | # 0 Layer        | --            |
-+---------+-------------------+---------------+------------+------------------+---------------+
-Ubuntu:26.04
-+--------------------------------------------------------------------------------------------------------------------------------------------+
-| Source:os:/var/lib/chisel/manifest.wall                                                                                                    |
-+----------------+-------------------+-------------------------+------------+-----------------------------+------------------+---------------+
-| SOURCE PACKAGE | INSTALLED VERSION | FIX AVAILABLE           | VULN COUNT | BINARY PACKAGES (COUNT)     | INTRODUCED LAYER | IN BASE IMAGE |
-+----------------+-------------------+-------------------------+------------+-----------------------------+------------------+---------------+
-| acl            | 2.3.2-2           | No fix available        |          2 | libacl1                     | # 0 Layer        | --            |
-| attr           | 1:2.5.2-4         | Fix Available           |          1 | libattr1                    | # 0 Layer        | --            |
-| coreutils      | 9.7-3ubuntu2      | Fix Available           |          1 | gnu-coreutils               | # 0 Layer        | --            |
-| golang-1.26    | 1.26.0-1          | No fix available        |         41 | golang-1.26-go... (2)       | # 0 Layer        | --            |
-| openssl        | 3.5.5-1ubuntu3    | Partial fixes Available |         10 | openssl-provider-leg... (1) | # 0 Layer        | --            |
-| pcre2          | 10.46-1build1     | Fix Available           |          1 | libpcre2-8-0                | # 0 Layer        | --            |
-| systemd        | 259.5-0ubuntu3    | Partial fixes Available |          3 | libsystemd0                 | # 0 Layer        | --            |
-+----------------+-------------------+-------------------------+------------+-----------------------------+------------------+---------------+
-
-For the most comprehensive scan results, we recommend using the HTML output: `osv-scanner scan image --serve <image_name>`.
-You can also view the full vulnerability list in your terminal with: `osv-scanner scan image --format vertical <image_name>`.
-
----
-
-[TestCommand_OCIImage_ChiselBinaryToSource/package_overrides_match_binary_and_source_names - 2 - stderr]
 
 ---
 
