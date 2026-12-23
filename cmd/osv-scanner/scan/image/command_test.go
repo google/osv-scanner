@@ -1,6 +1,7 @@
 package image_test
 
 import (
+	"encoding/json"
 	"errors"
 	"os"
 	"runtime"
@@ -10,6 +11,7 @@ import (
 	"github.com/google/osv-scanner/v2/cmd/osv-scanner/internal/testcmd"
 	"github.com/google/osv-scanner/v2/internal/grpcvcr"
 	"github.com/google/osv-scanner/v2/internal/testutility"
+	"github.com/google/osv-scanner/v2/pkg/models"
 )
 
 func TestCommand_ExplicitExtractors_WithDefaults(t *testing.T) {
@@ -635,6 +637,149 @@ func TestCommand_OCIImage_JSONFormat(t *testing.T) {
 
 			testcmd.RunAndMatchSnapshots(t, tt)
 		})
+	}
+}
+
+// TestCommand_OCIImage_ChiselBinaryToSource tests how the Ubuntu binary-to-source
+// enricher (os/ubuntu/binarytosource) interacts with chisel-extracted packages,
+// which only record binary package names.
+func TestCommand_OCIImage_ChiselBinaryToSource(t *testing.T) {
+	t.Parallel()
+	testutility.SkipIfNotAcceptanceTesting(t, "Requires docker to build the images")
+
+	tests := []testcmd.Case{
+		{
+			// Without the enricher, chisel packages are matched using their binary
+			// names, so only packages whose binary name matches an Ubuntu source
+			// package name (e.g. coreutils) have vulnerabilities reported.
+			Name: "binarytosource_enricher_disabled",
+			Args: []string{
+				"", "image",
+				"--x-disable-plugins=os/ubuntu/binarytosource",
+				"--archive", "./testdata/test-chisel.tar",
+			},
+			Exit: 1,
+		},
+		{
+			// Network access is still allowed, so the enricher fills in source names
+			// and the local database matcher should match against them (e.g. libc6
+			// is matched against glibc advisories).
+			Name: "offline_vulnerabilities",
+			Args: []string{
+				"", "image",
+				"--offline-vulnerabilities", "--download-offline-databases",
+				"--archive", "./testdata/test-chisel.tar",
+			},
+			Exit: 1,
+		},
+		{
+			// The enricher must not run in offline mode, as it sends package names to
+			// osv.dev; the only network requests made should be database downloads.
+			// Packages are matched by binary name, so only coreutils is matched.
+			Name: "offline",
+			Args: []string{
+				"", "image",
+				"--offline", "--download-offline-databases",
+				"--archive", "./testdata/test-chisel.tar",
+			},
+			Exit: 1,
+
+			CassetteName: testcmd.NoInteractions,
+		},
+		{
+			// Package overrides can match either the binary or source package name,
+			// including source names which are only known after enrichment.
+			Name: "package_overrides_match_binary_and_source_names",
+			Args: []string{
+				"", "image",
+				"--config", "./testdata/chisel-package-overrides.toml",
+				"--archive", "./testdata/test-chisel.tar",
+			},
+			Exit: 1,
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.Name, func(t *testing.T) {
+			t.Parallel()
+
+			// point out that we need the images to be built and saved separately
+			for _, arg := range tt.Args {
+				if strings.HasPrefix(arg, "./testdata/") && strings.HasSuffix(arg, ".tar") {
+					if _, err := os.Stat(arg); errors.Is(err, os.ErrNotExist) {
+						t.Fatalf("%s does not exist - have you run scripts/build_test_images.sh?", arg)
+					}
+				}
+			}
+
+			testcmd.RunAndMatchSnapshots(t, tt)
+		})
+	}
+}
+
+func TestCommand_OCIImage_AllPackagesIgnored(t *testing.T) {
+	t.Parallel()
+	testutility.SkipIfNotAcceptanceTesting(t, "Requires docker to build the images")
+
+	for _, tt := range []struct {
+		name  string
+		image string
+		exit  int
+	}{
+		{"all_chisel_packages_ignored", "./testdata/test-chisel.tar", 0},
+		{"no_chisel_packages_found", "./testdata/test-ubuntu.tar", 128},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+
+			testcmd.RunAndNormalize(t, testcmd.Case{
+				Args: []string{"", "image", "--x-no-default-plugins", "--x-plugins=os/chisel",
+					"--config", "./testdata/ignore-all-packages.toml", "--archive", tt.image},
+				Exit:         tt.exit,
+				CassetteName: testcmd.NoInteractions,
+			})
+		})
+	}
+}
+
+func TestCommand_OCIImage_ChiselOverridesAllPackages(t *testing.T) {
+	t.Parallel()
+	testutility.SkipIfNotAcceptanceTesting(t, "Requires docker to build the images")
+
+	stdout, _ := testcmd.RunAndNormalize(t, testcmd.Case{
+		Args: []string{"", "image", "--format=json", "--all-packages",
+			"--config", "./testdata/chisel-package-overrides.toml", "--archive", "./testdata/test-chisel.tar"},
+		Exit:         1,
+		CassetteName: "TestCommand_OCIImage_ChiselBinaryToSource_package_overrides_match_binary_and_source_names",
+	})
+
+	var results models.VulnerabilityResults
+	if err := json.Unmarshal([]byte(stdout), &results); err != nil {
+		t.Fatal(err)
+	}
+
+	hasVulns := make(map[string]bool)
+	for _, source := range results.Results {
+		for _, pkg := range source.Packages {
+			name := pkg.Package.OSPackageName
+			hasVulns[name] = hasVulns[name] || len(pkg.Vulnerabilities) > 0
+		}
+	}
+	for _, name := range []string{"libc6", "libssl3t64"} {
+		if _, found := hasVulns[name]; found {
+			t.Errorf("ignored package %s is still present", name)
+		}
+	}
+	for name, want := range map[string]bool{
+		"zlib1g":                  false,
+		"coreutils":               false,
+		"gnu-coreutils":           true,
+		"openssl-provider-legacy": true,
+	} {
+		if got, found := hasVulns[name]; !found {
+			t.Errorf("missing package %s", name)
+		} else if got != want {
+			t.Errorf("%s has vulnerabilities = %t, want %t", name, got, want)
+		}
 	}
 }
 
