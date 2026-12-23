@@ -8,6 +8,8 @@ import (
 	"slices"
 	"strings"
 
+	"github.com/google/osv-scalibr/enricher/vulnmatch/osvutil"
+	"github.com/google/osv-scalibr/inventory/osvecosystem"
 	"github.com/google/osv-scalibr/inventory/vex"
 	"github.com/google/osv-scalibr/semantic"
 	"github.com/google/osv-scanner/v2/internal/cachedregexp"
@@ -392,8 +394,10 @@ func processSource(packageSource models.PackageSource) map[string]SourceResult {
 	}
 
 	for _, vulnPkg := range packageSource.Packages {
-		if _, exists := sourceResults[vulnPkg.Package.Ecosystem]; !exists {
-			sourceResults[vulnPkg.Package.Ecosystem] = SourceResult{
+		pkg := osvutil.ParsePackage(vulnPkg.Package.Inventory)
+
+		if _, exists := sourceResults[pkg.Ecosystem.String()]; !exists {
+			sourceResults[pkg.Ecosystem.String()] = SourceResult{
 				Name: packageSource.Source.String(),
 				Type: packageSource.Source.Type,
 			}
@@ -401,10 +405,10 @@ func processSource(packageSource models.PackageSource) map[string]SourceResult {
 
 		// Keep distinct commits separate even when the package names and versions match.
 		key := packageKey{
-			ecosystem: vulnPkg.Package.Ecosystem,
-			name:      vulnPkg.Package.Name,
-			version:   vulnPkg.Package.Version,
-			commit:    vulnPkg.Package.Commit,
+			ecosystem: pkg.Ecosystem.String(),
+			name:      pkg.Name,
+			version:   pkg.Version,
+			commit:    pkg.Commit,
 		}
 		if _, exist := packageMap[key]; exist {
 			pkgTemp := packageMap[key]
@@ -414,10 +418,10 @@ func processSource(packageSource models.PackageSource) map[string]SourceResult {
 			continue // Skip processing this vulnPkg as it was already added
 		}
 
-		packageResult := processPackage(vulnPkg)
-		if vulnPkg.Package.ImageOrigin != nil {
+		packageResult := processPackage(vulnPkg, pkg)
+		if vulnPkg.Package.Inventory.LayerMetadata != nil {
 			packageResult.LayerDetail = PackageContainerInfo{
-				LayerIndex: vulnPkg.Package.ImageOrigin.Index,
+				LayerIndex: vulnPkg.Package.Inventory.LayerMetadata.Index,
 			}
 		}
 		packageMap[key] = packageResult
@@ -467,23 +471,23 @@ func processSource(packageSource models.PackageSource) map[string]SourceResult {
 // This function processes the vulnerability groups, updates vulnerability details,
 // and constructs the final output result for the package, including details about
 // called and uncalled vulnerabilities, fixable counts, and layer information (if available).
-func processPackage(vulnPkg models.PackageVulns) PackageResult {
+func processPackage(vulnPkg models.PackageVulns, pkg osvutil.NormalizedPackage) PackageResult {
 	regularVulnMap, hiddenVulnMap := processVulnGroups(vulnPkg)
-	updateVuln(regularVulnMap, vulnPkg)
-	updateVuln(hiddenVulnMap, vulnPkg)
+	updateVuln(regularVulnMap, pkg, vulnPkg.Vulnerabilities)
+	updateVuln(hiddenVulnMap, pkg, vulnPkg.Vulnerabilities)
 
 	regularVulnList := getVulnList(regularVulnMap)
 	hiddenVulnList := getVulnList(hiddenVulnMap)
 
 	count := calculateCount(regularVulnList, hiddenVulnList)
 
-	packageFixedVersion := calculatePackageFixedVersion(vulnPkg.Package.Ecosystem, regularVulnList)
+	packageFixedVersion := calculatePackageFixedVersion(pkg.Ecosystem, regularVulnList)
 
 	packageResult := PackageResult{
-		Name:              vulnPkg.Package.Name,
+		Name:              pkg.Name,
 		OSPackageNames:    []string{vulnPkg.Package.OSPackageName},
-		InstalledVersion:  vulnPkg.Package.Version,
-		Commit:            vulnPkg.Package.Commit,
+		InstalledVersion:  pkg.Version,
+		Commit:            pkg.Commit,
 		FixedVersion:      packageFixedVersion,
 		RegularVulns:      regularVulnList,
 		HiddenVulns:       hiddenVulnList,
@@ -491,7 +495,7 @@ func processPackage(vulnPkg models.PackageVulns) PackageResult {
 		Licenses:          vulnPkg.Licenses,
 		LicenseViolations: vulnPkg.LicenseViolations,
 		DepGroups:         vulnPkg.DepGroups,
-		Deprecated:        vulnPkg.Package.Deprecated,
+		Deprecated:        vulnPkg.Package.Inventory.Deprecated,
 	}
 
 	return packageResult
@@ -547,9 +551,9 @@ func processVulnGroups(vulnPkg models.PackageVulns) (map[string]VulnResult, map[
 }
 
 // updateVuln updates each vulnerability info in vulnMap from the details of vulnPkg.Vulnerabilities.
-func updateVuln(vulnMap map[string]VulnResult, vulnPkg models.PackageVulns) {
-	for _, vuln := range vulnPkg.Vulnerabilities {
-		fixable, fixedVersion := getNextFixVersion(vuln.GetAffected(), vulnPkg.Package.Version, vulnPkg.Package.Name, vulnPkg.Package.Ecosystem)
+func updateVuln(vulnMap map[string]VulnResult, pkg osvutil.NormalizedPackage, vulns []*osvschema.Vulnerability) {
+	for _, vuln := range vulns {
+		fixable, fixedVersion := getNextFixVersion(vuln.GetAffected(), pkg.Version, pkg.Name, pkg.Ecosystem.String())
 		if outputVuln, exist := vulnMap[vuln.GetId()]; exist {
 			outputVuln.FixedVersion = fixedVersion
 			outputVuln.IsFixable = fixable
@@ -613,8 +617,7 @@ func getNextFixVersion(allAffected []*osvschema.Affected, installedVersion strin
 }
 
 // calculatePackageFixedVersion determines the highest version that resolves the most known vulnerabilities for a package.
-func calculatePackageFixedVersion(ecosystem string, allVulns []VulnResult) string {
-	ecosystemPrefix, _, _ := strings.Cut(ecosystem, ":")
+func calculatePackageFixedVersion(ecosystem osvecosystem.Parsed, allVulns []VulnResult) string {
 	maxFixVersion := ""
 	var vp semantic.Version
 	for _, vuln := range allVulns {
@@ -627,7 +630,7 @@ func calculatePackageFixedVersion(ecosystem string, allVulns []VulnResult) strin
 			maxFixVersion = vuln.FixedVersion
 			// maxFixVersion will always be valid as it comes from a parsable vulnerability fixed version.
 			// If the fixed version was invalid, 'IsFixable' will be marked as false and will be skipped.
-			vp = semantic.MustParse(maxFixVersion, ecosystemPrefix)
+			vp = semantic.MustParse(maxFixVersion, string(ecosystem.Ecosystem))
 
 			continue
 		}
@@ -636,7 +639,7 @@ func calculatePackageFixedVersion(ecosystem string, allVulns []VulnResult) strin
 		// Update if the current vulnerability's fixed version is higher
 		if order < 0 {
 			maxFixVersion = vuln.FixedVersion
-			vp = semantic.MustParse(maxFixVersion, ecosystemPrefix)
+			vp = semantic.MustParse(maxFixVersion, string(ecosystem.Ecosystem))
 		}
 	}
 

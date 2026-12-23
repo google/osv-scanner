@@ -6,6 +6,7 @@ import (
 	"path/filepath"
 	"strings"
 
+	"github.com/google/osv-scalibr/enricher/vulnmatch/osvutil"
 	"github.com/google/osv-scalibr/inventory/osvecosystem"
 	depgroups "github.com/google/osv-scanner/v2/internal/utility/depgroup"
 	"github.com/google/osv-scanner/v2/internal/utility/results"
@@ -417,15 +418,17 @@ func licenseViolationsTableBuilder(outputTable table.Writer, vulnResult *models.
 			for i, l := range pkg.LicenseViolations {
 				violations[i] = string(l)
 			}
+
+			pkg2 := osvutil.ParsePackage(pkg.Package.Inventory)
 			path := pkgSource.Source.Path
 			if simplifiedPath, err := filepath.Rel(workingDir, pkgSource.Source.Path); err == nil {
 				path = simplifiedPath
 			}
 			outputTable.AppendRow(table.Row{
 				strings.Join(violations, ", "),
-				pkg.Package.Ecosystem,
-				pkg.Package.Name,
-				pkg.Package.Version,
+				pkg2.Ecosystem,
+				pkg2.Name,
+				pkg2.Version,
 				path,
 			})
 		}
@@ -450,17 +453,18 @@ func deprecatedPackagesTableBuilder(outputTable table.Writer, vulnResult *models
 	workingDir := mustGetWorkingDirectory()
 	for _, pkgSource := range vulnResult.Results {
 		for _, pkg := range pkgSource.Packages {
-			if !pkg.Package.Deprecated {
+			if !pkg.Package.Inventory.Deprecated {
 				continue
 			}
+			pkg2 := osvutil.ParsePackage(pkg.Package.Inventory)
 			path := pkgSource.Source.Path
 			if simplifiedPath, err := filepath.Rel(workingDir, pkgSource.Source.Path); err == nil {
 				path = simplifiedPath
 			}
 			outputTable.AppendRow(table.Row{
-				pkg.Package.Ecosystem,
-				pkg.Package.Name,
-				pkg.Package.Version,
+				pkg2.Ecosystem,
+				pkg2.Name,
+				pkg2.Version,
 				path,
 			})
 		}
