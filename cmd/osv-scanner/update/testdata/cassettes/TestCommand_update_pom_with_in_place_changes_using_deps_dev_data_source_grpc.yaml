@@ -639,6 +639,14 @@ interactions:
               }
             },
             {
+              "publishedAt": "2026-12-12T23:35:22Z",
+              "versionKey": {
+                "name": "com.fasterxml.jackson.core:jackson-core",
+                "system": "MAVEN",
+                "version": "2.18.13"
+              }
+            },
+            {
               "publishedAt": "2024-11-28T00:56:42Z",
               "versionKey": {
                 "name": "com.fasterxml.jackson.core:jackson-core",
@@ -863,6 +871,14 @@ interactions:
               }
             },
             {
+              "publishedAt": "2026-12-13T01:05:41Z",
+              "versionKey": {
+                "name": "com.fasterxml.jackson.core:jackson-core",
+                "system": "MAVEN",
+                "version": "2.21.10"
+              }
+            },
+            {
               "publishedAt": "2026-03-20T16:30:07Z",
               "versionKey": {
                 "name": "com.fasterxml.jackson.core:jackson-core",
@@ -919,6 +935,14 @@ interactions:
               }
             },
             {
+              "publishedAt": "2026-11-25T02:12:32Z",
+              "versionKey": {
+                "name": "com.fasterxml.jackson.core:jackson-core",
+                "system": "MAVEN",
+                "version": "2.21.9"
+              }
+            },
+            {
               "publishedAt": "2026-05-31T23:57:06Z",
               "versionKey": {
                 "name": "com.fasterxml.jackson.core:jackson-core",
@@ -959,12 +983,20 @@ interactions:
               }
             },
             {
-              "isDefault": true,
               "publishedAt": "2026-11-08T00:15:03Z",
               "versionKey": {
                 "name": "com.fasterxml.jackson.core:jackson-core",
                 "system": "MAVEN",
                 "version": "2.23.0"
+              }
+            },
+            {
+              "isDefault": true,
+              "publishedAt": "2026-12-13T03:25:19Z",
+              "versionKey": {
+                "name": "com.fasterxml.jackson.core:jackson-core",
+                "system": "MAVEN",
+                "version": "2.23.1"
               }
             },
             {
@@ -2347,6 +2379,14 @@ interactions:
               }
             },
             {
+              "publishedAt": "2026-11-26T14:54:05Z",
+              "versionKey": {
+                "name": "org.apache.logging.log4j:log4j-api",
+                "system": "MAVEN",
+                "version": "2.25.6"
+              }
+            },
+            {
               "publishedAt": "2026-05-02T20:02:34Z",
               "versionKey": {
                 "name": "org.apache.logging.log4j:log4j-api",
@@ -3189,7 +3229,7 @@ interactions:
               }
             },
             {
-              "publishedAt": "2026-09-23T02:52:46Z",
+              "publishedAt": "2026-09-22T14:50:55Z",
               "versionKey": {
                 "name": "org.slf4j:slf4j-migrator",
                 "system": "MAVEN",
