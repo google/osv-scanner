@@ -12,10 +12,7 @@ import (
 	"github.com/google/osv-scalibr/extractor/filesystem/os/dpkg"
 	dpkgmetadata "github.com/google/osv-scalibr/extractor/filesystem/os/dpkg/metadata"
 	rpmmetadata "github.com/google/osv-scalibr/extractor/filesystem/os/rpm/metadata"
-	"github.com/google/osv-scalibr/inventory/osvecosystem"
 	"github.com/google/osv-scalibr/purl"
-	"github.com/google/osv-scanner/v2/internal/cmdlogger"
-	"github.com/google/osv-scanner/v2/internal/scalibrextract/language/osv/osvscannerjson"
 	"github.com/google/osv-scanner/v2/internal/scalibrextract/vcs/gitrepo"
 	"github.com/google/osv-scanner/v2/internal/scalibrplugin"
 
@@ -25,23 +22,6 @@ import (
 
 var gitExtractors = map[string]struct{}{
 	gitrepo.Name: {},
-}
-
-// ParsePackage parses SCALIBR package metadata into OSV normalized package.
-// This does not affect matching. It is only used for reporting and filtering.
-func ParsePackage(pkg *extractor.Package) osvutil.NormalizedPackage {
-	parsed := osvutil.ParsePackage(pkg)
-
-	if metadata, ok := pkg.Metadata.(*osvscannerjson.Metadata); ok {
-		newEco, err := osvecosystem.Parse(metadata.Ecosystem)
-		if err != nil {
-			cmdlogger.Warnf("Warning: error parsing osvscanner.json ecosystem: %s", err.Error())
-		} else if !newEco.IsEmpty() {
-			parsed.Ecosystem = newEco
-		}
-	}
-
-	return parsed
 }
 
 func Location(pkg *extractor.Package) string {
@@ -83,7 +63,7 @@ func DepGroups(pkg *extractor.Package) []string {
 // OSPackageName returns the binary (installed) package name of an OS package,
 // or an empty string if the package is not an OS package.
 //
-// For OS packages, the name returned by ParsePackage is the source package name
+// For OS packages, the name returned by osvutil.ParsePackage is the source package name
 // when it is known, as that is what vulnerabilities are matched against.
 func OSPackageName(pkg *extractor.Package) string {
 	if metadata, ok := pkg.Metadata.(*apkmetadata.Metadata); ok {
@@ -119,11 +99,11 @@ func OSSourcePackageName(pkg *extractor.Package) string {
 // Names returns the names a package can be referred to by: the binary package
 // name first (for OS packages), followed by the (source) package name if it differs.
 func Names(pkg *extractor.Package) []string {
-	return NamesWithParsedName(pkg, ParsePackage(pkg).Name)
+	return NamesWithParsedName(pkg, osvutil.ParsePackage(pkg).Name)
 }
 
 // NamesWithParsedName is like Names, but uses the given parsed package name
-// (i.e. ParsePackage(pkg).Name) to avoid parsing the package again.
+// (i.e. osvutil.ParsePackage(pkg).Name) to avoid parsing the package again.
 func NamesWithParsedName(pkg *extractor.Package, parsedName string) []string {
 	binaryName := OSPackageName(pkg)
 
@@ -154,7 +134,7 @@ func PackageVulns(p *extractor.Package) models.PackageVulns {
 }
 
 func PackageInfo(p *extractor.Package) models.PackageInfo {
-	parsedPkg := ParsePackage(p)
+	parsedPkg := osvutil.ParsePackage(p)
 
 	pi := models.PackageInfo{
 		Name:          parsedPkg.Name,

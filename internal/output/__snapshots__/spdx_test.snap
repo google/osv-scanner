@@ -1273,13 +1273,13 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:deb/libxml2@2.9.14%2Bdfsg-1.3"
+          "referenceLocator": "pkg:deb/debian/libxml2@2.9.14%2Bdfsg-1.3?distro=12/u0026source=libxml2"
         }
       ]
     },
     {
-      "name": "zlib",
-      "SPDXID": "SPDXRef-Package-zlib-<uuid>",
+      "name": "zlib1g",
+      "SPDXID": "SPDXRef-Package-zlib1g-<uuid>",
       "versionInfo": "1:1.2.13.dfsg-1",
       "supplier": "NOASSERTION",
       "downloadLocation": "NOASSERTION",
@@ -1291,7 +1291,7 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:deb/zlib@1:1.2.13.dfsg-1"
+          "referenceLocator": "pkg:deb/debian/zlib1g@1:1.2.13.dfsg-1?distro=12/u0026source=zlib"
         }
       ]
     }
@@ -1332,17 +1332,17 @@
     },
     {
       "spdxElementId": "SPDXRef-Package-main-<uuid>",
-      "relatedSpdxElement": "SPDXRef-Package-zlib-<uuid>",
+      "relatedSpdxElement": "SPDXRef-Package-zlib1g-<uuid>",
       "relationshipType": "CONTAINS"
     },
     {
-      "spdxElementId": "SPDXRef-Package-zlib-<uuid>",
+      "spdxElementId": "SPDXRef-Package-zlib1g-<uuid>",
       "relatedSpdxElement": "NOASSERTION",
       "relationshipType": "CONTAINS"
     },
     {
       "spdxElementId": "SPDXRef-File-<rootdir>-var-lib-dpkg-status-<hash>",
-      "relatedSpdxElement": "SPDXRef-Package-zlib-<uuid>",
+      "relatedSpdxElement": "SPDXRef-Package-zlib1g-<uuid>",
       "relationshipType": "DEPENDENCY_MANIFEST_OF"
     }
   ]
@@ -5069,7 +5069,7 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:deb/libxml2@2.9.14%2Bdfsg-1.3"
+          "referenceLocator": "pkg:deb/debian/libxml2@2.9.14%2Bdfsg-1.3?distro=12/u0026source=libxml2"
         }
       ]
     },
@@ -5087,7 +5087,7 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:deb/openssl@3.0.2-0ubuntu1.15"
+          "referenceLocator": "pkg:deb/ubuntu/openssl@3.0.2-0ubuntu1.15?distro=22.04/u0026source=openssl"
         }
       ]
     }
@@ -5182,7 +5182,7 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:deb/openssl@3.0.2-0ubuntu1.15"
+          "referenceLocator": "pkg:deb/ubuntu/openssl@3.0.2-0ubuntu1.15?distro=22.04/u0026source=openssl"
         }
       ]
     }

@@ -1,15 +1,20 @@
 package vendored_test
 
 import (
+	"errors"
 	"io/fs"
+	"net/http"
 	"path/filepath"
 	"runtime"
 	"testing"
+	"testing/fstest"
 
 	"github.com/google/go-cmp/cmp"
 	"github.com/google/go-cmp/cmp/cmpopts"
 	"github.com/google/osv-scalibr/extractor"
+	"github.com/google/osv-scalibr/extractor/filesystem"
 	"github.com/google/osv-scalibr/extractor/filesystem/simplefileapi"
+	scalibrfs "github.com/google/osv-scalibr/fs"
 	"github.com/google/osv-scalibr/testing/extracttest"
 	"github.com/google/osv-scalibr/testing/fakefs"
 	"github.com/google/osv-scanner/v2/internal/scalibrextract/filesystem/vendored"
@@ -139,6 +144,65 @@ func TestExtractor_Extract(t *testing.T) {
 
 			if diff := cmp.Diff(tt.WantPackages, got.Packages, cmpopts.SortSlices(extracttest.PackageCmpLess)); diff != "" {
 				t.Errorf("%s.Extract(%q) diff (-want +got):\n%s", extr.Name(), tt.InputConfig.Path, diff)
+			}
+		})
+	}
+}
+
+type unreadableSubdir struct{ fstest.MapFS }
+
+func (s unreadableSubdir) ReadDir(name string) ([]fs.DirEntry, error) {
+	if name == "lib/sub" {
+		return nil, fs.ErrPermission
+	}
+
+	return s.MapFS.ReadDir(name)
+}
+
+type forbidQuery struct{ t *testing.T }
+
+func (q forbidQuery) RoundTrip(r *http.Request) (*http.Response, error) {
+	defer r.Body.Close()
+	q.t.Errorf("unexpected request after walk error: %s", r.URL.Path)
+
+	return nil, errors.New("unexpected request")
+}
+
+func TestExtractor_Extract_WalkError(t *testing.T) {
+	t.Parallel()
+
+	tests := []struct {
+		name string
+		fsys scalibrfs.FS
+		want error
+	}{
+		{
+			name: "root_stat",
+			fsys: fstest.MapFS{},
+			want: fs.ErrNotExist,
+		},
+		{
+			name: "subdir_read",
+			fsys: unreadableSubdir{
+				MapFS: fstest.MapFS{
+					"lib/ok.c": {},
+					"lib/sub":  {Mode: fs.ModeDir},
+				},
+			},
+			want: fs.ErrPermission,
+		},
+	}
+
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
+			c := osvdev.DefaultClient()
+			c.Config.MaxRetryAttempts = 1
+			c.HTTPClient = &http.Client{Transport: forbidQuery{t}}
+			e := vendored.Extractor{OSVClient: c, ScanGitDir: true}
+			_, err := e.Extract(t.Context(), &filesystem.ScanInput{FS: tc.fsys, Path: "lib"})
+			if !errors.Is(err, tc.want) {
+				t.Fatalf("Extract: got %v, want %v", err, tc.want)
 			}
 		})
 	}

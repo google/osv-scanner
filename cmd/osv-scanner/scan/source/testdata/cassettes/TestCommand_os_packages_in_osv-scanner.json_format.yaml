@@ -1,0 +1,326 @@
+---
+version: 2
+interactions:
+  - request:
+      proto: HTTP/1.1
+      proto_major: 1
+      proto_minor: 1
+      content_length: 243
+      host: api.osv.dev
+      body: |
+        {
+          "queries": [
+            {
+              "package": {"ecosystem": "Debian:12", "name": "openssl"},
+              "version": "3.0.11-1~deb12u1"
+            },
+            {
+              "package": {"ecosystem": "Alpine:v3.18", "name": "openssl"},
+              "version": "3.1.4-r0"
+            }
+          ]
+        }
+      headers:
+        Content-Type:
+          - application/json
+      url: https://api.osv.dev/v1/querybatch
+      method: POST
+    response:
+      proto: HTTP/2.0
+      proto_major: 2
+      proto_minor: 0
+      content_length: 5325
+      body: |
+        {
+          "results": [
+            {
+              "vulns": [
+                {
+                  "id": "DEBIAN-CVE-2023-5363",
+                  "modified": "2026-12-05T16:47:36.535951Z"
+                },
+                {
+                  "id": "DEBIAN-CVE-2023-5678",
+                  "modified": "2026-12-05T16:47:47.149798Z"
+                },
+                {
+                  "id": "DEBIAN-CVE-2023-6129",
+                  "modified": "2026-12-05T16:47:45.354025Z"
+                },
+                {
+                  "id": "DEBIAN-CVE-2023-6237",
+                  "modified": "2026-12-05T16:48:05.014917Z"
+                },
+                {
+                  "id": "DEBIAN-CVE-2024-0727",
+                  "modified": "2026-12-05T16:47:31.716399Z"
+                },
+                {
+                  "id": "DEBIAN-CVE-2024-13176",
+                  "modified": "2026-12-05T17:06:15.027381Z"
+                },
+                {
+                  "id": "DEBIAN-CVE-2024-2511",
+                  "modified": "2026-12-05T16:47:38.858976Z"
+                },
+                {
+                  "id": "DEBIAN-CVE-2024-4603",
+                  "modified": "2026-12-05T16:47:22.272323Z"
+                },
+                {
+                  "id": "DEBIAN-CVE-2024-4741",
+                  "modified": "2026-12-05T16:48:13.372736Z"
+                },
+                {
+                  "id": "DEBIAN-CVE-2024-5535",
+                  "modified": "2026-12-05T16:48:12.673874Z"
+                },
+                {
+                  "id": "DEBIAN-CVE-2024-6119",
+                  "modified": "2026-12-05T16:48:00.681024Z"
+                },
+                {
+                  "id": "DEBIAN-CVE-2024-9143",
+                  "modified": "2026-12-05T16:48:07.148376Z"
+                },
+                {
+                  "id": "DEBIAN-CVE-2025-15467",
+                  "modified": "2026-12-10T09:47:49.049948Z"
+                },
+                {
+                  "id": "DEBIAN-CVE-2025-27587",
+                  "modified": "2026-12-05T17:06:50.738294Z"
+                },
+                {
+                  "id": "DEBIAN-CVE-2025-68160",
+                  "modified": "2026-12-05T16:48:15.867393Z"
+                },
+                {
+                  "id": "DEBIAN-CVE-2025-69418",
+                  "modified": "2026-12-05T16:48:16.360223Z"
+                },
+                {
+                  "id": "DEBIAN-CVE-2025-69419",
+                  "modified": "2026-12-05T16:47:37.521488Z"
+                },
+                {
+                  "id": "DEBIAN-CVE-2025-69420",
+                  "modified": "2026-12-05T16:48:22.225197Z"
+                },
+                {
+                  "id": "DEBIAN-CVE-2025-69421",
+                  "modified": "2026-12-05T16:48:19.946443Z"
+                },
+                {
+                  "id": "DEBIAN-CVE-2025-9230",
+                  "modified": "2026-12-05T16:47:44.681822Z"
+                },
+                {
+                  "id": "DEBIAN-CVE-2025-9232",
+                  "modified": "2026-12-05T16:47:52.960468Z"
+                },
+                {
+                  "id": "DEBIAN-CVE-2026-107493",
+                  "modified": "2026-12-07T16:00:05.230498Z"
+                },
+                {
+                  "id": "DEBIAN-CVE-2026-107496",
+                  "modified": "2026-12-07T16:00:05.604615Z"
+                },
+                {
+                  "id": "DEBIAN-CVE-2026-120666",
+                  "modified": "2026-12-08T10:00:17.040364Z"
+                },
+                {
+                  "id": "DEBIAN-CVE-2026-121481",
+                  "modified": "2026-12-05T17:06:56.568148Z"
+                },
+                {
+                  "id": "DEBIAN-CVE-2026-22795",
+                  "modified": "2026-12-05T16:47:50.286599Z"
+                },
+                {
+                  "id": "DEBIAN-CVE-2026-22796",
+                  "modified": "2026-12-05T16:47:40.519298Z"
+                },
+                {
+                  "id": "DEBIAN-CVE-2026-28387",
+                  "modified": "2026-12-05T17:08:43.019886Z"
+                },
+                {
+                  "id": "DEBIAN-CVE-2026-28388",
+                  "modified": "2026-12-05T17:08:42.738441Z"
+                },
+                {
+                  "id": "DEBIAN-CVE-2026-28389",
+                  "modified": "2026-12-05T17:08:43.019873Z"
+                },
+                {
+                  "id": "DEBIAN-CVE-2026-28390",
+                  "modified": "2026-12-05T17:08:42.644270Z"
+                },
+                {
+                  "id": "DEBIAN-CVE-2026-31789",
+                  "modified": "2026-12-05T17:07:04.631397Z"
+                },
+                {
+                  "id": "DEBIAN-CVE-2026-31790",
+                  "modified": "2026-12-05T17:07:04.615266Z"
+                },
+                {
+                  "id": "DEBIAN-CVE-2026-34180",
+                  "modified": "2026-12-05T17:08:46.576988Z"
+                },
+                {
+                  "id": "DEBIAN-CVE-2026-34182",
+                  "modified": "2026-12-05T17:08:46.570872Z"
+                },
+                {
+                  "id": "DEBIAN-CVE-2026-35189",
+                  "modified": "2026-12-05T17:07:04.927718Z"
+                },
+                {
+                  "id": "DEBIAN-CVE-2026-42766",
+                  "modified": "2026-12-05T17:04:01.796408Z"
+                },
+                {
+                  "id": "DEBIAN-CVE-2026-42767",
+                  "modified": "2026-12-05T17:04:01.788985Z"
+                },
+                {
+                  "id": "DEBIAN-CVE-2026-42770",
+                  "modified": "2026-12-05T17:04:01.789408Z"
+                },
+                {
+                  "id": "DEBIAN-CVE-2026-45445",
+                  "modified": "2026-12-05T17:08:52.873724Z"
+                },
+                {
+                  "id": "DEBIAN-CVE-2026-45446",
+                  "modified": "2026-12-05T17:08:52.877275Z"
+                },
+                {
+                  "id": "DEBIAN-CVE-2026-45447",
+                  "modified": "2026-12-05T17:08:52.821754Z"
+                },
+                {
+                  "id": "DEBIAN-CVE-2026-54872",
+                  "modified": "2026-12-05T17:09:00.551963Z"
+                },
+                {
+                  "id": "DEBIAN-CVE-2026-54874",
+                  "modified": "2026-12-05T17:09:00.522709Z"
+                },
+                {
+                  "id": "DEBIAN-CVE-2026-63072",
+                  "modified": "2026-12-05T17:09:03.784912Z"
+                },
+                {
+                  "id": "DEBIAN-CVE-2026-63074",
+                  "modified": "2026-12-05T17:07:10.129638Z"
+                },
+                {
+                  "id": "DEBIAN-CVE-2026-63076",
+                  "modified": "2026-12-05T17:09:03.654200Z"
+                },
+                {
+                  "id": "DEBIAN-CVE-2026-7383",
+                  "modified": "2026-12-05T17:09:10.349421Z"
+                },
+                {
+                  "id": "DEBIAN-CVE-2026-75803",
+                  "modified": "2026-12-05T17:07:13.633627Z"
+                },
+                {
+                  "id": "DEBIAN-CVE-2026-75805",
+                  "modified": "2026-12-05T17:09:11.762037Z"
+                },
+                {
+                  "id": "DEBIAN-CVE-2026-75806",
+                  "modified": "2026-12-05T17:07:13.677332Z"
+                },
+                {
+                  "id": "DEBIAN-CVE-2026-77696",
+                  "modified": "2026-12-05T17:09:12.277390Z"
+                },
+                {"id": "DEBIAN-CVE-2026-84782", "modified": "2026-12-05T17:09:16.299Z"},
+                {
+                  "id": "DEBIAN-CVE-2026-84786",
+                  "modified": "2026-12-07T16:00:06.941436Z"
+                },
+                {
+                  "id": "DEBIAN-CVE-2026-9076",
+                  "modified": "2026-12-05T17:09:20.601067Z"
+                },
+                {
+                  "id": "DEBIAN-CVE-2026-95690",
+                  "modified": "2026-12-05T17:09:23.085629Z"
+                },
+                {"id": "DLA-4795-1", "modified": "2026-11-20T01:28:32.731742Z"},
+                {"id": "DLA-4859-1", "modified": "2026-11-20T01:28:31.414508Z"},
+                {"id": "DSA-5532-1", "modified": "2026-11-20T01:19:09.091912Z"},
+                {"id": "DSA-5764-1", "modified": "2026-11-20T01:19:15.112882Z"},
+                {"id": "DSA-6015-1", "modified": "2026-11-20T01:19:11.173190Z"},
+                {"id": "DSA-6113-1", "modified": "2026-11-20T01:19:11.415204Z"},
+                {"id": "DSA-6201-1", "modified": "2026-11-20T01:28:43.884015Z"},
+                {"id": "DSA-6335-1", "modified": "2026-11-20T01:28:43.127619Z"}
+              ]
+            },
+            {
+              "vulns": [
+                {
+                  "id": "ALPINE-CVE-2023-5678",
+                  "modified": "2026-12-03T23:33:03.164926Z"
+                },
+                {
+                  "id": "ALPINE-CVE-2023-6129",
+                  "modified": "2026-12-03T23:33:03.350378Z"
+                },
+                {
+                  "id": "ALPINE-CVE-2023-6237",
+                  "modified": "2026-12-03T23:32:47.194878Z"
+                },
+                {
+                  "id": "ALPINE-CVE-2024-0727",
+                  "modified": "2026-12-03T23:32:51.142237Z"
+                },
+                {
+                  "id": "ALPINE-CVE-2024-13176",
+                  "modified": "2026-12-03T23:32:47.262171Z"
+                },
+                {
+                  "id": "ALPINE-CVE-2024-2511",
+                  "modified": "2026-12-03T23:32:47.531816Z"
+                },
+                {
+                  "id": "ALPINE-CVE-2024-4603",
+                  "modified": "2026-12-03T23:32:44.378504Z"
+                },
+                {
+                  "id": "ALPINE-CVE-2024-4741",
+                  "modified": "2026-12-03T23:32:48.197177Z"
+                },
+                {
+                  "id": "ALPINE-CVE-2024-5535",
+                  "modified": "2026-12-03T23:31:00.579759Z"
+                },
+                {
+                  "id": "ALPINE-CVE-2024-6119",
+                  "modified": "2026-12-03T23:33:04.124129Z"
+                },
+                {
+                  "id": "ALPINE-CVE-2024-9143",
+                  "modified": "2026-12-03T23:32:48.362479Z"
+                }
+              ]
+            }
+          ]
+        }
+      headers:
+        Content-Length:
+          - "5325"
+        Content-Type:
+          - application/json
+      status: 200 OK
+      code: 200
+      duration: 0s

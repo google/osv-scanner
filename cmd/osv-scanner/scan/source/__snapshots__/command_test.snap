@@ -239,7 +239,7 @@ Loaded filter from: <rootdir>/testdata/locks-many/osv-scanner-test.toml
           "rules": [],
           "supportedTaxonomies": [],
           "taxa": [],
-          "version": "2.8.0"
+          "version": "2.8.1"
         },
         "extensions": []
       },
@@ -530,7 +530,7 @@ Total 1 package affected by 1 known vulnerability (1 Critical, 0 High, 0 Medium,
           ],
           "supportedTaxonomies": [],
           "taxa": [],
-          "version": "2.8.0"
+          "version": "2.8.1"
         },
         "extensions": []
       },
@@ -2121,6 +2121,97 @@ No issues found
 
 ---
 
+[TestCommand/os_packages_in_osv-scanner.json_format - 1 - stdout]
+Scanned <rootdir>/testdata/locks-insecure/osv-scanner-os-packages.json file and found 2 packages
+
+Total 2 packages affected by 74 known vulnerabilities (8 Critical, 26 High, 29 Medium, 3 Low, 8 Unknown) from 2 ecosystems.
+68 vulnerabilities can be fixed.
+
++----------------------------------------+------+--------------+---------+------------------+------------------+------------------------------------------------------+
+| OSV URL                                | CVSS | ECOSYSTEM    | PACKAGE | VERSION          | FIXED VERSION    | SOURCE                                               |
++----------------------------------------+------+--------------+---------+------------------+------------------+------------------------------------------------------+
+| https://osv.dev/ALPINE-CVE-2023-5678   | 5.3  | Alpine:v3.18 | openssl | 3.1.4-r0         | 3.1.4-r1         | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/ALPINE-CVE-2023-6129   | 6.5  | Alpine:v3.18 | openssl | 3.1.4-r0         | 3.1.4-r3         | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/ALPINE-CVE-2023-6237   | 5.9  | Alpine:v3.18 | openssl | 3.1.4-r0         | 3.1.4-r4         | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/ALPINE-CVE-2024-0727   | 5.5  | Alpine:v3.18 | openssl | 3.1.4-r0         | 3.1.4-r5         | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/ALPINE-CVE-2024-13176  | 4.6  | Alpine:v3.18 | openssl | 3.1.4-r0         | 3.1.8-r0         | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/ALPINE-CVE-2024-2511   | 5.9  | Alpine:v3.18 | openssl | 3.1.4-r0         | 3.1.4-r6         | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/ALPINE-CVE-2024-4603   | 5.3  | Alpine:v3.18 | openssl | 3.1.4-r0         | 3.1.5-r0         | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/ALPINE-CVE-2024-4741   | 9.8  | Alpine:v3.18 | openssl | 3.1.4-r0         | 3.1.6-r0         | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/ALPINE-CVE-2024-5535   | 9.1  | Alpine:v3.18 | openssl | 3.1.4-r0         | 3.1.6-r0         | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/ALPINE-CVE-2024-6119   | 7.5  | Alpine:v3.18 | openssl | 3.1.4-r0         | 3.1.7-r0         | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/ALPINE-CVE-2024-9143   | 8.8  | Alpine:v3.18 | openssl | 3.1.4-r0         | 3.1.7-r1         | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/DSA-5532-1             |      | Debian:12    | openssl | 3.0.11-1~deb12u1 | 3.0.11-1~deb12u2 | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/DSA-5764-1             |      | Debian:12    | openssl | 3.0.11-1~deb12u1 | 3.0.14-1~deb12u2 | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/DSA-6015-1             |      | Debian:12    | openssl | 3.0.11-1~deb12u1 | 3.0.17-1~deb12u3 | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/DSA-6113-1             |      | Debian:12    | openssl | 3.0.11-1~deb12u1 | 3.0.18-1~deb12u2 | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/DSA-6201-1             |      | Debian:12    | openssl | 3.0.11-1~deb12u1 | 3.0.19-1~deb12u2 | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/DSA-6335-1             |      | Debian:12    | openssl | 3.0.11-1~deb12u1 | 3.0.20-1~deb12u2 | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/DEBIAN-CVE-2023-5363   | 7.5  | Debian:12    | openssl | 3.0.11-1~deb12u1 | 3.0.11-1~deb12u2 | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/DEBIAN-CVE-2023-5678   | 5.3  | Debian:12    | openssl | 3.0.11-1~deb12u1 | 3.0.13-1~deb12u1 | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/DEBIAN-CVE-2023-6129   | 6.5  | Debian:12    | openssl | 3.0.11-1~deb12u1 | 3.0.13-1~deb12u1 | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/DEBIAN-CVE-2023-6237   | 5.9  | Debian:12    | openssl | 3.0.11-1~deb12u1 | 3.0.13-1~deb12u1 | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/DEBIAN-CVE-2024-0727   | 5.5  | Debian:12    | openssl | 3.0.11-1~deb12u1 | 3.0.13-1~deb12u1 | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/DEBIAN-CVE-2024-13176  | 4.6  | Debian:12    | openssl | 3.0.11-1~deb12u1 | 3.0.16-1~deb12u1 | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/DEBIAN-CVE-2024-2511   | 5.9  | Debian:12    | openssl | 3.0.11-1~deb12u1 | 3.0.14-1~deb12u1 | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/DEBIAN-CVE-2024-4603   | 5.3  | Debian:12    | openssl | 3.0.11-1~deb12u1 | 3.0.14-1~deb12u1 | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/DEBIAN-CVE-2024-4741   | 9.8  | Debian:12    | openssl | 3.0.11-1~deb12u1 | 3.0.14-1~deb12u1 | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/DEBIAN-CVE-2024-5535   | 9.1  | Debian:12    | openssl | 3.0.11-1~deb12u1 | 3.0.15-1~deb12u1 | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/DEBIAN-CVE-2024-6119   | 7.5  | Debian:12    | openssl | 3.0.11-1~deb12u1 | 3.0.14-1~deb12u2 | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/DEBIAN-CVE-2024-9143   | 8.8  | Debian:12    | openssl | 3.0.11-1~deb12u1 | 3.0.15-1~deb12u1 | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/DEBIAN-CVE-2025-15467  | 8.8  | Debian:12    | openssl | 3.0.11-1~deb12u1 | 3.0.18-1~deb12u2 | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/DEBIAN-CVE-2025-68160  | 4.7  | Debian:12    | openssl | 3.0.11-1~deb12u1 | 3.0.18-1~deb12u2 | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/DEBIAN-CVE-2025-69418  | 4.0  | Debian:12    | openssl | 3.0.11-1~deb12u1 | 3.0.18-1~deb12u2 | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/DEBIAN-CVE-2025-69419  | 7.4  | Debian:12    | openssl | 3.0.11-1~deb12u1 | 3.0.18-1~deb12u2 | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/DEBIAN-CVE-2025-69420  | 7.5  | Debian:12    | openssl | 3.0.11-1~deb12u1 | 3.0.18-1~deb12u2 | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/DEBIAN-CVE-2025-69421  | 7.5  | Debian:12    | openssl | 3.0.11-1~deb12u1 | 3.0.18-1~deb12u2 | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/DEBIAN-CVE-2025-9230   | 9.8  | Debian:12    | openssl | 3.0.11-1~deb12u1 | 3.0.17-1~deb12u3 | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/DEBIAN-CVE-2025-9232   | 5.9  | Debian:12    | openssl | 3.0.11-1~deb12u1 | 3.0.17-1~deb12u3 | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/DEBIAN-CVE-2026-107493 | 7.7  | Debian:12    | openssl | 3.0.11-1~deb12u1 | --               | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/DEBIAN-CVE-2026-107496 | 7.5  | Debian:12    | openssl | 3.0.11-1~deb12u1 | --               | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/DEBIAN-CVE-2026-120666 | 6.5  | Debian:12    | openssl | 3.0.11-1~deb12u1 | --               | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/DEBIAN-CVE-2026-121481 | 5.9  | Debian:12    | openssl | 3.0.11-1~deb12u1 | --               | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/DEBIAN-CVE-2026-22795  | 5.5  | Debian:12    | openssl | 3.0.11-1~deb12u1 | 3.0.18-1~deb12u2 | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/DEBIAN-CVE-2026-22796  | 5.3  | Debian:12    | openssl | 3.0.11-1~deb12u1 | 3.0.18-1~deb12u2 | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/DEBIAN-CVE-2026-28387  | 8.1  | Debian:12    | openssl | 3.0.11-1~deb12u1 | 3.0.19-1~deb12u2 | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/DEBIAN-CVE-2026-28388  | 7.5  | Debian:12    | openssl | 3.0.11-1~deb12u1 | 3.0.19-1~deb12u2 | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/DEBIAN-CVE-2026-28389  | 7.5  | Debian:12    | openssl | 3.0.11-1~deb12u1 | 3.0.19-1~deb12u2 | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/DEBIAN-CVE-2026-28390  | 7.5  | Debian:12    | openssl | 3.0.11-1~deb12u1 | 3.0.19-1~deb12u2 | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/DEBIAN-CVE-2026-31789  | 9.8  | Debian:12    | openssl | 3.0.11-1~deb12u1 | 3.0.19-1~deb12u2 | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/DEBIAN-CVE-2026-31790  | 7.5  | Debian:12    | openssl | 3.0.11-1~deb12u1 | 3.0.19-1~deb12u2 | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/DEBIAN-CVE-2026-34180  | 7.5  | Debian:12    | openssl | 3.0.11-1~deb12u1 | 3.0.20-1~deb12u2 | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/DEBIAN-CVE-2026-34182  | 9.1  | Debian:12    | openssl | 3.0.11-1~deb12u1 | 3.0.20-1~deb12u2 | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/DEBIAN-CVE-2026-35189  | 5.3  | Debian:12    | openssl | 3.0.11-1~deb12u1 | 3.0.22-1~deb12u2 | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/DEBIAN-CVE-2026-42766  | 5.9  | Debian:12    | openssl | 3.0.11-1~deb12u1 | 3.0.20-1~deb12u2 | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/DEBIAN-CVE-2026-42767  | 5.9  | Debian:12    | openssl | 3.0.11-1~deb12u1 | 3.0.22-1~deb12u1 | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/DEBIAN-CVE-2026-42770  | 3.7  | Debian:12    | openssl | 3.0.11-1~deb12u1 | 3.0.20-1~deb12u2 | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/DEBIAN-CVE-2026-45445  | 7.5  | Debian:12    | openssl | 3.0.11-1~deb12u1 | 3.0.20-1~deb12u2 | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/DEBIAN-CVE-2026-45446  | 4.8  | Debian:12    | openssl | 3.0.11-1~deb12u1 | 3.0.20-1~deb12u2 | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/DEBIAN-CVE-2026-45447  | 8.8  | Debian:12    | openssl | 3.0.11-1~deb12u1 | 3.0.20-1~deb12u2 | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/DEBIAN-CVE-2026-54872  | 3.7  | Debian:12    | openssl | 3.0.11-1~deb12u1 | 3.0.22-1~deb12u2 | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/DEBIAN-CVE-2026-54874  | 7.5  | Debian:12    | openssl | 3.0.11-1~deb12u1 | 3.0.22-1~deb12u1 | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/DEBIAN-CVE-2026-63072  | 7.5  | Debian:12    | openssl | 3.0.11-1~deb12u1 | 3.0.22-1~deb12u1 | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/DEBIAN-CVE-2026-63074  | 5.9  | Debian:12    | openssl | 3.0.11-1~deb12u1 | 3.0.22-1~deb12u1 | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/DEBIAN-CVE-2026-63076  | 7.5  | Debian:12    | openssl | 3.0.11-1~deb12u1 | 3.0.22-1~deb12u1 | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/DEBIAN-CVE-2026-7383   | 8.1  | Debian:12    | openssl | 3.0.11-1~deb12u1 | 3.0.20-1~deb12u2 | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/DEBIAN-CVE-2026-75803  | 9.1  | Debian:12    | openssl | 3.0.11-1~deb12u1 | 3.0.22-1~deb12u1 | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/DEBIAN-CVE-2026-75805  | 5.3  | Debian:12    | openssl | 3.0.11-1~deb12u1 | 3.0.22-1~deb12u2 | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/DEBIAN-CVE-2026-75806  | 5.3  | Debian:12    | openssl | 3.0.11-1~deb12u1 | 3.0.22-1~deb12u2 | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/DEBIAN-CVE-2026-77696  | 3.7  | Debian:12    | openssl | 3.0.11-1~deb12u1 | 3.0.22-1~deb12u2 | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/DEBIAN-CVE-2026-84782  | 8.2  | Debian:12    | openssl | 3.0.11-1~deb12u1 | 3.0.22-1~deb12u2 | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/DEBIAN-CVE-2026-84786  | 7.5  | Debian:12    | openssl | 3.0.11-1~deb12u1 | --               | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/DEBIAN-CVE-2026-9076   | 7.5  | Debian:12    | openssl | 3.0.11-1~deb12u1 | 3.0.20-1~deb12u2 | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/DEBIAN-CVE-2026-95690  | 5.3  | Debian:12    | openssl | 3.0.11-1~deb12u1 | --               | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/DLA-4795-1             |      | Debian:12    | openssl | 3.0.11-1~deb12u1 | 3.0.22-1~deb12u1 | testdata/locks-insecure/osv-scanner-os-packages.json |
+| https://osv.dev/DLA-4859-1             |      | Debian:12    | openssl | 3.0.11-1~deb12u1 | 3.0.22-1~deb12u2 | testdata/locks-insecure/osv-scanner-os-packages.json |
++----------------------------------------+------+--------------+---------+------------------+------------------+------------------------------------------------------+
+
+---
+
+[TestCommand/os_packages_in_osv-scanner.json_format - 2 - stderr]
+
+---
+
 [TestCommand/output_format_markdown_table - 1 - stdout]
 Scanning dir ./testdata/locks-many-with-insecure/package-lock.json
 Scanned <rootdir>/testdata/locks-many-with-insecure/package-lock.json file and found 1 package
@@ -2531,6 +2622,35 @@ Scanning dir ./testdata/locks-insecure
 Scanned <rootdir>/testdata/locks-insecure/bun.lock file and found 2 packages
 Scanned <rootdir>/testdata/locks-insecure/composer.lock file and found 1 package
 Scanned <rootdir>/testdata/locks-insecure/osv-scanner-custom.json file and found 2 packages
+
+---
+
+[TestCommand/unknown_ecosystems_in_osv-scanner.json_format - 1 - stdout]
+Scanned <rootdir>/testdata/locks-insecure/osv-scanner-unknown-ecosystems.json file and found 2 packages
+<rootdir>/testdata/locks-insecure/osv-scanner-unknown-ecosystems.json: package "openssl" has unknown ecosystem "Debain:12" and will not be checked
+Filtered 1 local/unscannable package/s from the scan.
+
+Total 1 package affected by 5 known vulnerabilities (0 Critical, 1 High, 4 Medium, 0 Low, 0 Unknown) from 1 ecosystem.
+5 vulnerabilities can be fixed.
+
++-------------------------------------+------+-----------+----------+---------+---------------+-------------------------------------------------------------+
+| OSV URL                             | CVSS | ECOSYSTEM | PACKAGE  | VERSION | FIXED VERSION | SOURCE                                                      |
++-------------------------------------+------+-----------+----------+---------+---------------+-------------------------------------------------------------+
+| https://osv.dev/PYSEC-2018-28       | 7.5  | PyPI      | requests | 2.19.0  | 2.20.0        | testdata/locks-insecure/osv-scanner-unknown-ecosystems.json |
+| https://osv.dev/GHSA-x84v-xcm2-53pg |      |           |          |         |               |                                                             |
+| https://osv.dev/PYSEC-2023-74       | 6.1  | PyPI      | requests | 2.19.0  | 2.31.0        | testdata/locks-insecure/osv-scanner-unknown-ecosystems.json |
+| https://osv.dev/GHSA-j8r2-6x86-q33q |      |           |          |         |               |                                                             |
+| https://osv.dev/PYSEC-2026-1872     | 5.3  | PyPI      | requests | 2.19.0  | 2.32.4        | testdata/locks-insecure/osv-scanner-unknown-ecosystems.json |
+| https://osv.dev/GHSA-9hjg-9r4m-mvj7 |      |           |          |         |               |                                                             |
+| https://osv.dev/PYSEC-2026-1873     | 5.6  | PyPI      | requests | 2.19.0  | 2.32.0        | testdata/locks-insecure/osv-scanner-unknown-ecosystems.json |
+| https://osv.dev/GHSA-9wx4-h78v-vm56 |      |           |          |         |               |                                                             |
+| https://osv.dev/PYSEC-2026-2275     | 5.5  | PyPI      | requests | 2.19.0  | 2.33.0        | testdata/locks-insecure/osv-scanner-unknown-ecosystems.json |
+| https://osv.dev/GHSA-gc5v-m9x4-r6x2 |      |           |          |         |               |                                                             |
++-------------------------------------+------+-----------+----------+---------+---------------+-------------------------------------------------------------+
+
+---
+
+[TestCommand/unknown_ecosystems_in_osv-scanner.json_format - 2 - stderr]
 
 ---
 
@@ -4064,7 +4184,7 @@ Total 1 package affected by 2 known vulnerabilities (0 Critical, 0 High, 0 Mediu
           ],
           "supportedTaxonomies": [],
           "taxa": [],
-          "version": "2.8.0"
+          "version": "2.8.1"
         },
         "extensions": []
       },

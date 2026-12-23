@@ -93,7 +93,7 @@ func (a *Annotator) Annotate(_ context.Context, _ *annotator.ScanInput, results 
 	})
 
 	for _, psr := range sorted {
-		parsedPkg := imodels.ParsePackage(psr)
+		parsedPkg := osvutil.ParsePackage(psr)
 
 		// 1. Filter Unscannable Packages
 		isScannable := false
@@ -247,7 +247,7 @@ func (a *Annotator) PreFilteredPackageCount() int {
 // IgnoredPackageMessage returns the message logged when a package is filtered
 // out because of an `ignore = true` package override.
 func IgnoredPackageMessage(pkg *extractor.Package, ignoreLine *config.PackageOverrideEntry) string {
-	parsedPkg := imodels.ParsePackage(pkg)
+	parsedPkg := osvutil.ParsePackage(pkg)
 	pkgString := fmt.Sprintf("%s/%s/%s", parsedPkg.Ecosystem.String(), imodels.DisplayName(pkg), parsedPkg.Version)
 
 	reason := ignoreLine.Reason
