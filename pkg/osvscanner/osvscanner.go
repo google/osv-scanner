@@ -152,6 +152,9 @@ func DoScan(actions ScannerActions) (models.VulnerabilityResults, error) {
 
 	scanResults.Inventory = *packagesAndFindings
 
+	// Remove packages that only match an ignore override after enrichment
+	filter.RemoveIgnoredPackagesAfterEnrichment(&scanResults.Inventory, &scanResults.ConfigManager)
+
 	// Retrieve the unscannable packages that were filtered out during annotation
 	// and add them back to the output if ShowAllPackages is enabled.
 	reattachUnscannablePackages(filterAnno, &scanResults.Inventory)
@@ -261,7 +264,8 @@ func DoContainerScan(actions ScannerActions) (models.VulnerabilityResults, error
 		return models.VulnerabilityResults{}, err
 	}
 
-	if inventoryIsEmpty(scalibrSR.Inventory) {
+	filterAnno := findFilterAnnotator(plugins)
+	if inventoryIsEmpty(scalibrSR.Inventory) && (filterAnno == nil || !filterAnno.HasIgnoredPackages()) {
 		return models.VulnerabilityResults{}, ErrNoPackagesFound
 	}
 
@@ -280,9 +284,12 @@ func DoContainerScan(actions ScannerActions) (models.VulnerabilityResults, error
 		cmdlogger.Warnf("No container image metadata found in scan results")
 	}
 
+	// Remove packages that only match an ignore override after enrichment
+	// (e.g. Ubuntu chisel packages whose source names are filled in by an enricher)
+	filter.RemoveIgnoredPackagesAfterEnrichment(&scanResults.Inventory, &scanResults.ConfigManager)
+
 	// Retrieve the unscannable packages that were filtered out during annotation
 	// and add them back to the output if ShowAllPackages is enabled.
-	filterAnno := findFilterAnnotator(plugins)
 	reattachUnscannablePackages(filterAnno, &scanResults.Inventory)
 
 	return finalizeScanResult(scanResults, actions)
