@@ -50,6 +50,7 @@ You can specify overrides for particular packages to have them either ignored en
 [[PackageOverrides]]
 # One or more fields to match each package against:
 name = "lib"
+# nameType = "any" # Optional: match any name, only the binary name, or only the source name
 # nameIsRegex = true # Optional: treat name as a regular expression pattern
 version = "1.0.0"
 ecosystem = "Go"
@@ -105,6 +106,41 @@ reason = "internal packages should not be checked"
 ```
 
 When `nameIsRegex` is set to `true`, the `name` field is treated as a regular expression pattern. The pattern is automatically anchored to match the full package name (i.e. `^pattern$`). Standard [Go regular expression syntax](https://pkg.go.dev/regexp/syntax) is supported. An invalid regex pattern will cause a config loading error.
+
+For image scans, if `ignore = true` removes all scannable packages and there are no other findings, OSV-Scanner exits with code 0. An image with no scannable packages to begin with still returns exit code 128 by default.
+
+### OS packages
+
+Use `nameType` to choose which package name an override matches. If you set `nameType`, you must also set `name`. The same selection applies to exact names and regular expressions, for both vulnerability and license overrides.
+
+- `"any"` (default): match either the installed binary name or the name used for OSV lookups. For non-OS packages, this matches the usual package name.
+- `"binary"`: match only the installed OS package name (dpkg, APK, or RPM).
+- `"source"`: match only the dpkg source or APK origin. When a Debian or Ubuntu dpkg record omits `Source`, the source name is the binary name. If the source is unknown, the rule does not match.
+
+`nameType` changes only how OSV-Scanner matches `name`. The `version` field always matches the version used for OSV lookups, which can differ from the installed binary version.
+
+For example, an Ubuntu image can contain a `coreutils` binary and a `gnu-coreutils` binary built from the `coreutils` source. By default, `name = "coreutils"` matches both. Use `"binary"` to select just the first:
+
+```toml
+[[PackageOverrides]]
+name = "coreutils"
+nameType = "binary"
+ecosystem = "Ubuntu"
+ignore = true
+```
+
+To ignore vulnerabilities for binaries built from either the `openssl` or `glibc` source package while still checking licenses:
+
+```toml
+[[PackageOverrides]]
+name = "openssl|glibc"
+nameType = "source"
+nameIsRegex = true
+ecosystem = "Ubuntu"
+vulnerability.ignore = true
+```
+
+Chiseled Ubuntu images record only binary names. OSV-Scanner may already have queried OSV for vulnerabilities before it applies a source-name ignore. With `--offline`, or when the lookup returns no mapping, a source-only rule cannot match these packages.
 
 ## Scan Go Mod Version
 
