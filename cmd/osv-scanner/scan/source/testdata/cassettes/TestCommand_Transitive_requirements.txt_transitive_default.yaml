@@ -12,7 +12,7 @@ interactions:
           "queries": [
             {
               "package": {"ecosystem": "PyPI", "name": "certifi"},
-              "version": "2026.10.23"
+              "version": "2026.11.20"
             },
             {"package": {"ecosystem": "PyPI", "name": "chardet"}, "version": "3.0.4"},
             {"package": {"ecosystem": "PyPI", "name": "click"}, "version": "8.5.1"},
@@ -40,7 +40,7 @@ interactions:
       proto: HTTP/2.0
       proto_major: 2
       proto_minor: 0
-      content_length: 3846
+      content_length: 4266
       body: |
         {
           "results": [
@@ -55,18 +55,24 @@ interactions:
                 },
                 {"id": "GHSA-68w8-qjq3-2gfm", "modified": "2024-09-20T15:46:52.557962Z"},
                 {"id": "GHSA-6w2r-r2m5-xq5w", "modified": "2026-09-10T03:50:27.987884Z"},
+                {"id": "GHSA-76g2-x83x-73r7", "modified": "2026-12-17T21:00:04.463140Z"},
+                {"id": "GHSA-7cqx-w4gp-37v7", "modified": "2026-12-17T21:00:04.458652Z"},
                 {"id": "GHSA-7xr5-9hcq-chf9", "modified": "2026-09-10T03:50:25.160016Z"},
                 {"id": "GHSA-8cjm-8mp7-r2xf", "modified": "2026-09-10T03:50:48.806230Z"},
                 {"id": "GHSA-8qcx-xf44-272x", "modified": "2026-09-10T03:51:11.070082Z"},
                 {"id": "GHSA-8x94-hmjh-97hq", "modified": "2026-02-04T02:45:55.690257Z"},
                 {"id": "GHSA-923m-gv2p-w5qp", "modified": "2026-09-10T03:50:48.942703Z"},
+                {"id": "GHSA-c37w-4pqp-2hm7", "modified": "2026-12-17T21:00:04.456053Z"},
                 {"id": "GHSA-crhf-3pfg-w68w", "modified": "2026-09-10T03:51:11.475072Z"},
                 {"id": "GHSA-frmv-pr5f-9mcr", "modified": "2026-06-05T14:45:52.053173Z"},
                 {"id": "GHSA-h7pc-vwp9-298g", "modified": "2026-09-10T03:50:49.784603Z"},
+                {"id": "GHSA-mxcg-2f2x-4q92", "modified": "2026-12-17T20:00:04.289301Z"},
                 {"id": "GHSA-q238-5cxm-5c9h", "modified": "2026-10-12T14:45:06.559694Z"},
                 {"id": "GHSA-qw25-v68c-qjf3", "modified": "2026-09-10T03:50:58.508072Z"},
+                {"id": "GHSA-rpcg-ffqj-qpjw", "modified": "2026-12-17T21:00:04.446369Z"},
                 {"id": "GHSA-rrqc-c2jx-6jgv", "modified": "2026-07-07T17:57:34.018251Z"},
                 {"id": "GHSA-wvqv-fj8w-qmhm", "modified": "2026-10-01T17:56:17.845009Z"},
+                {"id": "GHSA-x869-hccf-fv7r", "modified": "2026-12-17T21:00:04.453007Z"},
                 {"id": "PYSEC-2021-98", "modified": "2023-12-06T01:01:16.755410Z"},
                 {"id": "PYSEC-2026-1297", "modified": "2026-07-07T17:57:34.018251Z"},
                 {"id": "PYSEC-2026-3717", "modified": "2026-10-01T17:15:02.507678Z"},
@@ -146,7 +152,7 @@ interactions:
         }
       headers:
         Content-Length:
-          - "3846"
+          - "4266"
         Content-Type:
           - application/json
       status: 200 OK

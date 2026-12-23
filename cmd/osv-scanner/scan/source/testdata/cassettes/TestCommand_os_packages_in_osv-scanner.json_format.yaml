@@ -29,7 +29,7 @@ interactions:
       proto: HTTP/2.0
       proto_major: 2
       proto_minor: 0
-      content_length: 5325
+      content_length: 5398
       body: |
         {
           "results": [
@@ -128,12 +128,16 @@ interactions:
                   "modified": "2026-12-07T16:00:05.604615Z"
                 },
                 {
+                  "id": "DEBIAN-CVE-2026-120664",
+                  "modified": "2026-12-23T05:00:07.692470Z"
+                },
+                {
                   "id": "DEBIAN-CVE-2026-120666",
                   "modified": "2026-12-08T10:00:17.040364Z"
                 },
                 {
                   "id": "DEBIAN-CVE-2026-121481",
-                  "modified": "2026-12-05T17:06:56.568148Z"
+                  "modified": "2026-12-23T09:47:37.390923Z"
                 },
                 {
                   "id": "DEBIAN-CVE-2026-22795",
@@ -254,7 +258,7 @@ interactions:
                 },
                 {
                   "id": "DEBIAN-CVE-2026-95690",
-                  "modified": "2026-12-05T17:09:23.085629Z"
+                  "modified": "2026-12-23T09:47:33.375762Z"
                 },
                 {"id": "DLA-4795-1", "modified": "2026-11-20T01:28:32.731742Z"},
                 {"id": "DLA-4859-1", "modified": "2026-11-20T01:28:31.414508Z"},
@@ -318,7 +322,7 @@ interactions:
         }
       headers:
         Content-Length:
-          - "5325"
+          - "5398"
         Content-Type:
           - application/json
       status: 200 OK

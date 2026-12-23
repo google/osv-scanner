@@ -5,7 +5,7 @@ interactions:
       proto: HTTP/1.1
       proto_major: 1
       proto_minor: 1
-      content_length: 2838
+      content_length: 2790
       host: api.osv.dev
       body: |
         {
@@ -15,10 +15,7 @@ interactions:
               "version": "3.4.0-r0"
             },
             {
-              "package": {
-                "ecosystem": "Alpine:v3.17",
-                "name": "alpine-baselayout-data"
-              },
+              "package": {"ecosystem": "Alpine:v3.17", "name": "alpine-baselayout-data"},
               "version": "3.4.0-r0"
             },
             {
@@ -35,10 +32,7 @@ interactions:
               "version": "1.36.1-r27"
             },
             {
-              "package": {
-                "ecosystem": "Alpine:v3.17",
-                "name": "ca-certificates-bundle"
-              },
+              "package": {"ecosystem": "Alpine:v3.17", "name": "ca-certificates-bundle"},
               "version": "20220614-r4"
             },
             {
@@ -117,7 +111,7 @@ interactions:
       proto: HTTP/2.0
       proto_major: 2
       proto_minor: 0
-      content_length: 2394
+      content_length: 2958
       body: |
         {
           "results": [
@@ -164,7 +158,7 @@ interactions:
                 },
                 {
                   "id": "DRUPAL-CORE-2026-006",
-                  "modified": "2026-09-10T03:45:21.445306Z"
+                  "modified": "2026-12-21T22:55:59.821708Z"
                 },
                 {
                   "id": "DRUPAL-CORE-2026-007",
@@ -195,12 +189,32 @@ interactions:
                   "id": "DRUPAL-CORE-2026-016",
                   "modified": "2026-10-17T17:00:03.186936Z"
                 },
+                {
+                  "id": "DRUPAL-CORE-2026-017",
+                  "modified": "2026-12-15T20:10:45.197287Z"
+                },
+                {
+                  "id": "DRUPAL-CORE-2026-018",
+                  "modified": "2026-11-18T18:11:08.077970Z"
+                },
+                {
+                  "id": "DRUPAL-CORE-2026-019",
+                  "modified": "2026-12-17T15:55:33.626317Z"
+                },
+                {
+                  "id": "DRUPAL-CORE-2026-020",
+                  "modified": "2026-12-21T06:41:10.327974Z"
+                },
                 {"id": "GHSA-83v7-c2cf-p9c2", "modified": "2025-12-10T23:41:07.744028Z"},
                 {"id": "GHSA-f3cj-mjqm-fhvj", "modified": "2026-09-10T03:51:05.381765Z"},
-                {"id": "GHSA-ghwc-95x2-682j", "modified": "2026-09-10T03:51:05.869506Z"},
+                {"id": "GHSA-ghwc-95x2-682j", "modified": "2026-12-22T16:45:05.066107Z"},
                 {"id": "GHSA-h89p-5896-f4q8", "modified": "2025-12-10T23:41:19.050806Z"},
                 {"id": "GHSA-m6vv-vcj8-w8m7", "modified": "2025-12-10T23:41:16.689525Z"},
                 {"id": "GHSA-mhpg-hpj5-73r2", "modified": "2026-02-03T03:15:35.495869Z"},
+                {"id": "GHSA-pw57-w545-279f", "modified": "2026-12-21T22:55:38.409758Z"},
+                {"id": "GHSA-qqvx-wc6h-6prm", "modified": "2026-12-17T15:55:33.626317Z"},
+                {"id": "GHSA-rxxp-22w8-2353", "modified": "2026-12-15T20:10:45.197287Z"},
+                {"id": "GHSA-x7hc-r9m3-67vr", "modified": "2026-12-21T22:55:59.821708Z"},
                 {"id": "GHSA-xmjc-63pr-2mpg", "modified": "2026-09-10T03:51:07.261847Z"}
               ]
             },
@@ -216,8 +230,8 @@ interactions:
             {},
             {
               "vulns": [
-                {"id": "CVE-2023-39137", "modified": "2026-10-28T02:30:53.096171Z"},
-                {"id": "CVE-2023-39139", "modified": "2026-10-28T02:30:21.830378Z"}
+                {"id": "CVE-2023-39137", "modified": "2026-12-08T05:45:53.286856Z"},
+                {"id": "CVE-2023-39139", "modified": "2026-12-08T05:45:47.497330Z"}
               ]
             },
             {},
@@ -246,7 +260,7 @@ interactions:
               "vulns": [
                 {
                   "id": "ALPINE-CVE-2025-26519",
-                  "modified": "2026-08-27T22:18:02.852041Z"
+                  "modified": "2026-12-03T23:33:04.678967Z"
                 }
               ]
             },
@@ -262,7 +276,7 @@ interactions:
         }
       headers:
         Content-Length:
-          - "2394"
+          - "2958"
         Content-Type:
           - application/json
       status: 200 OK
