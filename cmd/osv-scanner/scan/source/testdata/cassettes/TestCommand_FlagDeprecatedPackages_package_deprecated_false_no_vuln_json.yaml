@@ -5,7 +5,7 @@ interactions:
       proto: HTTP/1.1
       proto_major: 1
       proto_minor: 1
-      content_length: 550
+      content_length: 445
       host: api.osv.dev
       body: |
         {
@@ -25,10 +25,6 @@ interactions:
             {
               "package": {"ecosystem": "crates.io", "name": "hashbrown"},
               "version": "0.16.0"
-            },
-            {
-              "package": {"ecosystem": "crates.io", "name": "rust_clean"},
-              "version": "0.1.0"
             }
           ]
         }
@@ -41,12 +37,12 @@ interactions:
       proto: HTTP/2.0
       proto_major: 2
       proto_minor: 0
-      content_length: 28
+      content_length: 25
       body: |
-        {"results": [{}, {}, {}, {}, {}]}
+        {"results": [{}, {}, {}, {}]}
       headers:
         Content-Length:
-          - "28"
+          - "25"
         Content-Type:
           - application/json
       status: 200 OK

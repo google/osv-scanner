@@ -29,7 +29,7 @@
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "sourceInfo": "Identified by the javascript/packagelockjson extractor from <rootdir>/path/to/my/first/lockfile",
-      "licenseConcluded": "NOASSERTION",
+      "licenseConcluded": "ISC",
       "licenseDeclared": "NOASSERTION",
       "externalRefs": [
         {
@@ -47,7 +47,7 @@
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "sourceInfo": "Identified by the javascript/packagelockjson extractor from <rootdir>/path/to/my/second/lockfile",
-      "licenseConcluded": "NOASSERTION",
+      "licenseConcluded": "ISC",
       "licenseDeclared": "NOASSERTION",
       "externalRefs": [
         {
@@ -65,7 +65,7 @@
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "sourceInfo": "Identified by the javascript/packagelockjson extractor from <rootdir>/path/to/my/second/lockfile",
-      "licenseConcluded": "NOASSERTION",
+      "licenseConcluded": "ISC",
       "licenseDeclared": "NOASSERTION",
       "externalRefs": [
         {
@@ -83,7 +83,7 @@
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "sourceInfo": "Identified by the javascript/packagelockjson extractor from <rootdir>/path/to/my/third/lockfile",
-      "licenseConcluded": "NOASSERTION",
+      "licenseConcluded": "ISC",
       "licenseDeclared": "NOASSERTION",
       "externalRefs": [
         {
@@ -101,7 +101,7 @@
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "sourceInfo": "Identified by the javascript/packagelockjson extractor from <rootdir>/path/to/my/third/lockfile",
-      "licenseConcluded": "NOASSERTION",
+      "licenseConcluded": "ISC",
       "licenseDeclared": "NOASSERTION",
       "externalRefs": [
         {
@@ -263,7 +263,7 @@
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "sourceInfo": "Identified by the javascript/packagelockjson extractor from <rootdir>/path/to/my/first/lockfile",
-      "licenseConcluded": "NOASSERTION",
+      "licenseConcluded": "MIT",
       "licenseDeclared": "NOASSERTION",
       "externalRefs": [
         {
@@ -281,7 +281,7 @@
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "sourceInfo": "Identified by the javascript/packagelockjson extractor from <rootdir>/path/to/my/second/lockfile",
-      "licenseConcluded": "NOASSERTION",
+      "licenseConcluded": "Apache-2.0",
       "licenseDeclared": "NOASSERTION",
       "externalRefs": [
         {
@@ -299,7 +299,7 @@
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "sourceInfo": "Identified by the javascript/packagelockjson extractor from <rootdir>/path/to/my/second/lockfile",
-      "licenseConcluded": "NOASSERTION",
+      "licenseConcluded": "ISC",
       "licenseDeclared": "NOASSERTION",
       "externalRefs": [
         {
@@ -317,7 +317,7 @@
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "sourceInfo": "Identified by the javascript/packagelockjson extractor from <rootdir>/path/to/my/third/lockfile",
-      "licenseConcluded": "NOASSERTION",
+      "licenseConcluded": "ISC",
       "licenseDeclared": "NOASSERTION",
       "externalRefs": [
         {
@@ -335,7 +335,7 @@
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "sourceInfo": "Identified by the javascript/packagelockjson extractor from <rootdir>/path/to/my/third/lockfile",
-      "licenseConcluded": "NOASSERTION",
+      "licenseConcluded": "MIT",
       "licenseDeclared": "NOASSERTION",
       "externalRefs": [
         {
@@ -497,7 +497,7 @@
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "sourceInfo": "Identified by the javascript/packagelockjson extractor from <rootdir>/path/to/my/first/lockfile",
-      "licenseConcluded": "NOASSERTION",
+      "licenseConcluded": "Apache-2.0 AND MIT",
       "licenseDeclared": "NOASSERTION",
       "externalRefs": [
         {
@@ -533,7 +533,7 @@
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "sourceInfo": "Identified by the javascript/packagelockjson extractor from <rootdir>/path/to/my/second/lockfile",
-      "licenseConcluded": "NOASSERTION",
+      "licenseConcluded": "Apache-2.0",
       "licenseDeclared": "NOASSERTION",
       "externalRefs": [
         {
@@ -551,7 +551,7 @@
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "sourceInfo": "Identified by the javascript/packagelockjson extractor from <rootdir>/path/to/my/third/lockfile",
-      "licenseConcluded": "NOASSERTION",
+      "licenseConcluded": "Apache-2.0",
       "licenseDeclared": "NOASSERTION",
       "externalRefs": [
         {
@@ -569,7 +569,7 @@
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "sourceInfo": "Identified by the javascript/packagelockjson extractor from <rootdir>/path/to/my/third/lockfile",
-      "licenseConcluded": "NOASSERTION",
+      "licenseConcluded": "MIT",
       "licenseDeclared": "NOASSERTION",
       "externalRefs": [
         {
@@ -731,7 +731,7 @@
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "sourceInfo": "Identified by the php/composerlock extractor from <rootdir>/path/to/my/first/lockfile",
-      "licenseConcluded": "NOASSERTION",
+      "licenseConcluded": "MIT",
       "licenseDeclared": "NOASSERTION",
       "externalRefs": [
         {
@@ -749,7 +749,7 @@
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "sourceInfo": "Identified by the javascript/packagelockjson extractor from <rootdir>/path/to/my/second/lockfile",
-      "licenseConcluded": "NOASSERTION",
+      "licenseConcluded": "Apache-2.0",
       "licenseDeclared": "NOASSERTION",
       "externalRefs": [
         {
@@ -767,7 +767,7 @@
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "sourceInfo": "Identified by the javascript/packagelockjson extractor from <rootdir>/path/to/my/second/lockfile",
-      "licenseConcluded": "NOASSERTION",
+      "licenseConcluded": "ISC",
       "licenseDeclared": "NOASSERTION",
       "externalRefs": [
         {
@@ -785,7 +785,7 @@
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "sourceInfo": "Identified by the dotnet/packageslockjson extractor from <rootdir>/path/to/my/third/lockfile",
-      "licenseConcluded": "NOASSERTION",
+      "licenseConcluded": "ISC",
       "licenseDeclared": "NOASSERTION",
       "externalRefs": [
         {
@@ -803,7 +803,7 @@
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "sourceInfo": "Identified by the php/composerlock extractor from <rootdir>/path/to/my/third/lockfile",
-      "licenseConcluded": "NOASSERTION",
+      "licenseConcluded": "MIT",
       "licenseDeclared": "NOASSERTION",
       "externalRefs": [
         {
@@ -965,7 +965,7 @@
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "sourceInfo": "Identified by the javascript/packagelockjson extractor from <rootdir>/path/to/my/first/lockfile",
-      "licenseConcluded": "NOASSERTION",
+      "licenseConcluded": "MIT",
       "licenseDeclared": "NOASSERTION",
       "externalRefs": [
         {
@@ -983,7 +983,7 @@
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "sourceInfo": "Identified by the javascript/packagelockjson extractor from <rootdir>/path/to/my/second/lockfile",
-      "licenseConcluded": "NOASSERTION",
+      "licenseConcluded": "Apache-2.0",
       "licenseDeclared": "NOASSERTION",
       "externalRefs": [
         {
@@ -1001,7 +1001,7 @@
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "sourceInfo": "Identified by the javascript/packagelockjson extractor from <rootdir>/path/to/my/second/lockfile",
-      "licenseConcluded": "NOASSERTION",
+      "licenseConcluded": "ISC",
       "licenseDeclared": "NOASSERTION",
       "externalRefs": [
         {
@@ -1019,7 +1019,7 @@
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "sourceInfo": "Identified by the javascript/packagelockjson extractor from <rootdir>/path/to/my/third/lockfile",
-      "licenseConcluded": "NOASSERTION",
+      "licenseConcluded": "ISC",
       "licenseDeclared": "NOASSERTION",
       "externalRefs": [
         {
@@ -1037,7 +1037,7 @@
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "sourceInfo": "Identified by the javascript/packagelockjson extractor from <rootdir>/path/to/my/third/lockfile",
-      "licenseConcluded": "NOASSERTION",
+      "licenseConcluded": "MIT",
       "licenseDeclared": "NOASSERTION",
       "externalRefs": [
         {
@@ -1267,31 +1267,31 @@
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "sourceInfo": "Identified by the os/dpkg extractor from <rootdir>/var/lib/dpkg/status",
-      "licenseConcluded": "NOASSERTION",
+      "licenseConcluded": "MIT",
       "licenseDeclared": "NOASSERTION",
       "externalRefs": [
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:deb/libxml2@2.9.14%2Bdfsg-1.3"
+          "referenceLocator": "pkg:deb/debian/libxml2@2.9.14%2Bdfsg-1.3?distro=12/u0026source=libxml2"
         }
       ]
     },
     {
-      "name": "zlib",
-      "SPDXID": "SPDXRef-Package-zlib-<uuid>",
+      "name": "zlib1g",
+      "SPDXID": "SPDXRef-Package-zlib1g-<uuid>",
       "versionInfo": "1:1.2.13.dfsg-1",
       "supplier": "NOASSERTION",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "sourceInfo": "Identified by the os/dpkg extractor from <rootdir>/var/lib/dpkg/status",
-      "licenseConcluded": "NOASSERTION",
+      "licenseConcluded": "ISC",
       "licenseDeclared": "NOASSERTION",
       "externalRefs": [
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:deb/zlib@1:1.2.13.dfsg-1"
+          "referenceLocator": "pkg:deb/debian/zlib1g@1:1.2.13.dfsg-1?distro=12/u0026source=zlib"
         }
       ]
     }
@@ -1332,17 +1332,17 @@
     },
     {
       "spdxElementId": "SPDXRef-Package-main-<uuid>",
-      "relatedSpdxElement": "SPDXRef-Package-zlib-<uuid>",
+      "relatedSpdxElement": "SPDXRef-Package-zlib1g-<uuid>",
       "relationshipType": "CONTAINS"
     },
     {
-      "spdxElementId": "SPDXRef-Package-zlib-<uuid>",
+      "spdxElementId": "SPDXRef-Package-zlib1g-<uuid>",
       "relatedSpdxElement": "NOASSERTION",
       "relationshipType": "CONTAINS"
     },
     {
       "spdxElementId": "SPDXRef-File-<rootdir>-var-lib-dpkg-status-<hash>",
-      "relatedSpdxElement": "SPDXRef-Package-zlib-<uuid>",
+      "relatedSpdxElement": "SPDXRef-Package-zlib1g-<uuid>",
       "relationshipType": "DEPENDENCY_MANIFEST_OF"
     }
   ]
@@ -1414,7 +1414,7 @@
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "sourceInfo": "Identified by the javascript/packagelockjson extractor from <rootdir>/path/to/my/first/lockfile",
-      "licenseConcluded": "NOASSERTION",
+      "licenseConcluded": "ISC",
       "licenseDeclared": "NOASSERTION",
       "externalRefs": [
         {
@@ -1654,7 +1654,7 @@
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "sourceInfo": "Identified by the javascript/packagelockjson extractor from <rootdir>/path/to/my/first/lockfile",
-      "licenseConcluded": "NOASSERTION",
+      "licenseConcluded": "Apache-2.0 AND MIT",
       "licenseDeclared": "NOASSERTION",
       "externalRefs": [
         {
@@ -1734,7 +1734,7 @@
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "sourceInfo": "Identified by the javascript/packagelockjson extractor from <rootdir>/path/to/my/first/lockfile",
-      "licenseConcluded": "NOASSERTION",
+      "licenseConcluded": "MIT",
       "licenseDeclared": "NOASSERTION",
       "externalRefs": [
         {
@@ -1814,7 +1814,7 @@
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "sourceInfo": "Identified by the javascript/packagelockjson extractor from <rootdir>/path/to/my/first/lockfile",
-      "licenseConcluded": "NOASSERTION",
+      "licenseConcluded": "MIT",
       "licenseDeclared": "NOASSERTION",
       "externalRefs": [
         {
@@ -1894,7 +1894,7 @@
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "sourceInfo": "Identified by the javascript/packagelockjson extractor from <rootdir>/path/to/my/first/lockfile",
-      "licenseConcluded": "NOASSERTION",
+      "licenseConcluded": "MIT",
       "licenseDeclared": "NOASSERTION",
       "externalRefs": [
         {
@@ -1973,7 +1973,7 @@
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "sourceInfo": "Identified by the javascript/packagelockjson extractor from <rootdir>/path/to/my/first/lockfile",
-      "licenseConcluded": "NOASSERTION",
+      "licenseConcluded": "MIT",
       "licenseDeclared": "NOASSERTION",
       "externalRefs": [
         {
@@ -2053,7 +2053,7 @@
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "sourceInfo": "Identified by the javascript/packagelockjson extractor from <rootdir>/path/to/my/first/lockfile",
-      "licenseConcluded": "NOASSERTION",
+      "licenseConcluded": "MIT",
       "licenseDeclared": "NOASSERTION",
       "externalRefs": [
         {
@@ -2071,7 +2071,7 @@
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "sourceInfo": "Identified by the javascript/packagelockjson extractor from <rootdir>/path/to/my/second/lockfile",
-      "licenseConcluded": "NOASSERTION",
+      "licenseConcluded": "ISC",
       "licenseDeclared": "NOASSERTION",
       "externalRefs": [
         {
@@ -2177,7 +2177,7 @@
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "sourceInfo": "Identified by the javascript/packagelockjson extractor from <rootdir>/path/to/my/first/lockfile",
-      "licenseConcluded": "NOASSERTION",
+      "licenseConcluded": "MIT",
       "licenseDeclared": "NOASSERTION",
       "externalRefs": [
         {
@@ -2195,7 +2195,7 @@
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "sourceInfo": "Identified by the javascript/packagelockjson extractor from <rootdir>/path/to/my/second/lockfile",
-      "licenseConcluded": "NOASSERTION",
+      "licenseConcluded": "ISC",
       "licenseDeclared": "NOASSERTION",
       "externalRefs": [
         {
@@ -2213,7 +2213,7 @@
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "sourceInfo": "Identified by the javascript/packagelockjson extractor from <rootdir>/path/to/my/second/lockfile",
-      "licenseConcluded": "NOASSERTION",
+      "licenseConcluded": "ISC",
       "licenseDeclared": "NOASSERTION",
       "externalRefs": [
         {
@@ -2231,7 +2231,7 @@
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "sourceInfo": "Identified by the javascript/packagelockjson extractor from <rootdir>/path/to/my/third/lockfile",
-      "licenseConcluded": "NOASSERTION",
+      "licenseConcluded": "MIT",
       "licenseDeclared": "NOASSERTION",
       "externalRefs": [
         {
@@ -2249,7 +2249,7 @@
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "sourceInfo": "Identified by the javascript/packagelockjson extractor from <rootdir>/path/to/my/third/lockfile",
-      "licenseConcluded": "NOASSERTION",
+      "licenseConcluded": "Apache-2.0",
       "licenseDeclared": "NOASSERTION",
       "externalRefs": [
         {
@@ -2411,7 +2411,7 @@
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "sourceInfo": "Identified by the javascript/packagelockjson extractor from <rootdir>/path/to/my/first/lockfile",
-      "licenseConcluded": "NOASSERTION",
+      "licenseConcluded": "MIT",
       "licenseDeclared": "NOASSERTION",
       "externalRefs": [
         {
@@ -2429,7 +2429,7 @@
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "sourceInfo": "Identified by the javascript/packagelockjson extractor from <rootdir>/path/to/my/second/lockfile",
-      "licenseConcluded": "NOASSERTION",
+      "licenseConcluded": "ISC",
       "licenseDeclared": "NOASSERTION",
       "externalRefs": [
         {
@@ -2447,7 +2447,7 @@
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "sourceInfo": "Identified by the javascript/packagelockjson extractor from <rootdir>/path/to/my/second/lockfile",
-      "licenseConcluded": "NOASSERTION",
+      "licenseConcluded": "ISC",
       "licenseDeclared": "NOASSERTION",
       "externalRefs": [
         {
@@ -2465,7 +2465,7 @@
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "sourceInfo": "Identified by the javascript/packagelockjson extractor from <rootdir>/path/to/my/third/lockfile",
-      "licenseConcluded": "NOASSERTION",
+      "licenseConcluded": "MIT",
       "licenseDeclared": "NOASSERTION",
       "externalRefs": [
         {
@@ -2483,7 +2483,7 @@
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "sourceInfo": "Identified by the javascript/packagelockjson extractor from <rootdir>/path/to/my/third/lockfile",
-      "licenseConcluded": "NOASSERTION",
+      "licenseConcluded": "Apache-2.0",
       "licenseDeclared": "NOASSERTION",
       "externalRefs": [
         {
@@ -2645,7 +2645,7 @@
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "sourceInfo": "Identified by the javascript/packagelockjson extractor from <rootdir>/path/to/my/first/lockfile",
-      "licenseConcluded": "NOASSERTION",
+      "licenseConcluded": "MIT",
       "licenseDeclared": "NOASSERTION",
       "externalRefs": [
         {
@@ -2662,7 +2662,7 @@
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "sourceInfo": "Identified by the javascript/packagelockjson extractor from <rootdir>/path/to/my/second/lockfile",
-      "licenseConcluded": "NOASSERTION",
+      "licenseConcluded": "ISC",
       "licenseDeclared": "NOASSERTION",
       "externalRefs": [
         {
@@ -2680,7 +2680,7 @@
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "sourceInfo": "Identified by the javascript/packagelockjson extractor from <rootdir>/path/to/my/second/lockfile",
-      "licenseConcluded": "NOASSERTION",
+      "licenseConcluded": "ISC",
       "licenseDeclared": "NOASSERTION",
       "externalRefs": [
         {
@@ -2698,7 +2698,7 @@
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "sourceInfo": "Identified by the javascript/packagelockjson extractor from <rootdir>/path/to/my/third/lockfile",
-      "licenseConcluded": "NOASSERTION",
+      "licenseConcluded": "MIT",
       "licenseDeclared": "NOASSERTION",
       "externalRefs": [
         {
@@ -2716,7 +2716,7 @@
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "sourceInfo": "Identified by the javascript/packagelockjson extractor from <rootdir>/path/to/my/third/lockfile",
-      "licenseConcluded": "NOASSERTION",
+      "licenseConcluded": "Apache-2.0",
       "licenseDeclared": "NOASSERTION",
       "externalRefs": [
         {
@@ -2878,7 +2878,7 @@
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "sourceInfo": "Identified by the javascript/packagelockjson extractor from <rootdir>/path/to/my/first/lockfile",
-      "licenseConcluded": "NOASSERTION",
+      "licenseConcluded": "MIT",
       "licenseDeclared": "NOASSERTION",
       "externalRefs": [
         {
@@ -3038,7 +3038,7 @@
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "sourceInfo": "Identified by the javascript/packagelockjson extractor from <rootdir>/path/to/my/first/lockfile",
-      "licenseConcluded": "NOASSERTION",
+      "licenseConcluded": "MIT",
       "licenseDeclared": "NOASSERTION",
       "externalRefs": [
         {
@@ -3118,7 +3118,7 @@
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "sourceInfo": "Identified by the javascript/packagelockjson extractor from <rootdir>/path/to/my/first/lockfile",
-      "licenseConcluded": "NOASSERTION",
+      "licenseConcluded": "MIT",
       "licenseDeclared": "NOASSERTION",
       "externalRefs": [
         {
@@ -3198,7 +3198,7 @@
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "sourceInfo": "Identified by the javascript/packagelockjson extractor from <rootdir>/path/to/my/first/lockfile",
-      "licenseConcluded": "NOASSERTION",
+      "licenseConcluded": "MIT",
       "licenseDeclared": "NOASSERTION",
       "externalRefs": [
         {
@@ -3278,7 +3278,7 @@
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "sourceInfo": "Identified by the javascript/packagelockjson extractor from <rootdir>/path/to/my/first/lockfile",
-      "licenseConcluded": "NOASSERTION",
+      "licenseConcluded": "ISC",
       "licenseDeclared": "NOASSERTION",
       "externalRefs": [
         {
@@ -3296,7 +3296,7 @@
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "sourceInfo": "Identified by the javascript/packagelockjson extractor from <rootdir>/path/to/my/second/lockfile",
-      "licenseConcluded": "NOASSERTION",
+      "licenseConcluded": "MIT",
       "licenseDeclared": "NOASSERTION",
       "externalRefs": [
         {
@@ -5069,7 +5069,7 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:deb/libxml2@2.9.14%2Bdfsg-1.3"
+          "referenceLocator": "pkg:deb/debian/libxml2@2.9.14%2Bdfsg-1.3?distro=12/u0026source=libxml2"
         }
       ]
     },
@@ -5087,7 +5087,7 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:deb/openssl@3.0.2-0ubuntu1.15"
+          "referenceLocator": "pkg:deb/ubuntu/openssl@3.0.2-0ubuntu1.15?distro=22.04/u0026source=openssl"
         }
       ]
     }
@@ -5182,7 +5182,7 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:deb/openssl@3.0.2-0ubuntu1.15"
+          "referenceLocator": "pkg:deb/ubuntu/openssl@3.0.2-0ubuntu1.15?distro=22.04/u0026source=openssl"
         }
       ]
     }

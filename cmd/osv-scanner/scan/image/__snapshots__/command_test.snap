@@ -384,7 +384,7 @@ Package Ubuntu:20.04/shadow/1:4.8.1-1ubuntu5.20.04.5 has been filtered out becau
 Package Ubuntu:20.04/systemd/245.4-4ubuntu3.24 has been filtered out because: Just want to test only unimportant vulns
 Package Ubuntu:20.04/systemd/245.4-4ubuntu3.24 has been filtered out because: Just want to test only unimportant vulns
 Package Ubuntu:20.04/tar/1.30+dfsg-7ubuntu0.20.04.4 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/util-linux/1:2.34-0.1ubuntu9.6 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/util-linux/2.34-0.1ubuntu9.6 has been filtered out because: Just want to test only unimportant vulns
 Package Ubuntu:20.04/util-linux/2.34-0.1ubuntu9.6 has been filtered out because: Just want to test only unimportant vulns
 Package Ubuntu:20.04/util-linux/2.34-0.1ubuntu9.6 has been filtered out because: Just want to test only unimportant vulns
 Package Ubuntu:20.04/util-linux/2.34-0.1ubuntu9.6 has been filtered out because: Just want to test only unimportant vulns
@@ -455,7 +455,7 @@ Package Ubuntu:20.04/shadow/1:4.8.1-1ubuntu5.20.04.5 has been filtered out becau
 Package Ubuntu:20.04/systemd/245.4-4ubuntu3.24 has been filtered out because: Just want to test only unimportant vulns
 Package Ubuntu:20.04/systemd/245.4-4ubuntu3.24 has been filtered out because: Just want to test only unimportant vulns
 Package Ubuntu:20.04/tar/1.30+dfsg-7ubuntu0.20.04.4 has been filtered out because: Just want to test only unimportant vulns
-Package Ubuntu:20.04/util-linux/1:2.34-0.1ubuntu9.6 has been filtered out because: Just want to test only unimportant vulns
+Package Ubuntu:20.04/util-linux/2.34-0.1ubuntu9.6 has been filtered out because: Just want to test only unimportant vulns
 Package Ubuntu:20.04/util-linux/2.34-0.1ubuntu9.6 has been filtered out because: Just want to test only unimportant vulns
 Package Ubuntu:20.04/util-linux/2.34-0.1ubuntu9.6 has been filtered out because: Just want to test only unimportant vulns
 Package Ubuntu:20.04/util-linux/2.34-0.1ubuntu9.6 has been filtered out because: Just want to test only unimportant vulns
@@ -496,51 +496,49 @@ Scanning local image tarball "./testdata/test-ubuntu.tar"
 
 
 Container Scanning Result (Ubuntu 22.04.5 LTS) (Based on "ubuntu" image):
-Total 34 packages affected by 121 known vulnerabilities (13 Critical, 41 High, 50 Medium, 12 Low, 5 Unknown) from 1 ecosystem.
-78 vulnerabilities can be fixed.
+Total 32 packages affected by 115 known vulnerabilities (12 Critical, 33 High, 52 Medium, 11 Low, 7 Unknown) from 1 ecosystem.
+74 vulnerabilities can be fixed.
 
 
 Ubuntu:22.04
-+--------------------------------------------------------------------------------------------------------------------------------------------------------------+
-| Source:os:/var/lib/dpkg/status                                                                                                                               |
-+----------------+-----------------------------------------+-------------------------+------------+-------------------------+------------------+---------------+
-| SOURCE PACKAGE | INSTALLED VERSION                       | FIX AVAILABLE           | VULN COUNT | BINARY PACKAGES (COUNT) | INTRODUCED LAYER | IN BASE IMAGE |
-+----------------+-----------------------------------------+-------------------------+------------+-------------------------+------------------+---------------+
-| acl            | 2.3.1-1                                 | No fix available        |          2 | libacl1                 | # 4 Layer        | ubuntu        |
-| apt            | 2.4.13                                  | Fix Available           |          1 | apt, libapt-pkg6.0      | # 4 Layer        | ubuntu        |
-| attr           | 1:2.5.1-1build1                         | Fix Available           |          1 | libattr1                | # 4 Layer        | ubuntu        |
-| bzip2          | 1.0.8-5build1                           | Fix Available           |          1 | libbz2-1.0              | # 4 Layer        | ubuntu        |
-| coreutils      | 8.32-4.1ubuntu1.2                       | Partial fixes Available |          2 | coreutils               | # 4 Layer        | ubuntu        |
-| dash           | 0.5.11+git20210903+057cd650a4ed-3build1 | No fix available        |          2 | dash                    | # 4 Layer        | ubuntu        |
-| diffutils      | 1:3.8-0ubuntu2                          | Fix Available           |          1 | diffutils               | # 4 Layer        | ubuntu        |
-| dpkg           | 1.21.1ubuntu2.3                         | Fix Available           |          1 | dpkg                    | # 4 Layer        | ubuntu        |
-| gcc-12         | 12.3.0-1ubuntu1~22.04                   | Partial fixes Available |          8 | gcc-12-base... (3)      | # 4 Layer        | ubuntu        |
-| glibc          | 2.35-0ubuntu3.8                         | Partial fixes Available |         12 | libc-bin, libc6         | # 4 Layer        | ubuntu        |
-| gnupg2         | 2.2.27-3ubuntu2.1                       | Partial fixes Available |          6 | gpgv                    | # 4 Layer        | ubuntu        |
-| gnutls28       | 3.7.3-4ubuntu1.5                        | Partial fixes Available |         10 | libgnutls30             | # 4 Layer        | ubuntu        |
-| gzip           | 1.10-4ubuntu4.1                         | Fix Available           |          1 | gzip                    | # 4 Layer        | ubuntu        |
-| krb5           | 1.19.2-2ubuntu0.4                       | Partial fixes Available |          5 | libgssapi-krb5-2... (4) | # 4 Layer        | ubuntu        |
-| libcap2        | 1:2.44-1ubuntu0.22.04.1                 | Fix Available           |          2 | libcap2                 | # 4 Layer        | ubuntu        |
-| libgcrypt20    | 1.9.4-3ubuntu3                          | Fix Available           |          2 | libgcrypt20             | # 4 Layer        | ubuntu        |
-| libtasn1-6     | 4.18.0-4build1                          | Fix Available           |          2 | libtasn1-6              | # 4 Layer        | ubuntu        |
-| libtirpc       | 1.3.2-2ubuntu0.1                        | No fix available        |          2 | libtirpc-common... (2)  | # 4 Layer        | ubuntu        |
-| libzstd        | 1.4.8+dfsg-3build1                      | No fix available        |          1 | libzstd1                | # 4 Layer        | ubuntu        |
-| lz4            | 1.9.3-2build2                           | No fix available        |          1 | liblz4-1                | # 4 Layer        | ubuntu        |
-| ncurses        | 6.3-2ubuntu0.1                          | Fix Available           |          3 | libncurses6... (5)      | # 4 Layer        | ubuntu        |
-| openssl        | 3.0.2-0ubuntu1.18                       | Fix Available           |          8 | libssl3                 | # 4 Layer        | ubuntu        |
-| p11-kit        | 0.24.0-6build1                          | Fix Available           |          1 | libp11-kit0             | # 4 Layer        | ubuntu        |
-| pam            | 1.4.0-11ubuntu2.5                       | Partial fixes Available |          4 | libpam-modules... (4)   | # 4 Layer        | ubuntu        |
-| pcre2          | 10.39-3ubuntu0.1                        | Partial fixes Available |          2 | libpcre2-8-0            | # 4 Layer        | ubuntu        |
-| perl           | 5.34.0-3ubuntu1.3                       | Partial fixes Available |         15 | perl-base               | # 4 Layer        | ubuntu        |
-| sed            | 4.8-1ubuntu2                            | Fix Available           |          1 | sed                     | # 4 Layer        | ubuntu        |
-| shadow         | 1:4.8.1-2ubuntu2.2                      | Partial fixes Available |          2 | login, passwd           | # 4 Layer        | ubuntu        |
-| systemd        | 249.11-0ubuntu3.12                      | Partial fixes Available |          5 | libsystemd0... (2)      | # 4 Layer        | ubuntu        |
-| tar            | 1.34+dfsg-1ubuntu0.1.22.04.2            | Fix Available           |          4 | tar                     | # 4 Layer        | ubuntu        |
-| util-linux     | 1:2.37.2-4ubuntu3.4                     | No fix available        |          4 | bsdutils                | # 4 Layer        | ubuntu        |
-| util-linux     | 2.37.2-4ubuntu3.4                       | Partial fixes Available |          6 | libblkid1... (6)        | # 4 Layer        | ubuntu        |
-| xz-utils       | 5.2.5-2ubuntu1                          | Fix Available           |          2 | liblzma5                | # 4 Layer        | ubuntu        |
-| zlib           | 1:1.2.11.dfsg-2ubuntu9.2                | No fix available        |          1 | zlib1g                  | # 4 Layer        | ubuntu        |
-+----------------+-----------------------------------------+-------------------------+------------+-------------------------+------------------+---------------+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Source:os:/var/lib/dpkg/status                                                                                                                                  |
++----------------+-----------------------------------------+-------------------------+------------+----------------------------+------------------+---------------+
+| SOURCE PACKAGE | INSTALLED VERSION                       | FIX AVAILABLE           | VULN COUNT | BINARY PACKAGES (COUNT)    | INTRODUCED LAYER | IN BASE IMAGE |
++----------------+-----------------------------------------+-------------------------+------------+----------------------------+------------------+---------------+
+| acl            | 2.3.1-1                                 | No fix available        |          2 | libacl1                    | # 4 Layer        | ubuntu        |
+| apt            | 2.4.13                                  | Fix Available           |          1 | apt, libapt-pkg6.0         | # 4 Layer        | ubuntu        |
+| attr           | 1:2.5.1-1build1                         | Fix Available           |          1 | libattr1                   | # 4 Layer        | ubuntu        |
+| bzip2          | 1.0.8-5build1                           | Fix Available           |          1 | libbz2-1.0                 | # 4 Layer        | ubuntu        |
+| coreutils      | 8.32-4.1ubuntu1.2                       | Partial fixes Available |          2 | coreutils                  | # 4 Layer        | ubuntu        |
+| dash           | 0.5.11+git20210903+057cd650a4ed-3build1 | No fix available        |          2 | dash                       | # 4 Layer        | ubuntu        |
+| diffutils      | 1:3.8-0ubuntu2                          | Fix Available           |          1 | diffutils                  | # 4 Layer        | ubuntu        |
+| dpkg           | 1.21.1ubuntu2.3                         | Fix Available           |          2 | dpkg                       | # 4 Layer        | ubuntu        |
+| gcc-12         | 12.3.0-1ubuntu1~22.04                   | Partial fixes Available |          9 | gcc-12-base... (3)         | # 4 Layer        | ubuntu        |
+| glibc          | 2.35-0ubuntu3.8                         | Partial fixes Available |         12 | libc-bin, libc6            | # 4 Layer        | ubuntu        |
+| gnupg2         | 2.2.27-3ubuntu2.1                       | Partial fixes Available |          5 | gpgv                       | # 4 Layer        | ubuntu        |
+| gnutls28       | 3.7.3-4ubuntu1.5                        | Partial fixes Available |         11 | libgnutls30                | # 4 Layer        | ubuntu        |
+| gzip           | 1.10-4ubuntu4.1                         | Fix Available           |          1 | gzip                       | # 4 Layer        | ubuntu        |
+| krb5           | 1.19.2-2ubuntu0.4                       | Fix Available           |          4 | libgssapi-krb5-2... (4)    | # 4 Layer        | ubuntu        |
+| libcap2        | 1:2.44-1ubuntu0.22.04.1                 | Fix Available           |          2 | libcap2                    | # 4 Layer        | ubuntu        |
+| libgcrypt20    | 1.9.4-3ubuntu3                          | Fix Available           |          2 | libgcrypt20                | # 4 Layer        | ubuntu        |
+| libtasn1-6     | 4.18.0-4build1                          | Fix Available           |          2 | libtasn1-6                 | # 4 Layer        | ubuntu        |
+| libtirpc       | 1.3.2-2ubuntu0.1                        | No fix available        |          4 | libtirpc-common... (2)     | # 4 Layer        | ubuntu        |
+| libzstd        | 1.4.8+dfsg-3build1                      | No fix available        |          1 | libzstd1                   | # 4 Layer        | ubuntu        |
+| lz4            | 1.9.3-2build2                           | No fix available        |          1 | liblz4-1                   | # 4 Layer        | ubuntu        |
+| ncurses        | 6.3-2ubuntu0.1                          | Fix Available           |          3 | libncurses6... (5)         | # 4 Layer        | ubuntu        |
+| openssl        | 3.0.2-0ubuntu1.18                       | Partial fixes Available |         12 | libssl3                    | # 4 Layer        | ubuntu        |
+| p11-kit        | 0.24.0-6build1                          | Fix Available           |          1 | libp11-kit0                | # 4 Layer        | ubuntu        |
+| pam            | 1.4.0-11ubuntu2.5                       | Partial fixes Available |          4 | libpam-modules... (4)      | # 4 Layer        | ubuntu        |
+| pcre2          | 10.39-3ubuntu0.1                        | Partial fixes Available |          2 | libpcre2-8-0               | # 4 Layer        | ubuntu        |
+| perl           | 5.34.0-3ubuntu1.3                       | Partial fixes Available |         11 | perl-base                  | # 4 Layer        | ubuntu        |
+| sed            | 4.8-1ubuntu2                            | Fix Available           |          1 | sed                        | # 4 Layer        | ubuntu        |
+| shadow         | 1:4.8.1-2ubuntu2.2                      | Partial fixes Available |          2 | login, passwd              | # 4 Layer        | ubuntu        |
+| systemd        | 249.11-0ubuntu3.12                      | Partial fixes Available |          6 | libsystemd0... (2)         | # 4 Layer        | ubuntu        |
+| tar            | 1.34+dfsg-1ubuntu0.1.22.04.2            | Fix Available           |          3 | tar                        | # 4 Layer        | ubuntu        |
+| util-linux     | 2.37.2-4ubuntu3.4                       | Fix Available           |          2 | bsdutils, libblkid1... (7) | # 4 Layer        | ubuntu        |
+| xz-utils       | 5.2.5-2ubuntu1                          | Fix Available           |          2 | liblzma5                   | # 4 Layer        | ubuntu        |
++----------------+-----------------------------------------+-------------------------+------------+----------------------------+------------------+---------------+
 
 Hiding 5 number of vulnerabilities deemed unimportant, use --all-vulns to show them.
 For the most comprehensive scan results, we recommend using the HTML output: `osv-scanner scan image --serve <image_name>`.
@@ -557,51 +555,49 @@ Scanning local image tarball "./testdata/test-ubuntu.tar"
 
 
 Container Scanning Result (Ubuntu 22.04.5 LTS) (Based on "ubuntu" image):
-Total 34 packages affected by 121 known vulnerabilities (13 Critical, 41 High, 50 Medium, 12 Low, 5 Unknown) from 1 ecosystem.
-78 vulnerabilities can be fixed.
+Total 32 packages affected by 115 known vulnerabilities (12 Critical, 33 High, 52 Medium, 11 Low, 7 Unknown) from 1 ecosystem.
+74 vulnerabilities can be fixed.
 
 
 Ubuntu:22.04
-+--------------------------------------------------------------------------------------------------------------------------------------------------------------+
-| Source:os:/var/lib/dpkg/status                                                                                                                               |
-+----------------+-----------------------------------------+-------------------------+------------+-------------------------+------------------+---------------+
-| SOURCE PACKAGE | INSTALLED VERSION                       | FIX AVAILABLE           | VULN COUNT | BINARY PACKAGES (COUNT) | INTRODUCED LAYER | IN BASE IMAGE |
-+----------------+-----------------------------------------+-------------------------+------------+-------------------------+------------------+---------------+
-| acl            | 2.3.1-1                                 | No fix available        |          2 | libacl1                 | # 4 Layer        | ubuntu        |
-| apt            | 2.4.13                                  | Fix Available           |          1 | apt, libapt-pkg6.0      | # 4 Layer        | ubuntu        |
-| attr           | 1:2.5.1-1build1                         | Fix Available           |          1 | libattr1                | # 4 Layer        | ubuntu        |
-| bzip2          | 1.0.8-5build1                           | Fix Available           |          1 | libbz2-1.0              | # 4 Layer        | ubuntu        |
-| coreutils      | 8.32-4.1ubuntu1.2                       | Partial fixes Available |          2 | coreutils               | # 4 Layer        | ubuntu        |
-| dash           | 0.5.11+git20210903+057cd650a4ed-3build1 | No fix available        |          2 | dash                    | # 4 Layer        | ubuntu        |
-| diffutils      | 1:3.8-0ubuntu2                          | Fix Available           |          1 | diffutils               | # 4 Layer        | ubuntu        |
-| dpkg           | 1.21.1ubuntu2.3                         | Fix Available           |          1 | dpkg                    | # 4 Layer        | ubuntu        |
-| gcc-12         | 12.3.0-1ubuntu1~22.04                   | Partial fixes Available |          8 | gcc-12-base... (3)      | # 4 Layer        | ubuntu        |
-| glibc          | 2.35-0ubuntu3.8                         | Partial fixes Available |         12 | libc-bin, libc6         | # 4 Layer        | ubuntu        |
-| gnupg2         | 2.2.27-3ubuntu2.1                       | Partial fixes Available |          6 | gpgv                    | # 4 Layer        | ubuntu        |
-| gnutls28       | 3.7.3-4ubuntu1.5                        | Partial fixes Available |         10 | libgnutls30             | # 4 Layer        | ubuntu        |
-| gzip           | 1.10-4ubuntu4.1                         | Fix Available           |          1 | gzip                    | # 4 Layer        | ubuntu        |
-| krb5           | 1.19.2-2ubuntu0.4                       | Partial fixes Available |          5 | libgssapi-krb5-2... (4) | # 4 Layer        | ubuntu        |
-| libcap2        | 1:2.44-1ubuntu0.22.04.1                 | Fix Available           |          2 | libcap2                 | # 4 Layer        | ubuntu        |
-| libgcrypt20    | 1.9.4-3ubuntu3                          | Fix Available           |          2 | libgcrypt20             | # 4 Layer        | ubuntu        |
-| libtasn1-6     | 4.18.0-4build1                          | Fix Available           |          2 | libtasn1-6              | # 4 Layer        | ubuntu        |
-| libtirpc       | 1.3.2-2ubuntu0.1                        | No fix available        |          2 | libtirpc-common... (2)  | # 4 Layer        | ubuntu        |
-| libzstd        | 1.4.8+dfsg-3build1                      | No fix available        |          1 | libzstd1                | # 4 Layer        | ubuntu        |
-| lz4            | 1.9.3-2build2                           | No fix available        |          1 | liblz4-1                | # 4 Layer        | ubuntu        |
-| ncurses        | 6.3-2ubuntu0.1                          | Fix Available           |          3 | libncurses6... (5)      | # 4 Layer        | ubuntu        |
-| openssl        | 3.0.2-0ubuntu1.18                       | Fix Available           |          8 | libssl3                 | # 4 Layer        | ubuntu        |
-| p11-kit        | 0.24.0-6build1                          | Fix Available           |          1 | libp11-kit0             | # 4 Layer        | ubuntu        |
-| pam            | 1.4.0-11ubuntu2.5                       | Partial fixes Available |          4 | libpam-modules... (4)   | # 4 Layer        | ubuntu        |
-| pcre2          | 10.39-3ubuntu0.1                        | Partial fixes Available |          2 | libpcre2-8-0            | # 4 Layer        | ubuntu        |
-| perl           | 5.34.0-3ubuntu1.3                       | Partial fixes Available |         15 | perl-base               | # 4 Layer        | ubuntu        |
-| sed            | 4.8-1ubuntu2                            | Fix Available           |          1 | sed                     | # 4 Layer        | ubuntu        |
-| shadow         | 1:4.8.1-2ubuntu2.2                      | Partial fixes Available |          2 | login, passwd           | # 4 Layer        | ubuntu        |
-| systemd        | 249.11-0ubuntu3.12                      | Partial fixes Available |          5 | libsystemd0... (2)      | # 4 Layer        | ubuntu        |
-| tar            | 1.34+dfsg-1ubuntu0.1.22.04.2            | Fix Available           |          4 | tar                     | # 4 Layer        | ubuntu        |
-| util-linux     | 1:2.37.2-4ubuntu3.4                     | No fix available        |          4 | bsdutils                | # 4 Layer        | ubuntu        |
-| util-linux     | 2.37.2-4ubuntu3.4                       | Partial fixes Available |          6 | libblkid1... (6)        | # 4 Layer        | ubuntu        |
-| xz-utils       | 5.2.5-2ubuntu1                          | Fix Available           |          2 | liblzma5                | # 4 Layer        | ubuntu        |
-| zlib           | 1:1.2.11.dfsg-2ubuntu9.2                | No fix available        |          1 | zlib1g                  | # 4 Layer        | ubuntu        |
-+----------------+-----------------------------------------+-------------------------+------------+-------------------------+------------------+---------------+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Source:os:/var/lib/dpkg/status                                                                                                                                  |
++----------------+-----------------------------------------+-------------------------+------------+----------------------------+------------------+---------------+
+| SOURCE PACKAGE | INSTALLED VERSION                       | FIX AVAILABLE           | VULN COUNT | BINARY PACKAGES (COUNT)    | INTRODUCED LAYER | IN BASE IMAGE |
++----------------+-----------------------------------------+-------------------------+------------+----------------------------+------------------+---------------+
+| acl            | 2.3.1-1                                 | No fix available        |          2 | libacl1                    | # 4 Layer        | ubuntu        |
+| apt            | 2.4.13                                  | Fix Available           |          1 | apt, libapt-pkg6.0         | # 4 Layer        | ubuntu        |
+| attr           | 1:2.5.1-1build1                         | Fix Available           |          1 | libattr1                   | # 4 Layer        | ubuntu        |
+| bzip2          | 1.0.8-5build1                           | Fix Available           |          1 | libbz2-1.0                 | # 4 Layer        | ubuntu        |
+| coreutils      | 8.32-4.1ubuntu1.2                       | Partial fixes Available |          2 | coreutils                  | # 4 Layer        | ubuntu        |
+| dash           | 0.5.11+git20210903+057cd650a4ed-3build1 | No fix available        |          2 | dash                       | # 4 Layer        | ubuntu        |
+| diffutils      | 1:3.8-0ubuntu2                          | Fix Available           |          1 | diffutils                  | # 4 Layer        | ubuntu        |
+| dpkg           | 1.21.1ubuntu2.3                         | Fix Available           |          2 | dpkg                       | # 4 Layer        | ubuntu        |
+| gcc-12         | 12.3.0-1ubuntu1~22.04                   | Partial fixes Available |          9 | gcc-12-base... (3)         | # 4 Layer        | ubuntu        |
+| glibc          | 2.35-0ubuntu3.8                         | Partial fixes Available |         12 | libc-bin, libc6            | # 4 Layer        | ubuntu        |
+| gnupg2         | 2.2.27-3ubuntu2.1                       | Partial fixes Available |          5 | gpgv                       | # 4 Layer        | ubuntu        |
+| gnutls28       | 3.7.3-4ubuntu1.5                        | Partial fixes Available |         11 | libgnutls30                | # 4 Layer        | ubuntu        |
+| gzip           | 1.10-4ubuntu4.1                         | Fix Available           |          1 | gzip                       | # 4 Layer        | ubuntu        |
+| krb5           | 1.19.2-2ubuntu0.4                       | Fix Available           |          4 | libgssapi-krb5-2... (4)    | # 4 Layer        | ubuntu        |
+| libcap2        | 1:2.44-1ubuntu0.22.04.1                 | Fix Available           |          2 | libcap2                    | # 4 Layer        | ubuntu        |
+| libgcrypt20    | 1.9.4-3ubuntu3                          | Fix Available           |          2 | libgcrypt20                | # 4 Layer        | ubuntu        |
+| libtasn1-6     | 4.18.0-4build1                          | Fix Available           |          2 | libtasn1-6                 | # 4 Layer        | ubuntu        |
+| libtirpc       | 1.3.2-2ubuntu0.1                        | No fix available        |          4 | libtirpc-common... (2)     | # 4 Layer        | ubuntu        |
+| libzstd        | 1.4.8+dfsg-3build1                      | No fix available        |          1 | libzstd1                   | # 4 Layer        | ubuntu        |
+| lz4            | 1.9.3-2build2                           | No fix available        |          1 | liblz4-1                   | # 4 Layer        | ubuntu        |
+| ncurses        | 6.3-2ubuntu0.1                          | Fix Available           |          3 | libncurses6... (5)         | # 4 Layer        | ubuntu        |
+| openssl        | 3.0.2-0ubuntu1.18                       | Partial fixes Available |         12 | libssl3                    | # 4 Layer        | ubuntu        |
+| p11-kit        | 0.24.0-6build1                          | Fix Available           |          1 | libp11-kit0                | # 4 Layer        | ubuntu        |
+| pam            | 1.4.0-11ubuntu2.5                       | Partial fixes Available |          4 | libpam-modules... (4)      | # 4 Layer        | ubuntu        |
+| pcre2          | 10.39-3ubuntu0.1                        | Partial fixes Available |          2 | libpcre2-8-0               | # 4 Layer        | ubuntu        |
+| perl           | 5.34.0-3ubuntu1.3                       | Partial fixes Available |         11 | perl-base                  | # 4 Layer        | ubuntu        |
+| sed            | 4.8-1ubuntu2                            | Fix Available           |          1 | sed                        | # 4 Layer        | ubuntu        |
+| shadow         | 1:4.8.1-2ubuntu2.2                      | Partial fixes Available |          2 | login, passwd              | # 4 Layer        | ubuntu        |
+| systemd        | 249.11-0ubuntu3.12                      | Partial fixes Available |          6 | libsystemd0... (2)         | # 4 Layer        | ubuntu        |
+| tar            | 1.34+dfsg-1ubuntu0.1.22.04.2            | Fix Available           |          3 | tar                        | # 4 Layer        | ubuntu        |
+| util-linux     | 2.37.2-4ubuntu3.4                       | Fix Available           |          2 | bsdutils, libblkid1... (7) | # 4 Layer        | ubuntu        |
+| xz-utils       | 5.2.5-2ubuntu1                          | Fix Available           |          2 | liblzma5                   | # 4 Layer        | ubuntu        |
++----------------+-----------------------------------------+-------------------------+------------+----------------------------+------------------+---------------+
 
 Filtered Vulnerabilities:
 +---------+--------------+--------------------------+---------------------+----------------+
@@ -758,52 +754,50 @@ Scanning local image tarball "./testdata/test-ubuntu-with-packages.tar"
 
 
 Container Scanning Result (Ubuntu 22.04.5 LTS) (Based on "ubuntu" image):
-Total 35 packages affected by 124 known vulnerabilities (13 Critical, 43 High, 50 Medium, 13 Low, 5 Unknown) from 1 ecosystem.
-78 vulnerabilities can be fixed.
+Total 33 packages affected by 120 known vulnerabilities (12 Critical, 36 High, 53 Medium, 12 Low, 7 Unknown) from 1 ecosystem.
+74 vulnerabilities can be fixed.
 
 
 Ubuntu:22.04
-+--------------------------------------------------------------------------------------------------------------------------------------------------------------+
-| Source:os:/var/lib/dpkg/status                                                                                                                               |
-+----------------+-----------------------------------------+-------------------------+------------+-------------------------+------------------+---------------+
-| SOURCE PACKAGE | INSTALLED VERSION                       | FIX AVAILABLE           | VULN COUNT | BINARY PACKAGES (COUNT) | INTRODUCED LAYER | IN BASE IMAGE |
-+----------------+-----------------------------------------+-------------------------+------------+-------------------------+------------------+---------------+
-| acl            | 2.3.1-1                                 | No fix available        |          2 | libacl1                 | # 4 Layer        | ubuntu        |
-| apt            | 2.4.13                                  | Fix Available           |          1 | apt, libapt-pkg6.0      | # 4 Layer        | ubuntu        |
-| attr           | 1:2.5.1-1build1                         | Fix Available           |          1 | libattr1                | # 4 Layer        | ubuntu        |
-| bzip2          | 1.0.8-5build1                           | Fix Available           |          1 | libbz2-1.0              | # 4 Layer        | ubuntu        |
-| coreutils      | 8.32-4.1ubuntu1.2                       | Partial fixes Available |          2 | coreutils               | # 4 Layer        | ubuntu        |
-| dash           | 0.5.11+git20210903+057cd650a4ed-3build1 | No fix available        |          2 | dash                    | # 4 Layer        | ubuntu        |
-| diffutils      | 1:3.8-0ubuntu2                          | Fix Available           |          1 | diffutils               | # 4 Layer        | ubuntu        |
-| dpkg           | 1.21.1ubuntu2.3                         | Fix Available           |          1 | dpkg                    | # 4 Layer        | ubuntu        |
-| fzf            | 0.29.0-1ubuntu0.1                       | No fix available        |          3 | fzf                     | # 7 Layer        | --            |
-| gcc-12         | 12.3.0-1ubuntu1~22.04                   | Partial fixes Available |          8 | gcc-12-base... (3)      | # 4 Layer        | ubuntu        |
-| glibc          | 2.35-0ubuntu3.8                         | Partial fixes Available |         12 | libc-bin, libc6         | # 4 Layer        | ubuntu        |
-| gnupg2         | 2.2.27-3ubuntu2.1                       | Partial fixes Available |          6 | gpgv                    | # 4 Layer        | ubuntu        |
-| gnutls28       | 3.7.3-4ubuntu1.5                        | Partial fixes Available |         10 | libgnutls30             | # 4 Layer        | ubuntu        |
-| gzip           | 1.10-4ubuntu4.1                         | Fix Available           |          1 | gzip                    | # 4 Layer        | ubuntu        |
-| krb5           | 1.19.2-2ubuntu0.4                       | Partial fixes Available |          5 | libgssapi-krb5-2... (4) | # 4 Layer        | ubuntu        |
-| libcap2        | 1:2.44-1ubuntu0.22.04.1                 | Fix Available           |          2 | libcap2                 | # 4 Layer        | ubuntu        |
-| libgcrypt20    | 1.9.4-3ubuntu3                          | Fix Available           |          2 | libgcrypt20             | # 4 Layer        | ubuntu        |
-| libtasn1-6     | 4.18.0-4build1                          | Fix Available           |          2 | libtasn1-6              | # 4 Layer        | ubuntu        |
-| libtirpc       | 1.3.2-2ubuntu0.1                        | No fix available        |          2 | libtirpc-common... (2)  | # 4 Layer        | ubuntu        |
-| libzstd        | 1.4.8+dfsg-3build1                      | No fix available        |          1 | libzstd1                | # 4 Layer        | ubuntu        |
-| lz4            | 1.9.3-2build2                           | No fix available        |          1 | liblz4-1                | # 4 Layer        | ubuntu        |
-| ncurses        | 6.3-2ubuntu0.1                          | Fix Available           |          3 | libncurses6... (5)      | # 4 Layer        | ubuntu        |
-| openssl        | 3.0.2-0ubuntu1.18                       | Fix Available           |          8 | libssl3                 | # 4 Layer        | ubuntu        |
-| p11-kit        | 0.24.0-6build1                          | Fix Available           |          1 | libp11-kit0             | # 4 Layer        | ubuntu        |
-| pam            | 1.4.0-11ubuntu2.5                       | Partial fixes Available |          4 | libpam-modules... (4)   | # 4 Layer        | ubuntu        |
-| pcre2          | 10.39-3ubuntu0.1                        | Partial fixes Available |          2 | libpcre2-8-0            | # 4 Layer        | ubuntu        |
-| perl           | 5.34.0-3ubuntu1.3                       | Partial fixes Available |         15 | perl-base               | # 4 Layer        | ubuntu        |
-| sed            | 4.8-1ubuntu2                            | Fix Available           |          1 | sed                     | # 4 Layer        | ubuntu        |
-| shadow         | 1:4.8.1-2ubuntu2.2                      | Partial fixes Available |          2 | login, passwd           | # 4 Layer        | ubuntu        |
-| systemd        | 249.11-0ubuntu3.12                      | Partial fixes Available |          5 | libsystemd0... (2)      | # 4 Layer        | ubuntu        |
-| tar            | 1.34+dfsg-1ubuntu0.1.22.04.2            | Fix Available           |          4 | tar                     | # 4 Layer        | ubuntu        |
-| util-linux     | 1:2.37.2-4ubuntu3.4                     | No fix available        |          4 | bsdutils                | # 4 Layer        | ubuntu        |
-| util-linux     | 2.37.2-4ubuntu3.4                       | Partial fixes Available |          6 | libblkid1... (6)        | # 4 Layer        | ubuntu        |
-| xz-utils       | 5.2.5-2ubuntu1                          | Fix Available           |          2 | liblzma5                | # 4 Layer        | ubuntu        |
-| zlib           | 1:1.2.11.dfsg-2ubuntu9.2                | No fix available        |          1 | zlib1g                  | # 4 Layer        | ubuntu        |
-+----------------+-----------------------------------------+-------------------------+------------+-------------------------+------------------+---------------+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Source:os:/var/lib/dpkg/status                                                                                                                                  |
++----------------+-----------------------------------------+-------------------------+------------+----------------------------+------------------+---------------+
+| SOURCE PACKAGE | INSTALLED VERSION                       | FIX AVAILABLE           | VULN COUNT | BINARY PACKAGES (COUNT)    | INTRODUCED LAYER | IN BASE IMAGE |
++----------------+-----------------------------------------+-------------------------+------------+----------------------------+------------------+---------------+
+| acl            | 2.3.1-1                                 | No fix available        |          2 | libacl1                    | # 4 Layer        | ubuntu        |
+| apt            | 2.4.13                                  | Fix Available           |          1 | apt, libapt-pkg6.0         | # 4 Layer        | ubuntu        |
+| attr           | 1:2.5.1-1build1                         | Fix Available           |          1 | libattr1                   | # 4 Layer        | ubuntu        |
+| bzip2          | 1.0.8-5build1                           | Fix Available           |          1 | libbz2-1.0                 | # 4 Layer        | ubuntu        |
+| coreutils      | 8.32-4.1ubuntu1.2                       | Partial fixes Available |          2 | coreutils                  | # 4 Layer        | ubuntu        |
+| dash           | 0.5.11+git20210903+057cd650a4ed-3build1 | No fix available        |          2 | dash                       | # 4 Layer        | ubuntu        |
+| diffutils      | 1:3.8-0ubuntu2                          | Fix Available           |          1 | diffutils                  | # 4 Layer        | ubuntu        |
+| dpkg           | 1.21.1ubuntu2.3                         | Fix Available           |          2 | dpkg                       | # 4 Layer        | ubuntu        |
+| fzf            | 0.29.0-1ubuntu0.1                       | No fix available        |          5 | fzf                        | # 7 Layer        | --            |
+| gcc-12         | 12.3.0-1ubuntu1~22.04                   | Partial fixes Available |          9 | gcc-12-base... (3)         | # 4 Layer        | ubuntu        |
+| glibc          | 2.35-0ubuntu3.8                         | Partial fixes Available |         12 | libc-bin, libc6            | # 4 Layer        | ubuntu        |
+| gnupg2         | 2.2.27-3ubuntu2.1                       | Partial fixes Available |          5 | gpgv                       | # 4 Layer        | ubuntu        |
+| gnutls28       | 3.7.3-4ubuntu1.5                        | Partial fixes Available |         11 | libgnutls30                | # 4 Layer        | ubuntu        |
+| gzip           | 1.10-4ubuntu4.1                         | Fix Available           |          1 | gzip                       | # 4 Layer        | ubuntu        |
+| krb5           | 1.19.2-2ubuntu0.4                       | Fix Available           |          4 | libgssapi-krb5-2... (4)    | # 4 Layer        | ubuntu        |
+| libcap2        | 1:2.44-1ubuntu0.22.04.1                 | Fix Available           |          2 | libcap2                    | # 4 Layer        | ubuntu        |
+| libgcrypt20    | 1.9.4-3ubuntu3                          | Fix Available           |          2 | libgcrypt20                | # 4 Layer        | ubuntu        |
+| libtasn1-6     | 4.18.0-4build1                          | Fix Available           |          2 | libtasn1-6                 | # 4 Layer        | ubuntu        |
+| libtirpc       | 1.3.2-2ubuntu0.1                        | No fix available        |          4 | libtirpc-common... (2)     | # 4 Layer        | ubuntu        |
+| libzstd        | 1.4.8+dfsg-3build1                      | No fix available        |          1 | libzstd1                   | # 4 Layer        | ubuntu        |
+| lz4            | 1.9.3-2build2                           | No fix available        |          1 | liblz4-1                   | # 4 Layer        | ubuntu        |
+| ncurses        | 6.3-2ubuntu0.1                          | Fix Available           |          3 | libncurses6... (5)         | # 4 Layer        | ubuntu        |
+| openssl        | 3.0.2-0ubuntu1.18                       | Partial fixes Available |         12 | libssl3                    | # 4 Layer        | ubuntu        |
+| p11-kit        | 0.24.0-6build1                          | Fix Available           |          1 | libp11-kit0                | # 4 Layer        | ubuntu        |
+| pam            | 1.4.0-11ubuntu2.5                       | Partial fixes Available |          4 | libpam-modules... (4)      | # 4 Layer        | ubuntu        |
+| pcre2          | 10.39-3ubuntu0.1                        | Partial fixes Available |          2 | libpcre2-8-0               | # 4 Layer        | ubuntu        |
+| perl           | 5.34.0-3ubuntu1.3                       | Partial fixes Available |         11 | perl-base                  | # 4 Layer        | ubuntu        |
+| sed            | 4.8-1ubuntu2                            | Fix Available           |          1 | sed                        | # 4 Layer        | ubuntu        |
+| shadow         | 1:4.8.1-2ubuntu2.2                      | Partial fixes Available |          2 | login, passwd              | # 4 Layer        | ubuntu        |
+| systemd        | 249.11-0ubuntu3.12                      | Partial fixes Available |          6 | libsystemd0... (2)         | # 4 Layer        | ubuntu        |
+| tar            | 1.34+dfsg-1ubuntu0.1.22.04.2            | Fix Available           |          3 | tar                        | # 4 Layer        | ubuntu        |
+| util-linux     | 2.37.2-4ubuntu3.4                       | Fix Available           |          2 | bsdutils, libblkid1... (7) | # 4 Layer        | ubuntu        |
+| xz-utils       | 5.2.5-2ubuntu1                          | Fix Available           |          2 | liblzma5                   | # 4 Layer        | ubuntu        |
++----------------+-----------------------------------------+-------------------------+------------+----------------------------+------------------+---------------+
 
 Hiding 5 number of vulnerabilities deemed unimportant, use --all-vulns to show them.
 For the most comprehensive scan results, we recommend using the HTML output: `osv-scanner scan image --serve <image_name>`.
@@ -984,7 +978,7 @@ Debian:10
 | systemd                | 241-7~deb10u9          | Fix Available |          1 | libsystemd0... (2)          | # 0 Layer        | debian        |
 | tar                    | 1.30+dfsg-6            | Fix Available |          1 | tar                         | # 0 Layer        | debian        |
 | tzdata                 | 2021a-0+deb10u11       | Fix Available |          2 | tzdata                      | # 0 Layer        | debian        |
-| util-linux             | 2.33.1-0.1             | Fix Available |          1 | fdisk, libblkid1... (8)     | # 0 Layer        | debian        |
+| util-linux             | 2.33.1-0.1             | Fix Available |          1 | bsdutils, fdisk... (9)      | # 0 Layer        | debian        |
 +------------------------+------------------------+---------------+------------+-----------------------------+------------------+---------------+
 
 For the most comprehensive scan results, we recommend using the HTML output: `osv-scanner scan image --serve <image_name>`.
@@ -1106,7 +1100,7 @@ Debian:10
 | systemd                | 241-7~deb10u9          | Fix Available |          1 | libsystemd0... (2)          | # 0 Layer        | debian        |
 | tar                    | 1.30+dfsg-6            | Fix Available |          1 | tar                         | # 0 Layer        | debian        |
 | tzdata                 | 2021a-0+deb10u11       | Fix Available |          2 | tzdata                      | # 0 Layer        | debian        |
-| util-linux             | 2.33.1-0.1             | Fix Available |          1 | fdisk, libblkid1... (8)     | # 0 Layer        | debian        |
+| util-linux             | 2.33.1-0.1             | Fix Available |          1 | bsdutils, fdisk... (9)      | # 0 Layer        | debian        |
 +------------------------+------------------------+---------------+------------+-----------------------------+------------------+---------------+
 
 For the most comprehensive scan results, we recommend using the HTML output: `osv-scanner scan image --serve <image_name>`.
@@ -2152,6 +2146,22 @@ You can also view the full vulnerability list in your terminal with: `osv-scanne
         "type": "os"
       },
       "packages": [
+        {
+          "package": {
+            "name": "util-linux",
+            "os_package_name": "bsdutils",
+            "version": "2.33.1-0.1",
+            "ecosystem": "Debian:10",
+            "purl": "pkg:deb/debian/bsdutils@1:2.33.1-0.1?arch=amd64/u0026distro=buster/u0026source=util-linux/u0026sourceversion=2.33.1-0.1",
+            "image_origin_details": {
+              "index": 0
+            }
+          },
+          "groups": 1,
+          "vulnerabilities": [
+            "DLA-3782-1"
+          ]
+        },
         {
           "package": {
             "name": "debian-archive-keyring",
@@ -6245,19 +6255,21 @@ Scanning local image tarball "./testdata/test-opensuse-leap-15.5.tar"
           "package": {
             "name": "util-linux",
             "os_package_name": "bsdutils",
-            "version": "1:2.37.2-4ubuntu3.4",
+            "version": "2.37.2-4ubuntu3.4",
             "ecosystem": "Ubuntu:22.04",
             "purl": "pkg:deb/ubuntu/bsdutils@1:2.37.2-4ubuntu3.4?arch=amd64/u0026distro=jammy/u0026source=util-linux/u0026sourceversion=2.37.2-4ubuntu3.4",
             "image_origin_details": {
               "index": 4
             }
           },
-          "groups": 4,
+          "groups": 2,
           "vulnerabilities": [
-            "UBUNTU-CVE-2026-76642",
-            "UBUNTU-CVE-2026-78408",
-            "UBUNTU-CVE-2026-78409",
-            "UBUNTU-CVE-2026-78410"
+            "USN-8091-1",
+            "USN-8702-1",
+            "UBUNTU-CVE-2026-13595",
+            "UBUNTU-CVE-2026-27456",
+            "UBUNTU-CVE-2026-53613",
+            "UBUNTU-CVE-2026-53615"
           ]
         },
         {
@@ -6323,10 +6335,11 @@ Scanning local image tarball "./testdata/test-opensuse-leap-15.5.tar"
               "index": 4
             }
           },
-          "groups": 1,
+          "groups": 2,
           "vulnerabilities": [
             "USN-7768-1",
-            "UBUNTU-CVE-2025-6297"
+            "UBUNTU-CVE-2025-6297",
+            "UBUNTU-CVE-2026-91094"
           ]
         },
         {
@@ -6340,9 +6353,11 @@ Scanning local image tarball "./testdata/test-opensuse-leap-15.5.tar"
               "index": 4
             }
           },
-          "groups": 8,
+          "groups": 9,
           "vulnerabilities": [
             "USN-7700-1",
+            "USN-9787-1",
+            "USN-9793-1",
             "UBUNTU-CVE-2022-27943",
             "UBUNTU-CVE-2023-4039",
             "UBUNTU-CVE-2026-102010",
@@ -6350,6 +6365,7 @@ Scanning local image tarball "./testdata/test-opensuse-leap-15.5.tar"
             "UBUNTU-CVE-2026-114691",
             "UBUNTU-CVE-2026-115455",
             "UBUNTU-CVE-2026-115456",
+            "UBUNTU-CVE-2026-125709",
             "UBUNTU-CVE-2026-95619"
           ]
         },
@@ -6364,7 +6380,7 @@ Scanning local image tarball "./testdata/test-opensuse-leap-15.5.tar"
               "index": 4
             }
           },
-          "groups": 6,
+          "groups": 5,
           "vulnerabilities": [
             "USN-7412-1",
             "USN-7412-2",
@@ -6372,8 +6388,7 @@ Scanning local image tarball "./testdata/test-opensuse-leap-15.5.tar"
             "UBUNTU-CVE-2022-3219",
             "UBUNTU-CVE-2025-30258",
             "UBUNTU-CVE-2025-68973",
-            "UBUNTU-CVE-2026-105712",
-            "UBUNTU-CVE-2026-118131"
+            "UBUNTU-CVE-2026-105712"
           ]
         },
         {
@@ -6456,18 +6471,14 @@ Scanning local image tarball "./testdata/test-opensuse-leap-15.5.tar"
               "index": 4
             }
           },
-          "groups": 6,
+          "groups": 2,
           "vulnerabilities": [
             "USN-8091-1",
             "USN-8702-1",
             "UBUNTU-CVE-2026-13595",
             "UBUNTU-CVE-2026-27456",
             "UBUNTU-CVE-2026-53613",
-            "UBUNTU-CVE-2026-53615",
-            "UBUNTU-CVE-2026-76642",
-            "UBUNTU-CVE-2026-78408",
-            "UBUNTU-CVE-2026-78409",
-            "UBUNTU-CVE-2026-78410"
+            "UBUNTU-CVE-2026-53615"
           ]
         },
         {
@@ -6506,6 +6517,8 @@ Scanning local image tarball "./testdata/test-opensuse-leap-15.5.tar"
             "USN-8005-1",
             "USN-8611-1",
             "USN-8737-1",
+            "USN-9065-1",
+            "USN-9730-1",
             "UBUNTU-CVE-2016-20013",
             "UBUNTU-CVE-2025-0395",
             "UBUNTU-CVE-2025-15281",
@@ -6513,6 +6526,17 @@ Scanning local image tarball "./testdata/test-opensuse-leap-15.5.tar"
             "UBUNTU-CVE-2025-8058",
             "UBUNTU-CVE-2026-0861",
             "UBUNTU-CVE-2026-0915",
+            "UBUNTU-CVE-2026-100290",
+            "UBUNTU-CVE-2026-115819",
+            "UBUNTU-CVE-2026-121757",
+            "UBUNTU-CVE-2026-121758",
+            "UBUNTU-CVE-2026-124024",
+            "UBUNTU-CVE-2026-126765",
+            "UBUNTU-CVE-2026-136270",
+            "UBUNTU-CVE-2026-145112",
+            "UBUNTU-CVE-2026-146837",
+            "UBUNTU-CVE-2026-146838",
+            "UBUNTU-CVE-2026-148716",
             "UBUNTU-CVE-2026-18374",
             "UBUNTU-CVE-2026-19542",
             "UBUNTU-CVE-2026-4046",
@@ -6527,7 +6551,6 @@ Scanning local image tarball "./testdata/test-opensuse-leap-15.5.tar"
             "UBUNTU-CVE-2026-84243",
             "UBUNTU-CVE-2026-8674",
             "UBUNTU-CVE-2026-86805",
-            "UBUNTU-CVE-2026-89092",
             "UBUNTU-CVE-2026-95818",
             "UBUNTU-CVE-2026-97399"
           ]
@@ -6551,6 +6574,8 @@ Scanning local image tarball "./testdata/test-opensuse-leap-15.5.tar"
             "USN-8005-1",
             "USN-8611-1",
             "USN-8737-1",
+            "USN-9065-1",
+            "USN-9730-1",
             "UBUNTU-CVE-2016-20013",
             "UBUNTU-CVE-2025-0395",
             "UBUNTU-CVE-2025-15281",
@@ -6558,6 +6583,17 @@ Scanning local image tarball "./testdata/test-opensuse-leap-15.5.tar"
             "UBUNTU-CVE-2025-8058",
             "UBUNTU-CVE-2026-0861",
             "UBUNTU-CVE-2026-0915",
+            "UBUNTU-CVE-2026-100290",
+            "UBUNTU-CVE-2026-115819",
+            "UBUNTU-CVE-2026-121757",
+            "UBUNTU-CVE-2026-121758",
+            "UBUNTU-CVE-2026-124024",
+            "UBUNTU-CVE-2026-126765",
+            "UBUNTU-CVE-2026-136270",
+            "UBUNTU-CVE-2026-145112",
+            "UBUNTU-CVE-2026-146837",
+            "UBUNTU-CVE-2026-146838",
+            "UBUNTU-CVE-2026-148716",
             "UBUNTU-CVE-2026-18374",
             "UBUNTU-CVE-2026-19542",
             "UBUNTU-CVE-2026-4046",
@@ -6572,7 +6608,6 @@ Scanning local image tarball "./testdata/test-opensuse-leap-15.5.tar"
             "UBUNTU-CVE-2026-84243",
             "UBUNTU-CVE-2026-8674",
             "UBUNTU-CVE-2026-86805",
-            "UBUNTU-CVE-2026-89092",
             "UBUNTU-CVE-2026-95818",
             "UBUNTU-CVE-2026-97399"
           ]
@@ -6607,9 +6642,11 @@ Scanning local image tarball "./testdata/test-opensuse-leap-15.5.tar"
               "index": 4
             }
           },
-          "groups": 8,
+          "groups": 9,
           "vulnerabilities": [
             "USN-7700-1",
+            "USN-9787-1",
+            "USN-9793-1",
             "UBUNTU-CVE-2022-27943",
             "UBUNTU-CVE-2023-4039",
             "UBUNTU-CVE-2026-102010",
@@ -6617,6 +6654,7 @@ Scanning local image tarball "./testdata/test-opensuse-leap-15.5.tar"
             "UBUNTU-CVE-2026-114691",
             "UBUNTU-CVE-2026-115455",
             "UBUNTU-CVE-2026-115456",
+            "UBUNTU-CVE-2026-125709",
             "UBUNTU-CVE-2026-95619"
           ]
         },
@@ -6650,7 +6688,7 @@ Scanning local image tarball "./testdata/test-opensuse-leap-15.5.tar"
               "index": 4
             }
           },
-          "groups": 10,
+          "groups": 11,
           "vulnerabilities": [
             "USN-7281-1",
             "USN-7635-1",
@@ -6663,6 +6701,7 @@ Scanning local image tarball "./testdata/test-opensuse-leap-15.5.tar"
             "UBUNTU-CVE-2025-32990",
             "UBUNTU-CVE-2025-6395",
             "UBUNTU-CVE-2025-9820",
+            "UBUNTU-CVE-2026-127039",
             "UBUNTU-CVE-2026-33845",
             "UBUNTU-CVE-2026-33846",
             "UBUNTU-CVE-2026-3832",
@@ -6694,23 +6733,39 @@ Scanning local image tarball "./testdata/test-opensuse-leap-15.5.tar"
               "index": 4
             }
           },
-          "groups": 7,
+          "groups": 6,
           "vulnerabilities": [
             "USN-7257-1",
             "USN-7314-1",
             "USN-7542-1",
             "USN-8585-1",
+            "USN-9202-1",
             "UBUNTU-CVE-2018-5709",
             "UBUNTU-CVE-2024-26458",
             "UBUNTU-CVE-2024-26461",
             "UBUNTU-CVE-2024-3596",
             "UBUNTU-CVE-2025-24528",
             "UBUNTU-CVE-2025-3576",
-            "UBUNTU-CVE-2026-107708",
+            "UBUNTU-CVE-2026-107364",
             "UBUNTU-CVE-2026-107778",
+            "UBUNTU-CVE-2026-107884",
+            "UBUNTU-CVE-2026-112314",
+            "UBUNTU-CVE-2026-112315",
+            "UBUNTU-CVE-2026-112316",
+            "UBUNTU-CVE-2026-112317",
+            "UBUNTU-CVE-2026-112318",
+            "UBUNTU-CVE-2026-112319",
+            "UBUNTU-CVE-2026-112320",
+            "UBUNTU-CVE-2026-112321",
+            "UBUNTU-CVE-2026-112322",
+            "UBUNTU-CVE-2026-112323",
+            "UBUNTU-CVE-2026-118380",
             "UBUNTU-CVE-2026-11850",
+            "UBUNTU-CVE-2026-119079",
             "UBUNTU-CVE-2026-40355",
-            "UBUNTU-CVE-2026-40356"
+            "UBUNTU-CVE-2026-40356",
+            "UBUNTU-CVE-2026-71199",
+            "UBUNTU-CVE-2026-71200"
           ]
         },
         {
@@ -6724,23 +6779,39 @@ Scanning local image tarball "./testdata/test-opensuse-leap-15.5.tar"
               "index": 4
             }
           },
-          "groups": 7,
+          "groups": 6,
           "vulnerabilities": [
             "USN-7257-1",
             "USN-7314-1",
             "USN-7542-1",
             "USN-8585-1",
+            "USN-9202-1",
             "UBUNTU-CVE-2018-5709",
             "UBUNTU-CVE-2024-26458",
             "UBUNTU-CVE-2024-26461",
             "UBUNTU-CVE-2024-3596",
             "UBUNTU-CVE-2025-24528",
             "UBUNTU-CVE-2025-3576",
-            "UBUNTU-CVE-2026-107708",
+            "UBUNTU-CVE-2026-107364",
             "UBUNTU-CVE-2026-107778",
+            "UBUNTU-CVE-2026-107884",
+            "UBUNTU-CVE-2026-112314",
+            "UBUNTU-CVE-2026-112315",
+            "UBUNTU-CVE-2026-112316",
+            "UBUNTU-CVE-2026-112317",
+            "UBUNTU-CVE-2026-112318",
+            "UBUNTU-CVE-2026-112319",
+            "UBUNTU-CVE-2026-112320",
+            "UBUNTU-CVE-2026-112321",
+            "UBUNTU-CVE-2026-112322",
+            "UBUNTU-CVE-2026-112323",
+            "UBUNTU-CVE-2026-118380",
             "UBUNTU-CVE-2026-11850",
+            "UBUNTU-CVE-2026-119079",
             "UBUNTU-CVE-2026-40355",
-            "UBUNTU-CVE-2026-40356"
+            "UBUNTU-CVE-2026-40356",
+            "UBUNTU-CVE-2026-71199",
+            "UBUNTU-CVE-2026-71200"
           ]
         },
         {
@@ -6754,23 +6825,39 @@ Scanning local image tarball "./testdata/test-opensuse-leap-15.5.tar"
               "index": 4
             }
           },
-          "groups": 7,
+          "groups": 6,
           "vulnerabilities": [
             "USN-7257-1",
             "USN-7314-1",
             "USN-7542-1",
             "USN-8585-1",
+            "USN-9202-1",
             "UBUNTU-CVE-2018-5709",
             "UBUNTU-CVE-2024-26458",
             "UBUNTU-CVE-2024-26461",
             "UBUNTU-CVE-2024-3596",
             "UBUNTU-CVE-2025-24528",
             "UBUNTU-CVE-2025-3576",
-            "UBUNTU-CVE-2026-107708",
+            "UBUNTU-CVE-2026-107364",
             "UBUNTU-CVE-2026-107778",
+            "UBUNTU-CVE-2026-107884",
+            "UBUNTU-CVE-2026-112314",
+            "UBUNTU-CVE-2026-112315",
+            "UBUNTU-CVE-2026-112316",
+            "UBUNTU-CVE-2026-112317",
+            "UBUNTU-CVE-2026-112318",
+            "UBUNTU-CVE-2026-112319",
+            "UBUNTU-CVE-2026-112320",
+            "UBUNTU-CVE-2026-112321",
+            "UBUNTU-CVE-2026-112322",
+            "UBUNTU-CVE-2026-112323",
+            "UBUNTU-CVE-2026-118380",
             "UBUNTU-CVE-2026-11850",
+            "UBUNTU-CVE-2026-119079",
             "UBUNTU-CVE-2026-40355",
-            "UBUNTU-CVE-2026-40356"
+            "UBUNTU-CVE-2026-40356",
+            "UBUNTU-CVE-2026-71199",
+            "UBUNTU-CVE-2026-71200"
           ]
         },
         {
@@ -6784,23 +6871,39 @@ Scanning local image tarball "./testdata/test-opensuse-leap-15.5.tar"
               "index": 4
             }
           },
-          "groups": 7,
+          "groups": 6,
           "vulnerabilities": [
             "USN-7257-1",
             "USN-7314-1",
             "USN-7542-1",
             "USN-8585-1",
+            "USN-9202-1",
             "UBUNTU-CVE-2018-5709",
             "UBUNTU-CVE-2024-26458",
             "UBUNTU-CVE-2024-26461",
             "UBUNTU-CVE-2024-3596",
             "UBUNTU-CVE-2025-24528",
             "UBUNTU-CVE-2025-3576",
-            "UBUNTU-CVE-2026-107708",
+            "UBUNTU-CVE-2026-107364",
             "UBUNTU-CVE-2026-107778",
+            "UBUNTU-CVE-2026-107884",
+            "UBUNTU-CVE-2026-112314",
+            "UBUNTU-CVE-2026-112315",
+            "UBUNTU-CVE-2026-112316",
+            "UBUNTU-CVE-2026-112317",
+            "UBUNTU-CVE-2026-112318",
+            "UBUNTU-CVE-2026-112319",
+            "UBUNTU-CVE-2026-112320",
+            "UBUNTU-CVE-2026-112321",
+            "UBUNTU-CVE-2026-112322",
+            "UBUNTU-CVE-2026-112323",
+            "UBUNTU-CVE-2026-118380",
             "UBUNTU-CVE-2026-11850",
+            "UBUNTU-CVE-2026-119079",
             "UBUNTU-CVE-2026-40355",
-            "UBUNTU-CVE-2026-40356"
+            "UBUNTU-CVE-2026-40356",
+            "UBUNTU-CVE-2026-71199",
+            "UBUNTU-CVE-2026-71200"
           ]
         },
         {
@@ -6848,18 +6951,14 @@ Scanning local image tarball "./testdata/test-opensuse-leap-15.5.tar"
               "index": 4
             }
           },
-          "groups": 6,
+          "groups": 2,
           "vulnerabilities": [
             "USN-8091-1",
             "USN-8702-1",
             "UBUNTU-CVE-2026-13595",
             "UBUNTU-CVE-2026-27456",
             "UBUNTU-CVE-2026-53613",
-            "UBUNTU-CVE-2026-53615",
-            "UBUNTU-CVE-2026-76642",
-            "UBUNTU-CVE-2026-78408",
-            "UBUNTU-CVE-2026-78409",
-            "UBUNTU-CVE-2026-78410"
+            "UBUNTU-CVE-2026-53615"
           ]
         },
         {
@@ -6876,6 +6975,7 @@ Scanning local image tarball "./testdata/test-opensuse-leap-15.5.tar"
           "groups": 3,
           "vulnerabilities": [
             "USN-8709-1",
+            "USN-9718-1",
             "UBUNTU-CVE-2023-50495",
             "UBUNTU-CVE-2025-6141",
             "UBUNTU-CVE-2025-69720"
@@ -6895,6 +6995,7 @@ Scanning local image tarball "./testdata/test-opensuse-leap-15.5.tar"
           "groups": 3,
           "vulnerabilities": [
             "USN-8709-1",
+            "USN-9718-1",
             "UBUNTU-CVE-2023-50495",
             "UBUNTU-CVE-2025-6141",
             "UBUNTU-CVE-2025-69720"
@@ -7053,18 +7154,14 @@ Scanning local image tarball "./testdata/test-opensuse-leap-15.5.tar"
               "index": 4
             }
           },
-          "groups": 6,
+          "groups": 2,
           "vulnerabilities": [
             "USN-8091-1",
             "USN-8702-1",
             "UBUNTU-CVE-2026-13595",
             "UBUNTU-CVE-2026-27456",
             "UBUNTU-CVE-2026-53613",
-            "UBUNTU-CVE-2026-53615",
-            "UBUNTU-CVE-2026-76642",
-            "UBUNTU-CVE-2026-78408",
-            "UBUNTU-CVE-2026-78409",
-            "UBUNTU-CVE-2026-78410"
+            "UBUNTU-CVE-2026-53615"
           ]
         },
         {
@@ -7078,7 +7175,7 @@ Scanning local image tarball "./testdata/test-opensuse-leap-15.5.tar"
               "index": 4
             }
           },
-          "groups": 8,
+          "groups": 12,
           "vulnerabilities": [
             "USN-7278-1",
             "USN-7786-1",
@@ -7088,6 +7185,7 @@ Scanning local image tarball "./testdata/test-opensuse-leap-15.5.tar"
             "USN-8625-1",
             "USN-8678-1",
             "USN-8847-1",
+            "USN-9466-1",
             "UBUNTU-CVE-2024-13176",
             "UBUNTU-CVE-2024-9143",
             "UBUNTU-CVE-2025-15467",
@@ -7097,6 +7195,11 @@ Scanning local image tarball "./testdata/test-opensuse-leap-15.5.tar"
             "UBUNTU-CVE-2025-69420",
             "UBUNTU-CVE-2025-69421",
             "UBUNTU-CVE-2025-9230",
+            "UBUNTU-CVE-2026-107493",
+            "UBUNTU-CVE-2026-107496",
+            "UBUNTU-CVE-2026-120666",
+            "UBUNTU-CVE-2026-121481",
+            "UBUNTU-CVE-2026-121482",
             "UBUNTU-CVE-2026-22795",
             "UBUNTU-CVE-2026-22796",
             "UBUNTU-CVE-2026-28387",
@@ -7125,7 +7228,9 @@ Scanning local image tarball "./testdata/test-opensuse-leap-15.5.tar"
             "UBUNTU-CVE-2026-75806",
             "UBUNTU-CVE-2026-77696",
             "UBUNTU-CVE-2026-84782",
-            "UBUNTU-CVE-2026-9076"
+            "UBUNTU-CVE-2026-84786",
+            "UBUNTU-CVE-2026-9076",
+            "UBUNTU-CVE-2026-95690"
           ]
         },
         {
@@ -7139,9 +7244,11 @@ Scanning local image tarball "./testdata/test-opensuse-leap-15.5.tar"
               "index": 4
             }
           },
-          "groups": 8,
+          "groups": 9,
           "vulnerabilities": [
             "USN-7700-1",
+            "USN-9787-1",
+            "USN-9793-1",
             "UBUNTU-CVE-2022-27943",
             "UBUNTU-CVE-2023-4039",
             "UBUNTU-CVE-2026-102010",
@@ -7149,6 +7256,7 @@ Scanning local image tarball "./testdata/test-opensuse-leap-15.5.tar"
             "UBUNTU-CVE-2026-114691",
             "UBUNTU-CVE-2026-115455",
             "UBUNTU-CVE-2026-115456",
+            "UBUNTU-CVE-2026-125709",
             "UBUNTU-CVE-2026-95619"
           ]
         },
@@ -7163,7 +7271,7 @@ Scanning local image tarball "./testdata/test-opensuse-leap-15.5.tar"
               "index": 4
             }
           },
-          "groups": 5,
+          "groups": 6,
           "vulnerabilities": [
             "USN-7559-1",
             "USN-8119-1",
@@ -7171,6 +7279,7 @@ Scanning local image tarball "./testdata/test-opensuse-leap-15.5.tar"
             "USN-8626-1",
             "UBUNTU-CVE-2023-7008",
             "UBUNTU-CVE-2025-4598",
+            "UBUNTU-CVE-2026-121876",
             "UBUNTU-CVE-2026-15059",
             "UBUNTU-CVE-2026-16742",
             "UBUNTU-CVE-2026-29111",
@@ -7213,6 +7322,7 @@ Scanning local image tarball "./testdata/test-opensuse-leap-15.5.tar"
           "groups": 3,
           "vulnerabilities": [
             "USN-8709-1",
+            "USN-9718-1",
             "UBUNTU-CVE-2023-50495",
             "UBUNTU-CVE-2025-6141",
             "UBUNTU-CVE-2025-69720"
@@ -7229,8 +7339,10 @@ Scanning local image tarball "./testdata/test-opensuse-leap-15.5.tar"
               "index": 4
             }
           },
-          "groups": 2,
+          "groups": 4,
           "vulnerabilities": [
+            "UBUNTU-CVE-2026-104357",
+            "UBUNTU-CVE-2026-141999",
             "UBUNTU-CVE-2026-85231",
             "UBUNTU-CVE-2026-85977"
           ]
@@ -7246,8 +7358,10 @@ Scanning local image tarball "./testdata/test-opensuse-leap-15.5.tar"
               "index": 4
             }
           },
-          "groups": 2,
+          "groups": 4,
           "vulnerabilities": [
+            "UBUNTU-CVE-2026-104357",
+            "UBUNTU-CVE-2026-141999",
             "UBUNTU-CVE-2026-85231",
             "UBUNTU-CVE-2026-85977"
           ]
@@ -7263,7 +7377,7 @@ Scanning local image tarball "./testdata/test-opensuse-leap-15.5.tar"
               "index": 4
             }
           },
-          "groups": 5,
+          "groups": 6,
           "vulnerabilities": [
             "USN-7559-1",
             "USN-8119-1",
@@ -7271,6 +7385,7 @@ Scanning local image tarball "./testdata/test-opensuse-leap-15.5.tar"
             "USN-8626-1",
             "UBUNTU-CVE-2023-7008",
             "UBUNTU-CVE-2025-4598",
+            "UBUNTU-CVE-2026-121876",
             "UBUNTU-CVE-2026-15059",
             "UBUNTU-CVE-2026-16742",
             "UBUNTU-CVE-2026-29111",
@@ -7290,18 +7405,14 @@ Scanning local image tarball "./testdata/test-opensuse-leap-15.5.tar"
               "index": 4
             }
           },
-          "groups": 6,
+          "groups": 2,
           "vulnerabilities": [
             "USN-8091-1",
             "USN-8702-1",
             "UBUNTU-CVE-2026-13595",
             "UBUNTU-CVE-2026-27456",
             "UBUNTU-CVE-2026-53613",
-            "UBUNTU-CVE-2026-53615",
-            "UBUNTU-CVE-2026-76642",
-            "UBUNTU-CVE-2026-78408",
-            "UBUNTU-CVE-2026-78409",
-            "UBUNTU-CVE-2026-78410"
+            "UBUNTU-CVE-2026-53615"
           ]
         },
         {
@@ -7333,6 +7444,7 @@ Scanning local image tarball "./testdata/test-opensuse-leap-15.5.tar"
           },
           "groups": 2,
           "vulnerabilities": [
+            "USN-9684-1",
             "UBUNTU-CVE-2023-29383",
             "UBUNTU-CVE-2024-56433"
           ]
@@ -7348,18 +7460,14 @@ Scanning local image tarball "./testdata/test-opensuse-leap-15.5.tar"
               "index": 4
             }
           },
-          "groups": 6,
+          "groups": 2,
           "vulnerabilities": [
             "USN-8091-1",
             "USN-8702-1",
             "UBUNTU-CVE-2026-13595",
             "UBUNTU-CVE-2026-27456",
             "UBUNTU-CVE-2026-53613",
-            "UBUNTU-CVE-2026-53615",
-            "UBUNTU-CVE-2026-76642",
-            "UBUNTU-CVE-2026-78408",
-            "UBUNTU-CVE-2026-78409",
-            "UBUNTU-CVE-2026-78410"
+            "UBUNTU-CVE-2026-53615"
           ]
         },
         {
@@ -7376,6 +7484,7 @@ Scanning local image tarball "./testdata/test-opensuse-leap-15.5.tar"
           "groups": 3,
           "vulnerabilities": [
             "USN-8709-1",
+            "USN-9718-1",
             "UBUNTU-CVE-2023-50495",
             "UBUNTU-CVE-2025-6141",
             "UBUNTU-CVE-2025-69720"
@@ -7395,6 +7504,7 @@ Scanning local image tarball "./testdata/test-opensuse-leap-15.5.tar"
           "groups": 3,
           "vulnerabilities": [
             "USN-8709-1",
+            "USN-9718-1",
             "UBUNTU-CVE-2023-50495",
             "UBUNTU-CVE-2025-6141",
             "UBUNTU-CVE-2025-69720"
@@ -7413,6 +7523,7 @@ Scanning local image tarball "./testdata/test-opensuse-leap-15.5.tar"
           },
           "groups": 2,
           "vulnerabilities": [
+            "USN-9684-1",
             "UBUNTU-CVE-2023-29383",
             "UBUNTU-CVE-2024-56433"
           ]
@@ -7428,25 +7539,26 @@ Scanning local image tarball "./testdata/test-opensuse-leap-15.5.tar"
               "index": 4
             }
           },
-          "groups": 16,
+          "groups": 12,
           "vulnerabilities": [
             "USN-7434-1",
             "USN-7678-1",
             "USN-8675-1",
             "USN-8736-1",
+            "USN-9006-1",
+            "USN-9471-1",
             "UBUNTU-CVE-2023-31486",
             "UBUNTU-CVE-2023-47039",
             "UBUNTU-CVE-2024-56406",
-            "UBUNTU-CVE-2025-15649",
             "UBUNTU-CVE-2025-40909",
             "UBUNTU-CVE-2026-12087",
             "UBUNTU-CVE-2026-13221",
+            "UBUNTU-CVE-2026-148636",
             "UBUNTU-CVE-2026-15534",
             "UBUNTU-CVE-2026-19487",
+            "UBUNTU-CVE-2026-40558",
             "UBUNTU-CVE-2026-42496",
-            "UBUNTU-CVE-2026-42497",
             "UBUNTU-CVE-2026-48959",
-            "UBUNTU-CVE-2026-48961",
             "UBUNTU-CVE-2026-48962",
             "UBUNTU-CVE-2026-57432",
             "UBUNTU-CVE-2026-57433",
@@ -7484,12 +7596,13 @@ Scanning local image tarball "./testdata/test-opensuse-leap-15.5.tar"
               "index": 4
             }
           },
-          "groups": 4,
+          "groups": 3,
           "vulnerabilities": [
             "USN-8477-1",
             "USN-8477-2",
             "USN-8477-3",
             "USN-8510-1",
+            "USN-9755-1",
             "UBUNTU-CVE-2025-45582",
             "UBUNTU-CVE-2026-18477",
             "UBUNTU-CVE-2026-18508",
@@ -7507,34 +7620,14 @@ Scanning local image tarball "./testdata/test-opensuse-leap-15.5.tar"
               "index": 4
             }
           },
-          "groups": 6,
+          "groups": 2,
           "vulnerabilities": [
             "USN-8091-1",
             "USN-8702-1",
             "UBUNTU-CVE-2026-13595",
             "UBUNTU-CVE-2026-27456",
             "UBUNTU-CVE-2026-53613",
-            "UBUNTU-CVE-2026-53615",
-            "UBUNTU-CVE-2026-76642",
-            "UBUNTU-CVE-2026-78408",
-            "UBUNTU-CVE-2026-78409",
-            "UBUNTU-CVE-2026-78410"
-          ]
-        },
-        {
-          "package": {
-            "name": "zlib",
-            "os_package_name": "zlib1g",
-            "version": "1:1.2.11.dfsg-2ubuntu9.2",
-            "ecosystem": "Ubuntu:22.04",
-            "purl": "pkg:deb/ubuntu/zlib1g@1:1.2.11.dfsg-2ubuntu9.2?arch=amd64/u0026distro=jammy/u0026source=zlib",
-            "image_origin_details": {
-              "index": 4
-            }
-          },
-          "groups": 1,
-          "vulnerabilities": [
-            "UBUNTU-CVE-2026-85091"
+            "UBUNTU-CVE-2026-53615"
           ]
         }
       ]
@@ -7553,25 +7646,25 @@ Scanning local image tarball "./testdata/test-opensuse-leap-15.5.tar"
         "diff_id": "",
         "command": "/bin/sh -c #(nop)  ARG RELEASE",
         "is_empty": true,
-        "base_image_index": 3
+        "base_image_index": 4
       },
       {
         "diff_id": "",
         "command": "/bin/sh -c #(nop)  ARG LAUNCHPAD_BUILD_ARCH",
         "is_empty": true,
-        "base_image_index": 3
+        "base_image_index": 4
       },
       {
         "diff_id": "",
         "command": "/bin/sh -c #(nop)  LABEL org.opencontainers.image.ref.name=ubuntu",
         "is_empty": true,
-        "base_image_index": 2
+        "base_image_index": 3
       },
       {
         "diff_id": "",
         "command": "/bin/sh -c #(nop)  LABEL org.opencontainers.image.version=22.04",
         "is_empty": true,
-        "base_image_index": 1
+        "base_image_index": 2
       },
       {
         "diff_id": "sha256:...",
@@ -7590,6 +7683,10 @@ Scanning local image tarball "./testdata/test-opensuse-leap-15.5.tar"
       {},
       {
         "name": "ubuntu",
+        "tags": null
+      },
+      {
+        "name": "dainisl/pgvectorscale",
         "tags": null
       },
       {
@@ -7638,7 +7735,7 @@ Scanning local image tarball "./testdata/test-ubuntu.tar"
               "index": 7
             }
           },
-          "groups": 125,
+          "groups": 131,
           "vulnerabilities": [
             "GO-2022-0477",
             "GO-2022-0493",
@@ -7764,7 +7861,13 @@ Scanning local image tarball "./testdata/test-ubuntu.tar"
             "GO-2026-6612",
             "GO-2026-6613",
             "GO-2026-6617",
-            "GO-2026-6809"
+            "GO-2026-6809",
+            "GO-2026-6859",
+            "GO-2026-7037",
+            "GO-2026-7039",
+            "GO-2026-7049",
+            "GO-2026-7051",
+            "GO-2026-7052"
           ]
         }
       ]
@@ -7796,19 +7899,21 @@ Scanning local image tarball "./testdata/test-ubuntu.tar"
           "package": {
             "name": "util-linux",
             "os_package_name": "bsdutils",
-            "version": "1:2.37.2-4ubuntu3.4",
+            "version": "2.37.2-4ubuntu3.4",
             "ecosystem": "Ubuntu:22.04",
             "purl": "pkg:deb/ubuntu/bsdutils@1:2.37.2-4ubuntu3.4?arch=amd64/u0026distro=jammy/u0026source=util-linux/u0026sourceversion=2.37.2-4ubuntu3.4",
             "image_origin_details": {
               "index": 4
             }
           },
-          "groups": 4,
+          "groups": 2,
           "vulnerabilities": [
-            "UBUNTU-CVE-2026-76642",
-            "UBUNTU-CVE-2026-78408",
-            "UBUNTU-CVE-2026-78409",
-            "UBUNTU-CVE-2026-78410"
+            "USN-8091-1",
+            "USN-8702-1",
+            "UBUNTU-CVE-2026-13595",
+            "UBUNTU-CVE-2026-27456",
+            "UBUNTU-CVE-2026-53613",
+            "UBUNTU-CVE-2026-53615"
           ]
         },
         {
@@ -7874,10 +7979,11 @@ Scanning local image tarball "./testdata/test-ubuntu.tar"
               "index": 4
             }
           },
-          "groups": 1,
+          "groups": 2,
           "vulnerabilities": [
             "USN-7768-1",
-            "UBUNTU-CVE-2025-6297"
+            "UBUNTU-CVE-2025-6297",
+            "UBUNTU-CVE-2026-91094"
           ]
         },
         {
@@ -7891,9 +7997,11 @@ Scanning local image tarball "./testdata/test-ubuntu.tar"
               "index": 7
             }
           },
-          "groups": 3,
+          "groups": 5,
           "vulnerabilities": [
             "UBUNTU-CVE-2026-115319",
+            "UBUNTU-CVE-2026-121716",
+            "UBUNTU-CVE-2026-121717",
             "UBUNTU-CVE-2026-53432",
             "UBUNTU-CVE-2026-53433"
           ]
@@ -7909,9 +8017,11 @@ Scanning local image tarball "./testdata/test-ubuntu.tar"
               "index": 4
             }
           },
-          "groups": 8,
+          "groups": 9,
           "vulnerabilities": [
             "USN-7700-1",
+            "USN-9787-1",
+            "USN-9793-1",
             "UBUNTU-CVE-2022-27943",
             "UBUNTU-CVE-2023-4039",
             "UBUNTU-CVE-2026-102010",
@@ -7919,6 +8029,7 @@ Scanning local image tarball "./testdata/test-ubuntu.tar"
             "UBUNTU-CVE-2026-114691",
             "UBUNTU-CVE-2026-115455",
             "UBUNTU-CVE-2026-115456",
+            "UBUNTU-CVE-2026-125709",
             "UBUNTU-CVE-2026-95619"
           ]
         },
@@ -7933,7 +8044,7 @@ Scanning local image tarball "./testdata/test-ubuntu.tar"
               "index": 4
             }
           },
-          "groups": 6,
+          "groups": 5,
           "vulnerabilities": [
             "USN-7412-1",
             "USN-7412-2",
@@ -7941,8 +8052,7 @@ Scanning local image tarball "./testdata/test-ubuntu.tar"
             "UBUNTU-CVE-2022-3219",
             "UBUNTU-CVE-2025-30258",
             "UBUNTU-CVE-2025-68973",
-            "UBUNTU-CVE-2026-105712",
-            "UBUNTU-CVE-2026-118131"
+            "UBUNTU-CVE-2026-105712"
           ]
         },
         {
@@ -8025,18 +8135,14 @@ Scanning local image tarball "./testdata/test-ubuntu.tar"
               "index": 4
             }
           },
-          "groups": 6,
+          "groups": 2,
           "vulnerabilities": [
             "USN-8091-1",
             "USN-8702-1",
             "UBUNTU-CVE-2026-13595",
             "UBUNTU-CVE-2026-27456",
             "UBUNTU-CVE-2026-53613",
-            "UBUNTU-CVE-2026-53615",
-            "UBUNTU-CVE-2026-76642",
-            "UBUNTU-CVE-2026-78408",
-            "UBUNTU-CVE-2026-78409",
-            "UBUNTU-CVE-2026-78410"
+            "UBUNTU-CVE-2026-53615"
           ]
         },
         {
@@ -8075,6 +8181,8 @@ Scanning local image tarball "./testdata/test-ubuntu.tar"
             "USN-8005-1",
             "USN-8611-1",
             "USN-8737-1",
+            "USN-9065-1",
+            "USN-9730-1",
             "UBUNTU-CVE-2016-20013",
             "UBUNTU-CVE-2025-0395",
             "UBUNTU-CVE-2025-15281",
@@ -8082,6 +8190,17 @@ Scanning local image tarball "./testdata/test-ubuntu.tar"
             "UBUNTU-CVE-2025-8058",
             "UBUNTU-CVE-2026-0861",
             "UBUNTU-CVE-2026-0915",
+            "UBUNTU-CVE-2026-100290",
+            "UBUNTU-CVE-2026-115819",
+            "UBUNTU-CVE-2026-121757",
+            "UBUNTU-CVE-2026-121758",
+            "UBUNTU-CVE-2026-124024",
+            "UBUNTU-CVE-2026-126765",
+            "UBUNTU-CVE-2026-136270",
+            "UBUNTU-CVE-2026-145112",
+            "UBUNTU-CVE-2026-146837",
+            "UBUNTU-CVE-2026-146838",
+            "UBUNTU-CVE-2026-148716",
             "UBUNTU-CVE-2026-18374",
             "UBUNTU-CVE-2026-19542",
             "UBUNTU-CVE-2026-4046",
@@ -8096,7 +8215,6 @@ Scanning local image tarball "./testdata/test-ubuntu.tar"
             "UBUNTU-CVE-2026-84243",
             "UBUNTU-CVE-2026-8674",
             "UBUNTU-CVE-2026-86805",
-            "UBUNTU-CVE-2026-89092",
             "UBUNTU-CVE-2026-95818",
             "UBUNTU-CVE-2026-97399"
           ]
@@ -8120,6 +8238,8 @@ Scanning local image tarball "./testdata/test-ubuntu.tar"
             "USN-8005-1",
             "USN-8611-1",
             "USN-8737-1",
+            "USN-9065-1",
+            "USN-9730-1",
             "UBUNTU-CVE-2016-20013",
             "UBUNTU-CVE-2025-0395",
             "UBUNTU-CVE-2025-15281",
@@ -8127,6 +8247,17 @@ Scanning local image tarball "./testdata/test-ubuntu.tar"
             "UBUNTU-CVE-2025-8058",
             "UBUNTU-CVE-2026-0861",
             "UBUNTU-CVE-2026-0915",
+            "UBUNTU-CVE-2026-100290",
+            "UBUNTU-CVE-2026-115819",
+            "UBUNTU-CVE-2026-121757",
+            "UBUNTU-CVE-2026-121758",
+            "UBUNTU-CVE-2026-124024",
+            "UBUNTU-CVE-2026-126765",
+            "UBUNTU-CVE-2026-136270",
+            "UBUNTU-CVE-2026-145112",
+            "UBUNTU-CVE-2026-146837",
+            "UBUNTU-CVE-2026-146838",
+            "UBUNTU-CVE-2026-148716",
             "UBUNTU-CVE-2026-18374",
             "UBUNTU-CVE-2026-19542",
             "UBUNTU-CVE-2026-4046",
@@ -8141,7 +8272,6 @@ Scanning local image tarball "./testdata/test-ubuntu.tar"
             "UBUNTU-CVE-2026-84243",
             "UBUNTU-CVE-2026-8674",
             "UBUNTU-CVE-2026-86805",
-            "UBUNTU-CVE-2026-89092",
             "UBUNTU-CVE-2026-95818",
             "UBUNTU-CVE-2026-97399"
           ]
@@ -8176,9 +8306,11 @@ Scanning local image tarball "./testdata/test-ubuntu.tar"
               "index": 4
             }
           },
-          "groups": 8,
+          "groups": 9,
           "vulnerabilities": [
             "USN-7700-1",
+            "USN-9787-1",
+            "USN-9793-1",
             "UBUNTU-CVE-2022-27943",
             "UBUNTU-CVE-2023-4039",
             "UBUNTU-CVE-2026-102010",
@@ -8186,6 +8318,7 @@ Scanning local image tarball "./testdata/test-ubuntu.tar"
             "UBUNTU-CVE-2026-114691",
             "UBUNTU-CVE-2026-115455",
             "UBUNTU-CVE-2026-115456",
+            "UBUNTU-CVE-2026-125709",
             "UBUNTU-CVE-2026-95619"
           ]
         },
@@ -8219,7 +8352,7 @@ Scanning local image tarball "./testdata/test-ubuntu.tar"
               "index": 4
             }
           },
-          "groups": 10,
+          "groups": 11,
           "vulnerabilities": [
             "USN-7281-1",
             "USN-7635-1",
@@ -8232,6 +8365,7 @@ Scanning local image tarball "./testdata/test-ubuntu.tar"
             "UBUNTU-CVE-2025-32990",
             "UBUNTU-CVE-2025-6395",
             "UBUNTU-CVE-2025-9820",
+            "UBUNTU-CVE-2026-127039",
             "UBUNTU-CVE-2026-33845",
             "UBUNTU-CVE-2026-33846",
             "UBUNTU-CVE-2026-3832",
@@ -8263,23 +8397,39 @@ Scanning local image tarball "./testdata/test-ubuntu.tar"
               "index": 4
             }
           },
-          "groups": 7,
+          "groups": 6,
           "vulnerabilities": [
             "USN-7257-1",
             "USN-7314-1",
             "USN-7542-1",
             "USN-8585-1",
+            "USN-9202-1",
             "UBUNTU-CVE-2018-5709",
             "UBUNTU-CVE-2024-26458",
             "UBUNTU-CVE-2024-26461",
             "UBUNTU-CVE-2024-3596",
             "UBUNTU-CVE-2025-24528",
             "UBUNTU-CVE-2025-3576",
-            "UBUNTU-CVE-2026-107708",
+            "UBUNTU-CVE-2026-107364",
             "UBUNTU-CVE-2026-107778",
+            "UBUNTU-CVE-2026-107884",
+            "UBUNTU-CVE-2026-112314",
+            "UBUNTU-CVE-2026-112315",
+            "UBUNTU-CVE-2026-112316",
+            "UBUNTU-CVE-2026-112317",
+            "UBUNTU-CVE-2026-112318",
+            "UBUNTU-CVE-2026-112319",
+            "UBUNTU-CVE-2026-112320",
+            "UBUNTU-CVE-2026-112321",
+            "UBUNTU-CVE-2026-112322",
+            "UBUNTU-CVE-2026-112323",
+            "UBUNTU-CVE-2026-118380",
             "UBUNTU-CVE-2026-11850",
+            "UBUNTU-CVE-2026-119079",
             "UBUNTU-CVE-2026-40355",
-            "UBUNTU-CVE-2026-40356"
+            "UBUNTU-CVE-2026-40356",
+            "UBUNTU-CVE-2026-71199",
+            "UBUNTU-CVE-2026-71200"
           ]
         },
         {
@@ -8293,23 +8443,39 @@ Scanning local image tarball "./testdata/test-ubuntu.tar"
               "index": 4
             }
           },
-          "groups": 7,
+          "groups": 6,
           "vulnerabilities": [
             "USN-7257-1",
             "USN-7314-1",
             "USN-7542-1",
             "USN-8585-1",
+            "USN-9202-1",
             "UBUNTU-CVE-2018-5709",
             "UBUNTU-CVE-2024-26458",
             "UBUNTU-CVE-2024-26461",
             "UBUNTU-CVE-2024-3596",
             "UBUNTU-CVE-2025-24528",
             "UBUNTU-CVE-2025-3576",
-            "UBUNTU-CVE-2026-107708",
+            "UBUNTU-CVE-2026-107364",
             "UBUNTU-CVE-2026-107778",
+            "UBUNTU-CVE-2026-107884",
+            "UBUNTU-CVE-2026-112314",
+            "UBUNTU-CVE-2026-112315",
+            "UBUNTU-CVE-2026-112316",
+            "UBUNTU-CVE-2026-112317",
+            "UBUNTU-CVE-2026-112318",
+            "UBUNTU-CVE-2026-112319",
+            "UBUNTU-CVE-2026-112320",
+            "UBUNTU-CVE-2026-112321",
+            "UBUNTU-CVE-2026-112322",
+            "UBUNTU-CVE-2026-112323",
+            "UBUNTU-CVE-2026-118380",
             "UBUNTU-CVE-2026-11850",
+            "UBUNTU-CVE-2026-119079",
             "UBUNTU-CVE-2026-40355",
-            "UBUNTU-CVE-2026-40356"
+            "UBUNTU-CVE-2026-40356",
+            "UBUNTU-CVE-2026-71199",
+            "UBUNTU-CVE-2026-71200"
           ]
         },
         {
@@ -8323,23 +8489,39 @@ Scanning local image tarball "./testdata/test-ubuntu.tar"
               "index": 4
             }
           },
-          "groups": 7,
+          "groups": 6,
           "vulnerabilities": [
             "USN-7257-1",
             "USN-7314-1",
             "USN-7542-1",
             "USN-8585-1",
+            "USN-9202-1",
             "UBUNTU-CVE-2018-5709",
             "UBUNTU-CVE-2024-26458",
             "UBUNTU-CVE-2024-26461",
             "UBUNTU-CVE-2024-3596",
             "UBUNTU-CVE-2025-24528",
             "UBUNTU-CVE-2025-3576",
-            "UBUNTU-CVE-2026-107708",
+            "UBUNTU-CVE-2026-107364",
             "UBUNTU-CVE-2026-107778",
+            "UBUNTU-CVE-2026-107884",
+            "UBUNTU-CVE-2026-112314",
+            "UBUNTU-CVE-2026-112315",
+            "UBUNTU-CVE-2026-112316",
+            "UBUNTU-CVE-2026-112317",
+            "UBUNTU-CVE-2026-112318",
+            "UBUNTU-CVE-2026-112319",
+            "UBUNTU-CVE-2026-112320",
+            "UBUNTU-CVE-2026-112321",
+            "UBUNTU-CVE-2026-112322",
+            "UBUNTU-CVE-2026-112323",
+            "UBUNTU-CVE-2026-118380",
             "UBUNTU-CVE-2026-11850",
+            "UBUNTU-CVE-2026-119079",
             "UBUNTU-CVE-2026-40355",
-            "UBUNTU-CVE-2026-40356"
+            "UBUNTU-CVE-2026-40356",
+            "UBUNTU-CVE-2026-71199",
+            "UBUNTU-CVE-2026-71200"
           ]
         },
         {
@@ -8353,23 +8535,39 @@ Scanning local image tarball "./testdata/test-ubuntu.tar"
               "index": 4
             }
           },
-          "groups": 7,
+          "groups": 6,
           "vulnerabilities": [
             "USN-7257-1",
             "USN-7314-1",
             "USN-7542-1",
             "USN-8585-1",
+            "USN-9202-1",
             "UBUNTU-CVE-2018-5709",
             "UBUNTU-CVE-2024-26458",
             "UBUNTU-CVE-2024-26461",
             "UBUNTU-CVE-2024-3596",
             "UBUNTU-CVE-2025-24528",
             "UBUNTU-CVE-2025-3576",
-            "UBUNTU-CVE-2026-107708",
+            "UBUNTU-CVE-2026-107364",
             "UBUNTU-CVE-2026-107778",
+            "UBUNTU-CVE-2026-107884",
+            "UBUNTU-CVE-2026-112314",
+            "UBUNTU-CVE-2026-112315",
+            "UBUNTU-CVE-2026-112316",
+            "UBUNTU-CVE-2026-112317",
+            "UBUNTU-CVE-2026-112318",
+            "UBUNTU-CVE-2026-112319",
+            "UBUNTU-CVE-2026-112320",
+            "UBUNTU-CVE-2026-112321",
+            "UBUNTU-CVE-2026-112322",
+            "UBUNTU-CVE-2026-112323",
+            "UBUNTU-CVE-2026-118380",
             "UBUNTU-CVE-2026-11850",
+            "UBUNTU-CVE-2026-119079",
             "UBUNTU-CVE-2026-40355",
-            "UBUNTU-CVE-2026-40356"
+            "UBUNTU-CVE-2026-40356",
+            "UBUNTU-CVE-2026-71199",
+            "UBUNTU-CVE-2026-71200"
           ]
         },
         {
@@ -8417,18 +8615,14 @@ Scanning local image tarball "./testdata/test-ubuntu.tar"
               "index": 4
             }
           },
-          "groups": 6,
+          "groups": 2,
           "vulnerabilities": [
             "USN-8091-1",
             "USN-8702-1",
             "UBUNTU-CVE-2026-13595",
             "UBUNTU-CVE-2026-27456",
             "UBUNTU-CVE-2026-53613",
-            "UBUNTU-CVE-2026-53615",
-            "UBUNTU-CVE-2026-76642",
-            "UBUNTU-CVE-2026-78408",
-            "UBUNTU-CVE-2026-78409",
-            "UBUNTU-CVE-2026-78410"
+            "UBUNTU-CVE-2026-53615"
           ]
         },
         {
@@ -8445,6 +8639,7 @@ Scanning local image tarball "./testdata/test-ubuntu.tar"
           "groups": 3,
           "vulnerabilities": [
             "USN-8709-1",
+            "USN-9718-1",
             "UBUNTU-CVE-2023-50495",
             "UBUNTU-CVE-2025-6141",
             "UBUNTU-CVE-2025-69720"
@@ -8464,6 +8659,7 @@ Scanning local image tarball "./testdata/test-ubuntu.tar"
           "groups": 3,
           "vulnerabilities": [
             "USN-8709-1",
+            "USN-9718-1",
             "UBUNTU-CVE-2023-50495",
             "UBUNTU-CVE-2025-6141",
             "UBUNTU-CVE-2025-69720"
@@ -8622,18 +8818,14 @@ Scanning local image tarball "./testdata/test-ubuntu.tar"
               "index": 4
             }
           },
-          "groups": 6,
+          "groups": 2,
           "vulnerabilities": [
             "USN-8091-1",
             "USN-8702-1",
             "UBUNTU-CVE-2026-13595",
             "UBUNTU-CVE-2026-27456",
             "UBUNTU-CVE-2026-53613",
-            "UBUNTU-CVE-2026-53615",
-            "UBUNTU-CVE-2026-76642",
-            "UBUNTU-CVE-2026-78408",
-            "UBUNTU-CVE-2026-78409",
-            "UBUNTU-CVE-2026-78410"
+            "UBUNTU-CVE-2026-53615"
           ]
         },
         {
@@ -8647,7 +8839,7 @@ Scanning local image tarball "./testdata/test-ubuntu.tar"
               "index": 4
             }
           },
-          "groups": 8,
+          "groups": 12,
           "vulnerabilities": [
             "USN-7278-1",
             "USN-7786-1",
@@ -8657,6 +8849,7 @@ Scanning local image tarball "./testdata/test-ubuntu.tar"
             "USN-8625-1",
             "USN-8678-1",
             "USN-8847-1",
+            "USN-9466-1",
             "UBUNTU-CVE-2024-13176",
             "UBUNTU-CVE-2024-9143",
             "UBUNTU-CVE-2025-15467",
@@ -8666,6 +8859,11 @@ Scanning local image tarball "./testdata/test-ubuntu.tar"
             "UBUNTU-CVE-2025-69420",
             "UBUNTU-CVE-2025-69421",
             "UBUNTU-CVE-2025-9230",
+            "UBUNTU-CVE-2026-107493",
+            "UBUNTU-CVE-2026-107496",
+            "UBUNTU-CVE-2026-120666",
+            "UBUNTU-CVE-2026-121481",
+            "UBUNTU-CVE-2026-121482",
             "UBUNTU-CVE-2026-22795",
             "UBUNTU-CVE-2026-22796",
             "UBUNTU-CVE-2026-28387",
@@ -8694,7 +8892,9 @@ Scanning local image tarball "./testdata/test-ubuntu.tar"
             "UBUNTU-CVE-2026-75806",
             "UBUNTU-CVE-2026-77696",
             "UBUNTU-CVE-2026-84782",
-            "UBUNTU-CVE-2026-9076"
+            "UBUNTU-CVE-2026-84786",
+            "UBUNTU-CVE-2026-9076",
+            "UBUNTU-CVE-2026-95690"
           ]
         },
         {
@@ -8708,9 +8908,11 @@ Scanning local image tarball "./testdata/test-ubuntu.tar"
               "index": 4
             }
           },
-          "groups": 8,
+          "groups": 9,
           "vulnerabilities": [
             "USN-7700-1",
+            "USN-9787-1",
+            "USN-9793-1",
             "UBUNTU-CVE-2022-27943",
             "UBUNTU-CVE-2023-4039",
             "UBUNTU-CVE-2026-102010",
@@ -8718,6 +8920,7 @@ Scanning local image tarball "./testdata/test-ubuntu.tar"
             "UBUNTU-CVE-2026-114691",
             "UBUNTU-CVE-2026-115455",
             "UBUNTU-CVE-2026-115456",
+            "UBUNTU-CVE-2026-125709",
             "UBUNTU-CVE-2026-95619"
           ]
         },
@@ -8732,7 +8935,7 @@ Scanning local image tarball "./testdata/test-ubuntu.tar"
               "index": 4
             }
           },
-          "groups": 5,
+          "groups": 6,
           "vulnerabilities": [
             "USN-7559-1",
             "USN-8119-1",
@@ -8740,6 +8943,7 @@ Scanning local image tarball "./testdata/test-ubuntu.tar"
             "USN-8626-1",
             "UBUNTU-CVE-2023-7008",
             "UBUNTU-CVE-2025-4598",
+            "UBUNTU-CVE-2026-121876",
             "UBUNTU-CVE-2026-15059",
             "UBUNTU-CVE-2026-16742",
             "UBUNTU-CVE-2026-29111",
@@ -8782,6 +8986,7 @@ Scanning local image tarball "./testdata/test-ubuntu.tar"
           "groups": 3,
           "vulnerabilities": [
             "USN-8709-1",
+            "USN-9718-1",
             "UBUNTU-CVE-2023-50495",
             "UBUNTU-CVE-2025-6141",
             "UBUNTU-CVE-2025-69720"
@@ -8798,8 +9003,10 @@ Scanning local image tarball "./testdata/test-ubuntu.tar"
               "index": 4
             }
           },
-          "groups": 2,
+          "groups": 4,
           "vulnerabilities": [
+            "UBUNTU-CVE-2026-104357",
+            "UBUNTU-CVE-2026-141999",
             "UBUNTU-CVE-2026-85231",
             "UBUNTU-CVE-2026-85977"
           ]
@@ -8815,8 +9022,10 @@ Scanning local image tarball "./testdata/test-ubuntu.tar"
               "index": 4
             }
           },
-          "groups": 2,
+          "groups": 4,
           "vulnerabilities": [
+            "UBUNTU-CVE-2026-104357",
+            "UBUNTU-CVE-2026-141999",
             "UBUNTU-CVE-2026-85231",
             "UBUNTU-CVE-2026-85977"
           ]
@@ -8832,7 +9041,7 @@ Scanning local image tarball "./testdata/test-ubuntu.tar"
               "index": 4
             }
           },
-          "groups": 5,
+          "groups": 6,
           "vulnerabilities": [
             "USN-7559-1",
             "USN-8119-1",
@@ -8840,6 +9049,7 @@ Scanning local image tarball "./testdata/test-ubuntu.tar"
             "USN-8626-1",
             "UBUNTU-CVE-2023-7008",
             "UBUNTU-CVE-2025-4598",
+            "UBUNTU-CVE-2026-121876",
             "UBUNTU-CVE-2026-15059",
             "UBUNTU-CVE-2026-16742",
             "UBUNTU-CVE-2026-29111",
@@ -8859,18 +9069,14 @@ Scanning local image tarball "./testdata/test-ubuntu.tar"
               "index": 4
             }
           },
-          "groups": 6,
+          "groups": 2,
           "vulnerabilities": [
             "USN-8091-1",
             "USN-8702-1",
             "UBUNTU-CVE-2026-13595",
             "UBUNTU-CVE-2026-27456",
             "UBUNTU-CVE-2026-53613",
-            "UBUNTU-CVE-2026-53615",
-            "UBUNTU-CVE-2026-76642",
-            "UBUNTU-CVE-2026-78408",
-            "UBUNTU-CVE-2026-78409",
-            "UBUNTU-CVE-2026-78410"
+            "UBUNTU-CVE-2026-53615"
           ]
         },
         {
@@ -8902,6 +9108,7 @@ Scanning local image tarball "./testdata/test-ubuntu.tar"
           },
           "groups": 2,
           "vulnerabilities": [
+            "USN-9684-1",
             "UBUNTU-CVE-2023-29383",
             "UBUNTU-CVE-2024-56433"
           ]
@@ -8917,18 +9124,14 @@ Scanning local image tarball "./testdata/test-ubuntu.tar"
               "index": 4
             }
           },
-          "groups": 6,
+          "groups": 2,
           "vulnerabilities": [
             "USN-8091-1",
             "USN-8702-1",
             "UBUNTU-CVE-2026-13595",
             "UBUNTU-CVE-2026-27456",
             "UBUNTU-CVE-2026-53613",
-            "UBUNTU-CVE-2026-53615",
-            "UBUNTU-CVE-2026-76642",
-            "UBUNTU-CVE-2026-78408",
-            "UBUNTU-CVE-2026-78409",
-            "UBUNTU-CVE-2026-78410"
+            "UBUNTU-CVE-2026-53615"
           ]
         },
         {
@@ -8945,6 +9148,7 @@ Scanning local image tarball "./testdata/test-ubuntu.tar"
           "groups": 3,
           "vulnerabilities": [
             "USN-8709-1",
+            "USN-9718-1",
             "UBUNTU-CVE-2023-50495",
             "UBUNTU-CVE-2025-6141",
             "UBUNTU-CVE-2025-69720"
@@ -8964,6 +9168,7 @@ Scanning local image tarball "./testdata/test-ubuntu.tar"
           "groups": 3,
           "vulnerabilities": [
             "USN-8709-1",
+            "USN-9718-1",
             "UBUNTU-CVE-2023-50495",
             "UBUNTU-CVE-2025-6141",
             "UBUNTU-CVE-2025-69720"
@@ -8982,6 +9187,7 @@ Scanning local image tarball "./testdata/test-ubuntu.tar"
           },
           "groups": 2,
           "vulnerabilities": [
+            "USN-9684-1",
             "UBUNTU-CVE-2023-29383",
             "UBUNTU-CVE-2024-56433"
           ]
@@ -8997,25 +9203,26 @@ Scanning local image tarball "./testdata/test-ubuntu.tar"
               "index": 4
             }
           },
-          "groups": 16,
+          "groups": 12,
           "vulnerabilities": [
             "USN-7434-1",
             "USN-7678-1",
             "USN-8675-1",
             "USN-8736-1",
+            "USN-9006-1",
+            "USN-9471-1",
             "UBUNTU-CVE-2023-31486",
             "UBUNTU-CVE-2023-47039",
             "UBUNTU-CVE-2024-56406",
-            "UBUNTU-CVE-2025-15649",
             "UBUNTU-CVE-2025-40909",
             "UBUNTU-CVE-2026-12087",
             "UBUNTU-CVE-2026-13221",
+            "UBUNTU-CVE-2026-148636",
             "UBUNTU-CVE-2026-15534",
             "UBUNTU-CVE-2026-19487",
+            "UBUNTU-CVE-2026-40558",
             "UBUNTU-CVE-2026-42496",
-            "UBUNTU-CVE-2026-42497",
             "UBUNTU-CVE-2026-48959",
-            "UBUNTU-CVE-2026-48961",
             "UBUNTU-CVE-2026-48962",
             "UBUNTU-CVE-2026-57432",
             "UBUNTU-CVE-2026-57433",
@@ -9053,12 +9260,13 @@ Scanning local image tarball "./testdata/test-ubuntu.tar"
               "index": 4
             }
           },
-          "groups": 4,
+          "groups": 3,
           "vulnerabilities": [
             "USN-8477-1",
             "USN-8477-2",
             "USN-8477-3",
             "USN-8510-1",
+            "USN-9755-1",
             "UBUNTU-CVE-2025-45582",
             "UBUNTU-CVE-2026-18477",
             "UBUNTU-CVE-2026-18508",
@@ -9076,34 +9284,14 @@ Scanning local image tarball "./testdata/test-ubuntu.tar"
               "index": 4
             }
           },
-          "groups": 6,
+          "groups": 2,
           "vulnerabilities": [
             "USN-8091-1",
             "USN-8702-1",
             "UBUNTU-CVE-2026-13595",
             "UBUNTU-CVE-2026-27456",
             "UBUNTU-CVE-2026-53613",
-            "UBUNTU-CVE-2026-53615",
-            "UBUNTU-CVE-2026-76642",
-            "UBUNTU-CVE-2026-78408",
-            "UBUNTU-CVE-2026-78409",
-            "UBUNTU-CVE-2026-78410"
-          ]
-        },
-        {
-          "package": {
-            "name": "zlib",
-            "os_package_name": "zlib1g",
-            "version": "1:1.2.11.dfsg-2ubuntu9.2",
-            "ecosystem": "Ubuntu:22.04",
-            "purl": "pkg:deb/ubuntu/zlib1g@1:1.2.11.dfsg-2ubuntu9.2?arch=amd64/u0026distro=jammy/u0026source=zlib",
-            "image_origin_details": {
-              "index": 4
-            }
-          },
-          "groups": 1,
-          "vulnerabilities": [
-            "UBUNTU-CVE-2026-85091"
+            "UBUNTU-CVE-2026-53615"
           ]
         }
       ]
@@ -9122,25 +9310,25 @@ Scanning local image tarball "./testdata/test-ubuntu.tar"
         "diff_id": "",
         "command": "/bin/sh -c #(nop)  ARG RELEASE",
         "is_empty": true,
-        "base_image_index": 3
+        "base_image_index": 4
       },
       {
         "diff_id": "",
         "command": "/bin/sh -c #(nop)  ARG LAUNCHPAD_BUILD_ARCH",
         "is_empty": true,
-        "base_image_index": 3
+        "base_image_index": 4
       },
       {
         "diff_id": "",
         "command": "/bin/sh -c #(nop)  LABEL org.opencontainers.image.ref.name=ubuntu",
         "is_empty": true,
-        "base_image_index": 2
+        "base_image_index": 3
       },
       {
         "diff_id": "",
         "command": "/bin/sh -c #(nop)  LABEL org.opencontainers.image.version=22.04",
         "is_empty": true,
-        "base_image_index": 1
+        "base_image_index": 2
       },
       {
         "diff_id": "sha256:...",
@@ -9171,6 +9359,10 @@ Scanning local image tarball "./testdata/test-ubuntu.tar"
       {},
       {
         "name": "ubuntu",
+        "tags": null
+      },
+      {
+        "name": "dainisl/pgvectorscale",
         "tags": null
       },
       {

@@ -15,6 +15,7 @@ import (
 	"github.com/google/osv-scalibr/extractor/filesystem/language/javascript/packagelockjson"
 	"github.com/google/osv-scalibr/extractor/filesystem/language/php/composerlock"
 	"github.com/google/osv-scalibr/extractor/filesystem/os/dpkg"
+	dpkgmeta "github.com/google/osv-scalibr/extractor/filesystem/os/dpkg/metadata"
 	scalibrosv "github.com/google/osv-scalibr/extractor/filesystem/osv"
 	"github.com/google/osv-scalibr/inventory/vex"
 	"github.com/google/osv-scalibr/purl"
@@ -101,10 +102,18 @@ func newPackageInfo(source string, pi pkginfo) models.PackageInfo {
 		pkg.Metadata = &scalibrosv.DepGroupMetadata{DepGroupVals: pi.DepGroups}
 	}
 
-	info := imodels.PackageInfo(pkg)
+	if pkg.PURLType == purl.TypeDebian {
+		osID, osVersionID, _ := strings.Cut(pi.Ecosystem, ":")
+		pkg.Name = pi.OSPackageName
+		pkg.Metadata = &dpkgmeta.Metadata{
+			PackageName: pi.OSPackageName,
+			SourceName:  pi.Name,
+			OSID:        strings.ToLower(osID),
+			OSVersionID: osVersionID,
+		}
+	}
 
-	info.OSPackageName = pi.OSPackageName
-	info.Ecosystem = pi.Ecosystem
+	info := imodels.PackageInfo(pkg)
 
 	if pi.Uncalled {
 		info.Inventory.ExploitabilitySignals = []*vex.PackageExploitabilitySignal{{
@@ -117,12 +126,19 @@ func newPackageInfo(source string, pi pkginfo) models.PackageInfo {
 	return info
 }
 
-// buildPackageVulns builds the groups and dependency groups for each package the
-// same way the scanner does, preserving any analysis declared by the fixture's
-// own groups since that cannot be derived from the vulnerabilities alone
+// buildPackageVulns builds the groups, dependency groups, and inventory licenses
+// for each package the same way the scanner does, preserving any analysis declared
+// by the fixture's own groups since that cannot be derived from the vulnerabilities alone
 func buildPackageVulns(vulnResult *models.VulnerabilityResults, considerExploitabilitySignals bool) {
 	for _, result := range vulnResult.Results {
 		for j := range result.Packages {
+			if inv := result.Packages[j].Package.Inventory; inv != nil {
+				inv.Licenses = make([]string, len(result.Packages[j].Licenses))
+				for i, license := range result.Packages[j].Licenses {
+					inv.Licenses[i] = string(license)
+				}
+			}
+
 			result.Packages[j].DepGroups = imodels.DepGroups(result.Packages[j].Package.Inventory)
 
 			groups := grouper.Build(result.Packages[j], considerExploitabilitySignals)
@@ -300,6 +316,22 @@ func testOutputWithVulnerabilities(t *testing.T, run outputTestRunner) {
 												{
 													Type:  osvschema.Severity_Ubuntu,
 													Score: "medium",
+												},
+											},
+											Credits: []*osvschema.Credit{
+												{
+													Name:    "Jane Doe",
+													Contact: []string{"https://example.com/jane", "mailto:jane@example.com"},
+													Type:    osvschema.Credit_FINDER,
+												},
+												{
+													Name:    "Acme Security",
+													Contact: []string{"https://acme.example.com"},
+													Type:    osvschema.Credit_REMEDIATION_DEVELOPER,
+												},
+												{
+													Name: "fuzzbot",
+													Type: osvschema.Credit_TOOL,
 												},
 											},
 										},

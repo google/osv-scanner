@@ -92,7 +92,7 @@ func (a *Annotator) Annotate(_ context.Context, _ *annotator.ScanInput, results 
 	})
 
 	for _, psr := range sorted {
-		parsedPkg := imodels.ParsePackage(psr)
+		parsedPkg := osvutil.ParsePackage(psr)
 
 		// 1. Filter Unscannable Packages
 		isScannable := false

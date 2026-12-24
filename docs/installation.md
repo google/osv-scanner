@@ -78,13 +78,14 @@ pkg_add osv-scanner
 
 ## Install from source
 
-Alternatively, you can install this from source by running:
+To install OSV-Scanner from source, you need Go 1.26.2 or later.
+We recommend disabling cgo to match our release builds and avoid requiring a C compiler:
 
 ```bash
-go install github.com/google/osv-scanner/v2/cmd/osv-scanner@latest
+CGO_ENABLED=0 go install github.com/google/osv-scanner/v2/cmd/osv-scanner@latest
 ```
 
-This requires Go 1.26.2+ to be installed.
+This setting applies only to the installation command. If you need cgo, for example for custom hostname lookups on Linux, use `CGO_ENABLED=1` instead.
 
 ## Build from source
 

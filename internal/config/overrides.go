@@ -5,6 +5,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/google/osv-scalibr/enricher/vulnmatch/osvutil"
 	"github.com/google/osv-scalibr/extractor"
 	"github.com/google/osv-scanner/v2/internal/cachedregexp"
 	"github.com/google/osv-scanner/v2/internal/imodels"
@@ -57,7 +58,7 @@ func (e *PackageOverrideEntry) Describe() string {
 }
 
 func (e *PackageOverrideEntry) matches(pkg *extractor.Package) bool {
-	parsedPkg := imodels.ParsePackage(pkg)
+	parsedPkg := osvutil.ParsePackage(pkg)
 	if e.Name != "" {
 		if e.NameIsRegex {
 			re, err := cachedregexp.Compile("^(?:" + e.Name + ")$")

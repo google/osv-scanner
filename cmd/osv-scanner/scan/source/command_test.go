@@ -283,6 +283,23 @@ func TestCommand(t *testing.T) {
 			Args: []string{"", "source", "--format", "markdown", "./testdata/locks-many-with-insecure/package-lock.json"},
 			Exit: 1,
 		},
+		// output format: cyclonedx 1.x
+		{
+			Name: "Empty_cyclonedx_1_output",
+			Args: []string{"", "source", "--format", "cyclonedx-1", "./testdata/locks-many/composer.lock"},
+			ReplaceRules: []testutility.JSONReplaceRule{
+				testutility.NormalizeCreateDateCycloneDX,
+			},
+			Exit: 0,
+		},
+		{
+			Name: "cyclonedx_1_output",
+			Args: []string{"", "source", "--config=./testdata/osv-scanner-empty-config.toml", "--format", "cyclonedx-1", "--all-packages", "./testdata/locks-insecure"},
+			ReplaceRules: []testutility.JSONReplaceRule{
+				testutility.NormalizeCreateDateCycloneDX,
+			},
+			Exit: 1,
+		},
 		// output format: cyclonedx 1.4
 		{
 			Name: "Empty_cyclonedx_1.4_output",
@@ -470,6 +487,16 @@ func TestCommand(t *testing.T) {
 		{
 			Name: "go_packages_in_osv-scanner.json_format",
 			Args: []string{"", "source", "-L", "osv-scanner:./testdata/locks-insecure/osv-scanner.json"},
+			Exit: 1,
+		},
+		{
+			Name: "os_packages_in_osv-scanner.json_format",
+			Args: []string{"", "source", "-L", "osv-scanner:./testdata/locks-insecure/osv-scanner-os-packages.json"},
+			Exit: 1,
+		},
+		{
+			Name: "unknown_ecosystems_in_osv-scanner.json_format",
+			Args: []string{"", "source", "-L", "osv-scanner:./testdata/locks-insecure/osv-scanner-unknown-ecosystems.json"},
 			Exit: 1,
 		},
 		{
@@ -1109,7 +1136,7 @@ func TestCommand_LockfileWithExplicitParseAs(t *testing.T) {
 			CassetteName: "TestCommand_LockfileWithExplicitParseAs_multiple_output_order_is_deterministic",
 		},
 		{
-			Name: "files_that_error_on_parsing_stop_parsable_files_from_being_checked",
+			Name: "files_that_error_on_parsing_do_not_stop_parsable_files_from_being_reported",
 			Args: []string{
 				"",
 				"source",
@@ -1119,6 +1146,18 @@ func TestCommand_LockfileWithExplicitParseAs(t *testing.T) {
 				filepath.FromSlash("./testdata/locks-many"),
 			},
 			Exit: 127,
+		},
+		{
+			Name: "every_file_that_errors_on_parsing_is_logged",
+			Args: []string{
+				"",
+				"source",
+				"-L", "Cargo.lock:" + filepath.FromSlash("./testdata/locks-insecure/my-package-lock.json"),
+				"-L", "package-lock.json:" + filepath.FromSlash("./testdata/locks-insecure/my-yarn.lock"),
+			},
+			Exit: 127,
+
+			CassetteName: testcmd.NoInteractions,
 		},
 		{
 			Name: "parse-as_takes_priority_even_if_its_wrong",
@@ -1701,6 +1740,42 @@ func TestCommand_MoreLockfiles(t *testing.T) {
 		{
 			Name: "Podfile.lock_-_Unsupported_ecosystem_should_not_be_scanned",
 			Args: []string{"", "source", "-L", "./testdata/locks-scalibr/Podfile.lock"},
+			Exit: 127,
+
+			CassetteName: testcmd.NoInteractions,
+		},
+		{
+			Name: "Podfile.lock_-_Unsupported_ecosystem_does_not_hide_results_of_other_lockfiles",
+			Args: []string{
+				"",
+				"source",
+				"-L", "./testdata/locks-scalibr/Package.resolved",
+				"-L", "./testdata/locks-scalibr/Podfile.lock",
+			},
+			Exit: 127,
+
+			CassetteName: "TestCommand_MoreLockfiles_Package.resolved_-_SwiftURL_ecosystem_vulnerabilities_detected",
+		},
+		{
+			Name: "Podfile.lock_-_Unsupported_ecosystem_does_not_hide_other_lockfiles_without_vulnerabilities",
+			Args: []string{
+				"",
+				"source",
+				"-L", "./testdata/locks-scalibr/packages.lock.json",
+				"-L", "./testdata/locks-scalibr/Podfile.lock",
+			},
+			Exit: 127,
+
+			CassetteName: "TestCommand_MoreLockfiles_packages.lock.json",
+		},
+		{
+			Name: "every_file_without_a_suitable_extractor_is_reported",
+			Args: []string{
+				"",
+				"source",
+				"-L", "./testdata/locks-scalibr/Podfile.lock",
+				"-L", "./testdata/locks-scalibr/osv-scanner.toml",
+			},
 			Exit: 127,
 
 			CassetteName: testcmd.NoInteractions,

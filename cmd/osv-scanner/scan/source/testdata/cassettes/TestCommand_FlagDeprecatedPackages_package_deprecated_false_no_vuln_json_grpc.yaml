@@ -30,13 +30,6 @@ interactions:
                 "system": "CARGO",
                 "version": "0.16.0"
               }
-            },
-            {
-              "versionKey": {
-                "name": "rust_clean",
-                "system": "CARGO",
-                "version": "0.1.0"
-              }
             }
           ]
         }
@@ -269,15 +262,6 @@ interactions:
                   "name": "hashbrown",
                   "system": "CARGO",
                   "version": "0.16.0"
-                }
-              }
-            },
-            {
-              "request": {
-                "versionKey": {
-                  "name": "rust_clean",
-                  "system": "CARGO",
-                  "version": "0.1.0"
                 }
               }
             }
