@@ -1,3 +1,4 @@
+# syntax=docker/dockerfile:1.19@sha256:b6afd42430b15f2d2a4c5a02b919e98a525b785b1aaff16747d2f623364e39b6
 # Copyright 2022 Google LLC
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
@@ -12,13 +13,27 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-FROM golang:1.27.4-alpine3.23@sha256:f70850ef6ce341e8b6427f677049145d63c0b7ce002d4d7e3d464828b1b96dcd AS base
+FROM golang:1.27.4-alpine3.23@sha256:f70850ef6ce341e8b6427f677049145d63c0b7ce002d4d7e3d464828b1b96dcd AS goroot
+
+FROM alpine:3.23@sha256:469c9ea410b9215eaee7976ba6c0639039b444be8e5d638f7abbada189971eb2 AS base
 RUN apk add --no-cache \
     ca-certificates \
     git
 
 # Allow git to run on mounted directories
 RUN git config --global --add safe.directory '*'
+
+COPY --from=goroot \
+    --exclude=doc \
+    --exclude=test \
+    --exclude=**/testdata \
+    --exclude=**/*_test.go \
+    /usr/local/go /usr/local/go
+RUN mkdir -p /go/src /go/bin && chmod 1777 /go /go/src /go/bin
+
+ENV GOTOOLCHAIN=local
+ENV GOPATH=/go
+ENV PATH=/go/bin:/usr/local/go/bin:$PATH
 
 FROM base AS cli
 WORKDIR /
