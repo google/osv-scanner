@@ -360,7 +360,7 @@ func tableBuilderInner(result Result, vulnAnalysisType VulnAnalysisType) ([]tbIn
 					p := strings.TrimPrefix(source.Name, ":")
 					p = strings.TrimPrefix(p, string(source.Type))
 					p = strings.TrimPrefix(p, ":")
-					p = strings.TrimPrefix(p, filepath.ToSlash(workingDir))
+					p = strings.TrimPrefix(p, strings.TrimSuffix(filepath.ToSlash(workingDir), "/")+"/")
 					p = strings.TrimPrefix(p, "/")
 
 					outputRow = append(outputRow, p)
