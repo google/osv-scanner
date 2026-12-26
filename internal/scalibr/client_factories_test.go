@@ -5,6 +5,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"testing"
+	"time"
 )
 
 func TestClientFactories_GRPCClientConn(t *testing.T) {
@@ -70,5 +71,44 @@ func TestClientFactories_GoogleHTTPClient(t *testing.T) {
 	_, err := cf.GoogleHTTPClient(context.Background())
 	if err == nil {
 		t.Fatal("expected error from GoogleHTTPClient, got nil")
+	}
+}
+
+// defaultClientTransport returns the transport under a client from HTTPClient.
+func defaultClientTransport(t *testing.T, client *http.Client) *http.Transport {
+	t.Helper()
+
+	rt, ok := client.Transport.(*userAgentRoundTripper)
+	if !ok {
+		t.Fatalf("expected *userAgentRoundTripper, got %T", client.Transport)
+	}
+	transport, ok := rt.underlying.(*http.Transport)
+	if !ok {
+		t.Fatalf("expected *http.Transport, got %T", rt.underlying)
+	}
+	if transport == http.DefaultTransport {
+		t.Fatal("expected a copy of http.DefaultTransport")
+	}
+
+	return transport
+}
+
+func TestClientFactories_HTTPClient_DefaultTransport(t *testing.T) {
+	t.Parallel()
+
+	client := NewClientFactories(nil, "").HTTPClient()
+	transport := defaultClientTransport(t, client)
+
+	if other := defaultClientTransport(t, NewClientFactories(nil, "").HTTPClient()); other != transport {
+		t.Error("expected all factories without a base client to share one transport")
+	}
+	if want := 75 * time.Second; transport.ResponseHeaderTimeout != want {
+		t.Errorf("ResponseHeaderTimeout = %v, want %v", transport.ResponseHeaderTimeout, want)
+	}
+	if transport.Proxy == nil {
+		t.Error("expected the proxy settings from the environment to be kept")
+	}
+	if client.Timeout != 0 {
+		t.Errorf("Timeout = %v, want 0 so long downloads are not cut off", client.Timeout)
 	}
 }

@@ -174,6 +174,13 @@ func run(args []string, stdout, stderr io.Writer) int {
 						format = preColon
 					}
 
+					if format == "cyclonedx-1-4" ||
+						format == "cyclonedx-1-5" ||
+						format == "cyclonedx-1-6" ||
+						format == "cyclonedx-1-7" {
+						cmdlogger.Warnf("Warning: the %s format has been deprecated in favor of cyclonedx-1", format)
+					}
+
 					var writer io.Writer
 					var err error
 

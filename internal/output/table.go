@@ -8,11 +8,13 @@ import (
 
 	"github.com/google/osv-scalibr/inventory/osvecosystem"
 	depgroups "github.com/google/osv-scanner/v2/internal/utility/depgroup"
+<<<<<<< HEAD
 	// "github.com/google/osv-scanner/v2/internal/utility/results"
 	"github.com/google/osv-scanner/v2/internal/utility/severity"
+=======
+	"github.com/google/osv-scanner/v2/internal/utility/results"
+>>>>>>> upstream/main
 	"github.com/google/osv-scanner/v2/pkg/models"
-	"github.com/ossf/osv-schema/bindings/go/osvschema"
-
 	"github.com/jedib0t/go-pretty/v6/table"
 	"github.com/jedib0t/go-pretty/v6/text"
 )
@@ -80,14 +82,22 @@ func newTable(outputWriter io.Writer, terminalWidth int) table.Writer {
 }
 
 func tableBuilder(outputTable table.Writer, result Result, showAllVulns bool) table.Writer {
-	outputTable.AppendHeader(table.Row{"OSV URL", "CVSS", "Ecosystem", "Package", "Version", "Fixed Version", "Source"})
-	rows := tableBuilderInner(result, VulnTypeRegular)
+	severityHeader := "CVSS"
+	rows, hasEcosystemPriority := tableBuilderInner(result, VulnTypeRegular)
 	for _, elem := range rows {
 		outputTable.AppendRow(elem.row, table.RowConfig{AutoMerge: elem.shouldMerge})
 	}
 
-	uncalledRows := tableBuilderInner(result, VulnTypeUncalled)
+	if hasEcosystemPriority {
+		severityHeader = "Severity"
+	}
+
+	uncalledRows, hasEcosystemPriority := tableBuilderInner(result, VulnTypeUncalled)
 	if showAllVulns && len(uncalledRows) != 0 {
+		if hasEcosystemPriority {
+			severityHeader = "Severity"
+		}
+
 		outputTable.AppendSeparator()
 		outputTable.AppendRow(table.Row{"Uncalled vulnerabilities"})
 		outputTable.AppendSeparator()
@@ -97,8 +107,12 @@ func tableBuilder(outputTable table.Writer, result Result, showAllVulns bool) ta
 		}
 	}
 
-	unimportantRows := tableBuilderInner(result, VulnTypeUnimportant)
+	unimportantRows, hasEcosystemPriority := tableBuilderInner(result, VulnTypeUnimportant)
 	if showAllVulns && len(unimportantRows) != 0 {
+		if hasEcosystemPriority {
+			severityHeader = "Severity"
+		}
+
 		outputTable.AppendSeparator()
 		outputTable.AppendRow(table.Row{"Unimportant vulnerabilities"})
 		outputTable.AppendSeparator()
@@ -107,6 +121,8 @@ func tableBuilder(outputTable table.Writer, result Result, showAllVulns bool) ta
 			outputTable.AppendRow(elem.row, table.RowConfig{AutoMerge: elem.shouldMerge})
 		}
 	}
+
+	outputTable.AppendHeader(table.Row{"OSV URL", severityHeader, "Ecosystem", "Package", "Version", "Fixed Version", "Source"})
 
 	return outputTable
 }
@@ -136,13 +152,11 @@ func printSummaryResult(result Result, outputWriter io.Writer, terminalWidth int
 		}
 
 		for _, source := range eco.Sources {
-			if source.PackageTypeCount.Regular == 0 && source.PkgDeprecatedCount == 0 {
+			if source.PackageTypeCount.Regular == 0 && source.PkgDeprecatedCount == 0 && source.LicenseViolationsCount == 0 {
 				continue
 			}
 			outputTable := newTable(outputWriter, terminalWidth)
-			// source.Name is user-controlled; sanitize \r/\n before printing to
-			// prevent GitHub Actions workflow command injection.
-			outputTable.SetTitle("Source:" + SanitizeForWorkflowCommand(simplifySourcePath(source.Name, source.Type)))
+			outputTable.SetTitle("Source:" + simplifySourcePath(source.Name, source.Type))
 			sourcePackageHeader := "Package"
 			if isOSResult(source.Type) {
 				sourcePackageHeader = "Source Package"
@@ -174,14 +188,14 @@ func printSummaryResult(result Result, outputWriter io.Writer, terminalWidth int
 				outputRow := table.Row{}
 				totalCount := pkg.VulnCount.AnalysisCount.Regular
 				var fixAvailable string
-				if pkg.FixedVersion == UnfixedDescription {
+				if totalCount == 0 {
+					fixAvailable = ""
+				} else if pkg.FixedVersion == UnfixedDescription {
 					fixAvailable = UnfixedDescription
+				} else if pkg.VulnCount.FixableCount.UnFixed > 0 {
+					fixAvailable = "Partial fixes Available"
 				} else {
-					if pkg.VulnCount.FixableCount.UnFixed > 0 {
-						fixAvailable = "Partial fixes Available"
-					} else {
-						fixAvailable = "Fix Available"
-					}
+					fixAvailable = "Fix Available"
 				}
 
 				outputRow = append(outputRow, pkg.Name, getInstalledVersionOrCommit(pkg), fixAvailable, totalCount)
@@ -278,6 +292,7 @@ type tbInnerResponse struct {
 	shouldMerge bool
 }
 
+<<<<<<< HEAD
 // func tableBuilderInner(result Result, vulnAnalysisType VulnAnalysisType) []tbInnerResponse {
 // 	allOutputRows := []tbInnerResponse{}
 // 	workingDir := mustGetWorkingDirectory()
@@ -368,8 +383,12 @@ type tbInnerResponse struct {
 // 	return allOutputRows
 // }
 func tableBuilderInner(result Result, vulnAnalysisType VulnAnalysisType) []tbInnerResponse {
+=======
+func tableBuilderInner(result Result, vulnAnalysisType VulnAnalysisType) ([]tbInnerResponse, bool) {
+>>>>>>> upstream/main
 	allOutputRows := []tbInnerResponse{}
 	workingDir := mustGetWorkingDirectory()
+	hasEcosystemPriority := false
 
 	// Package-wise grouping map banate hain taaki duplicates khatam hon
 	type pkgKey struct {
@@ -434,11 +453,67 @@ func tableBuilderInner(result Result, vulnAnalysisType VulnAnalysisType) []tbInn
 							grouped[key].fixedVer = vuln.FixedVersion
 						}
 					}
+<<<<<<< HEAD
+=======
+
+					outputRow = append(outputRow, strings.Join(links, "\n"))
+
+					// todo: this is just to make the snapshots pass without change
+					if vuln.EcosystemPriority != "" {
+						hasEcosystemPriority = true
+						outputRow = append(outputRow, vuln.EcosystemPriority)
+					} else if vuln.SeverityScore == "N/A" {
+						outputRow = append(outputRow, "")
+					} else {
+						outputRow = append(outputRow, vuln.SeverityScore)
+					}
+
+					if eco.Name == "" && pkg.Commit != "" {
+						pkgCommitStr := results.PkgToString(models.PackageInfo{
+							Name:    pkg.Name,
+							Commit:  pkg.Commit,
+							Version: pkg.InstalledVersion,
+						})
+						outputRow = append(outputRow, "GIT", pkgCommitStr, pkgCommitStr)
+						shouldMerge = true
+					} else {
+						outputRow = append(outputRow, eco.Name)
+
+						name := pkg.Name
+
+						// TODO(#1646): Migrate this earlier to the result struct directly
+						if depgroups.IsDevGroup(osvecosystem.MustParse(eco.Name).Ecosystem, pkg.DepGroups) {
+							name += " (dev)"
+						}
+						outputRow = append(outputRow, name, pkg.InstalledVersion)
+					}
+
+					if vuln.IsFixable {
+						outputRow = append(outputRow, vuln.FixedVersion)
+					} else {
+						outputRow = append(outputRow, "--")
+					}
+
+					// todo: see if we want to start including any of this information
+					p := strings.TrimPrefix(source.Name, ":")
+					p = strings.TrimPrefix(p, string(source.Type))
+					p = strings.TrimPrefix(p, ":")
+					p = strings.TrimPrefix(p, filepath.ToSlash(workingDir))
+					p = strings.TrimPrefix(p, "/")
+
+					outputRow = append(outputRow, p)
+
+					allOutputRows = append(allOutputRows, tbInnerResponse{
+						row:         outputRow,
+						shouldMerge: shouldMerge,
+					})
+>>>>>>> upstream/main
 				}
 			}
 		}
 	}
 
+<<<<<<< HEAD
 	// Grouped data ko final output rows mein convert karte hain
 	for _, item := range grouped {
 		outputRow := make(table.Row, 0, 5)
@@ -486,6 +561,9 @@ func MaxSeverity(group models.GroupInfo, pkg models.PackageVulns) string {
 	}
 
 	return fmt.Sprintf("%.1f", maxSeverity)
+=======
+	return allOutputRows, hasEcosystemPriority
+>>>>>>> upstream/main
 }
 
 func buildLicenseSummaryTable(outputWriter io.Writer, terminalWidth int, vulnResult *models.VulnerabilityResults) {
@@ -537,9 +615,7 @@ func licenseViolationsTableBuilder(outputTable table.Writer, vulnResult *models.
 				pkg.Package.Ecosystem,
 				pkg.Package.Name,
 				pkg.Package.Version,
-				// path is user-controlled; sanitize \r/\n before printing to
-				// prevent GitHub Actions workflow command injection.
-				SanitizeForWorkflowCommand(path),
+				path,
 			})
 		}
 	}
@@ -574,9 +650,7 @@ func deprecatedPackagesTableBuilder(outputTable table.Writer, vulnResult *models
 				pkg.Package.Ecosystem,
 				pkg.Package.Name,
 				pkg.Package.Version,
-				// path is user-controlled; sanitize \r/\n before printing to
-				// prevent GitHub Actions workflow command injection.
-				SanitizeForWorkflowCommand(path),
+				path,
 			})
 		}
 	}

@@ -6,7 +6,6 @@ import (
 	"fmt"
 	"io"
 	"slices"
-	"sort"
 	"strings"
 
 	"github.com/google/osv-scalibr/inventory/vex"
@@ -78,12 +77,13 @@ type VulnResult struct {
 	GroupIDs []string
 	Aliases  []string
 	// Description is either the Vulnerability.Summary (default) or the Vulnerability.Details.
-	Description      string
-	IsFixable        bool
-	FixedVersion     string
-	VulnAnalysisType VulnAnalysisType
-	SeverityRating   severity.Rating
-	SeverityScore    string
+	Description       string
+	IsFixable         bool
+	FixedVersion      string
+	VulnAnalysisType  VulnAnalysisType
+	SeverityRating    severity.Rating
+	SeverityScore     string
+	EcosystemPriority string
 }
 
 type ImageInfo struct {
@@ -374,6 +374,7 @@ func processSource(packageSource models.PackageSource) map[string]SourceResult {
 		ecosystem string
 		name      string
 		version   string
+		commit    string
 	}
 	packageMap := make(map[packageKey]PackageResult)
 	// Use a map to handle one source contains packages form multiple ecosystems
@@ -398,12 +399,12 @@ func processSource(packageSource models.PackageSource) map[string]SourceResult {
 			}
 		}
 
-		// Use a unique identifier (ecosystem + package name + version) to deduplicate packages (same version),
-		// ensuring each is processed only once.
+		// Keep distinct commits separate even when the package names and versions match.
 		key := packageKey{
 			ecosystem: vulnPkg.Package.Ecosystem,
 			name:      vulnPkg.Package.Name,
 			version:   vulnPkg.Package.Version,
+			commit:    vulnPkg.Package.Commit,
 		}
 		if _, exist := packageMap[key]; exist {
 			pkgTemp := packageMap[key]
@@ -518,12 +519,13 @@ func processVulnGroups(vulnPkg models.PackageVulns) (map[string]VulnResult, map[
 		}
 
 		vuln := VulnResult{
-			ID:       representID,
-			GroupIDs: group.IDs,
-			Aliases:  aliases,
+			ID:                representID,
+			GroupIDs:          group.IDs,
+			Aliases:           aliases,
+			SeverityScore:     group.MaxSeverity,
+			EcosystemPriority: group.EcosystemPriority,
 		}
 
-		vuln.SeverityScore = group.MaxSeverity
 		vuln.SeverityRating, _ = severity.CalculateRating(vuln.SeverityScore)
 		if vuln.SeverityRating == severity.UnknownRating {
 			vuln.SeverityScore = "N/A"
@@ -700,7 +702,7 @@ func getFilteredVulnReasons(vulns []VulnResult) string {
 		reasons = append(reasons, reason)
 	}
 
-	sort.Strings(reasons)
+	slices.Sort(reasons)
 
 	return strings.Join(reasons, ", ")
 }
@@ -878,7 +880,7 @@ func containsOSResult(result Result) bool {
 
 func ecosystemHasRegVuln(ecosystem EcosystemResult) bool {
 	for _, source := range ecosystem.Sources {
-		if source.PackageTypeCount.Regular > 0 {
+		if source.PackageTypeCount.Regular > 0 || source.LicenseViolationsCount > 0 {
 			return true
 		}
 	}
@@ -915,7 +917,7 @@ func GetContainerScanningHeader(result Result) string {
 	}
 
 	if baseImageName != "" {
-		header += fmt.Sprintf(" (Based on \"%s\" image)", baseImageName)
+		header += fmt.Sprintf(" (Based on %q image)", baseImageName)
 	}
 
 	return header

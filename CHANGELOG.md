@@ -1,8 +1,168 @@
+# v2.8.1
+
+### Fixes:
+
+- [Bug #3398](https://github.com/google/osv-scanner/pull/3398) Fix startup `SIGSEGV` crash on Apple M5 series Macs (resolves [#3397](https://github.com/google/osv-scanner/issues/3397), [google/osv-scalibr#2787](https://github.com/google/osv-scalibr/pull/2787)).
+- [Bug #3408](https://github.com/google/osv-scanner/pull/3408) Match packages from custom `osv-scanner.json` inputs in ecosystems without a PURL type (resolves [#3222](https://github.com/google/osv-scanner/issues/3222)).
+- [Bug #3379](https://github.com/google/osv-scanner/pull/3379) Report results for readable lockfiles when another `-L` path fails extraction (fixes [#3367](https://github.com/google/osv-scanner/issues/3367)).
+- [Bug #3403](https://github.com/google/osv-scanner/pull/3403) Isolate and validate multiple `--x-exclude` glob and regex patterns (fixes [#3396](https://github.com/google/osv-scanner/issues/3396)).
+- Prevent panics and unhandled errors on malformed or unreadable inputs across Rust DWARF analysis ([#3243](https://github.com/google/osv-scanner/pull/3243)), vendored code scanning ([#3372](https://github.com/google/osv-scanner/pull/3372)), and `yarn.lock`/`Gemfile.lock` parsing ([google/osv-scalibr#2802](https://github.com/google/osv-scalibr/pull/2802), [google/osv-scalibr#2803](https://github.com/google/osv-scalibr/pull/2803)).
+- **Fixes via `osv-scalibr`**:
+  - Recover `dev` dependency groups for pnpm v9 lockfiles ([google/osv-scalibr#2421](https://github.com/google/osv-scalibr/pull/2421), related to [#1298](https://github.com/google/osv-scanner/issues/1298)).
+  - Normalize MSBuild `<PackageReference>` versions and skip versionless packages in offline matching to avoid NuGet false positives ([google/osv-scalibr#2797](https://github.com/google/osv-scalibr/pull/2797), [google/osv-scalibr#2799](https://github.com/google/osv-scalibr/pull/2799), related to [#3356](https://github.com/google/osv-scanner/issues/3356)).
+
+# v2.8.0
+
+### Features:
+
+- [Feature #3386](https://github.com/google/osv-scanner/pull/3386) Add the `cyclonedx-1` output format (backed by `osv-scalibr`, currently CycloneDX 1.7) and deprecate `cyclonedx-1-4`, `cyclonedx-1-5`, `cyclonedx-1-6`, and `cyclonedx-1-7`, as well as `models.CycloneDXVersion` (resolves [#3366](https://github.com/google/osv-scanner/issues/3366), [#3240](https://github.com/google/osv-scanner/issues/3240), [#3238](https://github.com/google/osv-scanner/issues/3238), [#3237](https://github.com/google/osv-scanner/issues/3237), [#3236](https://github.com/google/osv-scanner/issues/3236), [#3218](https://github.com/google/osv-scanner/issues/3218)).
+- [Feature #3311](https://github.com/google/osv-scanner/pull/3311) Include the scanner version in HTML reports (resolves [#3228](https://github.com/google/osv-scanner/issues/3228)).
+- [Feature #3313](https://github.com/google/osv-scanner/pull/3313) Inline Material icons and remove unused external fonts and stylesheets in HTML reports ([#3312](https://github.com/google/osv-scanner/pull/3312)).
+- [Feature #3298](https://github.com/google/osv-scanner/pull/3298) Include the plugin type when reporting errors during scanning (resolves [#3270](https://github.com/google/osv-scanner/issues/3270)).
+- **Dependency scanning & lockfile improvements via `osv-scalibr`**:
+  - Stream OSV local database zip archives and avoid loading full advisories unless used to reduce offline scanning memory usage ([google/osv-scalibr#2459](https://github.com/google/osv-scalibr/pull/2459), [google/osv-scalibr#2669](https://github.com/google/osv-scalibr/pull/2669)).
+  - Normalize PyPI package names in `osvecosystem` and `vulnmatch/osvlocal` ([google/osv-scalibr#2651](https://github.com/google/osv-scalibr/pull/2651)).
+  - Extract Git commit and repository info from `Cargo.lock` when available ([google/osv-scalibr#2606](https://github.com/google/osv-scalibr/pull/2606)).
+  - Add dependency relations to `go/binary` extraction via call analysis ([google/osv-scalibr#2655](https://github.com/google/osv-scalibr/pull/2655)) and handle local `replace` paths in `go/gomod` and `go/binary` ([google/osv-scalibr#2692](https://github.com/google/osv-scalibr/pull/2692), [google/osv-scalibr#2693](https://github.com/google/osv-scalibr/pull/2693)).
+  - Support comparing `Echo` versions in semantic version matching ([google/osv-scalibr#2662](https://github.com/google/osv-scalibr/pull/2662)) and map `MinimOS`, `CleanStart`, `Alpaquita`, and `BellSoft` APK PURLs ([google/osv-scalibr#2664](https://github.com/google/osv-scalibr/pull/2664)).
+  - Make SPDX and CycloneDX outputs reproducible ([google/osv-scalibr#2703](https://github.com/google/osv-scalibr/pull/2703)) and include licenses, vulnerabilities, ratings, advisories, credits, and deprecation properties in CycloneDX output ([google/osv-scalibr#2619](https://github.com/google/osv-scalibr/pull/2619)).
+  - Migrate `runtime/asdf` and `runtime/mise` extractors to emit `pkg:generic` PURLs, normalize runtime aliases and backend prefixes, support TOML version arrays, and skip non-version specifiers ([google/osv-scalibr#2620](https://github.com/google/osv-scalibr/pull/2620), [google/osv-scalibr#2621](https://github.com/google/osv-scalibr/pull/2621)).
+- **New extractors, detectors, and plugin support via `osv-scalibr`**:
+  - Added extractors for Clojure Leiningen (`clojure/projectclj`, [google/osv-scalibr#2549](https://github.com/google/osv-scalibr/pull/2549)), Erlang `rebar.lock` (`erlang/rebarlock`, [google/osv-scalibr#2404](https://github.com/google/osv-scalibr/pull/2404)), installed Haskell Stack packages (`haskell/stack`, [google/osv-scalibr#2492](https://github.com/google/osv-scalibr/pull/2492)), Yarn Plug'n'Play (`javascript/yarnpnp`, [google/osv-scalibr#2550](https://github.com/google/osv-scalibr/pull/2550)), Composer installed packages (`php/composerinstalled`, [google/osv-scalibr#2551](https://github.com/google/osv-scalibr/pull/2551)), Conda `environment.yml` (`python/condaenv`, [google/osv-scalibr#2552](https://github.com/google/osv-scalibr/pull/2552)), Jenkins plugins (`jenkins/plugins`, [google/osv-scalibr#2050](https://github.com/google/osv-scalibr/pull/2050)), and Scala SBT build files ([google/osv-scalibr#1801](https://github.com/google/osv-scalibr/pull/1801)), available via `--x-plugins` (`--experimental-plugins`).
+  - Added detectors for OpenSSH + musl authentication bypass `CVE-2026-123158` (`misc/sshhole`, [google/osv-scalibr#2602](https://github.com/google/osv-scalibr/pull/2602)), `ld.so.preload` privilege escalation ([google/osv-scalibr#1836](https://github.com/google/osv-scalibr/pull/1836)), additional secret types (NuGet, Clojars, Qwen, DeepSeek, IBM Cloud, PayPal, JDBC, SAP OAuth2), and an AMQP URL credential validator ([google/osv-scalibr#2725](https://github.com/google/osv-scalibr/pull/2725)). See ["Supported Inventory Types"](https://github.com/google/osv-scalibr/blob/5246807f6ff8d585f888bbc8de8984d09668240d/docs/supported_inventory_types.md) for plugin names.
+
+### Fixes:
+
+- [Bug #3369](https://github.com/google/osv-scanner/pull/3369) Reject SPDX license expressions with trailing unconsumed tokens or misplaced reserved operators/brackets (fixes [#3368](https://github.com/google/osv-scanner/issues/3368)).
+- [Bug #3364](https://github.com/google/osv-scanner/pull/3364) Truncate strings in vertical output to stay within the specified limit rather than slightly exceeding it.
+- [Bug #3339](https://github.com/google/osv-scanner/pull/3339) Disable Go and Rust call analysis when running in `--offline` mode so offline scans do not attempt network requests (fixes [#3319](https://github.com/google/osv-scanner/issues/3319)).
+- [Bug #3342](https://github.com/google/osv-scanner/pull/3342) Keep distinct Git commits separate during report aggregation so vulnerabilities for different commits of the same package are not dropped (fixes [#3341](https://github.com/google/osv-scanner/issues/3341)).
+- [Bug #3337](https://github.com/google/osv-scanner/pull/3337) Add a 75-second response header timeout to the default HTTP client so stalled server requests do not hang scans indefinitely (fixes [#3328](https://github.com/google/osv-scanner/issues/3328)).
+- [Bug #3338](https://github.com/google/osv-scanner/pull/3338) Key packages by core identity fields when diffing vulnerability results so unchanged container image vulnerabilities are not re-reported as new (fixes [#3336](https://github.com/google/osv-scanner/issues/3336)).
+- [Bug #3335](https://github.com/google/osv-scanner/pull/3335) Key `gh-annotations` fixed versions by package so shared advisories display each package's own fixed version (fixes [#3327](https://github.com/google/osv-scanner/issues/3327)).
+- [Bug #3257](https://github.com/google/osv-scanner/pull/3257) Emit one SARIF result per vulnerability alias group to avoid duplicate code scanning alerts (fixes [#3093](https://github.com/google/osv-scanner/issues/3093)).
+- [Bug #3254](https://github.com/google/osv-scanner/pull/3254) Ensure CycloneDX output conforms to the requested specification version (e.g. omitting `rejected` in CycloneDX 1.4).
+- [Bug #3253](https://github.com/google/osv-scanner/pull/3253) Apply `GoVersionOverride` before matching vulnerabilities so reported vulnerabilities match the overridden Go version (resolves [#3239](https://github.com/google/osv-scanner/issues/3239)).
+- [Bug #3309](https://github.com/google/osv-scanner/pull/3309) Check for the `go/gowork` plugin when applying `ScanGoModVersion` filtering.
+- [Bug #3316](https://github.com/google/osv-scanner/pull/3316) Reject `scan image` invocations with more than one image argument instead of silently ignoring extra arguments (resolves [#3265](https://github.com/google/osv-scanner/issues/3265)).
+- [Bug #3250](https://github.com/google/osv-scanner/pull/3250) Pass `ignore_glob_patterns` to the scanner in the MCP server (resolves [#3206](https://github.com/google/osv-scanner/issues/3206)).
+- [Bug #3308](https://github.com/google/osv-scanner/pull/3308) Avoid panicking when `ScalibrConfig.ClientFactories` is unset and avoid mutating the caller's `ScalibrConfig`.
+- [Bug #3315](https://github.com/google/osv-scanner/pull/3315) Explicitly set the `lang` attribute on HTML reports.
+- **Fixes via `osv-scalibr`**:
+  - Use the `dpkg` source version when matching vulnerabilities by source package name ([google/osv-scalibr#2711](https://github.com/google/osv-scalibr/pull/2711)).
+  - Include Rocky Linux major version in OSV ecosystem mapping ([google/osv-scalibr#2686](https://github.com/google/osv-scalibr/pull/2686)).
+  - Do not skip advisory `affected` entries in `vulnmatch/osvlocal` solely because they contain a `GIT` range ([google/osv-scalibr#2728](https://github.com/google/osv-scalibr/pull/2728)).
+  - Do not mark direct dependencies as transitive in guided remediation ([google/osv-scalibr#2685](https://github.com/google/osv-scalibr/pull/2685)).
+  - Skip local crates without a source in `Cargo.lock` ([google/osv-scalibr#2748](https://github.com/google/osv-scalibr/pull/2748)), skip `file:` dependencies in pnpm v9 lockfiles ([google/osv-scalibr#2605](https://github.com/google/osv-scalibr/pull/2605)), handle version-less aliases in `yarn.lock` ([google/osv-scalibr#2604](https://github.com/google/osv-scalibr/pull/2604)), handle quoted `-r` and `--requirement` references in Python `requirements.txt` ([google/osv-scalibr#2607](https://github.com/google/osv-scalibr/pull/2607), [google/osv-scalibr#2740](https://github.com/google/osv-scalibr/pull/2740)), and skip Unity built-in modules in `package.json` ([google/osv-scalibr#2665](https://github.com/google/osv-scalibr/pull/2665)).
+  - Map missing Maven group IDs for JARs without `pom.properties`, fall back to filenames on unresolved `${...}` placeholders, restrict JAR POM extraction to `META-INF`, and skip transitive dependencies of invalid Maven POMs ([google/osv-scalibr#2696](https://github.com/google/osv-scalibr/pull/2696), [google/osv-scalibr#2695](https://github.com/google/osv-scalibr/pull/2695), [google/osv-scalibr#2699](https://github.com/google/osv-scalibr/pull/2699), [google/osv-scalibr#2687](https://github.com/google/osv-scalibr/pull/2687)).
+  - Preserve case-sensitivity in Maven PURLs, fix Maven manifest PURL normalization, and ignore `MANIFEST.MF` properties containing `/` when setting Maven `GroupID`/`ArtifactID` ([google/osv-scalibr#2754](https://github.com/google/osv-scalibr/pull/2754), [google/osv-scalibr#2755](https://github.com/google/osv-scalibr/pull/2755), [google/osv-scalibr#2756](https://github.com/google/osv-scalibr/pull/2756)).
+  - Compare Pub build identifiers numerically ([google/osv-scalibr#2757](https://github.com/google/osv-scalibr/pull/2757)) and restrict unsigned `big.Int` parsing to ASCII digits ([google/osv-scalibr#2758](https://github.com/google/osv-scalibr/pull/2758)).
+  - Detect `go.mod` modules without `stdlib` in Go source reachability ([google/osv-scalibr#2656](https://github.com/google/osv-scalibr/pull/2656)).
+  - Use an `os-release`-independent package key when populating container layer details and warn only once per extraction on missing `os-release` keys in APK/RPM extractors ([google/osv-scalibr#2571](https://github.com/google/osv-scalibr/pull/2571), [google/osv-scalibr#2572](https://github.com/google/osv-scalibr/pull/2572)).
+  - Bound VDI and QCOW2 sparse image raw expansion and validate image headers/metadata before conversion ([google/osv-scalibr#2506](https://github.com/google/osv-scalibr/pull/2506), [google/osv-scalibr#2505](https://github.com/google/osv-scalibr/pull/2505)).
+  - Close `ScanRoots` and `DirFS` instances on early validation failures, cache `os.Root` across operations on Windows, and improve filesystem traversal performance ([google/osv-scalibr#2640](https://github.com/google/osv-scalibr/pull/2640), [google/osv-scalibr#2643](https://github.com/google/osv-scalibr/pull/2643), [google/osv-scalibr#2677](https://github.com/google/osv-scalibr/pull/2677), [google/osv-scalibr#2678](https://github.com/google/osv-scalibr/pull/2678)).
+  - Improve error messages when no Maven registry has releases or snapshots enabled ([google/osv-scalibr#2470](https://github.com/google/osv-scalibr/pull/2470)).
+  - Use HTTPS in the DigitalOcean secret validator and reject FTP credentials containing linebreaks ([google/osv-scalibr#2393](https://github.com/google/osv-scalibr/pull/2393), [google/osv-scalibr#2543](https://github.com/google/osv-scalibr/pull/2543)).
+
+# v2.7.1
+
+### Features:
+
+- [Feature #3158](https://github.com/google/osv-scanner/pull/3158) Prefer ecosystem priority (such as Ubuntu severity) in table output when available (resolves [#1275](https://github.com/google/osv-scanner/issues/1275)).
+- [Feature #3178](https://github.com/google/osv-scanner/pull/3178) Add a "Fix available" filter checkbox to HTML reports (fixes [#3016](https://github.com/google/osv-scanner/issues/3016)).
+- [Feature #3173](https://github.com/google/osv-scanner/pull/3173) Warn about unused or expired `[[PackageOverrides]]` configuration entries (resolves [#3160](https://github.com/google/osv-scanner/issues/3160)).
+- [Feature #3184](https://github.com/google/osv-scanner/pull/3184) Support `EffectiveUntil` in `[[IgnoredVulns]]` configuration entries and deprecate `IgnoreUntil`.
+- [Feature #3179](https://github.com/google/osv-scanner/pull/3179) Improve GitHub Actions annotation escaping and include line numbers so annotations appear directly on files.
+- [Feature #3159](https://github.com/google/osv-scanner/pull/3159) Support mapping additional ecosystems (`Bitnami`, `GitHub Actions`, `Linux`, `OSS-Fuzz`) to PURL types in `osvscanner.json` (`osv/osvscannerjson`) extractor.
+- **Dependency scanning & lockfile improvements via `osv-scalibr`**:
+  - Add Echo OS ecosystem mapping (`Echo`) to the DPKG extractor (`os/dpkg`) and Debian version parsing for `Echo` advisories ([google/osv-scalibr#2453](https://github.com/google/osv-scalibr/pull/2453)).
+  - Add line number support to the `dotnet/paketlock` extractor ([google/osv-scalibr#2561](https://github.com/google/osv-scalibr/pull/2561)).
+  - Append base images in the `deps.dev` `baseimage` enricher instead of overwriting pre-existing base image chains ([google/osv-scalibr#2481](https://github.com/google/osv-scalibr/pull/2481)).
+  - Support `.tgz` archive files in `embeddedfs/archive` ([google/osv-scalibr#2540](https://github.com/google/osv-scalibr/pull/2540)).
+- **New extractors and plugin support via `osv-scalibr`**:
+  - Enable `os/ubuntu/binarytosource` enricher in the `vulns` preset to map Ubuntu binary package names from Chisel manifests to source package names ([google/osv-scalibr#2482](https://github.com/google/osv-scalibr/pull/2482)).
+  - Added extractors for FreeBSD packages (`os/freebsd`, [google/osv-scalibr#2048](https://github.com/google/osv-scalibr/pull/2048)), Go workspaces (`go/gowork`, [google/osv-scalibr#2139](https://github.com/google/osv-scalibr/pull/2139)), Cabal installed packages (`haskell/cabalconf`, [google/osv-scalibr#2447](https://github.com/google/osv-scalibr/pull/2447)), Python `setup.cfg` (`python/setupcfg`, [google/osv-scalibr#2369](https://github.com/google/osv-scalibr/pull/2369)), and installed R packages (`r/rpkg`, [google/osv-scalibr#2040](https://github.com/google/osv-scalibr/pull/2040)), available via `--x-plugins` (`--experimental-plugins`).
+  - Rename `haskell/cabal` extractor to `haskell/cabalprojectfreeze` ([google/osv-scalibr#2447](https://github.com/google/osv-scalibr/pull/2447)) and `chrome/extensions` to `browser/extensions` (with added Edge and Firefox extension support, [google/osv-scalibr#2184](https://github.com/google/osv-scalibr/pull/2184)). See ["Supported Inventory Types"](https://github.com/google/osv-scalibr/blob/c80efcc25cd9e87731e9e82bf29509bc6ce0a855/docs/supported_inventory_types.md) for extractor names.
+
+### Fixes:
+
+- [Bug #3216](https://github.com/google/osv-scanner/pull/3216) Scan npm registry packages with omitted `resolved` URLs while skipping local workspace and `file:`/`link:` packages (fixes [#2881](https://github.com/google/osv-scanner/issues/2881), [#3177](https://github.com/google/osv-scanner/issues/3177), [google/osv-scalibr#2560](https://github.com/google/osv-scalibr/pull/2560)).
+- [Bug #3214](https://github.com/google/osv-scanner/pull/3214) Reject malformed `ar` archive member sizes instead of panicking during `--call-analysis=rust` scans (fixes [#3202](https://github.com/google/osv-scanner/issues/3202)).
+- [Bug #3251](https://github.com/google/osv-scanner/pull/3251) Pass extraction stats to `ScannerActions.StatsCollector` when provided.
+- [Bug #3114](https://github.com/google/osv-scanner/pull/3114) Group connected vulnerabilities transitively regardless of the order they are encountered (resolves [#3107](https://github.com/google/osv-scanner/issues/3107)).
+- [Bug #3147](https://github.com/google/osv-scanner/pull/3147) Stop treating `upstream` identifiers as aliases when grouping vulnerabilities.
+- [Bug #3199](https://github.com/google/osv-scanner/pull/3199) Sort package vulnerabilities deterministically by ID in output results.
+- [Bug #3155](https://github.com/google/osv-scanner/pull/3155) Print license violations for OS sources without vulnerabilities or deprecations.
+- [Bug #3156](https://github.com/google/osv-scanner/pull/3156) Don't display "No fix available" in table output for packages with license violations and no vulnerabilities.
+- [Bug #3169](https://github.com/google/osv-scanner/pull/3169) Restrict the HTML report server (`--serve`) to bind to the loopback interface (`127.0.0.1`) by default (fixes [#3165](https://github.com/google/osv-scanner/issues/3165)).
+- [Bug #3213](https://github.com/google/osv-scanner/pull/3213) Use the correct `IgnoredVulns` key in MCP configuration instructions (resolves [#3209](https://github.com/google/osv-scanner/issues/3209)).
+- [Bug #3241](https://github.com/google/osv-scanner/pull/3241) Clarify that `--all-packages` applies to JSON and SBOM output formats (fixes [#3220](https://github.com/google/osv-scanner/issues/3220)).
+- [Bug #3252](https://github.com/google/osv-scanner/pull/3252) Reject `--apply-top=0` in `osv-scanner fix` instead of applying all patches (resolves [#3234](https://github.com/google/osv-scanner/issues/3234)).
+- [Bug #3246](https://github.com/google/osv-scanner/pull/3246) Update the `osv-scanner-docker` pre-commit hook image to `v2.7.1` (resolves [#3225](https://github.com/google/osv-scanner/issues/3225)).
+- **Fixes via `osv-scalibr`**:
+  - Normalize `NuGet` and `crates.io` package names before comparing in `vulnmatch/osvlocal` ([google/osv-scalibr#2556](https://github.com/google/osv-scalibr/pull/2556)).
+  - Validate OSV database zip archives before caching and avoid reading the zip archive twice in `vulnmatch/osvlocal` ([google/osv-scalibr#2486](https://github.com/google/osv-scalibr/pull/2486)).
+  - Continue matching packages across remaining ecosystems in `vulnmatch/osvlocal` when an offline OSV database fails to load for one ecosystem, and return all database load errors joined together ([google/osv-scalibr#2544](https://github.com/google/osv-scalibr/pull/2544)).
+  - Skip `@patch:` entries in `javascript/yarnlock` so patched packages are not reported twice ([google/osv-scalibr#2498](https://github.com/google/osv-scalibr/pull/2498)).
+  - Accept string values for `maintainers` and `contributors` fields in `javascript/packagejson` without skipping packages and guard against nil person entries ([google/osv-scalibr#2500](https://github.com/google/osv-scalibr/pull/2500)).
+  - Read backslash-continued lines iteratively in `python/requirements` ([google/osv-scalibr#2457](https://github.com/google/osv-scalibr/pull/2457)).
+  - Confine project `.npmrc` reads with `os.OpenRoot`, prevent project `.npmrc` files from overriding `userconfig`, `globalconfig`, or `prefix`, and avoid expanding environment variables from untrusted `.npmrc` files ([google/osv-scalibr#2536](https://github.com/google/osv-scalibr/pull/2536)).
+  - Migrate `DirFS` and `GetRealPath` to `os.Root`, read `containerd`, `podman`, `gitrepo`, `vmdk`, and `qcow2` inputs via `ScanInput.FS`, and fix `dotnet/pe` temporary file cleanup ([google/osv-scalibr#2538](https://github.com/google/osv-scalibr/pull/2538), [google/osv-scalibr#2537](https://github.com/google/osv-scalibr/pull/2537), [google/osv-scalibr#2532](https://github.com/google/osv-scalibr/pull/2532), [google/osv-scalibr#2533](https://github.com/google/osv-scalibr/pull/2533)).
+  - Confine archive and filesystem image (`ext4`, `FAT32`, `NTFS`, `exFAT`, `tar`) extraction writes with `os.Root` and bound extracted file sizes in `embeddedfs` ([google/osv-scalibr#2535](https://github.com/google/osv-scalibr/pull/2535)).
+
+### Misc:
+
+- Update `osv-scalibr` to `v0.5.4-0.20261105012210-c80efcc25cd9` ([#3232](https://github.com/google/osv-scanner/pull/3232), [#3216](https://github.com/google/osv-scanner/pull/3216), [#3185](https://github.com/google/osv-scanner/pull/3185), [#3192](https://github.com/google/osv-scanner/pull/3192), [#3153](https://github.com/google/osv-scanner/pull/3153)).
+- Update Go version to 1.27.3 ([#3152](https://github.com/google/osv-scanner/pull/3152)).
+- Switch GoReleaser Docker builds to Buildx (`dockers_v2`) for native multi-arch images and merge GoReleaser Dockerfiles ([#3132](https://github.com/google/osv-scanner/pull/3132), [#3131](https://github.com/google/osv-scanner/pull/3131)).
+
+# v2.7.0
+
+### Features:
+
+- [Feature #2885](https://github.com/google/osv-scanner/pull/2885) Include package URLs (`purl`) in JSON output when available.
+- [Feature #2589](https://github.com/google/osv-scanner/pull/2589) Add shorter `--x-` flag aliases and deprecate `--experimental-` flags.
+- [Feature #3113](https://github.com/google/osv-scanner/pull/3113) Include vulnerability severity and rating in CycloneDX output when available.
+- [Feature #3102](https://github.com/google/osv-scanner/pull/3102) Enable Dart `package_config.json` (`dart/packageconfig`) extractor by default for lockfile scans ([google/osv-scalibr#2295](https://github.com/google/osv-scalibr/pull/2295)).
+- **Dependency scanning & lockfile improvements via `osv-scalibr`**:
+  - Add best-effort Maven property pre-interpolation for dependency versions and in-memory caching for Maven resolution.
+  - Support scanning Bitnami container SPDX SBOMs (`sbom/spdx`) ([google/osv-scalibr#2156](https://github.com/google/osv-scalibr/pull/2156)).
+  - Add MinimOS ecosystem mapping to the APK extractor (`os/apk`) ([google/osv-scalibr#2406](https://github.com/google/osv-scalibr/pull/2406)).
+  - Apply `--max-file-size` limit to container image contents and tag container image layers with Buildpacks lifecycle metadata.
+- **New extractors and plugin support via `osv-scalibr`**:
+  - Added `zig/buildzigzon` (`build.zig.zon`, [google/osv-scalibr#1841](https://github.com/google/osv-scalibr/pull/1841)), available via `--x-plugins` (`--experimental-plugins`). See ["Supported Inventory Types"](https://github.com/google/osv-scalibr/blob/5be78a00e3c294c19a0b03949e4eb643653c0218/docs/supported_inventory_types.md) for the extractor name.
+
+### Fixes:
+
+- [Bug #3137](https://github.com/google/osv-scanner/pull/3137) Delegate package normalization to `osv-scalibr`'s `osvutil` to preserve Maven group IDs in CycloneDX SBOMs so fixed versions are properly reported (fixes [#3099](https://github.com/google/osv-scanner/issues/3099)).
+- [Bug #3135](https://github.com/google/osv-scanner/pull/3135) Prevent network-requiring plugins (such as base image enrichment) from running when `--offline` is combined with `--download-offline-databases`.
+- [Bug #3134](https://github.com/google/osv-scanner/pull/3134) Preserve call analysis information when diffing vulnerability results.
+- [Bug #3121](https://github.com/google/osv-scanner/pull/3121) Wrap `[[PackageOverrides]]` ecosystem suffix alternatives in a non-capturing group so `Ecosystem` regex matching applies correctly to all variants (fixes [#3120](https://github.com/google/osv-scanner/issues/3120)).
+- [Bug #3103](https://github.com/google/osv-scanner/pull/3103) Sort packages by location before applying config annotations for deterministic log output order during recursive scans.
+- [Bug #3087](https://github.com/google/osv-scanner/pull/3087) Group output packages by exact ecosystem name to prevent duplicate entries when ecosystems share a prefix (e.g. `Alpine` and `Alpine:v3.18`) (fixes [#3086](https://github.com/google/osv-scanner/issues/3086)).
+- **Fixes via `osv-scalibr`**:
+  - Skip OSV queries for local npm packages (`file:`, workspace, and local tarballs) and avoid extracting bogus versions or commits for `file:` and URL-based dependencies in `bun.lock` ([google/osv-scalibr#2443](https://github.com/google/osv-scalibr/pull/2443), [google/osv-scalibr#2444](https://github.com/google/osv-scalibr/pull/2444)).
+  - Restrict `#commit` fragment extraction in JS lockfiles to Git-based dependency resolutions ([google/osv-scalibr#2448](https://github.com/google/osv-scalibr/pull/2448)).
+  - Prevent slice-bounds panic in `javascript/pnpmlock` on malformed scoped dependency paths ([google/osv-scalibr#2263](https://github.com/google/osv-scalibr/pull/2263)).
+  - Emit valid Hackage PURLs (`pkg:hackage/...`) and add `Hackage` OSV ecosystem mapping for Haskell (`cabal` and `stack.yaml.lock`) extractors ([google/osv-scalibr#2419](https://github.com/google/osv-scalibr/pull/2419)).
+  - Match Python `setup.py` package names containing `-`, `.`, and `_` ([google/osv-scalibr#2162](https://github.com/google/osv-scalibr/pull/2162)).
+  - Reject invalid ZIP64 sizes and bound metadata reads in `python/wheelegg` ([google/osv-scalibr#2012](https://github.com/google/osv-scalibr/pull/2012)).
+  - Confine Maven registry disk cache writes with `os.Root` to prevent path traversal ([google/osv-scalibr#2398](https://github.com/google/osv-scalibr/pull/2398)).
+  - Compare PURL namespaces case-insensitively during OSV vulnerability matching (e.g. for Go modules with uppercase characters) ([google/osv-scalibr#2456](https://github.com/google/osv-scalibr/pull/2456)).
+  - Skip advisory `affected` entries with unrecognized ecosystems in local OSV matcher instead of aborting matching for the advisory ([google/osv-scalibr#2429](https://github.com/google/osv-scalibr/pull/2429)).
+  - Fix WordPress plugin name extraction from directory name and restrict scanning to immediate subdirectories of `wp-content/plugins` ([google/osv-scalibr#2424](https://github.com/google/osv-scalibr/pull/2424), [google/osv-scalibr#2445](https://github.com/google/osv-scalibr/pull/2445)).
+  - Fix 32-bit `statfs` block size overflow when checking filesystem types on 32-bit architectures ([google/osv-scalibr#2439](https://github.com/google/osv-scalibr/pull/2439)).
+
+### Misc:
+
+- Update `osv-scalibr` to `v0.5.4-0.20261009010329-5be78a00e3c2` ([#3123](https://github.com/google/osv-scanner/pull/3123), [#3089](https://github.com/google/osv-scanner/pull/3089), [#3137](https://github.com/google/osv-scanner/pull/3137)).
+- Remove unused root `Dockerfile` ([#3130](https://github.com/google/osv-scanner/pull/3130)).
+
 # v2.6.0
 
 ### Features:
 
-- [Feature #2888](https://github.com/google/osv-scanner/pull/2888) Publish multi-arch (`linux/arm64`) image for `osv-scanner-action`.
+- [Feature #2888](https://github.com/google/osv-scanner/commit/7efabb98fc364452a8853d7a0ff85d37ccb414db) Publish multi-arch (`linux/arm64`) image for `osv-scanner-action`.
 - [Feature #3066](https://github.com/google/osv-scanner/pull/3066) Configure retry policy with exponential backoff for transient gRPC errors in scalibr plugins.
 - **Dependency scanning & lockfile improvements via `osv-scalibr`**:
   - Extract Git repository URLs and support local OSV tag matching for Git-based dependencies in JavaScript lockfiles (`package-lock.json`, `yarn.lock`, `pnpm-lock.yaml`, `bun.lock`).

@@ -17,6 +17,7 @@ import (
 	"github.com/google/osv-scalibr/enricher"
 	"github.com/google/osv-scalibr/enricher/packagedeprecation"
 	"github.com/google/osv-scalibr/enricher/reachability/java"
+	"github.com/google/osv-scalibr/enricher/vulnmatch/osvlocal"
 	"github.com/google/osv-scalibr/extractor"
 	"github.com/google/osv-scalibr/extractor/filesystem"
 	"github.com/google/osv-scalibr/extractor/filesystem/simplefileapi"
@@ -26,7 +27,6 @@ import (
 	"github.com/google/osv-scalibr/plugin/config"
 	"github.com/google/osv-scanner/v2/internal/cmdlogger"
 	scanconfig "github.com/google/osv-scanner/v2/internal/config"
-	"github.com/google/osv-scanner/v2/internal/output"
 	"github.com/google/osv-scanner/v2/internal/scalibrannotator/filter"
 	"github.com/google/osv-scanner/v2/internal/scalibrextract/filesystem/vendored"
 	"github.com/google/osv-scanner/v2/internal/scalibrextract/vcs/gitcommitdirect"
@@ -56,9 +56,8 @@ func getPlugins(
 	configManager *scanconfig.Manager,
 	isContainerScan bool,
 ) []plugin.Plugin {
-	pluginSpecific := make([]*cpb.PluginSpecificConfig, 0, 4)
-	pluginSpecific = append(pluginSpecific,
-		&cpb.PluginSpecificConfig{
+	pluginSpecific := []*cpb.PluginSpecificConfig{
+		{
 			Config: &cpb.PluginSpecificConfig_PomXmlNet{
 				PomXmlNet: &cpb.POMXMLNetConfig{
 					UpstreamRegistry:    actions.TransitiveScanning.MavenRegistry,
@@ -66,49 +65,51 @@ func getPlugins(
 				},
 			},
 		},
-		&cpb.PluginSpecificConfig{
+		{
 			Config: &cpb.PluginSpecificConfig_PythonRequirementsTransitive{
 				PythonRequirementsTransitive: &cpb.PythonRequirementsTransitiveConfig{
 					DepsDevRequirements: !actions.TransitiveScanning.NativeDataSource,
 				},
 			},
 		},
-	)
-
-	pluginSpecific = append(pluginSpecific, &cpb.PluginSpecificConfig{
-		Config: &cpb.PluginSpecificConfig_Osvlocal{
-			Osvlocal: &cpb.OSVLocalConfig{
-				Download:   actions.DownloadDatabases,
-				LocalPath:  actions.LocalDBPath,
-				RemoteHost: "https://osv-vulnerabilities.storage.googleapis.com",
+		{
+			Config: &cpb.PluginSpecificConfig_Osvlocal{
+				Osvlocal: &cpb.OSVLocalConfig{
+					Download:   actions.DownloadDatabases,
+					LocalPath:  actions.LocalDBPath,
+					RemoteHost: "https://osv-vulnerabilities.storage.googleapis.com",
+				},
 			},
 		},
-	})
-	pluginSpecific = append(pluginSpecific, &cpb.PluginSpecificConfig{
-		Config: &cpb.PluginSpecificConfig_Osvdev{
-			Osvdev: &cpb.OSVDevConfig{
-				InitialQueryTimeoutSeconds: 300, // 5 minutes
+		{
+			Config: &cpb.PluginSpecificConfig_Osvdev{
+				Osvdev: &cpb.OSVDevConfig{
+					InitialQueryTimeoutSeconds: 300, // 5 minutes
+				},
 			},
 		},
-	})
-
-	var finalScalibrConfig *config.PluginConfig
-	if scalibrConfig != nil {
-		finalScalibrConfig = scalibrConfig
-		if finalScalibrConfig.ProtoConfig == nil {
-			finalScalibrConfig.ProtoConfig = &cpb.PluginConfig{
-				UserAgent:         actions.RequestUserAgent,
-				PluginSpecific:    pluginSpecific,
-				DisableGoogleAuth: true,
-			}
-		}
-	} else {
-		finalScalibrConfig = &config.PluginConfig{
-			ProtoConfig: &cpb.PluginConfig{
-				UserAgent:         actions.RequestUserAgent,
-				PluginSpecific:    pluginSpecific,
-				DisableGoogleAuth: true,
+		{
+			Config: &cpb.PluginSpecificConfig_GoMod{
+				GoMod: &cpb.GoModConfig{
+					IncludeStdlib: true,
+				},
 			},
+		},
+		{
+			Config: &cpb.PluginSpecificConfig_GoWork{
+				GoWork: &cpb.GoWorkConfig{
+					IncludeStdlib: true,
+				},
+			},
+		},
+	}
+
+	finalScalibrConfig := scalibrConfig
+	if finalScalibrConfig.ProtoConfig == nil {
+		finalScalibrConfig.ProtoConfig = &cpb.PluginConfig{
+			UserAgent:         actions.RequestUserAgent,
+			PluginSpecific:    pluginSpecific,
+			DisableGoogleAuth: true,
 		}
 	}
 
@@ -147,6 +148,7 @@ func getPlugins(
 	}
 
 	plugins := scalibrplugin.Resolve(actions.PluginsEnabled, actions.PluginsDisabled, finalScalibrConfig)
+	plugins = removeNetworkPluginsWhenOffline(plugins, actions)
 
 	// Append the pre-matching filter annotator so it always runs.
 	filterAnnotator := filter.NewAnnotator(configManager, isContainerScan, actions.ShowAllPackages)
@@ -155,6 +157,31 @@ func getPlugins(
 	configurePlugins(plugins, accessors, actions)
 
 	return plugins
+}
+
+// removeNetworkPluginsWhenOffline removes plugins that require network access
+// when running in offline mode (--offline).
+//
+// The network capability is still reported as online when offline databases
+// are being downloaded (see networkCapability), which would otherwise allow
+// any plugin requiring network access to run and potentially send package
+// details to remote services (e.g. osv.dev). The only plugin allowed network
+// access in offline mode is the local matcher, which only uses it to download
+// the vulnerability databases.
+func removeNetworkPluginsWhenOffline(plugins []plugin.Plugin, actions ScannerActions) []plugin.Plugin {
+	if !actions.PluginNetworkDisabled {
+		return plugins
+	}
+
+	return slices.DeleteFunc(plugins, func(plug plugin.Plugin) bool {
+		if plug.Name() == osvlocal.Name {
+			return false
+		}
+
+		reqs := plug.Requirements()
+
+		return reqs != nil && reqs.Network == plugin.NetworkOnline
+	})
 }
 
 func networkCapability(actions ScannerActions) plugin.Network {
@@ -215,17 +242,11 @@ func scan(
 	// List of specific paths the user passes in so that we can check that they all get processed.
 	specificPaths := make([]string, 0, len(actions.LockfilePaths)+len(actions.SBOMPaths))
 
-	statsCollector := fileOpenedPrinter{
-		filesExtracted: make(map[string]struct{}),
-	}
+	statsCollector := newFileOpenedPrinter(actions.StatsCollector)
 
 	// --- Directories ---
 	for _, path := range actions.DirectoryPaths {
-		// path is user-controlled and is logged to stdout, which the GitHub Actions
-		// runner parses for ::command::value sequences regardless of --format.
-		// Sanitize \r/\n so an attacker-supplied directory name cannot inject
-		// workflow commands.
-		cmdlogger.Infof("Scanning dir %s", output.SanitizeForWorkflowCommand(path))
+		cmdlogger.Infof("Scanning dir %s", path)
 		if _, err := pathToRootMap(rootMap, path, actions.Recursive); err != nil {
 			return nil, nil, err
 		}
@@ -308,6 +329,8 @@ SBOMLoop:
 
 	filteredPlugins := append(plugin.FilterByCapabilities(plugins, &capabilities), gitDirectPlugin)
 
+	var specificPathErr error
+
 	// For each root, run scalibr's scan() once.
 	for root, paths := range rootMap {
 		sr := scanner.Scan(context.Background(), &scalibr.ScanConfig{
@@ -320,7 +343,7 @@ SBOMLoop:
 			SkipDirRegex:          excludePatterns.regexPattern,
 			SkipDirGlob:           excludePatterns.globPattern,
 			UseGitignore:          !actions.NoIgnore,
-			Stats:                 &statsCollector,
+			Stats:                 statsCollector,
 			ReadSymlinks:          false,
 			MaxInodes:             0,
 			StoreAbsolutePath:     false,
@@ -342,8 +365,8 @@ SBOMLoop:
 			return nil, nil, errors.New(sr.Status.FailureReason)
 		}
 
-		if err := logPluginStatus(sr.PluginStatus, specificPaths, root); err != nil {
-			return nil, nil, err
+		if err := logPluginStatus(sr.PluginStatus, specificPaths, root, filteredPlugins); err != nil && specificPathErr == nil {
+			specificPathErr = err
 		}
 
 		slices.SortFunc(sr.Inventory.Packages, inventorySort)
@@ -382,7 +405,7 @@ SBOMLoop:
 	// This allows us to error if a specific file provided by the user failed to extract, and return an error for them.
 	for _, path := range specificPaths {
 		if _, ok := statsCollector.filesExtracted[path]; !ok {
-			return nil, nil, fmt.Errorf("%w: %q", ErrExtractorNotFound, path)
+			specificPathErr = errors.Join(specificPathErr, fmt.Errorf("%w: %q", ErrExtractorNotFound, path))
 		}
 	}
 
@@ -396,10 +419,14 @@ SBOMLoop:
 	}
 
 	if packagesExtracted == 0 {
+		if specificPathErr != nil {
+			return nil, nil, specificPathErr
+		}
+
 		return nil, nil, ErrNoPackagesFound
 	}
 
-	return &inv, filterAnno, nil
+	return &inv, filterAnno, specificPathErr
 }
 
 // pathToRootMap saves the absolute path into the root map, and returns the absolute path.
@@ -539,7 +566,7 @@ func dedupPackageVulns(vulns []*inventory.PackageVuln) []*inventory.PackageVuln 
 	return result
 }
 
-func logPluginStatus(statuses []*plugin.Status, specificPaths []string, root string) error {
+func logPluginStatus(statuses []*plugin.Status, specificPaths []string, root string, loadedPlugins []plugin.Plugin) error {
 	var criticalError bool
 	for _, status := range statuses {
 		if status == nil || status.Status == nil || status.Status.Status == plugin.ScanStatusSucceeded {
@@ -566,10 +593,11 @@ func logPluginStatus(statuses []*plugin.Status, specificPaths []string, root str
 			msg = builder.String()
 		}
 
-		cmdlogger.Errorf("Error during extraction: (extracting as %s) %s", status.Name, msg)
-		if criticalError {
-			return errors.New("extraction failed on specified lockfile")
-		}
+		cmdlogger.Errorf("Error running %s %s: %s", status.Name, scalibrplugin.DeterminePluginType(loadedPlugins, status.Name), msg)
+	}
+
+	if criticalError {
+		return errors.New("extraction failed on specified lockfile")
 	}
 
 	return nil

@@ -10,11 +10,12 @@ import (
 )
 
 func GetScanLicensesAllowlist(cmd *cli.Command) ([]string, error) {
+	// todo: cleanup naming
 	if !cmd.IsSet("licenses") {
 		return []string{}, nil
 	}
 
-	allowlist := cmd.Generic("licenses").(*allowedLicencesFlag).allowlist
+	allowlist := cmd.Generic("licenses").(*allowedLicensesFlag).allowlist
 
 	if len(allowlist) == 0 {
 		return []string{}, nil
@@ -59,7 +60,7 @@ func FallbackToDeprecatedName(cmd *cli.Command, name, old string) string {
 	return old
 }
 
-func GetExperimentalScannerActions(cmd *cli.Command) osvscanner.ExperimentalScannerActions {
+func getExperimentalScannerActions(cmd *cli.Command) osvscanner.ExperimentalScannerActions {
 	return osvscanner.ExperimentalScannerActions{
 		PluginsEnabled:         cmd.StringSlice(FallbackToDeprecatedName(cmd, "x-plugins", "experimental-plugins")),
 		PluginsDisabled:        cmd.StringSlice(FallbackToDeprecatedName(cmd, "x-disable-plugins", "experimental-disable-plugins")),

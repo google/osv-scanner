@@ -2,22 +2,19 @@
 package osvscanner
 
 import (
+	"cmp"
 	"context"
 	"errors"
 	"fmt"
-	"io"
 	"log/slog"
 	"maps"
 	"net/http"
 	"os"
 	"slices"
-	"sort"
 
 	scalibr "github.com/google/osv-scalibr"
 	"github.com/google/osv-scalibr/artifact/image/layerscanning/image"
 	"github.com/google/osv-scalibr/binary/proto"
-	"github.com/google/osv-scalibr/extractor"
-	"github.com/google/osv-scalibr/extractor/filesystem/language/golang/gomod"
 	"github.com/google/osv-scalibr/inventory"
 	scalibrlog "github.com/google/osv-scalibr/log"
 	"github.com/google/osv-scalibr/plugin"
@@ -25,14 +22,12 @@ import (
 	"github.com/google/osv-scalibr/stats"
 	"github.com/google/osv-scanner/v2/internal/cmdlogger"
 	"github.com/google/osv-scanner/v2/internal/config"
-	"github.com/google/osv-scanner/v2/internal/imodels"
 	"github.com/google/osv-scanner/v2/internal/imodels/results"
 	"github.com/google/osv-scanner/v2/internal/output"
 	localscalibr "github.com/google/osv-scanner/v2/internal/scalibr"
 	"github.com/google/osv-scanner/v2/internal/scalibrannotator/filter"
 	"github.com/google/osv-scanner/v2/pkg/models"
 	"github.com/google/osv-scanner/v2/pkg/osvscanner/internal/imagehelpers"
-	"github.com/ossf/osv-schema/bindings/go/osvconstants"
 	"osv.dev/bindings/go/osvdev"
 )
 
@@ -76,8 +71,6 @@ type ExperimentalScannerActions struct {
 	PluginsDisabled   []string
 	PluginsNoDefaults bool
 
-	// Currently unused.
-	// TODO(another-rex): Use or wrap this
 	StatsCollector stats.Collector
 
 	HTTPClient *http.Client
@@ -115,6 +108,9 @@ var ErrVulnerabilitiesFound = errors.New("vulnerabilities found")
 var ErrAPIFailed = errors.New("API query failed")
 
 // DoScan performs the osv scanner action, with optional reporter to output information
+//
+// If a lockfile or SBOM path could not be extracted, the results for the other paths
+// are still returned, and that error is returned instead of ErrVulnerabilitiesFound.
 func DoScan(actions ScannerActions) (models.VulnerabilityResults, error) {
 	// --- Sanity check flags ----
 	// TODO(v2): Move the logic of the offline flag changing other flags into here from the main.go/scan.go
@@ -149,21 +145,20 @@ func DoScan(actions ScannerActions) (models.VulnerabilityResults, error) {
 	defer cleanup()
 
 	// ----- Perform Scanning -----
-	packagesAndFindings, filterAnno, err := scan(accessors, actions, scalibrConfig, &scanResults.ConfigManager)
-	if err != nil {
-		return models.VulnerabilityResults{}, err
+	packagesAndFindings, filterAnno, scanErr := scan(accessors, actions, scalibrConfig, &scanResults.ConfigManager)
+	if packagesAndFindings == nil {
+		return models.VulnerabilityResults{}, scanErr
 	}
 
 	scanResults.Inventory = *packagesAndFindings
-
-	// ----- Custom Overrides -----
-	filterAndOverrideGoVersion(&scanResults)
 
 	// Retrieve the unscannable packages that were filtered out during annotation
 	// and add them back to the output if ShowAllPackages is enabled.
 	reattachUnscannablePackages(filterAnno, &scanResults.Inventory)
 
-	return finalizeScanResult(scanResults, actions)
+	vulnResults, err := finalizeScanResult(scanResults, actions)
+
+	return vulnResults, cmp.Or(scanErr, err)
 }
 
 func DoContainerScan(actions ScannerActions) (models.VulnerabilityResults, error) {
@@ -222,9 +217,7 @@ func DoContainerScan(actions ScannerActions) (models.VulnerabilityResults, error
 		defer os.Remove(path)
 
 		img, err = image.FromTarball(path, image.DefaultConfig())
-		// actions.Image is user-controlled; sanitize \r/\n before logging to
-		// prevent GitHub Actions workflow command injection.
-		cmdlogger.Infof("Scanning image %q", output.SanitizeForWorkflowCommand(actions.Image))
+		cmdlogger.Infof("Scanning image %q", actions.Image)
 	}
 	if err != nil {
 		return models.VulnerabilityResults{}, err
@@ -264,7 +257,7 @@ func DoContainerScan(actions ScannerActions) (models.VulnerabilityResults, error
 		return models.VulnerabilityResults{}, errors.New(scalibrSR.Status.FailureReason)
 	}
 
-	if err := logPluginStatus(scalibrSR.PluginStatus, nil, ""); err != nil {
+	if err := logPluginStatus(scalibrSR.PluginStatus, nil, "", plugins); err != nil {
 		return models.VulnerabilityResults{}, err
 	}
 
@@ -324,6 +317,34 @@ func finalizeScanResult(scanResult results.ScanResults, actions ScannerActions) 
 		}
 	}
 
+	unusedPackageOverrides := scanResult.ConfigManager.GetUnusedPackageOverrides()
+
+	// if licenses weren't scanned, we cannot reliably know if unexpired license
+	// overrides would match anything, so remove them from the "unused" map
+	if len(actions.ScanLicensesAllowlist) == 0 && !actions.ScanLicensesSummary {
+		for configFile := range unusedPackageOverrides {
+			unusedPackageOverrides[configFile] = config.OmitUnexpiredLicenseOverrides(unusedPackageOverrides[configFile])
+
+			// if all overrides were relating to licenses, remove the config entirely
+			if len(unusedPackageOverrides[configFile]) == 0 {
+				delete(unusedPackageOverrides, configFile)
+			}
+		}
+	}
+
+	if len(unusedPackageOverrides) != 0 {
+		configFiles := slices.Collect(maps.Keys(unusedPackageOverrides))
+		slices.Sort(configFiles)
+
+		for _, configFile := range configFiles {
+			cmdlogger.Warnf("%s has unused overrides:", configFile)
+
+			for _, po := range unusedPackageOverrides[configFile] {
+				cmdlogger.Warnf(" - %s", po.Describe())
+			}
+		}
+	}
+
 	return vulnerabilityResults, determineReturnErr(vulnerabilityResults, actions.ShowAllVulns)
 }
 
@@ -346,18 +367,21 @@ func buildLicenseSummary(scanResults *results.ScanResults) []models.LicenseCount
 
 	// Sort the license count in descending count order with the UNKNOWN
 	// license last.
-	sort.Slice(licenses, func(i, j int) bool {
-		if licenses[i] == "UNKNOWN" {
-			return false
+	slices.SortFunc(licenses, func(a, b string) int {
+		if a == b {
+			return 0
 		}
-		if licenses[j] == "UNKNOWN" {
-			return true
+		if a == "UNKNOWN" {
+			return +1
 		}
-		if counts[licenses[i]] == counts[licenses[j]] {
-			return licenses[i] < licenses[j]
+		if b == "UNKNOWN" {
+			return -1
 		}
 
-		return counts[licenses[i]] > counts[licenses[j]]
+		return cmp.Or(
+			cmp.Compare(counts[b], counts[a]),
+			cmp.Compare(a, b),
+		)
 	})
 
 	licenseSummary = make([]models.LicenseCount, len(licenses))
@@ -412,38 +436,6 @@ func determineReturnErr(vulnResults models.VulnerabilityResults, showAllVulns bo
 	return nil
 }
 
-// TODO(V2): Add context
-
-// Filters out Go version or Overrides it using osv-scanner.toml
-func filterAndOverrideGoVersion(scanResults *results.ScanResults) {
-	// Filter inventory packages
-	scanResults.Inventory.Packages = slices.DeleteFunc(scanResults.Inventory.Packages, func(pkg *extractor.Package) bool {
-		if imodels.Name(pkg) == "stdlib" && imodels.Ecosystem(pkg).Ecosystem == osvconstants.EcosystemGo {
-			// Only apply the filter if it's from a go.mod file.
-			// The 'go' directive in go.mod specifies the minimum required language version,
-			// not the actual toolchain version used to build/run, which can lead to false positives.
-			// We still want to scan binary stdlib versions as they represent the actual toolchain used.
-			if slices.Contains(pkg.Plugins, gomod.Name) {
-				configToUse := scanResults.ConfigManager.Get(imodels.Location(pkg))
-
-				return !configToUse.ScanGoModVersion
-			}
-		}
-
-		return false
-	})
-
-	// Override versions for remaining inventory packages
-	for i, pkg := range scanResults.Inventory.Packages {
-		if imodels.Name(pkg) == "stdlib" && imodels.Ecosystem(pkg).Ecosystem == osvconstants.EcosystemGo {
-			configToUse := scanResults.ConfigManager.Get(imodels.Location(pkg))
-			if configToUse.GoVersionOverride != "" {
-				scanResults.Inventory.Packages[i].Version = configToUse.GoVersionOverride
-			}
-		}
-	}
-}
-
 // SetLogger sets the global slog handler for the cmdlogger.
 func SetLogger(handler slog.Handler) {
 	baseHandler := cmdlogger.NewOverride(handler)
@@ -489,26 +481,14 @@ func SetupClientFactories(clientFactories scalibrconfig.ClientFactories, httpCli
 // setupAccessors initializes client factories and external accessors.
 // It returns a cleanup function that the caller must defer to close the client factories.
 func setupAccessors(actions ScannerActions) (*scalibrconfig.PluginConfig, ExternalAccessors, func()) {
-	var scalibrConfig *scalibrconfig.PluginConfig
-	var toClose io.Closer
-
+	scalibrConfig := &scalibrconfig.PluginConfig{}
 	if actions.ScalibrConfig != nil {
-		scalibrConfig = actions.ScalibrConfig
-	} else {
-		cf := localscalibr.NewClientFactories(actions.HTTPClient, actions.RequestUserAgent)
-		scalibrConfig = &scalibrconfig.PluginConfig{
-			ClientFactories: cf,
-		}
-		toClose = cf
+		// copy so that filling in defaults doesn't modify the caller's config
+		*scalibrConfig = *actions.ScalibrConfig
 	}
 
-	cleanup := func() {
-		if toClose != nil {
-			if err := toClose.Close(); err != nil {
-				cmdlogger.Errorf("Failed to close scalibr client factories: %v", err)
-			}
-		}
-	}
+	cf, cleanup := SetupClientFactories(scalibrConfig.ClientFactories, actions.HTTPClient, actions.RequestUserAgent)
+	scalibrConfig.ClientFactories = cf
 
 	accessors := ExternalAccessors{}
 	if !actions.CompareOffline {

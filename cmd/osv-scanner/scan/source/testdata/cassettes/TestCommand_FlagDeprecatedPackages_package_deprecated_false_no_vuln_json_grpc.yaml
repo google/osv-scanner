@@ -30,13 +30,6 @@ interactions:
                 "system": "CARGO",
                 "version": "0.16.0"
               }
-            },
-            {
-              "versionKey": {
-                "name": "rust_clean",
-                "system": "CARGO",
-                "version": "0.1.0"
-              }
             }
           ]
         }
@@ -118,7 +111,6 @@ interactions:
                 "cooldown": {
                   "end": "2025-02-24T22:14:18Z"
                 },
-                "isDefault": true,
                 "licenseDetails": [
                   {
                     "license": "Apache-2.0 OR MIT",
@@ -270,15 +262,6 @@ interactions:
                   "name": "hashbrown",
                   "system": "CARGO",
                   "version": "0.16.0"
-                }
-              }
-            },
-            {
-              "request": {
-                "versionKey": {
-                  "name": "rust_clean",
-                  "system": "CARGO",
-                  "version": "0.1.0"
                 }
               }
             }

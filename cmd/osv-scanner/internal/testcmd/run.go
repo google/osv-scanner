@@ -8,7 +8,6 @@ import (
 	"fmt"
 	"io"
 	"slices"
-	"sort"
 	"strings"
 	"testing"
 
@@ -59,17 +58,20 @@ func run(t *testing.T, tc Case) (string, string) {
 		httpClient := tc.HTTPClient
 		grpcRecorder := tc.GRPCRecorder
 
-		if !tc.NoVCR {
-			cassetteName := t.Name()
-			if tc.CassetteName != "" {
-				cassetteName = tc.CassetteName
+		cassetteName := t.Name()
+		if tc.CassetteName != "" {
+			cassetteName = tc.CassetteName
+		}
+		if httpClient == nil {
+			httpClient = InsertCassetteWithName(t, cassetteName)
+		}
+		if grpcRecorder == nil {
+			// it's not worth the extra work to support this for gRPC cassettes
+			if cassetteName == NoInteractions {
+				cassetteName = t.Name()
 			}
-			if httpClient == nil {
-				httpClient = InsertCassetteWithName(t, cassetteName)
-			}
-			if grpcRecorder == nil {
-				grpcRecorder = InsertGRPCRecorderWithName(t, cassetteName)
-			}
+
+			grpcRecorder = InsertGRPCRecorderWithName(t, cassetteName)
 		}
 
 		cf = &TestClientFactories{
@@ -123,7 +125,9 @@ func RunAndNormalize(t *testing.T, tc Case) (string, string) {
 
 	stdout = normalizeDirScanOrder(t, stdout)
 	stderr = normalizeDirScanOrder(t, stderr)
+
 	stderr = normalizeLoadDbErrOrder(stderr)
+	stderr = normalizeDockerOutput(t, stderr)
 
 	if len(tc.ReplaceRules) > 0 {
 		if len(stdout) == 0 || !json.Valid([]byte(stdout)) {
@@ -171,6 +175,25 @@ func normalizeJSON(t *testing.T, jsonInput string, jsonReplaceRules ...testutili
 	return jsonFormatted.String()
 }
 
+// normalizeDockerOutput accounts for differences in specific error strings across docker versions
+func normalizeDockerOutput(t *testing.T, input string) string {
+	t.Helper()
+
+	input = strings.ReplaceAll(
+		input,
+		"may require 'docker login': denied: requested access to the resource is denied",
+		"may require 'docker login'",
+	)
+
+	input = strings.ReplaceAll(
+		input,
+		"failed to resolve reference \"docker.io/library/alpine:non-existent-tag\": docker.io/library/alpine:non-existent-tag: not found",
+		"manifest for alpine:non-existent-tag not found: manifest unknown: manifest unknown",
+	)
+
+	return input
+}
+
 // Sorts the output between directory scan markers to allow for consistent test results when doing unsorted dir walks
 func normalizeDirScanOrder(t *testing.T, input string) string {
 	t.Helper()
@@ -198,7 +221,7 @@ func normalizeDirScanOrder(t *testing.T, input string) string {
 			}
 
 			printingDirScanLogs = false
-			sort.Strings(toSort)
+			slices.Sort(toSort)
 			completeOutput = append(completeOutput, toSort...)
 			completeOutput = append(completeOutput, toKeep...)
 			toSort = nil
@@ -231,11 +254,18 @@ func normalizeUUID(t *testing.T, input string) string {
 	uuidV4Regexp := cachedregexp.MustCompile(
 		"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89ABab][0-9a-fA-F]{3}-[0-9a-fA-F]{12}")
 
+	cwd := testutility.GetCurrentWorkingDirectory(t)
+
 	uuidMapping := map[string]int{}
 	allUUIDs := uuidV4Regexp.FindAllString(input, -1)
 
 	for _, id := range allUUIDs {
 		if _, ok := uuidMapping[id]; ok {
+			continue
+		}
+
+		// don't replace the working directory, if it happens to contain a uuid
+		if strings.Contains(cwd, id) {
 			continue
 		}
 
@@ -262,7 +292,7 @@ func normalizeLoadDbErrOrder(input string) string {
 			block = append(block, line)
 		} else {
 			if len(block) > 0 {
-				sort.Strings(block)
+				slices.Sort(block)
 				result = append(result, block...)
 				block = nil
 			}
@@ -270,7 +300,7 @@ func normalizeLoadDbErrOrder(input string) string {
 		}
 	}
 	if len(block) > 0 {
-		sort.Strings(block)
+		slices.Sort(block)
 		result = append(result, block...)
 	}
 

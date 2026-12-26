@@ -2,6 +2,9 @@ package osvscanner
 
 import (
 	"testing"
+
+	"github.com/gobwas/glob"
+	"github.com/google/osv-scanner/v2/internal/cachedregexp"
 )
 
 func Test_parseExcludeArg(t *testing.T) {
@@ -159,4 +162,222 @@ func Test_parseExcludePatterns(t *testing.T) {
 			}
 		})
 	}
+}
+
+func Test_parseExcludePatterns_Isolation(t *testing.T) {
+	t.Parallel()
+
+	t.Run("invalid_combined_patterns_return_error", func(t *testing.T) {
+		t.Parallel()
+
+		tests := []struct {
+			name     string
+			patterns []string
+		}{
+			{"unbalanced_regex_parens", []string{"r:foo)", "r:(bar"}},
+			{"unclosed_glob_brace_after_literal_close", []string{"g:a}", "g:{b"}},
+			{"glob_trailing_backslash", []string{`g:foo\`, "g:bar"}},
+			{"regex_trailing_backslash", []string{`r:foo\`, "r:bar"}},
+		}
+
+		for _, tt := range tests {
+			t.Run(tt.name, func(t *testing.T) {
+				t.Parallel()
+
+				if _, err := parseExcludePatterns(tt.patterns); err == nil {
+					t.Errorf("parseExcludePatterns(%q) = nil error, want error", tt.patterns)
+				}
+			})
+		}
+	})
+
+	t.Run("glob_patterns_are_isolated", func(t *testing.T) {
+		t.Parallel()
+
+		tests := []struct {
+			name       string
+			rawGlobs   []string
+			matchPaths []string
+			missPaths  []string
+		}{
+			{
+				name:       "literal_comma",
+				rawGlobs:   []string{"**/a,b/**", "**/vendor/**"},
+				matchPaths: []string{"proj/a,b/pkg", "proj/vendor/pkg"},
+				missPaths:  []string{"proj/a", "b/pkg", "proj/a/pkg"},
+			},
+			{
+				name:       "literal_closing_brace",
+				rawGlobs:   []string{"**/a}b/**", "**/vendor/**"},
+				matchPaths: []string{"proj/a}b/pkg", "proj/vendor/pkg"},
+				missPaths:  []string{"proj/a", "proj/a/pkg", "proj/b/pkg"},
+			},
+			{
+				name:       "escaped_backslash_before_comma",
+				rawGlobs:   []string{`**/a\\,b/**`, "**/vendor/**"},
+				matchPaths: []string{`proj/a\,b/pkg`, "proj/vendor/pkg"},
+				missPaths:  []string{"proj/a,b/pkg", `proj/a\`, "b/pkg"},
+			},
+			{
+				name:       "escaped_open_brace_with_literal_comma_and_close",
+				rawGlobs:   []string{`**/a\{b,c}d/**`, "**/vendor/**"},
+				matchPaths: []string{"proj/a{b,c}d/pkg", "proj/vendor/pkg"},
+				missPaths:  []string{"proj/abd/pkg", "proj/acd/pkg", "proj/a{b"},
+			},
+			{
+				name:       "nested_braces_with_top_level_comma_and_brace",
+				rawGlobs:   []string{"**/{foo,bar},baz}/**", "**/vendor/**"},
+				matchPaths: []string{"proj/foo,baz}/pkg", "proj/bar,baz}/pkg", "proj/vendor/pkg"},
+				missPaths:  []string{"proj/foo/pkg", "proj/baz}/pkg"},
+			},
+			{
+				name:       "escaped_comma_and_brace_inside_nested_group",
+				rawGlobs:   []string{`**/{a,b\,c}/**`, `**/{x,y\}z}/**`},
+				matchPaths: []string{"proj/a/pkg", "proj/b,c/pkg", "proj/x/pkg", "proj/y}z/pkg"},
+				missPaths:  []string{"proj/b/pkg", "proj/c/pkg", "proj/y/pkg"},
+			},
+			{
+				name:       "character_classes_with_braces_commas_and_brackets",
+				rawGlobs:   []string{"**/a[,]b/**", "**/a[}]b/**", "**/a[{]b/**", `**/a[\]]b/**`, "**/a[a-}]b/**", "**/a[A-]]b/**", `**/a[\-z]b/**`},
+				matchPaths: []string{"proj/a,b/pkg", "proj/a}b/pkg", "proj/a{b/pkg", "proj/a]b/pkg", "proj/azb/pkg", "proj/aAb/pkg", `proj/a\b/pkg`},
+				missPaths:  []string{"proj/a/pkg", "proj/b/pkg", "proj/a/b/pkg"},
+			},
+			{
+				name:       "empty_glob_with_non_empty",
+				rawGlobs:   []string{"", "**/vendor/**"},
+				matchPaths: []string{"", "proj/vendor/pkg"},
+				missPaths:  []string{"proj/src/pkg"},
+			},
+			{
+				name:       "unicode_with_literal_comma",
+				rawGlobs:   []string{"**/café,naïve/**", "**/vendor/**"},
+				matchPaths: []string{"proj/café,naïve/pkg", "proj/vendor/pkg"},
+				missPaths:  []string{"proj/café", "naïve/pkg"},
+			},
+		}
+
+		for _, tt := range tests {
+			t.Run(tt.name, func(t *testing.T) {
+				t.Parallel()
+
+				args := make([]string, len(tt.rawGlobs))
+				individual := make([]*glob.Pattern, len(tt.rawGlobs))
+				for i, raw := range tt.rawGlobs {
+					args[i] = "g:" + raw
+					compiled, err := glob.Compile(raw, '/')
+					if err != nil {
+						t.Fatalf("glob.Compile(%q) unexpected error: %v", raw, err)
+					}
+					individual[i] = compiled
+				}
+
+				res, err := parseExcludePatterns(args)
+				if err != nil {
+					t.Fatalf("parseExcludePatterns(%q) unexpected error: %v", args, err)
+				}
+
+				matchesAny := func(path string) bool {
+					for _, g := range individual {
+						if g.Match(path) {
+							return true
+						}
+					}
+
+					return false
+				}
+
+				for _, path := range tt.matchPaths {
+					if !res.globPattern.Match(path) {
+						t.Errorf("globPattern.Match(%q) = false, want true", path)
+					}
+					if got, want := res.globPattern.Match(path), matchesAny(path); got != want {
+						t.Errorf("globPattern.Match(%q) = %v, want equivalence with individual patterns (%v)", path, got, want)
+					}
+				}
+				for _, path := range tt.missPaths {
+					if res.globPattern.Match(path) {
+						t.Errorf("globPattern.Match(%q) = true, want false", path)
+					}
+					if got, want := res.globPattern.Match(path), matchesAny(path); got != want {
+						t.Errorf("globPattern.Match(%q) = %v, want equivalence with individual patterns (%v)", path, got, want)
+					}
+				}
+			})
+		}
+	})
+
+	t.Run("regex_patterns_are_isolated", func(t *testing.T) {
+		t.Parallel()
+
+		tests := []struct {
+			name       string
+			rawRegexes []string
+			matchPaths []string
+			missPaths  []string
+		}{
+			{
+				name:       "inline_case_insensitive_flag_does_not_leak",
+				rawRegexes: []string{"(?i)vendor", "SecretDir"},
+				matchPaths: []string{"vendor", "VENDOR", "Vendor", "SecretDir"},
+				missPaths:  []string{"secretdir", "SECRETDIR"},
+			},
+			{
+				name:       "inline_multiline_and_dotall_flags_do_not_leak",
+				rawRegexes: []string{"(?ms)^foo.*bar$", "^baz.qux$"},
+				matchPaths: []string{"x\nfoo\nbar\ny", "bazXqux"},
+				missPaths:  []string{"x\nbazXqux\ny", "baz\nqux"},
+			},
+			{
+				name:       "anchors_and_internal_alternations_preserved",
+				rawRegexes: []string{"^alpha|beta$", "gamma"},
+				matchPaths: []string{"alpha/1", "1/beta", "x/gamma/y"},
+				missPaths:  []string{"x/alpha", "beta/x", "delta"},
+			},
+		}
+
+		for _, tt := range tests {
+			t.Run(tt.name, func(t *testing.T) {
+				t.Parallel()
+
+				args := make([]string, len(tt.rawRegexes))
+				individual := make([]string, len(tt.rawRegexes))
+				for i, raw := range tt.rawRegexes {
+					args[i] = "r:" + raw
+					individual[i] = raw
+				}
+
+				res, err := parseExcludePatterns(args)
+				if err != nil {
+					t.Fatalf("parseExcludePatterns(%q) unexpected error: %v", args, err)
+				}
+
+				matchesAny := func(path string) bool {
+					for _, raw := range individual {
+						if cachedregexp.MustCompile(raw).MatchString(path) {
+							return true
+						}
+					}
+
+					return false
+				}
+
+				for _, path := range tt.matchPaths {
+					if !res.regexPattern.MatchString(path) {
+						t.Errorf("regexPattern.MatchString(%q) = false, want true", path)
+					}
+					if got, want := res.regexPattern.MatchString(path), matchesAny(path); got != want {
+						t.Errorf("regexPattern.MatchString(%q) = %v, want equivalence with individual patterns (%v)", path, got, want)
+					}
+				}
+				for _, path := range tt.missPaths {
+					if res.regexPattern.MatchString(path) {
+						t.Errorf("regexPattern.MatchString(%q) = true, want false", path)
+					}
+					if got, want := res.regexPattern.MatchString(path), matchesAny(path); got != want {
+						t.Errorf("regexPattern.MatchString(%q) = %v, want equivalence with individual patterns (%v)", path, got, want)
+					}
+				}
+			})
+		}
+	})
 }

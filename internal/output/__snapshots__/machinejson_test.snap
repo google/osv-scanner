@@ -1,5 +1,5 @@
 
-[TestPrintJSONResults_WithLicenseViolations/multiple_sources_with_a_mixed_count_of_packages,_no_license_violations - 1]
+[TestPrintJSONResults_WithLicenseSummary/with_violations/multiple_sources_with_a_mixed_count_of_packages_across_ecosystems,_some_license_violations - 1]
 {
   "results": [
     {
@@ -10,12 +10,16 @@
       "packages": [
         {
           "package": {
-            "name": "mine1",
+            "name": "author1/mine1",
             "version": "1.2.3",
-            "ecosystem": "npm"
+            "ecosystem": "Packagist",
+            "purl": "pkg:composer/author1/mine1@1.2.3"
           },
           "licenses": [
-            "ISC"
+            "MIT"
+          ],
+          "license_violations": [
+            "MIT"
           ]
         }
       ]
@@ -30,17 +34,22 @@
           "package": {
             "name": "mine2",
             "version": "3.2.5",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine2@3.2.5"
           },
           "licenses": [
-            "ISC"
+            "Apache-2.0"
+          ],
+          "license_violations": [
+            "Apache-2.0"
           ]
         },
         {
           "package": {
             "name": "mine3",
             "version": "0.4.1",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine3@0.4.1"
           },
           "licenses": [
             "ISC"
@@ -58,7 +67,440 @@
           "package": {
             "name": "mine1",
             "version": "1.3.5",
-            "ecosystem": "npm"
+            "ecosystem": "NuGet",
+            "purl": "pkg:nuget/mine1@1.3.5"
+          },
+          "licenses": [
+            "ISC"
+          ]
+        },
+        {
+          "package": {
+            "name": "author1/mine1",
+            "version": "1.2.3",
+            "ecosystem": "Packagist",
+            "purl": "pkg:composer/author1/mine1@1.2.3"
+          },
+          "dependency_groups": [
+            "dev"
+          ],
+          "licenses": [
+            "MIT"
+          ],
+          "license_violations": [
+            "MIT"
+          ]
+        }
+      ]
+    }
+  ],
+  "experimental_config": {
+    "licenses": {
+      "summary": true,
+      "allowlist": [
+        "ISC"
+      ]
+    }
+  },
+  "license_summary": [
+    {
+      "name": "ISC",
+      "count": 2
+    },
+    {
+      "name": "MIT",
+      "count": 2
+    },
+    {
+      "name": "Apache-2.0",
+      "count": 1
+    }
+  ]
+}
+
+---
+
+[TestPrintJSONResults_WithLicenseSummary/with_violations/no_sources - 1]
+{
+  "results": [],
+  "experimental_config": {
+    "licenses": {
+      "summary": true,
+      "allowlist": [
+        "ISC"
+      ]
+    }
+  }
+}
+
+---
+
+[TestPrintJSONResults_WithLicenseSummary/with_violations/one_os_source_with_packages,_some_license_violations - 1]
+{
+  "results": [
+    {
+      "source": {
+        "path": "<rootdir>/var/lib/dpkg/status",
+        "type": "os"
+      },
+      "packages": [
+        {
+          "package": {
+            "name": "libxml2",
+            "os_package_name": "libxml2",
+            "version": "2.9.14+dfsg-1.3",
+            "ecosystem": "Debian:12",
+            "purl": "pkg:deb/debian/libxml2@2.9.14%2Bdfsg-1.3?distro=12/u0026source=libxml2"
+          },
+          "licenses": [
+            "MIT"
+          ],
+          "license_violations": [
+            "MIT"
+          ]
+        },
+        {
+          "package": {
+            "name": "zlib",
+            "os_package_name": "zlib1g",
+            "version": "1:1.2.13.dfsg-1",
+            "ecosystem": "Debian:12",
+            "purl": "pkg:deb/debian/zlib1g@1:1.2.13.dfsg-1?distro=12/u0026source=zlib"
+          },
+          "licenses": [
+            "ISC"
+          ]
+        }
+      ]
+    }
+  ],
+  "experimental_config": {
+    "licenses": {
+      "summary": true,
+      "allowlist": [
+        "ISC"
+      ]
+    }
+  },
+  "license_summary": [
+    {
+      "name": "ISC",
+      "count": 1
+    },
+    {
+      "name": "MIT",
+      "count": 1
+    }
+  ]
+}
+
+---
+
+[TestPrintJSONResults_WithLicenseSummary/with_violations/one_source_with_one_package,_no_licenses - 1]
+{
+  "results": [
+    {
+      "source": {
+        "path": "<rootdir>/path/to/my/first/lockfile",
+        "type": "lockfile"
+      },
+      "packages": [
+        {
+          "package": {
+            "name": "mine1",
+            "version": "1.2.3",
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine1@1.2.3"
+          }
+        }
+      ]
+    }
+  ],
+  "experimental_config": {
+    "licenses": {
+      "summary": true,
+      "allowlist": [
+        "ISC"
+      ]
+    }
+  }
+}
+
+---
+
+[TestPrintJSONResults_WithLicenseSummary/without_violations/multiple_sources_with_a_mixed_count_of_packages_across_ecosystems,_some_license_violations - 1]
+{
+  "results": [
+    {
+      "source": {
+        "path": "<rootdir>/path/to/my/first/lockfile",
+        "type": "lockfile"
+      },
+      "packages": [
+        {
+          "package": {
+            "name": "author1/mine1",
+            "version": "1.2.3",
+            "ecosystem": "Packagist",
+            "purl": "pkg:composer/author1/mine1@1.2.3"
+          },
+          "licenses": [
+            "MIT"
+          ]
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": "<rootdir>/path/to/my/second/lockfile",
+        "type": "sbom"
+      },
+      "packages": [
+        {
+          "package": {
+            "name": "mine2",
+            "version": "3.2.5",
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine2@3.2.5"
+          },
+          "licenses": [
+            "Apache-2.0"
+          ]
+        },
+        {
+          "package": {
+            "name": "mine3",
+            "version": "0.4.1",
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine3@0.4.1"
+          },
+          "licenses": [
+            "ISC"
+          ]
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": "<rootdir>/path/to/my/third/lockfile",
+        "type": "unknown"
+      },
+      "packages": [
+        {
+          "package": {
+            "name": "mine1",
+            "version": "1.3.5",
+            "ecosystem": "NuGet",
+            "purl": "pkg:nuget/mine1@1.3.5"
+          },
+          "licenses": [
+            "ISC"
+          ]
+        },
+        {
+          "package": {
+            "name": "author1/mine1",
+            "version": "1.2.3",
+            "ecosystem": "Packagist",
+            "purl": "pkg:composer/author1/mine1@1.2.3"
+          },
+          "dependency_groups": [
+            "dev"
+          ],
+          "licenses": [
+            "MIT"
+          ]
+        }
+      ]
+    }
+  ],
+  "experimental_config": {
+    "licenses": {
+      "summary": true,
+      "allowlist": null
+    }
+  },
+  "license_summary": [
+    {
+      "name": "ISC",
+      "count": 2
+    },
+    {
+      "name": "MIT",
+      "count": 2
+    },
+    {
+      "name": "Apache-2.0",
+      "count": 1
+    }
+  ]
+}
+
+---
+
+[TestPrintJSONResults_WithLicenseSummary/without_violations/no_sources - 1]
+{
+  "results": [],
+  "experimental_config": {
+    "licenses": {
+      "summary": true,
+      "allowlist": null
+    }
+  }
+}
+
+---
+
+[TestPrintJSONResults_WithLicenseSummary/without_violations/one_os_source_with_packages,_some_license_violations - 1]
+{
+  "results": [
+    {
+      "source": {
+        "path": "<rootdir>/var/lib/dpkg/status",
+        "type": "os"
+      },
+      "packages": [
+        {
+          "package": {
+            "name": "libxml2",
+            "os_package_name": "libxml2",
+            "version": "2.9.14+dfsg-1.3",
+            "ecosystem": "Debian:12",
+            "purl": "pkg:deb/debian/libxml2@2.9.14%2Bdfsg-1.3?distro=12/u0026source=libxml2"
+          },
+          "licenses": [
+            "MIT"
+          ]
+        },
+        {
+          "package": {
+            "name": "zlib",
+            "os_package_name": "zlib1g",
+            "version": "1:1.2.13.dfsg-1",
+            "ecosystem": "Debian:12",
+            "purl": "pkg:deb/debian/zlib1g@1:1.2.13.dfsg-1?distro=12/u0026source=zlib"
+          },
+          "licenses": [
+            "ISC"
+          ]
+        }
+      ]
+    }
+  ],
+  "experimental_config": {
+    "licenses": {
+      "summary": true,
+      "allowlist": null
+    }
+  },
+  "license_summary": [
+    {
+      "name": "ISC",
+      "count": 1
+    },
+    {
+      "name": "MIT",
+      "count": 1
+    }
+  ]
+}
+
+---
+
+[TestPrintJSONResults_WithLicenseSummary/without_violations/one_source_with_one_package,_no_licenses - 1]
+{
+  "results": [
+    {
+      "source": {
+        "path": "<rootdir>/path/to/my/first/lockfile",
+        "type": "lockfile"
+      },
+      "packages": [
+        {
+          "package": {
+            "name": "mine1",
+            "version": "1.2.3",
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine1@1.2.3"
+          }
+        }
+      ]
+    }
+  ],
+  "experimental_config": {
+    "licenses": {
+      "summary": true,
+      "allowlist": null
+    }
+  }
+}
+
+---
+
+[TestPrintJSONResults_WithLicenseViolations/multiple_sources_with_a_mixed_count_of_packages,_no_license_violations - 1]
+{
+  "results": [
+    {
+      "source": {
+        "path": "<rootdir>/path/to/my/first/lockfile",
+        "type": "lockfile"
+      },
+      "packages": [
+        {
+          "package": {
+            "name": "mine1",
+            "version": "1.2.3",
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine1@1.2.3"
+          },
+          "licenses": [
+            "ISC"
+          ]
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": "<rootdir>/path/to/my/second/lockfile",
+        "type": "sbom"
+      },
+      "packages": [
+        {
+          "package": {
+            "name": "mine2",
+            "version": "3.2.5",
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine2@3.2.5"
+          },
+          "licenses": [
+            "ISC"
+          ]
+        },
+        {
+          "package": {
+            "name": "mine3",
+            "version": "0.4.1",
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine3@0.4.1"
+          },
+          "licenses": [
+            "ISC"
+          ]
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": "<rootdir>/path/to/my/third/lockfile",
+        "type": "unknown"
+      },
+      "packages": [
+        {
+          "package": {
+            "name": "mine1",
+            "version": "1.3.5",
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine1@1.3.5"
           },
           "licenses": [
             "ISC"
@@ -68,7 +510,8 @@
           "package": {
             "name": "mine1",
             "version": "1.2.3",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine1@1.2.3"
           },
           "licenses": [
             "ISC"
@@ -102,7 +545,8 @@
           "package": {
             "name": "mine1",
             "version": "1.2.3",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine1@1.2.3"
           },
           "licenses": [
             "MIT"
@@ -123,7 +567,8 @@
           "package": {
             "name": "mine2",
             "version": "3.2.5",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine2@3.2.5"
           },
           "licenses": [
             "Apache-2.0"
@@ -136,7 +581,8 @@
           "package": {
             "name": "mine3",
             "version": "0.4.1",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine3@0.4.1"
           },
           "licenses": [
             "ISC"
@@ -154,7 +600,8 @@
           "package": {
             "name": "mine1",
             "version": "1.3.5",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine1@1.3.5"
           },
           "licenses": [
             "ISC"
@@ -164,7 +611,8 @@
           "package": {
             "name": "mine1",
             "version": "1.2.3",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine1@1.2.3"
           },
           "licenses": [
             "MIT"
@@ -201,7 +649,8 @@
           "package": {
             "name": "mine1",
             "version": "1.2.3",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine1@1.2.3"
           },
           "licenses": [
             "MIT",
@@ -223,7 +672,8 @@
           "package": {
             "name": "mine2",
             "version": "3.2.5",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine2@3.2.5"
           },
           "licenses": [
             "UNKNOWN"
@@ -236,7 +686,8 @@
           "package": {
             "name": "mine3",
             "version": "0.4.1",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine3@0.4.1"
           },
           "licenses": [
             "Apache-2.0"
@@ -254,7 +705,8 @@
           "package": {
             "name": "mine1",
             "version": "1.3.5",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine1@1.3.5"
           },
           "licenses": [
             "Apache-2.0"
@@ -264,7 +716,8 @@
           "package": {
             "name": "mine1",
             "version": "1.2.3",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine1@1.2.3"
           },
           "licenses": [
             "MIT"
@@ -299,7 +752,8 @@
           "package": {
             "name": "author1/mine1",
             "version": "1.2.3",
-            "ecosystem": "Packagist"
+            "ecosystem": "Packagist",
+            "purl": "pkg:composer/author1/mine1@1.2.3"
           },
           "licenses": [
             "MIT"
@@ -320,7 +774,8 @@
           "package": {
             "name": "mine2",
             "version": "3.2.5",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine2@3.2.5"
           },
           "licenses": [
             "Apache-2.0"
@@ -333,7 +788,8 @@
           "package": {
             "name": "mine3",
             "version": "0.4.1",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine3@0.4.1"
           },
           "licenses": [
             "ISC"
@@ -351,7 +807,8 @@
           "package": {
             "name": "mine1",
             "version": "1.3.5",
-            "ecosystem": "NuGet"
+            "ecosystem": "NuGet",
+            "purl": "pkg:nuget/mine1@1.3.5"
           },
           "licenses": [
             "ISC"
@@ -361,7 +818,8 @@
           "package": {
             "name": "author1/mine1",
             "version": "1.2.3",
-            "ecosystem": "Packagist"
+            "ecosystem": "Packagist",
+            "purl": "pkg:composer/author1/mine1@1.2.3"
           },
           "dependency_groups": [
             "dev"
@@ -401,7 +859,8 @@
           "package": {
             "name": "mine1",
             "version": "1.2.3",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine1@1.2.3"
           },
           "dependency_groups": [
             "dev",
@@ -426,7 +885,8 @@
           "package": {
             "name": "mine2",
             "version": "3.2.5",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine2@3.2.5"
           },
           "dependency_groups": [
             "dev",
@@ -443,7 +903,8 @@
           "package": {
             "name": "mine3",
             "version": "0.4.1",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine3@0.4.1"
           },
           "licenses": [
             "ISC"
@@ -461,7 +922,8 @@
           "package": {
             "name": "mine1",
             "version": "1.3.5",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine1@1.3.5"
           },
           "licenses": [
             "ISC"
@@ -471,7 +933,8 @@
           "package": {
             "name": "mine1",
             "version": "1.2.3",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine1@1.2.3"
           },
           "dependency_groups": [
             "build"
@@ -550,6 +1013,57 @@
 
 ---
 
+[TestPrintJSONResults_WithLicenseViolations/one_os_source_with_packages,_some_license_violations - 1]
+{
+  "results": [
+    {
+      "source": {
+        "path": "<rootdir>/var/lib/dpkg/status",
+        "type": "os"
+      },
+      "packages": [
+        {
+          "package": {
+            "name": "libxml2",
+            "os_package_name": "libxml2",
+            "version": "2.9.14+dfsg-1.3",
+            "ecosystem": "Debian:12",
+            "purl": "pkg:deb/debian/libxml2@2.9.14%2Bdfsg-1.3?distro=12/u0026source=libxml2"
+          },
+          "licenses": [
+            "MIT"
+          ],
+          "license_violations": [
+            "MIT"
+          ]
+        },
+        {
+          "package": {
+            "name": "zlib",
+            "os_package_name": "zlib1g",
+            "version": "1:1.2.13.dfsg-1",
+            "ecosystem": "Debian:12",
+            "purl": "pkg:deb/debian/zlib1g@1:1.2.13.dfsg-1?distro=12/u0026source=zlib"
+          },
+          "licenses": [
+            "ISC"
+          ]
+        }
+      ]
+    }
+  ],
+  "experimental_config": {
+    "licenses": {
+      "summary": false,
+      "allowlist": [
+        "ISC"
+      ]
+    }
+  }
+}
+
+---
+
 [TestPrintJSONResults_WithLicenseViolations/one_source_with_no_packages - 1]
 {
   "results": [
@@ -586,7 +1100,8 @@
           "package": {
             "name": "mine1",
             "version": "1.2.3",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine1@1.2.3"
           },
           "licenses": [
             "ISC"
@@ -620,7 +1135,8 @@
           "package": {
             "name": "mine1",
             "version": "1.2.3",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine1@1.2.3"
           }
         }
       ]
@@ -651,7 +1167,8 @@
           "package": {
             "name": "mine1",
             "version": "1.2.3",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine1@1.2.3"
           },
           "licenses": [
             "UNKNOWN"
@@ -685,7 +1202,8 @@
           "package": {
             "name": "mine1",
             "version": "1.2.3",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine1@1.2.3"
           },
           "licenses": [
             "MIT",
@@ -724,7 +1242,8 @@
           "package": {
             "name": "mine1",
             "version": "1.2.3",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine1@1.2.3"
           },
           "licenses": [
             "MIT"
@@ -761,7 +1280,8 @@
           "package": {
             "name": "mine1",
             "version": "1.2.3",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine1@1.2.3"
           },
           "dependency_groups": [
             "dev"
@@ -802,6 +1322,7 @@
             "name": "mine1",
             "version": "1.2.3",
             "ecosystem": "npm",
+            "purl": "pkg:npm/mine1@1.2.3",
             "commit": "abc123"
           },
           "licenses": [
@@ -840,6 +1361,7 @@
             "name": "mine1",
             "version": "",
             "ecosystem": "npm",
+            "purl": "pkg:npm/mine1",
             "commit": "abc123"
           },
           "licenses": [
@@ -877,7 +1399,8 @@
           "package": {
             "name": "mine1",
             "version": "1.2.3",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine1@1.2.3"
           },
           "licenses": [
             "MIT"
@@ -898,7 +1421,8 @@
           "package": {
             "name": "mine2",
             "version": "5.9.0",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine2@5.9.0"
           },
           "licenses": [
             "ISC"
@@ -932,14 +1456,17 @@
           "package": {
             "name": "mine1",
             "version": "1.2.3",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine1@1.2.3"
           },
           "groups": [
             {
               "ids": [
                 "OSV-1"
               ],
-              "aliases": null,
+              "aliases": [
+                "OSV-1"
+              ],
               "experimental_analysis": {
                 "OSV-1": {
                   "called": false,
@@ -960,7 +1487,8 @@
               "id": "OSV-1",
               "severity": [
                 {
-                  "score": "1"
+                  "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+                  "type": "CVSS_V3"
                 }
               ],
               "summary": "Something scary!"
@@ -979,14 +1507,17 @@
           "package": {
             "name": "mine2",
             "version": "3.2.5",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine2@3.2.5"
           },
           "groups": [
             {
               "ids": [
                 "OSV-2"
               ],
-              "aliases": null,
+              "aliases": [
+                "OSV-2"
+              ],
               "experimental_analysis": {
                 "OSV-2": {
                   "called": true,
@@ -1015,7 +1546,8 @@
           "package": {
             "name": "mine3",
             "version": "0.4.1",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine3@0.4.1"
           },
           "licenses": [
             "ISC"
@@ -1033,7 +1565,8 @@
           "package": {
             "name": "mine1",
             "version": "1.3.5",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine1@1.3.5"
           },
           "licenses": [
             "MIT"
@@ -1046,14 +1579,17 @@
           "package": {
             "name": "mine1",
             "version": "1.2.3",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine1@1.2.3"
           },
           "groups": [
             {
               "ids": [
                 "OSV-1"
               ],
-              "aliases": null,
+              "aliases": [
+                "OSV-1"
+              ],
               "experimental_analysis": {
                 "OSV-1": {
                   "called": false,
@@ -1109,14 +1645,17 @@
           "package": {
             "name": "mine1",
             "version": "1.2.3",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine1@1.2.3"
           },
           "groups": [
             {
               "ids": [
                 "OSV-1"
               ],
-              "aliases": null,
+              "aliases": [
+                "OSV-1"
+              ],
               "max_severity": ""
             }
           ],
@@ -1150,14 +1689,17 @@
           "package": {
             "name": "mine2",
             "version": "3.2.5",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine2@3.2.5"
           },
           "groups": [
             {
               "ids": [
                 "OSV-2"
               ],
-              "aliases": null,
+              "aliases": [
+                "OSV-2"
+              ],
               "max_severity": ""
             }
           ],
@@ -1180,7 +1722,8 @@
           "package": {
             "name": "mine3",
             "version": "0.4.1",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine3@0.4.1"
           },
           "licenses": [
             "ISC"
@@ -1198,7 +1741,8 @@
           "package": {
             "name": "mine1",
             "version": "1.3.5",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine1@1.3.5"
           },
           "licenses": [
             "MIT"
@@ -1211,14 +1755,17 @@
           "package": {
             "name": "mine1",
             "version": "1.2.3",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine1@1.2.3"
           },
           "groups": [
             {
               "ids": [
                 "OSV-1"
               ],
-              "aliases": null,
+              "aliases": [
+                "OSV-1"
+              ],
               "max_severity": ""
             }
           ],
@@ -1269,6 +1816,7 @@
             "name": "mine1",
             "version": "1.2.3",
             "ecosystem": "npm",
+            "purl": "pkg:npm/mine1@1.2.3",
             "commit": "abcxzy"
           },
           "groups": [
@@ -1276,7 +1824,9 @@
               "ids": [
                 "OSV-1"
               ],
-              "aliases": null,
+              "aliases": [
+                "OSV-1"
+              ],
               "max_severity": ""
             }
           ],
@@ -1311,6 +1861,7 @@
             "name": "mine2",
             "version": "",
             "ecosystem": "npm",
+            "purl": "pkg:npm/mine2",
             "commit": "abc123"
           },
           "groups": [
@@ -1318,7 +1869,9 @@
               "ids": [
                 "OSV-2"
               ],
-              "aliases": null,
+              "aliases": [
+                "OSV-2"
+              ],
               "max_severity": ""
             }
           ],
@@ -1341,7 +1894,8 @@
           "package": {
             "name": "mine3",
             "version": "0.4.1",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine3@0.4.1"
           },
           "licenses": [
             "ISC"
@@ -1359,7 +1913,8 @@
           "package": {
             "name": "mine1",
             "version": "1.3.5",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine1@1.3.5"
           },
           "licenses": [
             "MIT"
@@ -1372,14 +1927,17 @@
           "package": {
             "name": "mine1",
             "version": "1.2.3",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine1@1.2.3"
           },
           "groups": [
             {
               "ids": [
                 "OSV-1"
               ],
-              "aliases": null,
+              "aliases": [
+                "OSV-1"
+              ],
               "max_severity": ""
             }
           ],
@@ -1429,14 +1987,17 @@
           "package": {
             "name": "mine1",
             "version": "1.2.3",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine1@1.2.3"
           },
           "groups": [
             {
               "ids": [
                 "OSV-1"
               ],
-              "aliases": null,
+              "aliases": [
+                "OSV-1"
+              ],
               "max_severity": ""
             }
           ],
@@ -1487,6 +2048,7 @@
             "name": "deprecated-pkg",
             "version": "1.0.0",
             "ecosystem": "npm",
+            "purl": "pkg:npm/deprecated-pkg@1.0.0",
             "deprecated": true
           }
         }
@@ -1516,14 +2078,17 @@
           "package": {
             "name": "mine1",
             "version": "1.2.3",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine1@1.2.3"
           },
           "groups": [
             {
               "ids": [
                 "OSV-1"
               ],
-              "aliases": null,
+              "aliases": [
+                "OSV-1"
+              ],
               "experimental_analysis": {
                 "OSV-1": {
                   "called": true,
@@ -1579,14 +2144,17 @@
           "package": {
             "name": "mine1",
             "version": "1.2.3",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine1@1.2.3"
           },
           "groups": [
             {
               "ids": [
                 "OSV-1"
               ],
-              "aliases": null,
+              "aliases": [
+                "OSV-1"
+              ],
               "experimental_analysis": {
                 "OSV-1": {
                   "called": false,
@@ -1642,14 +2210,17 @@
           "package": {
             "name": "mine1",
             "version": "1.2.3",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine1@1.2.3"
           },
           "groups": [
             {
               "ids": [
                 "OSV-1"
               ],
-              "aliases": null,
+              "aliases": [
+                "OSV-1"
+              ],
               "max_severity": ""
             }
           ],
@@ -1699,14 +2270,17 @@
           "package": {
             "name": "mine1",
             "version": "1.2.3",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine1@1.2.3"
           },
           "groups": [
             {
               "ids": [
                 "OSV-1"
               ],
-              "aliases": null,
+              "aliases": [
+                "OSV-1"
+              ],
               "max_severity": ""
             }
           ],
@@ -1737,7 +2311,8 @@
           "package": {
             "name": "mine2",
             "version": "5.9.0",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine2@5.9.0"
           },
           "licenses": [
             "MIT"
@@ -1774,7 +2349,8 @@
           "package": {
             "name": "mine1",
             "version": "1.2.3",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine1@1.2.3"
           },
           "dependency_groups": [
             "dev",
@@ -1785,14 +2361,18 @@
               "ids": [
                 "OSV-1"
               ],
-              "aliases": null,
+              "aliases": [
+                "OSV-1"
+              ],
               "max_severity": ""
             },
             {
               "ids": [
                 "OSV-5"
               ],
-              "aliases": null,
+              "aliases": [
+                "OSV-5"
+              ],
               "max_severity": ""
             }
           ],
@@ -1821,14 +2401,17 @@
           "package": {
             "name": "mine1",
             "version": "1.2.2",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine1@1.2.2"
           },
           "groups": [
             {
               "ids": [
                 "OSV-1"
               ],
-              "aliases": null,
+              "aliases": [
+                "OSV-1"
+              ],
               "max_severity": ""
             }
           ],
@@ -1856,7 +2439,8 @@
           "package": {
             "name": "mine2",
             "version": "3.2.5",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine2@3.2.5"
           },
           "dependency_groups": [
             "dev"
@@ -1866,7 +2450,9 @@
               "ids": [
                 "OSV-2"
               ],
-              "aliases": null,
+              "aliases": [
+                "OSV-2"
+              ],
               "max_severity": ""
             }
           ],
@@ -1886,7 +2472,8 @@
           "package": {
             "name": "mine3",
             "version": "0.4.1",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine3@0.4.1"
           },
           "dependency_groups": [
             "build"
@@ -1896,14 +2483,18 @@
               "ids": [
                 "OSV-3"
               ],
-              "aliases": null,
+              "aliases": [
+                "OSV-3"
+              ],
               "max_severity": ""
             },
             {
               "ids": [
                 "OSV-5"
               ],
-              "aliases": null,
+              "aliases": [
+                "OSV-5"
+              ],
               "max_severity": ""
             }
           ],
@@ -1954,21 +2545,26 @@
           "package": {
             "name": "mine1",
             "version": "1.2.3",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine1@1.2.3"
           },
           "groups": [
             {
               "ids": [
                 "OSV-1"
               ],
-              "aliases": null,
+              "aliases": [
+                "OSV-1"
+              ],
               "max_severity": ""
             },
             {
               "ids": [
                 "OSV-5"
               ],
-              "aliases": null,
+              "aliases": [
+                "OSV-5"
+              ],
               "max_severity": ""
             }
           ],
@@ -1997,14 +2593,17 @@
           "package": {
             "name": "mine1",
             "version": "1.2.2",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine1@1.2.2"
           },
           "groups": [
             {
               "ids": [
                 "OSV-1"
               ],
-              "aliases": null,
+              "aliases": [
+                "OSV-1"
+              ],
               "max_severity": ""
             }
           ],
@@ -2032,14 +2631,17 @@
           "package": {
             "name": "mine2",
             "version": "3.2.5",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine2@3.2.5"
           },
           "groups": [
             {
               "ids": [
                 "OSV-2"
               ],
-              "aliases": null,
+              "aliases": [
+                "OSV-2"
+              ],
               "max_severity": ""
             }
           ],
@@ -2060,21 +2662,26 @@
           "package": {
             "name": "mine3",
             "version": "0.4.1",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine3@0.4.1"
           },
           "groups": [
             {
               "ids": [
                 "OSV-3"
               ],
-              "aliases": null,
-              "max_severity": ""
+              "aliases": [
+                "OSV-3"
+              ],
+              "max_severity": "0.0"
             },
             {
               "ids": [
                 "OSV-5"
               ],
-              "aliases": null,
+              "aliases": [
+                "OSV-5"
+              ],
               "max_severity": ""
             }
           ],
@@ -2126,7 +2733,8 @@
           "package": {
             "name": "mine1",
             "version": "1.2.3",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine1@1.2.3"
           }
         }
       ]
@@ -2141,14 +2749,16 @@
           "package": {
             "name": "mine2",
             "version": "3.2.5",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine2@3.2.5"
           }
         },
         {
           "package": {
             "name": "mine3",
             "version": "0.4.1",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine3@0.4.1"
           }
         }
       ]
@@ -2163,14 +2773,16 @@
           "package": {
             "name": "mine1",
             "version": "1.3.5",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine1@1.3.5"
           }
         },
         {
           "package": {
             "name": "mine1",
             "version": "1.2.3",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine1@1.2.3"
           }
         }
       ]
@@ -2199,14 +2811,17 @@
           "package": {
             "name": "mine1",
             "version": "1.2.3",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine1@1.2.3"
           },
           "groups": [
             {
               "ids": [
                 "OSV-1"
               ],
-              "aliases": null,
+              "aliases": [
+                "OSV-1"
+              ],
               "max_severity": ""
             }
           ],
@@ -2234,14 +2849,17 @@
           "package": {
             "name": "mine2",
             "version": "3.2.5",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine2@3.2.5"
           },
           "groups": [
             {
               "ids": [
                 "OSV-2"
               ],
-              "aliases": null,
+              "aliases": [
+                "OSV-2"
+              ],
               "max_severity": ""
             }
           ],
@@ -2261,7 +2879,8 @@
           "package": {
             "name": "mine3",
             "version": "0.4.1",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine3@0.4.1"
           }
         }
       ]
@@ -2276,21 +2895,25 @@
           "package": {
             "name": "mine1",
             "version": "1.3.5",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine1@1.3.5"
           }
         },
         {
           "package": {
             "name": "mine1",
             "version": "1.2.3",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine1@1.2.3"
           },
           "groups": [
             {
               "ids": [
                 "OSV-1"
               ],
-              "aliases": null,
+              "aliases": [
+                "OSV-1"
+              ],
               "max_severity": ""
             }
           ],
@@ -2332,21 +2955,26 @@
           "package": {
             "name": "author1/mine1",
             "version": "1.2.3",
-            "ecosystem": "Packagist"
+            "ecosystem": "Packagist",
+            "purl": "pkg:composer/author1/mine1@1.2.3"
           },
           "groups": [
             {
               "ids": [
                 "OSV-1"
               ],
-              "aliases": null,
+              "aliases": [
+                "OSV-1"
+              ],
               "max_severity": ""
             },
             {
               "ids": [
                 "OSV-5"
               ],
-              "aliases": null,
+              "aliases": [
+                "OSV-5"
+              ],
               "max_severity": ""
             }
           ],
@@ -2375,14 +3003,17 @@
           "package": {
             "name": "mine1",
             "version": "1.2.2",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine1@1.2.2"
           },
           "groups": [
             {
               "ids": [
                 "OSV-1"
               ],
-              "aliases": null,
+              "aliases": [
+                "OSV-1"
+              ],
               "max_severity": ""
             }
           ],
@@ -2410,7 +3041,8 @@
           "package": {
             "name": "mine2",
             "version": "3.2.5",
-            "ecosystem": "NuGet"
+            "ecosystem": "NuGet",
+            "purl": "pkg:nuget/mine2@3.2.5"
           },
           "dependency_groups": [
             "dev"
@@ -2420,7 +3052,9 @@
               "ids": [
                 "OSV-2"
               ],
-              "aliases": null,
+              "aliases": [
+                "OSV-2"
+              ],
               "max_severity": ""
             }
           ],
@@ -2440,7 +3074,8 @@
           "package": {
             "name": "author3/mine3",
             "version": "0.4.1",
-            "ecosystem": "Packagist"
+            "ecosystem": "Packagist",
+            "purl": "pkg:composer/author3/mine3@0.4.1"
           },
           "dependency_groups": [
             "build"
@@ -2450,14 +3085,18 @@
               "ids": [
                 "OSV-3"
               ],
-              "aliases": null,
+              "aliases": [
+                "OSV-3"
+              ],
               "max_severity": "4.3"
             },
             {
               "ids": [
                 "OSV-5"
               ],
-              "aliases": null,
+              "aliases": [
+                "OSV-5"
+              ],
               "max_severity": ""
             }
           ],
@@ -2466,7 +3105,8 @@
               "id": "OSV-3",
               "severity": [
                 {
-                  "score": "1"
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N",
+                  "type": "CVSS_V3"
                 }
               ],
               "summary": "Something mildly scary!"
@@ -2508,14 +3148,17 @@
           "package": {
             "name": "author1/mine1",
             "version": "1.2.3",
-            "ecosystem": "Packagist"
+            "ecosystem": "Packagist",
+            "purl": "pkg:composer/author1/mine1@1.2.3"
           },
           "groups": [
             {
               "ids": [
                 "OSV-1"
               ],
-              "aliases": null,
+              "aliases": [
+                "OSV-1"
+              ],
               "experimental_analysis": {
                 "OSV-1": {
                   "called": false,
@@ -2528,7 +3171,9 @@
               "ids": [
                 "OSV-5"
               ],
-              "aliases": null,
+              "aliases": [
+                "OSV-5"
+              ],
               "experimental_analysis": {
                 "OSV-5": {
                   "called": true,
@@ -2563,14 +3208,17 @@
           "package": {
             "name": "mine1",
             "version": "1.2.2",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine1@1.2.2"
           },
           "groups": [
             {
               "ids": [
                 "OSV-1"
               ],
-              "aliases": null,
+              "aliases": [
+                "OSV-1"
+              ],
               "max_severity": ""
             }
           ],
@@ -2598,7 +3246,8 @@
           "package": {
             "name": "mine2",
             "version": "3.2.5",
-            "ecosystem": "NuGet"
+            "ecosystem": "NuGet",
+            "purl": "pkg:nuget/mine2@3.2.5"
           },
           "dependency_groups": [
             "dev"
@@ -2608,7 +3257,9 @@
               "ids": [
                 "OSV-2"
               ],
-              "aliases": null,
+              "aliases": [
+                "OSV-2"
+              ],
               "max_severity": ""
             }
           ],
@@ -2628,7 +3279,8 @@
           "package": {
             "name": "author3/mine3",
             "version": "0.4.1",
-            "ecosystem": "Packagist"
+            "ecosystem": "Packagist",
+            "purl": "pkg:composer/author3/mine3@0.4.1"
           },
           "dependency_groups": [
             "build"
@@ -2638,7 +3290,9 @@
               "ids": [
                 "OSV-3"
               ],
-              "aliases": null,
+              "aliases": [
+                "OSV-3"
+              ],
               "experimental_analysis": {
                 "OSV-3": {
                   "called": true,
@@ -2651,7 +3305,9 @@
               "ids": [
                 "OSV-5"
               ],
-              "aliases": null,
+              "aliases": [
+                "OSV-5"
+              ],
               "max_severity": ""
             }
           ],
@@ -2703,6 +3359,7 @@
             "name": "author1/mine1",
             "version": "1.2.3",
             "ecosystem": "Packagist",
+            "purl": "pkg:composer/author1/mine1@1.2.3",
             "commit": "123abc"
           },
           "groups": [
@@ -2710,14 +3367,18 @@
               "ids": [
                 "OSV-1"
               ],
-              "aliases": null,
+              "aliases": [
+                "OSV-1"
+              ],
               "max_severity": ""
             },
             {
               "ids": [
                 "OSV-5"
               ],
-              "aliases": null,
+              "aliases": [
+                "OSV-5"
+              ],
               "max_severity": ""
             }
           ],
@@ -2747,6 +3408,7 @@
             "name": "mine1",
             "version": "",
             "ecosystem": "npm",
+            "purl": "pkg:npm/mine1",
             "commit": "abcxyz"
           },
           "groups": [
@@ -2754,7 +3416,9 @@
               "ids": [
                 "OSV-1"
               ],
-              "aliases": null,
+              "aliases": [
+                "OSV-1"
+              ],
               "max_severity": ""
             }
           ],
@@ -2782,7 +3446,8 @@
           "package": {
             "name": "mine2",
             "version": "3.2.5",
-            "ecosystem": "NuGet"
+            "ecosystem": "NuGet",
+            "purl": "pkg:nuget/mine2@3.2.5"
           },
           "dependency_groups": [
             "dev"
@@ -2792,7 +3457,9 @@
               "ids": [
                 "OSV-2"
               ],
-              "aliases": null,
+              "aliases": [
+                "OSV-2"
+              ],
               "max_severity": ""
             }
           ],
@@ -2812,7 +3479,8 @@
           "package": {
             "name": "author3/mine3",
             "version": "0.4.1",
-            "ecosystem": "Packagist"
+            "ecosystem": "Packagist",
+            "purl": "pkg:composer/author3/mine3@0.4.1"
           },
           "dependency_groups": [
             "build"
@@ -2822,14 +3490,18 @@
               "ids": [
                 "OSV-3"
               ],
-              "aliases": null,
+              "aliases": [
+                "OSV-3"
+              ],
               "max_severity": ""
             },
             {
               "ids": [
                 "OSV-5"
               ],
-              "aliases": null,
+              "aliases": [
+                "OSV-5"
+              ],
               "max_severity": ""
             }
           ],
@@ -2915,6 +3587,297 @@
 
 ---
 
+[TestPrintJSONResults_WithVulnerabilities/one_os_source_with_debian_and_ubuntu_packages,_some_with_unimportant_vulnerabilities - 1]
+{
+  "results": [
+    {
+      "source": {
+        "path": "<rootdir>/var/lib/dpkg/status",
+        "type": "os"
+      },
+      "packages": [
+        {
+          "package": {
+            "name": "libxml2",
+            "os_package_name": "libxml2",
+            "version": "2.9.14+dfsg-1.3",
+            "ecosystem": "Debian:12",
+            "purl": "pkg:deb/debian/libxml2@2.9.14%2Bdfsg-1.3?distro=12/u0026source=libxml2"
+          },
+          "groups": [
+            {
+              "ids": [
+                "DEBIAN-CVE-2024-0001"
+              ],
+              "aliases": [
+                "DEBIAN-CVE-2024-0001"
+              ],
+              "experimental_analysis": {
+                "DEBIAN-CVE-2024-0001": {
+                  "called": true,
+                  "unimportant": true
+                }
+              },
+              "max_severity": ""
+            },
+            {
+              "ids": [
+                "DEBIAN-CVE-2024-0002"
+              ],
+              "aliases": [
+                "DEBIAN-CVE-2024-0002"
+              ],
+              "max_severity": "4.3"
+            }
+          ],
+          "vulnerabilities": [
+            {
+              "affected": [
+                {
+                  "ecosystem_specific": {
+                    "urgency": "unimportant"
+                  }
+                }
+              ],
+              "id": "DEBIAN-CVE-2024-0001",
+              "summary": "Something unimportant!"
+            },
+            {
+              "affected": [
+                {
+                  "ecosystem_specific": {
+                    "urgency": "low"
+                  },
+                  "package": {
+                    "ecosystem": "Debian:12",
+                    "name": "libxml2"
+                  },
+                  "ranges": [
+                    {
+                      "events": [
+                        {
+                          "introduced": "0"
+                        },
+                        {
+                          "fixed": "2.9.14+dfsg-1.3+deb12u1"
+                        }
+                      ],
+                      "type": "ECOSYSTEM"
+                    }
+                  ]
+                }
+              ],
+              "id": "DEBIAN-CVE-2024-0002",
+              "severity": [
+                {
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N",
+                  "type": "CVSS_V3"
+                }
+              ],
+              "summary": "Something scary!"
+            }
+          ]
+        },
+        {
+          "package": {
+            "name": "openssl",
+            "os_package_name": "openssl",
+            "version": "3.0.2-0ubuntu1.15",
+            "ecosystem": "Ubuntu:22.04",
+            "purl": "pkg:deb/ubuntu/openssl@3.0.2-0ubuntu1.15?distro=22.04/u0026source=openssl"
+          },
+          "groups": [
+            {
+              "ids": [
+                "UBUNTU-CVE-2024-0003"
+              ],
+              "aliases": [
+                "UBUNTU-CVE-2024-0003"
+              ],
+              "experimental_analysis": {
+                "UBUNTU-CVE-2024-0003": {
+                  "called": true,
+                  "unimportant": true
+                }
+              },
+              "max_severity": ""
+            },
+            {
+              "ids": [
+                "UBUNTU-CVE-2024-0004"
+              ],
+              "aliases": [
+                "UBUNTU-CVE-2024-0004"
+              ],
+              "max_severity": "8.1"
+            },
+            {
+              "ids": [
+                "UBUNTU-CVE-2024-0005"
+              ],
+              "aliases": [
+                "UBUNTU-CVE-2024-0005"
+              ],
+              "experimental_analysis": {
+                "UBUNTU-CVE-2024-0005": {
+                  "called": true,
+                  "unimportant": true
+                }
+              },
+              "max_severity": ""
+            }
+          ],
+          "vulnerabilities": [
+            {
+              "id": "UBUNTU-CVE-2024-0003",
+              "severity": [
+                {
+                  "score": "negligible",
+                  "type": "Ubuntu"
+                }
+              ],
+              "summary": "Something negligible!"
+            },
+            {
+              "affected": [
+                {
+                  "package": {
+                    "ecosystem": "Ubuntu:22.04:LTS",
+                    "name": "openssl"
+                  },
+                  "ranges": [
+                    {
+                      "events": [
+                        {
+                          "introduced": "0"
+                        },
+                        {
+                          "fixed": "3.0.2-0ubuntu1.16"
+                        }
+                      ],
+                      "type": "ECOSYSTEM"
+                    }
+                  ]
+                }
+              ],
+              "id": "UBUNTU-CVE-2024-0004",
+              "severity": [
+                {
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N",
+                  "type": "CVSS_V3"
+                },
+                {
+                  "score": "medium",
+                  "type": "Ubuntu"
+                }
+              ],
+              "summary": "Something scary!"
+            },
+            {
+              "affected": [
+                {
+                  "ecosystem_specific": {
+                    "ubuntu_priority": "negligible"
+                  }
+                }
+              ],
+              "id": "UBUNTU-CVE-2024-0005",
+              "summary": "Something else negligible!"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "experimental_config": {
+    "licenses": {
+      "summary": false,
+      "allowlist": null
+    }
+  }
+}
+
+---
+
+[TestPrintJSONResults_WithVulnerabilities/one_sbom_source_with_an_ubuntu_package,_one_unimportant_vulnerability_with_an_ubuntu_priority,_and_one_regular_vulnerability - 1]
+{
+  "results": [
+    {
+      "source": {
+        "path": "<rootdir>/path/to/my/sbom.cdx.json",
+        "type": "sbom"
+      },
+      "packages": [
+        {
+          "package": {
+            "name": "openssl",
+            "os_package_name": "openssl",
+            "version": "3.0.2-0ubuntu1.15",
+            "ecosystem": "Ubuntu:22.04",
+            "purl": "pkg:deb/ubuntu/openssl@3.0.2-0ubuntu1.15?distro=22.04/u0026source=openssl"
+          },
+          "groups": [
+            {
+              "ids": [
+                "OSV-1"
+              ],
+              "aliases": [
+                "OSV-1"
+              ],
+              "max_severity": "8.1"
+            },
+            {
+              "ids": [
+                "UBUNTU-CVE-2024-0003"
+              ],
+              "aliases": [
+                "UBUNTU-CVE-2024-0003"
+              ],
+              "experimental_analysis": {
+                "UBUNTU-CVE-2024-0003": {
+                  "called": true,
+                  "unimportant": true
+                }
+              },
+              "max_severity": ""
+            }
+          ],
+          "vulnerabilities": [
+            {
+              "id": "OSV-1",
+              "severity": [
+                {
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N",
+                  "type": "CVSS_V3"
+                }
+              ],
+              "summary": "Something scary!"
+            },
+            {
+              "id": "UBUNTU-CVE-2024-0003",
+              "severity": [
+                {
+                  "score": "negligible",
+                  "type": "Ubuntu"
+                }
+              ],
+              "summary": "Something negligible!"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "experimental_config": {
+    "licenses": {
+      "summary": false,
+      "allowlist": null
+    }
+  }
+}
+
+---
+
 [TestPrintJSONResults_WithVulnerabilities/one_source_with_no_packages - 1]
 {
   "results": [
@@ -2949,7 +3912,8 @@
           "package": {
             "name": "mine1",
             "version": "1.2.3",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine1@1.2.3"
           }
         }
       ]
@@ -2978,14 +3942,17 @@
           "package": {
             "name": "mine1",
             "version": "1.2.3",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine1@1.2.3"
           },
           "groups": [
             {
               "ids": [
                 "OSV-1"
               ],
-              "aliases": null,
+              "aliases": [
+                "OSV-1"
+              ],
               "experimental_analysis": {
                 "OSV-1": {
                   "called": true,
@@ -2998,7 +3965,9 @@
               "ids": [
                 "GHSA-123"
               ],
-              "aliases": null,
+              "aliases": [
+                "GHSA-123"
+              ],
               "experimental_analysis": {
                 "GHSA-123": {
                   "called": false,
@@ -3042,6 +4011,90 @@
 
 ---
 
+[TestPrintJSONResults_WithVulnerabilities/one_source_with_one_package,_one_uncalled_vulnerability_with_an_ubuntu_priority,_and_one_called_vulnerability - 1]
+{
+  "results": [
+    {
+      "source": {
+        "path": "<rootdir>/path/to/my/first/lockfile",
+        "type": "lockfile"
+      },
+      "packages": [
+        {
+          "package": {
+            "name": "mine1",
+            "version": "1.2.3",
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine1@1.2.3"
+          },
+          "groups": [
+            {
+              "ids": [
+                "OSV-1"
+              ],
+              "aliases": [
+                "OSV-1"
+              ],
+              "experimental_analysis": {
+                "OSV-1": {
+                  "called": true,
+                  "unimportant": false
+                }
+              },
+              "max_severity": "8.8"
+            },
+            {
+              "ids": [
+                "GHSA-123"
+              ],
+              "aliases": [
+                "GHSA-123"
+              ],
+              "experimental_analysis": {
+                "GHSA-123": {
+                  "called": false,
+                  "unimportant": false
+                }
+              },
+              "max_severity": ""
+            }
+          ],
+          "vulnerabilities": [
+            {
+              "id": "OSV-1",
+              "severity": [
+                {
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+                  "type": "CVSS_V3"
+                }
+              ],
+              "summary": "Something scary!"
+            },
+            {
+              "id": "GHSA-123",
+              "severity": [
+                {
+                  "score": "high",
+                  "type": "Ubuntu"
+                }
+              ],
+              "summary": "Something scarier!"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "experimental_config": {
+    "licenses": {
+      "summary": false,
+      "allowlist": null
+    }
+  }
+}
+
+---
+
 [TestPrintJSONResults_WithVulnerabilities/one_source_with_one_package,_one_vulnerability,_and_a_max_severity - 1]
 {
   "results": [
@@ -3055,15 +4108,18 @@
           "package": {
             "name": "mine1",
             "version": "1.2.3",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine1@1.2.3"
           },
           "groups": [
             {
               "ids": [
                 "OSV-1"
               ],
-              "aliases": null,
-              "max_severity": "9"
+              "aliases": [
+                "OSV-1"
+              ],
+              "max_severity": "9.0"
             }
           ],
           "vulnerabilities": [
@@ -3071,10 +4127,200 @@
               "id": "OSV-1",
               "severity": [
                 {
-                  "score": "1"
+                  "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H",
+                  "type": "CVSS_V3"
                 }
               ],
               "summary": "Something scary!"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "experimental_config": {
+    "licenses": {
+      "summary": false,
+      "allowlist": null
+    }
+  }
+}
+
+---
+
+[TestPrintJSONResults_WithVulnerabilities/one_source_with_one_package_and_multiple_vulnerabilities,_some_fixable - 1]
+{
+  "results": [
+    {
+      "source": {
+        "path": "<rootdir>/path/to/my/first/lockfile",
+        "type": "lockfile"
+      },
+      "packages": [
+        {
+          "package": {
+            "name": "mine1",
+            "version": "1.2.3",
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine1@1.2.3"
+          },
+          "groups": [
+            {
+              "ids": [
+                "OSV-1"
+              ],
+              "aliases": [
+                "OSV-1"
+              ],
+              "max_severity": ""
+            },
+            {
+              "ids": [
+                "OSV-2"
+              ],
+              "aliases": [
+                "OSV-2"
+              ],
+              "max_severity": ""
+            },
+            {
+              "ids": [
+                "OSV-3"
+              ],
+              "aliases": [
+                "OSV-3"
+              ],
+              "max_severity": ""
+            },
+            {
+              "ids": [
+                "OSV-4"
+              ],
+              "aliases": [
+                "OSV-4"
+              ],
+              "max_severity": ""
+            }
+          ],
+          "vulnerabilities": [
+            {
+              "affected": [
+                {
+                  "package": {
+                    "ecosystem": "npm",
+                    "name": "mine1"
+                  },
+                  "ranges": [
+                    {
+                      "events": [
+                        {
+                          "introduced": "1.0.0"
+                        },
+                        {
+                          "fixed": "1.1.5"
+                        },
+                        {
+                          "introduced": "1.2.0"
+                        },
+                        {
+                          "fixed": "1.2.4"
+                        }
+                      ],
+                      "type": "SEMVER"
+                    }
+                  ]
+                }
+              ],
+              "id": "OSV-1",
+              "summary": "Fixed in the next patch!"
+            },
+            {
+              "affected": [
+                {
+                  "package": {
+                    "ecosystem": "npm",
+                    "name": "mine1"
+                  },
+                  "ranges": [
+                    {
+                      "events": [
+                        {
+                          "introduced": "0"
+                        },
+                        {
+                          "fixed": "2.0.0"
+                        }
+                      ],
+                      "type": "SEMVER"
+                    }
+                  ]
+                }
+              ],
+              "id": "OSV-2",
+              "summary": "Fixed in the next major!"
+            },
+            {
+              "affected": [
+                {
+                  "package": {
+                    "ecosystem": "npm",
+                    "name": "mine1"
+                  },
+                  "ranges": [
+                    {
+                      "events": [
+                        {
+                          "introduced": "0"
+                        }
+                      ],
+                      "type": "SEMVER"
+                    }
+                  ]
+                }
+              ],
+              "id": "OSV-3",
+              "summary": "Not fixed yet!"
+            },
+            {
+              "affected": [
+                {
+                  "package": {
+                    "ecosystem": "npm",
+                    "name": "mine1"
+                  },
+                  "ranges": [
+                    {
+                      "events": [
+                        {
+                          "introduced": "0"
+                        }
+                      ],
+                      "type": "SEMVER"
+                    }
+                  ]
+                },
+                {
+                  "package": {
+                    "ecosystem": "npm",
+                    "name": "mine2"
+                  },
+                  "ranges": [
+                    {
+                      "events": [
+                        {
+                          "introduced": "0"
+                        },
+                        {
+                          "fixed": "1.0.0"
+                        }
+                      ],
+                      "type": "SEMVER"
+                    }
+                  ]
+                }
+              ],
+              "id": "OSV-4",
+              "summary": "Only fixed for another package!"
             }
           ]
         }
@@ -3104,21 +4350,24 @@
           "package": {
             "name": "mine1",
             "version": "1.2.3",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine1@1.2.3"
           },
           "groups": [
             {
               "ids": [
                 "OSV-1"
               ],
-              "aliases": null,
+              "aliases": [
+                "OSV-1"
+              ],
               "experimental_analysis": {
                 "OSV-1": {
                   "called": true,
                   "unimportant": false
                 }
               },
-              "max_severity": ""
+              "max_severity": "7.5"
             }
           ],
           "vulnerabilities": [
@@ -3160,14 +4409,17 @@
           "package": {
             "name": "mine1",
             "version": "1.2.3",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine1@1.2.3"
           },
           "groups": [
             {
               "ids": [
                 "OSV-1"
               ],
-              "aliases": null,
+              "aliases": [
+                "OSV-1"
+              ],
               "experimental_analysis": {
                 "OSV-1": {
                   "called": false,
@@ -3215,19 +4467,43 @@
           "package": {
             "name": "mine1",
             "version": "1.2.3",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine1@1.2.3"
           },
           "groups": [
             {
               "ids": [
                 "OSV-1"
               ],
-              "aliases": null,
-              "max_severity": ""
+              "aliases": [
+                "OSV-1"
+              ],
+              "max_severity": "8.8"
             }
           ],
           "vulnerabilities": [
             {
+              "credits": [
+                {
+                  "contact": [
+                    "https://example.com/jane",
+                    "mailto:jane@example.com"
+                  ],
+                  "name": "Jane Doe",
+                  "type": "FINDER"
+                },
+                {
+                  "contact": [
+                    "https://acme.example.com"
+                  ],
+                  "name": "Acme Security",
+                  "type": "REMEDIATION_DEVELOPER"
+                },
+                {
+                  "name": "fuzzbot",
+                  "type": "TOOL"
+                }
+              ],
               "id": "OSV-1",
               "severity": [
                 {
@@ -3269,7 +4545,8 @@
           "package": {
             "name": "mine1",
             "version": "1.2.3",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine1@1.2.3"
           },
           "dependency_groups": [
             "dev"
@@ -3279,8 +4556,10 @@
               "ids": [
                 "OSV-1"
               ],
-              "aliases": null,
-              "max_severity": ""
+              "aliases": [
+                "OSV-1"
+              ],
+              "max_severity": "6.9"
             }
           ],
           "vulnerabilities": [
@@ -3313,6 +4592,60 @@
 
 ---
 
+[TestPrintJSONResults_WithVulnerabilities/one_source_with_one_package_and_one_vulnerability_tagged_as_unimportant_outside_of_a_debian_based_ecosystem - 1]
+{
+  "results": [
+    {
+      "source": {
+        "path": "<rootdir>/path/to/my/first/lockfile",
+        "type": "lockfile"
+      },
+      "packages": [
+        {
+          "package": {
+            "name": "mine1",
+            "version": "1.2.3",
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine1@1.2.3"
+          },
+          "groups": [
+            {
+              "ids": [
+                "OSV-1"
+              ],
+              "aliases": [
+                "OSV-1"
+              ],
+              "max_severity": ""
+            }
+          ],
+          "vulnerabilities": [
+            {
+              "affected": [
+                {
+                  "ecosystem_specific": {
+                    "urgency": "unimportant"
+                  }
+                }
+              ],
+              "id": "OSV-1",
+              "summary": "Something scary!"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "experimental_config": {
+    "licenses": {
+      "summary": false,
+      "allowlist": null
+    }
+  }
+}
+
+---
+
 [TestPrintJSONResults_WithVulnerabilities/one_source_with_one_package_and_two_aliases_of_a_single_uncalled_vulnerability - 1]
 {
   "results": [
@@ -3326,7 +4659,8 @@
           "package": {
             "name": "mine1",
             "version": "1.2.3",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine1@1.2.3"
           },
           "groups": [
             {
@@ -3335,10 +4669,14 @@
                 "GHSA-123"
               ],
               "aliases": [
-                "OSV-1",
-                "GHSA-123"
+                "GHSA-123",
+                "OSV-1"
               ],
               "experimental_analysis": {
+                "GHSA-123": {
+                  "called": false,
+                  "unimportant": false
+                },
                 "OSV-1": {
                   "called": false,
                   "unimportant": false
@@ -3397,7 +4735,8 @@
           "package": {
             "name": "mine1",
             "version": "1.2.3",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine1@1.2.3"
           },
           "groups": [
             {
@@ -3406,8 +4745,8 @@
                 "GHSA-123"
               ],
               "aliases": [
-                "OSV-1",
-                "GHSA-123"
+                "GHSA-123",
+                "OSV-1"
               ],
               "max_severity": "8.3"
             }
@@ -3417,7 +4756,8 @@
               "id": "OSV-1",
               "severity": [
                 {
-                  "score": "1"
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N",
+                  "type": "CVSS_V3"
                 }
               ],
               "summary": "Something scary!"
@@ -3429,7 +4769,8 @@
               "id": "GHSA-123",
               "severity": [
                 {
-                  "score": "1"
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:L",
+                  "type": "CVSS_V3"
                 }
               ],
               "summary": "Something scary!"
@@ -3462,7 +4803,8 @@
           "package": {
             "name": "mine1",
             "version": "1.2.3",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine1@1.2.3"
           },
           "groups": [
             {
@@ -3471,8 +4813,8 @@
                 "GHSA-123"
               ],
               "aliases": [
-                "OSV-1",
-                "GHSA-123"
+                "GHSA-123",
+                "OSV-1"
               ],
               "max_severity": ""
             }
@@ -3493,12 +4835,6 @@
                 "OSV-1"
               ],
               "id": "GHSA-123",
-              "severity": [
-                {
-                  "score": "CVSS:3.1/AV:L/AC:H/PR:H/UI:R/S:U/C:L/I:N/A:N",
-                  "type": "CVSS_V3"
-                }
-              ],
               "summary": "Something scary!"
             }
           ]
@@ -3530,6 +4866,7 @@
             "name": "mine1",
             "version": "1.2.3",
             "ecosystem": "npm",
+            "purl": "pkg:npm/mine1@1.2.3",
             "commit": "abc123"
           },
           "groups": [
@@ -3537,8 +4874,10 @@
               "ids": [
                 "OSV-1"
               ],
-              "aliases": null,
-              "max_severity": ""
+              "aliases": [
+                "OSV-1"
+              ],
+              "max_severity": "9.8"
             }
           ],
           "vulnerabilities": [
@@ -3581,6 +4920,7 @@
             "name": "mine1",
             "version": "",
             "ecosystem": "npm",
+            "purl": "pkg:npm/mine1",
             "commit": "abc123"
           },
           "groups": [
@@ -3588,8 +4928,10 @@
               "ids": [
                 "OSV-1"
               ],
-              "aliases": null,
-              "max_severity": ""
+              "aliases": [
+                "OSV-1"
+              ],
+              "max_severity": "7.5"
             }
           ],
           "vulnerabilities": [
@@ -3602,6 +4944,226 @@
                 }
               ],
               "summary": "Something scary!"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "experimental_config": {
+    "licenses": {
+      "summary": false,
+      "allowlist": null
+    }
+  }
+}
+
+---
+
+[TestPrintJSONResults_WithVulnerabilities/one_source_with_same_package_at_distinct_commits - 1]
+{
+  "results": [
+    {
+      "source": {
+        "path": "<rootdir>/path/to/my/first/lockfile",
+        "type": "lockfile"
+      },
+      "packages": [
+        {
+          "package": {
+            "name": "mine1",
+            "version": "",
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine1",
+            "commit": "0123456789abcdef0123456789abcdef01234567"
+          },
+          "groups": [
+            {
+              "ids": [
+                "OSV-1"
+              ],
+              "aliases": [
+                "OSV-1"
+              ],
+              "max_severity": ""
+            }
+          ],
+          "vulnerabilities": [
+            {
+              "id": "OSV-1",
+              "summary": "First commit"
+            }
+          ]
+        },
+        {
+          "package": {
+            "name": "mine1",
+            "version": "",
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine1",
+            "commit": "89abcdef0123456789abcdef0123456789abcdef"
+          },
+          "groups": [
+            {
+              "ids": [
+                "OSV-2"
+              ],
+              "aliases": [
+                "OSV-2"
+              ],
+              "max_severity": ""
+            }
+          ],
+          "vulnerabilities": [
+            {
+              "id": "OSV-2",
+              "summary": "Second commit"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "experimental_config": {
+    "licenses": {
+      "summary": false,
+      "allowlist": null
+    }
+  }
+}
+
+---
+
+[TestPrintJSONResults_WithVulnerabilities/one_source_with_two_packages_and_one_shared_vulnerability,_only_fixable_for_one_package - 1]
+{
+  "results": [
+    {
+      "source": {
+        "path": "<rootdir>/path/to/my/first/lockfile",
+        "type": "lockfile"
+      },
+      "packages": [
+        {
+          "package": {
+            "name": "mine1",
+            "version": "1.2.3",
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine1@1.2.3"
+          },
+          "groups": [
+            {
+              "ids": [
+                "OSV-1"
+              ],
+              "aliases": [
+                "OSV-1"
+              ],
+              "max_severity": ""
+            }
+          ],
+          "vulnerabilities": [
+            {
+              "affected": [
+                {
+                  "package": {
+                    "ecosystem": "npm",
+                    "name": "mine1"
+                  },
+                  "ranges": [
+                    {
+                      "events": [
+                        {
+                          "introduced": "0"
+                        },
+                        {
+                          "fixed": "1.2.4"
+                        }
+                      ],
+                      "type": "SEMVER"
+                    }
+                  ]
+                },
+                {
+                  "package": {
+                    "ecosystem": "npm",
+                    "name": "mine2"
+                  },
+                  "ranges": [
+                    {
+                      "events": [
+                        {
+                          "introduced": "0"
+                        }
+                      ],
+                      "type": "SEMVER"
+                    }
+                  ]
+                }
+              ],
+              "id": "OSV-1",
+              "summary": "Only fixed for one of the packages!"
+            }
+          ]
+        },
+        {
+          "package": {
+            "name": "mine2",
+            "version": "3.2.5",
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine2@3.2.5"
+          },
+          "groups": [
+            {
+              "ids": [
+                "OSV-1"
+              ],
+              "aliases": [
+                "OSV-1"
+              ],
+              "max_severity": ""
+            }
+          ],
+          "vulnerabilities": [
+            {
+              "affected": [
+                {
+                  "package": {
+                    "ecosystem": "npm",
+                    "name": "mine1"
+                  },
+                  "ranges": [
+                    {
+                      "events": [
+                        {
+                          "introduced": "0"
+                        },
+                        {
+                          "fixed": "1.2.4"
+                        }
+                      ],
+                      "type": "SEMVER"
+                    }
+                  ]
+                },
+                {
+                  "package": {
+                    "ecosystem": "npm",
+                    "name": "mine2"
+                  },
+                  "ranges": [
+                    {
+                      "events": [
+                        {
+                          "introduced": "0"
+                        }
+                      ],
+                      "type": "SEMVER"
+                    }
+                  ]
+                }
+              ],
+              "id": "OSV-1",
+              "summary": "Only fixed for one of the packages!"
             }
           ]
         }
@@ -3631,28 +5193,44 @@
           "package": {
             "name": "mine1",
             "version": "1.2.3",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine1@1.2.3"
           },
           "groups": [
             {
               "ids": [
                 "OSV-1"
               ],
-              "aliases": null,
+              "aliases": [
+                "OSV-1"
+              ],
               "max_severity": ""
             },
             {
               "ids": [
                 "OSV-3"
               ],
-              "aliases": null,
+              "aliases": [
+                "OSV-3"
+              ],
               "max_severity": ""
             },
             {
               "ids": [
                 "OSV-4"
               ],
-              "aliases": null,
+              "aliases": [
+                "OSV-4"
+              ],
+              "max_severity": ""
+            },
+            {
+              "ids": [
+                "OSV-5"
+              ],
+              "aliases": [
+                "OSV-5"
+              ],
               "max_severity": ""
             }
           ],
@@ -3668,6 +5246,10 @@
             {
               "details": "界界界界界界界界界界界界界界界界界界界界界界界界界界 語語語語語語語語語語語語語語語語語語語語語語語語語語語語語語語語語語",
               "id": "OSV-4"
+            },
+            {
+              "details": "界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界",
+              "id": "OSV-5"
             }
           ]
         },
@@ -3675,64 +5257,23 @@
           "package": {
             "name": "mine3",
             "version": "0.10.2-rc",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine3@0.10.2-rc"
           },
           "groups": [
             {
               "ids": [
                 "OSV-2"
               ],
-              "aliases": null,
+              "aliases": [
+                "OSV-2"
+              ],
               "max_severity": ""
             }
           ],
           "vulnerabilities": [
             {
               "id": "OSV-2"
-            }
-          ]
-        }
-      ]
-    }
-  ],
-  "experimental_config": {
-    "licenses": {
-      "summary": false,
-      "allowlist": null
-    }
-  }
-}
-
----
-
-[TestPrintJSONResults_WithVulnerabilities/one_source_with_workflow_command_injection_attempt_in_path - 1]
-{
-  "results": [
-    {
-      "source": {
-        "path": "dir/r::stop-commands::T/r::error::INJECTED/n::warning::pwn/lockfile",
-        "type": "lockfile"
-      },
-      "packages": [
-        {
-          "package": {
-            "name": "mine1",
-            "version": "1.2.3",
-            "ecosystem": "npm"
-          },
-          "groups": [
-            {
-              "ids": [
-                "OSV-1"
-              ],
-              "aliases": null,
-              "max_severity": ""
-            }
-          ],
-          "vulnerabilities": [
-            {
-              "id": "OSV-1",
-              "summary": "Test vulnerability"
             }
           ]
         }
@@ -3762,15 +5303,18 @@
           "package": {
             "name": "mine1",
             "version": "1.2.3",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine1@1.2.3"
           },
           "groups": [
             {
               "ids": [
                 "OSV-1"
               ],
-              "aliases": null,
-              "max_severity": ""
+              "aliases": [
+                "OSV-1"
+              ],
+              "max_severity": "9.8"
             }
           ],
           "vulnerabilities": [
@@ -3802,7 +5346,8 @@
           "package": {
             "name": "mine2",
             "version": "5.9.0",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine2@5.9.0"
           }
         }
       ]
@@ -3831,14 +5376,17 @@
           "package": {
             "name": "mine1",
             "version": "1.2.3",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine1@1.2.3"
           },
           "groups": [
             {
               "ids": [
                 "OSV-1"
               ],
-              "aliases": null,
+              "aliases": [
+                "OSV-1"
+              ],
               "max_severity": ""
             }
           ],
@@ -3866,7 +5414,8 @@
           "package": {
             "name": "mine1",
             "version": "1.2.3",
-            "ecosystem": "npm"
+            "ecosystem": "npm",
+            "purl": "pkg:npm/mine1@1.2.3"
           },
           "dependency_groups": [
             "dev"
@@ -3876,7 +5425,9 @@
               "ids": [
                 "OSV-1"
               ],
-              "aliases": null,
+              "aliases": [
+                "OSV-1"
+              ],
               "max_severity": ""
             }
           ],

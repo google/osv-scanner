@@ -10,10 +10,7 @@ You may download the [SLSA3](https://slsa.dev) compliant binaries for Linux, mac
 
 ## Package Managers
 
-<!-- markdown-link-check-disable -->
-<!-- TODO: Re-enable once repology.org domain issue is resolved. See: https://github.com/repology/repology-rs/issues/560 -->
-<!-- [![Packaging status](https://repology.org/badge/vertical-allrepos/osv-scanner.svg)](https://repology.org/project/osv-scanner/versions) -->
-<!-- markdown-link-check-enable -->
+[![Packaging status](https://repology.org/badge/vertical-allrepos/osv-scanner.svg)](https://repology.org/project/osv-scanner/versions)
 
 ### Windows Scoop
 
@@ -81,13 +78,14 @@ pkg_add osv-scanner
 
 ## Install from source
 
-Alternatively, you can install this from source by running:
+To install OSV-Scanner from source, you need Go 1.26.2 or later.
+We recommend disabling cgo to match our release builds and avoid requiring a C compiler:
 
 ```bash
-go install github.com/google/osv-scanner/v2/cmd/osv-scanner@latest
+CGO_ENABLED=0 go install github.com/google/osv-scanner/v2/cmd/osv-scanner@latest
 ```
 
-This requires Go 1.26.2+ to be installed.
+This setting applies only to the installation command. If you need cgo, for example for custom hostname lookups on Linux, use `CGO_ENABLED=1` instead.
 
 ## Build from source
 
@@ -101,7 +99,7 @@ which can be used to verify the source and provenance of the binaries with the [
 E.g.
 
 ```bash
-slsa-verifier verify-artifact ./osv-scanner_1.2.0_linux_amd64 --provenance-path multiple.intoto2.jsonl --source-uri github.com/google/osv-scanner --source-tag v1.2.0
+slsa-verifier verify-artifact ./osv-scanner_linux_amd64 --provenance-path multiple.intoto.jsonl --source-uri github.com/google/osv-scanner --source-tag v{{ site.scanner_version }}
 ```
 
 ## SemVer Adherence

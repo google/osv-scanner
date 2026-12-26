@@ -1,0 +1,23 @@
+{
+  "results": [
+    {
+      "source": {},
+      "packages": [
+        {
+          "package": {
+            "name": "openssl",
+            "version": "3.0.11-1~deb12u1",
+            "ecosystem": "Debain:12"
+          }
+        },
+        {
+          "package": {
+            "name": "requests",
+            "version": "2.19.0",
+            "ecosystem": "pypi"
+          }
+        }
+      ]
+    }
+  ]
+}

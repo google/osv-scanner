@@ -1,27 +1,29 @@
 package sbom
 
 import (
-	"github.com/google/osv-scanner/v2/pkg/models"
 	"github.com/ossf/osv-schema/bindings/go/osvschema"
 
 	"github.com/CycloneDX/cyclonedx-go"
 )
 
-var SpecVersionToBomCreator = map[models.CycloneDXVersion]CycloneDXBomCreator{
-	models.CycloneDXVersion14: ToCycloneDX14Bom,
-	models.CycloneDXVersion15: ToCycloneDX15Bom,
-	models.CycloneDXVersion16: ToCycloneDX16Bom,
-	models.CycloneDXVersion17: ToCycloneDX17Bom,
-}
-
-type CycloneDXBomCreator func(packageSources map[string]models.PackageVulns) *cyclonedx.BOM
+type CycloneDXVersion int
 
 const (
-	cycloneDx14Schema = "http://cyclonedx.org/schema/bom-1.4.schema.json"
-	cycloneDx15Schema = "http://cyclonedx.org/schema/bom-1.5.schema.json"
-	cycloneDx16Schema = "http://cyclonedx.org/schema/bom-1.6.schema.json"
-	cycloneDx17Schema = "http://cyclonedx.org/schema/bom-1.7.schema.json"
+	CycloneDXVersion14 CycloneDXVersion = iota
+	CycloneDXVersion15
+	CycloneDXVersion16
+	CycloneDXVersion17
+
+	// CycloneDXVersion1 means "latest 1.x version supported"
+	CycloneDXVersion1
 )
+
+var SpecVersionToSpecVersion = map[CycloneDXVersion]cyclonedx.SpecVersion{
+	CycloneDXVersion14: cyclonedx.SpecVersion1_4,
+	CycloneDXVersion15: cyclonedx.SpecVersion1_5,
+	CycloneDXVersion16: cyclonedx.SpecVersion1_6,
+	CycloneDXVersion17: cyclonedx.SpecVersion1_7,
+}
 
 const libraryComponentType = "library"
 

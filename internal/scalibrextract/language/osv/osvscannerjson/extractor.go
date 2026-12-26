@@ -12,7 +12,9 @@ import (
 	"github.com/google/osv-scalibr/extractor"
 	"github.com/google/osv-scalibr/extractor/filesystem"
 	"github.com/google/osv-scalibr/inventory"
+	"github.com/google/osv-scalibr/inventory/osvecosystem"
 	"github.com/google/osv-scalibr/plugin"
+	"github.com/google/osv-scanner/v2/internal/cmdlogger"
 	"github.com/google/osv-scanner/v2/pkg/models"
 )
 
@@ -57,14 +59,23 @@ func (e Extractor) Extract(_ context.Context, input *filesystem.ScanInput) (inve
 	packages := []*extractor.Package{}
 	for _, res := range parsedResults.Results {
 		for _, pkg := range res.Packages {
+			purlType := ecosystemToPURLType(pkg.Package.Ecosystem)
+
+			if _, err := osvecosystem.Parse(pkg.Package.Ecosystem); err != nil && purlType == "" {
+				cmdlogger.Warnf(
+					"%s: package %q has unknown ecosystem %q and will not be checked",
+					input.Path, pkg.Package.Name, pkg.Package.Ecosystem,
+				)
+			}
+
 			inv := extractor.Package{
 				Name:    pkg.Package.Name,
 				Version: pkg.Package.Version,
 				Metadata: &Metadata{
-					Ecosystem:  pkg.Package.Ecosystem,
-					SourceInfo: res.Source,
+					EcosystemRaw: pkg.Package.Ecosystem,
+					SourceInfo:   res.Source,
 				},
-				PURLType: ecosystemToPURLType(pkg.Package.Ecosystem),
+				PURLType: purlType,
 				Location: extractor.LocationFromPath(input.Path),
 				Plugins:  []string{"osv/osvscannerjson"},
 			}
@@ -84,29 +95,56 @@ func (e Extractor) Extract(_ context.Context, input *filesystem.ScanInput) (inve
 }
 
 func ecosystemToPURLType(eco string) string {
-	switch strings.ToLower(eco) {
-	case "go":
-		return "golang"
-	case "git":
-		return "git"
-	case "npm":
-		return "npm"
-	case "pypi":
-		return "pypi"
-	case "maven":
-		return "maven"
-	case "packagist":
-		return "composer"
+	name, suffix, _ := strings.Cut(eco, ":")
+
+	// todo: implement support for ecosystem-specific suffixes
+	if suffix != "" {
+		return ""
+	}
+
+	switch strings.ToLower(name) {
+	case "bitnami":
+		return "bitnami"
+	case "conancenter":
+		return "conan"
+	case "cran":
+		return "cran"
 	case "crates.io":
 		return "cargo"
-	case "rubygems":
-		return "gem"
+	case "docker hardened images":
+		return "dhi"
+	case "git":
+		return "git"
+	case "github actions":
+		return "github"
+	case "go":
+		return "golang"
+	case "hackage":
+		return "hackage"
+	case "hex":
+		return "hex"
+	case "julia":
+		return "julia"
+	case "maven":
+		return "maven"
+	case "npm":
+		return "npm"
 	case "nuget":
 		return "nuget"
+	case "opam":
+		return "opam"
+	case "packagist":
+		return "composer"
 	case "pub":
 		return "pub"
+	case "pypi":
+		return "pypi"
+	case "rubygems":
+		return "gem"
+	case "swifturl":
+		return "swift"
 	default:
-		return "placeholder"
+		return ""
 	}
 }
 

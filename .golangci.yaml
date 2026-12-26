@@ -54,6 +54,9 @@ linters:
           msg: use `testutility.GetCurrentWorkingDirectory`
       analyze-types: true
     gocritic:
+      enabled-checks:
+        - appendCombine
+        - sprintfQuotedString
       disabled-checks:
         - ifElseChain
     gomoddirectives:
@@ -126,6 +129,8 @@ linters:
         - name: unused-parameter
           disabled: false
         - name: use-any
+          disabled: false
+        - name: use-slices-sort
           disabled: false
         - name: var-declaration
           disabled: false

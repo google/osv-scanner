@@ -26,13 +26,6 @@ interactions:
             },
             {
               "versionKey": {
-                "name": "rust_vuln_deprecated",
-                "system": "CARGO",
-                "version": "0.1.0"
-              }
-            },
-            {
-              "versionKey": {
                 "name": "winapi",
                 "system": "CARGO",
                 "version": "0.3.9"
@@ -243,15 +236,6 @@ interactions:
                   "name": "net2",
                   "system": "CARGO",
                   "version": "0.2.33"
-                }
-              }
-            },
-            {
-              "request": {
-                "versionKey": {
-                  "name": "rust_vuln_deprecated",
-                  "system": "CARGO",
-                  "version": "0.1.0"
                 }
               }
             },

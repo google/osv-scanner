@@ -17,7 +17,6 @@ func normalizeSPDXOutput(t *testing.T, str string) string {
 	t.Helper()
 
 	str = text.StripEscape(str)
-	str = cachedregexp.MustCompile(`[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}`).ReplaceAllString(str, `<uuid>`)
 	str = cachedregexp.MustCompile(`"created": ".+T.+Z"`).ReplaceAllString(str, `"created": "<timestamp>"`)
 
 	// Replace hyphenated working directory path in SPDXRef-File IDs
@@ -25,8 +24,11 @@ func normalizeSPDXOutput(t *testing.T, str string) string {
 	invalidCharsRegex := cachedregexp.MustCompile(`[^a-zA-Z0-9.-]`)
 	cwdHyphenated := invalidCharsRegex.ReplaceAllString(cwd, "-")
 
-	str = strings.ReplaceAll(str, cwdHyphenated, "-<rootdir>")
 	str = strings.ReplaceAll(str, strings.TrimPrefix(cwdHyphenated, "-"), "<rootdir>")
+	str = strings.ReplaceAll(str, cwd, "<rootdir>")
+
+	// Replace UUIDs only after the working directory, which may itself contain a UUID
+	str = cachedregexp.MustCompile(`[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}`).ReplaceAllString(str, `<uuid>`)
 
 	spdxPrefixRegex := cachedregexp.MustCompile(`SPDXRef-File-*<rootdir>`)
 	str = spdxPrefixRegex.ReplaceAllString(str, "SPDXRef-File-<rootdir>")

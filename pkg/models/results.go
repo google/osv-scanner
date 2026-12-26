@@ -9,6 +9,7 @@ import (
 	"github.com/google/osv-scalibr/extractor"
 	"github.com/google/osv-scalibr/inventory"
 	"github.com/google/osv-scalibr/inventory/vex"
+	"github.com/google/osv-scanner/v2/internal/identifiers"
 	"github.com/ossf/osv-schema/bindings/go/osvschema"
 	"google.golang.org/protobuf/encoding/protojson"
 )
@@ -113,7 +114,7 @@ func (v *VulnerabilityFlattened) MarshalJSON() ([]byte, error) {
 		if err := json.Unmarshal(unstableJSON, &vuln); err != nil {
 			return nil, err
 		}
-		b, err := json.MarshalIndent(vuln, "", "  ")
+		b, err := json.Marshal(vuln)
 		if err != nil {
 			return nil, err
 		}
@@ -224,6 +225,11 @@ func (p *PackageVulns) MarshalJSON() ([]byte, error) {
 	var rawVulnerabilities []json.RawMessage
 	if len(p.Vulnerabilities) > 0 {
 		rawVulnerabilities = make([]json.RawMessage, 0, len(p.Vulnerabilities))
+
+		slices.SortFunc(p.Vulnerabilities, func(a, b *osvschema.Vulnerability) int {
+			return identifiers.IDSortFunc(a.GetId(), b.GetId())
+		})
+
 		for _, vuln := range p.Vulnerabilities {
 			unstableJSON, err := protojson.Marshal(vuln)
 			if err != nil {
@@ -233,7 +239,7 @@ func (p *PackageVulns) MarshalJSON() ([]byte, error) {
 			if err := json.Unmarshal(unstableJSON, &vuln); err != nil {
 				return nil, err
 			}
-			b, err := json.MarshalIndent(vuln, "", "  ")
+			b, err := json.Marshal(vuln)
 			if err != nil {
 				return nil, err
 			}
@@ -299,6 +305,7 @@ type GroupInfo struct {
 	// Map of Vulnerability IDs to AnalysisInfo
 	ExperimentalAnalysis map[string]AnalysisInfo `json:"experimental_analysis,omitempty"`
 	MaxSeverity          string                  `json:"max_severity"`
+	EcosystemPriority    string                  `json:"-"`
 }
 
 // IsCalled returns true if any analysis performed determines that the vulnerability is being called
@@ -346,6 +353,7 @@ type PackageInfo struct {
 	OSPackageName string              `json:"os_package_name,omitempty"`
 	Version       string              `json:"version"`
 	Ecosystem     string              `json:"ecosystem"`
+	PURL          string              `json:"purl,omitempty"`
 	Commit        string              `json:"commit,omitempty"`
 	Deprecated    bool                `json:"deprecated,omitempty"`
 	ImageOrigin   *ImageOriginDetails `json:"image_origin_details,omitempty"`

@@ -4,10 +4,10 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/google/osv-scanner/v2/pkg/models"
+	"github.com/google/osv-scanner/v2/internal/output/sbom"
 )
 
-var format = []string{"table", "html", "vertical", "json", "markdown", "sarif", "gh-annotations", "cyclonedx-1-4", "cyclonedx-1-5", "cyclonedx-1-6", "cyclonedx-1-7", "spdx-2-3"}
+var format = []string{"table", "html", "vertical", "json", "markdown", "sarif", "gh-annotations", "cyclonedx-1", "spdx-2-3"}
 
 func Format() []string {
 	return format
@@ -29,14 +29,16 @@ func newResultPrinter(format string, writer io.Writer, terminalWidth int, showAl
 		return &sarifReporter{writer}, nil
 	case "gh-annotations":
 		return &ghAnnotationsReporter{writer}, nil
+	case "cyclonedx-1":
+		return &cycloneDXReporter{writer, sbom.CycloneDXVersion1}, nil
 	case "cyclonedx-1-4":
-		return &cycloneDXReporter{writer, models.CycloneDXVersion14}, nil
+		return &cycloneDXReporter{writer, sbom.CycloneDXVersion14}, nil
 	case "cyclonedx-1-5":
-		return &cycloneDXReporter{writer, models.CycloneDXVersion15}, nil
+		return &cycloneDXReporter{writer, sbom.CycloneDXVersion15}, nil
 	case "cyclonedx-1-6":
-		return &cycloneDXReporter{writer, models.CycloneDXVersion16}, nil
+		return &cycloneDXReporter{writer, sbom.CycloneDXVersion16}, nil
 	case "cyclonedx-1-7":
-		return &cycloneDXReporter{writer, models.CycloneDXVersion17}, nil
+		return &cycloneDXReporter{writer, sbom.CycloneDXVersion17}, nil
 	case "spdx-2-3":
 		return &spdxReporter{writer}, nil
 	default:

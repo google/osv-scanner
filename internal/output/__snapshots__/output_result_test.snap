@@ -33,7 +33,8 @@
                   "FixedVersion": "No fix available",
                   "VulnAnalysisType": 0,
                   "SeverityRating": "UNKNOWN",
-                  "SeverityScore": "N/A"
+                  "SeverityScore": "N/A",
+                  "EcosystemPriority": ""
                 }
               ],
               "HiddenVulns": [],
@@ -128,7 +129,8 @@
                   "FixedVersion": "No fix available",
                   "VulnAnalysisType": 0,
                   "SeverityRating": "UNKNOWN",
-                  "SeverityScore": "N/A"
+                  "SeverityScore": "N/A",
+                  "EcosystemPriority": ""
                 },
                 {
                   "ID": "OSV-5",
@@ -141,7 +143,8 @@
                   "FixedVersion": "No fix available",
                   "VulnAnalysisType": 0,
                   "SeverityRating": "UNKNOWN",
-                  "SeverityScore": "N/A"
+                  "SeverityScore": "N/A",
+                  "EcosystemPriority": ""
                 }
               ],
               "HiddenVulns": [],
@@ -264,7 +267,8 @@
                   "FixedVersion": "No fix available",
                   "VulnAnalysisType": 0,
                   "SeverityRating": "UNKNOWN",
-                  "SeverityScore": "N/A"
+                  "SeverityScore": "N/A",
+                  "EcosystemPriority": ""
                 }
               ],
               "HiddenVulns": [],
@@ -359,7 +363,8 @@
                   "FixedVersion": "No fix available",
                   "VulnAnalysisType": 0,
                   "SeverityRating": "UNKNOWN",
-                  "SeverityScore": "N/A"
+                  "SeverityScore": "N/A",
+                  "EcosystemPriority": ""
                 },
                 {
                   "ID": "OSV-5",
@@ -372,7 +377,8 @@
                   "FixedVersion": "No fix available",
                   "VulnAnalysisType": 0,
                   "SeverityRating": "UNKNOWN",
-                  "SeverityScore": "N/A"
+                  "SeverityScore": "N/A",
+                  "EcosystemPriority": ""
                 }
               ],
               "HiddenVulns": [],
@@ -547,7 +553,8 @@
                   "FixedVersion": "No fix available",
                   "VulnAnalysisType": 0,
                   "SeverityRating": "UNKNOWN",
-                  "SeverityScore": "N/A"
+                  "SeverityScore": "N/A",
+                  "EcosystemPriority": ""
                 }
               ],
               "HiddenVulns": [],
@@ -642,7 +649,8 @@
                   "FixedVersion": "No fix available",
                   "VulnAnalysisType": 0,
                   "SeverityRating": "UNKNOWN",
-                  "SeverityScore": "N/A"
+                  "SeverityScore": "N/A",
+                  "EcosystemPriority": ""
                 },
                 {
                   "ID": "OSV-5",
@@ -655,7 +663,8 @@
                   "FixedVersion": "No fix available",
                   "VulnAnalysisType": 0,
                   "SeverityRating": "UNKNOWN",
-                  "SeverityScore": "N/A"
+                  "SeverityScore": "N/A",
+                  "EcosystemPriority": ""
                 }
               ],
               "HiddenVulns": [],
@@ -778,7 +787,8 @@
                   "FixedVersion": "No fix available",
                   "VulnAnalysisType": 0,
                   "SeverityRating": "UNKNOWN",
-                  "SeverityScore": "N/A"
+                  "SeverityScore": "N/A",
+                  "EcosystemPriority": "high"
                 }
               ],
               "HiddenVulns": [],
@@ -873,7 +883,8 @@
                   "FixedVersion": "No fix available",
                   "VulnAnalysisType": 0,
                   "SeverityRating": "UNKNOWN",
-                  "SeverityScore": "N/A"
+                  "SeverityScore": "N/A",
+                  "EcosystemPriority": ""
                 },
                 {
                   "ID": "OSV-5",
@@ -886,7 +897,8 @@
                   "FixedVersion": "No fix available",
                   "VulnAnalysisType": 0,
                   "SeverityRating": "UNKNOWN",
-                  "SeverityScore": "N/A"
+                  "SeverityScore": "N/A",
+                  "EcosystemPriority": ""
                 }
               ],
               "HiddenVulns": [],
@@ -1602,7 +1614,8 @@
                   "FixedVersion": "No fix available",
                   "VulnAnalysisType": 0,
                   "SeverityRating": "UNKNOWN",
-                  "SeverityScore": "N/A"
+                  "SeverityScore": "N/A",
+                  "EcosystemPriority": ""
                 }
               ],
               "HiddenVulns": [],
@@ -1725,7 +1738,8 @@
                   "FixedVersion": "No fix available",
                   "VulnAnalysisType": 0,
                   "SeverityRating": "UNKNOWN",
-                  "SeverityScore": "N/A"
+                  "SeverityScore": "N/A",
+                  "EcosystemPriority": ""
                 }
               ],
               "HiddenVulns": [],
@@ -1929,7 +1943,8 @@
                   "FixedVersion": "No fix available",
                   "VulnAnalysisType": 0,
                   "SeverityRating": "UNKNOWN",
-                  "SeverityScore": "N/A"
+                  "SeverityScore": "N/A",
+                  "EcosystemPriority": ""
                 }
               ],
               "HiddenVulns": [],
@@ -2185,7 +2200,8 @@
                   "FixedVersion": "No fix available",
                   "VulnAnalysisType": 0,
                   "SeverityRating": "UNKNOWN",
-                  "SeverityScore": "N/A"
+                  "SeverityScore": "N/A",
+                  "EcosystemPriority": ""
                 }
               ],
               "HiddenVulns": [],
@@ -2314,7 +2330,8 @@
                   "FixedVersion": "No fix available",
                   "VulnAnalysisType": 0,
                   "SeverityRating": "UNKNOWN",
-                  "SeverityScore": "N/A"
+                  "SeverityScore": "N/A",
+                  "EcosystemPriority": ""
                 },
                 {
                   "ID": "OSV-5",
@@ -2327,7 +2344,8 @@
                   "FixedVersion": "No fix available",
                   "VulnAnalysisType": 0,
                   "SeverityRating": "UNKNOWN",
-                  "SeverityScore": "N/A"
+                  "SeverityScore": "N/A",
+                  "EcosystemPriority": ""
                 }
               ],
               "HiddenVulns": [],
@@ -2450,7 +2468,8 @@
                   "FixedVersion": "No fix available",
                   "VulnAnalysisType": 0,
                   "SeverityRating": "MEDIUM",
-                  "SeverityScore": "4.3"
+                  "SeverityScore": "4.3",
+                  "EcosystemPriority": ""
                 },
                 {
                   "ID": "OSV-5",
@@ -2463,7 +2482,8 @@
                   "FixedVersion": "No fix available",
                   "VulnAnalysisType": 0,
                   "SeverityRating": "UNKNOWN",
-                  "SeverityScore": "N/A"
+                  "SeverityScore": "N/A",
+                  "EcosystemPriority": ""
                 }
               ],
               "HiddenVulns": [],
@@ -2592,7 +2612,8 @@
                   "FixedVersion": "No fix available",
                   "VulnAnalysisType": 0,
                   "SeverityRating": "UNKNOWN",
-                  "SeverityScore": "N/A"
+                  "SeverityScore": "N/A",
+                  "EcosystemPriority": ""
                 }
               ],
               "HiddenVulns": [],
@@ -2767,7 +2788,8 @@
                   "FixedVersion": "No fix available",
                   "VulnAnalysisType": 0,
                   "SeverityRating": "UNKNOWN",
-                  "SeverityScore": "N/A"
+                  "SeverityScore": "N/A",
+                  "EcosystemPriority": ""
                 }
               ],
               "HiddenVulns": [],
@@ -2896,7 +2918,8 @@
                   "FixedVersion": "No fix available",
                   "VulnAnalysisType": 0,
                   "SeverityRating": "UNKNOWN",
-                  "SeverityScore": "N/A"
+                  "SeverityScore": "N/A",
+                  "EcosystemPriority": ""
                 }
               ],
               "HiddenVulns": [
@@ -2911,7 +2934,8 @@
                   "FixedVersion": "No fix available",
                   "VulnAnalysisType": 1,
                   "SeverityRating": "UNKNOWN",
-                  "SeverityScore": "N/A"
+                  "SeverityScore": "N/A",
+                  "EcosystemPriority": ""
                 }
               ],
               "LayerDetail": {
@@ -3033,7 +3057,8 @@
                   "FixedVersion": "No fix available",
                   "VulnAnalysisType": 0,
                   "SeverityRating": "UNKNOWN",
-                  "SeverityScore": "N/A"
+                  "SeverityScore": "N/A",
+                  "EcosystemPriority": ""
                 },
                 {
                   "ID": "OSV-5",
@@ -3046,7 +3071,8 @@
                   "FixedVersion": "No fix available",
                   "VulnAnalysisType": 0,
                   "SeverityRating": "UNKNOWN",
-                  "SeverityScore": "N/A"
+                  "SeverityScore": "N/A",
+                  "EcosystemPriority": ""
                 }
               ],
               "HiddenVulns": [],
@@ -3175,7 +3201,8 @@
                   "FixedVersion": "No fix available",
                   "VulnAnalysisType": 0,
                   "SeverityRating": "UNKNOWN",
-                  "SeverityScore": "N/A"
+                  "SeverityScore": "N/A",
+                  "EcosystemPriority": ""
                 }
               ],
               "HiddenVulns": [],
@@ -3350,7 +3377,8 @@
                   "FixedVersion": "No fix available",
                   "VulnAnalysisType": 0,
                   "SeverityRating": "UNKNOWN",
-                  "SeverityScore": "N/A"
+                  "SeverityScore": "N/A",
+                  "EcosystemPriority": ""
                 }
               ],
               "HiddenVulns": [],
@@ -3479,7 +3507,8 @@
                   "FixedVersion": "No fix available",
                   "VulnAnalysisType": 0,
                   "SeverityRating": "UNKNOWN",
-                  "SeverityScore": "N/A"
+                  "SeverityScore": "N/A",
+                  "EcosystemPriority": ""
                 },
                 {
                   "ID": "OSV-5",
@@ -3492,7 +3521,8 @@
                   "FixedVersion": "No fix available",
                   "VulnAnalysisType": 0,
                   "SeverityRating": "UNKNOWN",
-                  "SeverityScore": "N/A"
+                  "SeverityScore": "N/A",
+                  "EcosystemPriority": ""
                 }
               ],
               "HiddenVulns": [],
@@ -3615,7 +3645,8 @@
                   "FixedVersion": "No fix available",
                   "VulnAnalysisType": 0,
                   "SeverityRating": "UNKNOWN",
-                  "SeverityScore": "N/A"
+                  "SeverityScore": "N/A",
+                  "EcosystemPriority": ""
                 },
                 {
                   "ID": "OSV-5",
@@ -3628,7 +3659,8 @@
                   "FixedVersion": "No fix available",
                   "VulnAnalysisType": 0,
                   "SeverityRating": "UNKNOWN",
-                  "SeverityScore": "N/A"
+                  "SeverityScore": "N/A",
+                  "EcosystemPriority": ""
                 }
               ],
               "HiddenVulns": [],
@@ -3757,7 +3789,8 @@
                   "FixedVersion": "No fix available",
                   "VulnAnalysisType": 0,
                   "SeverityRating": "UNKNOWN",
-                  "SeverityScore": "N/A"
+                  "SeverityScore": "N/A",
+                  "EcosystemPriority": ""
                 }
               ],
               "HiddenVulns": [],
@@ -4076,6 +4109,547 @@
 
 ---
 
+[TestPrintOutputResults_WithVulnerabilities/one_os_source_with_debian_and_ubuntu_packages,_some_with_unimportant_vulnerabilities - 1]
+{
+  "Ecosystems": [
+    {
+      "Name": "Debian:12",
+      "Sources": [
+        {
+          "Name": "os:<rootdir>/var/lib/dpkg/status",
+          "Type": "os",
+          "PackageTypeCount": {
+            "Regular": 1,
+            "Hidden": 1
+          },
+          "Packages": [
+            {
+              "Name": "libxml2",
+              "OSPackageNames": [
+                "libxml2"
+              ],
+              "InstalledVersion": "2.9.14+dfsg-1.3",
+              "Commit": "",
+              "FixedVersion": "2.9.14+dfsg-1.3+deb12u1",
+              "RegularVulns": [
+                {
+                  "ID": "DEBIAN-CVE-2024-0002",
+                  "GroupIDs": [
+                    "DEBIAN-CVE-2024-0002"
+                  ],
+                  "Aliases": null,
+                  "Description": "Something scary!",
+                  "IsFixable": true,
+                  "FixedVersion": "2.9.14+dfsg-1.3+deb12u1",
+                  "VulnAnalysisType": 0,
+                  "SeverityRating": "MEDIUM",
+                  "SeverityScore": "4.3",
+                  "EcosystemPriority": ""
+                }
+              ],
+              "HiddenVulns": [
+                {
+                  "ID": "DEBIAN-CVE-2024-0001",
+                  "GroupIDs": [
+                    "DEBIAN-CVE-2024-0001"
+                  ],
+                  "Aliases": null,
+                  "Description": "Something unimportant!",
+                  "IsFixable": false,
+                  "FixedVersion": "No fix available",
+                  "VulnAnalysisType": 2,
+                  "SeverityRating": "UNKNOWN",
+                  "SeverityScore": "N/A",
+                  "EcosystemPriority": ""
+                }
+              ],
+              "LayerDetail": {
+                "LayerIndex": 0,
+                "LayerInfo": {
+                  "Index": 0,
+                  "LayerMetadata": {
+                    "diff_id": "",
+                    "command": "",
+                    "is_empty": false,
+                    "base_image_index": 0
+                  },
+                  "Count": {
+                    "AnalysisCount": {
+                      "Regular": 0,
+                      "Hidden": 0
+                    },
+                    "SeverityCount": {
+                      "Critical": 0,
+                      "High": 0,
+                      "Medium": 0,
+                      "Low": 0,
+                      "Unknown": 0
+                    },
+                    "FixableCount": {
+                      "Fixed": 0,
+                      "UnFixed": 0
+                    }
+                  }
+                },
+                "BaseImageInfo": {
+                  "Index": 0,
+                  "BaseImageInfo": null,
+                  "AllLayers": null,
+                  "Count": {
+                    "AnalysisCount": {
+                      "Regular": 0,
+                      "Hidden": 0
+                    },
+                    "SeverityCount": {
+                      "Critical": 0,
+                      "High": 0,
+                      "Medium": 0,
+                      "Low": 0,
+                      "Unknown": 0
+                    },
+                    "FixableCount": {
+                      "Fixed": 0,
+                      "UnFixed": 0
+                    }
+                  }
+                }
+              },
+              "VulnCount": {
+                "AnalysisCount": {
+                  "Regular": 1,
+                  "Hidden": 1
+                },
+                "SeverityCount": {
+                  "Critical": 0,
+                  "High": 0,
+                  "Medium": 1,
+                  "Low": 0,
+                  "Unknown": 0
+                },
+                "FixableCount": {
+                  "Fixed": 1,
+                  "UnFixed": 0
+                }
+              },
+              "Licenses": null,
+              "LicenseViolations": null
+            }
+          ],
+          "VulnCount": {
+            "AnalysisCount": {
+              "Regular": 1,
+              "Hidden": 1
+            },
+            "SeverityCount": {
+              "Critical": 0,
+              "High": 0,
+              "Medium": 1,
+              "Low": 0,
+              "Unknown": 0
+            },
+            "FixableCount": {
+              "Fixed": 1,
+              "UnFixed": 0
+            }
+          },
+          "LicenseViolationsCount": 0
+        }
+      ],
+      "IsOS": true
+    },
+    {
+      "Name": "Ubuntu:22.04",
+      "Sources": [
+        {
+          "Name": "os:<rootdir>/var/lib/dpkg/status",
+          "Type": "os",
+          "PackageTypeCount": {
+            "Regular": 1,
+            "Hidden": 1
+          },
+          "Packages": [
+            {
+              "Name": "openssl",
+              "OSPackageNames": [
+                "openssl"
+              ],
+              "InstalledVersion": "3.0.2-0ubuntu1.15",
+              "Commit": "",
+              "FixedVersion": "3.0.2-0ubuntu1.16",
+              "RegularVulns": [
+                {
+                  "ID": "UBUNTU-CVE-2024-0004",
+                  "GroupIDs": [
+                    "UBUNTU-CVE-2024-0004"
+                  ],
+                  "Aliases": null,
+                  "Description": "Something scary!",
+                  "IsFixable": true,
+                  "FixedVersion": "3.0.2-0ubuntu1.16",
+                  "VulnAnalysisType": 0,
+                  "SeverityRating": "HIGH",
+                  "SeverityScore": "8.1",
+                  "EcosystemPriority": "medium"
+                }
+              ],
+              "HiddenVulns": [
+                {
+                  "ID": "UBUNTU-CVE-2024-0003",
+                  "GroupIDs": [
+                    "UBUNTU-CVE-2024-0003"
+                  ],
+                  "Aliases": null,
+                  "Description": "Something negligible!",
+                  "IsFixable": false,
+                  "FixedVersion": "No fix available",
+                  "VulnAnalysisType": 2,
+                  "SeverityRating": "UNKNOWN",
+                  "SeverityScore": "N/A",
+                  "EcosystemPriority": "negligible"
+                },
+                {
+                  "ID": "UBUNTU-CVE-2024-0005",
+                  "GroupIDs": [
+                    "UBUNTU-CVE-2024-0005"
+                  ],
+                  "Aliases": null,
+                  "Description": "Something else negligible!",
+                  "IsFixable": false,
+                  "FixedVersion": "No fix available",
+                  "VulnAnalysisType": 2,
+                  "SeverityRating": "UNKNOWN",
+                  "SeverityScore": "N/A",
+                  "EcosystemPriority": ""
+                }
+              ],
+              "LayerDetail": {
+                "LayerIndex": 0,
+                "LayerInfo": {
+                  "Index": 0,
+                  "LayerMetadata": {
+                    "diff_id": "",
+                    "command": "",
+                    "is_empty": false,
+                    "base_image_index": 0
+                  },
+                  "Count": {
+                    "AnalysisCount": {
+                      "Regular": 0,
+                      "Hidden": 0
+                    },
+                    "SeverityCount": {
+                      "Critical": 0,
+                      "High": 0,
+                      "Medium": 0,
+                      "Low": 0,
+                      "Unknown": 0
+                    },
+                    "FixableCount": {
+                      "Fixed": 0,
+                      "UnFixed": 0
+                    }
+                  }
+                },
+                "BaseImageInfo": {
+                  "Index": 0,
+                  "BaseImageInfo": null,
+                  "AllLayers": null,
+                  "Count": {
+                    "AnalysisCount": {
+                      "Regular": 0,
+                      "Hidden": 0
+                    },
+                    "SeverityCount": {
+                      "Critical": 0,
+                      "High": 0,
+                      "Medium": 0,
+                      "Low": 0,
+                      "Unknown": 0
+                    },
+                    "FixableCount": {
+                      "Fixed": 0,
+                      "UnFixed": 0
+                    }
+                  }
+                }
+              },
+              "VulnCount": {
+                "AnalysisCount": {
+                  "Regular": 1,
+                  "Hidden": 2
+                },
+                "SeverityCount": {
+                  "Critical": 0,
+                  "High": 1,
+                  "Medium": 0,
+                  "Low": 0,
+                  "Unknown": 0
+                },
+                "FixableCount": {
+                  "Fixed": 1,
+                  "UnFixed": 0
+                }
+              },
+              "Licenses": null,
+              "LicenseViolations": null
+            }
+          ],
+          "VulnCount": {
+            "AnalysisCount": {
+              "Regular": 1,
+              "Hidden": 2
+            },
+            "SeverityCount": {
+              "Critical": 0,
+              "High": 1,
+              "Medium": 0,
+              "Low": 0,
+              "Unknown": 0
+            },
+            "FixableCount": {
+              "Fixed": 1,
+              "UnFixed": 0
+            }
+          },
+          "LicenseViolationsCount": 0
+        }
+      ],
+      "IsOS": true
+    }
+  ],
+  "IsContainerScanning": false,
+  "ImageInfo": {
+    "OS": "",
+    "AllLayers": null,
+    "AllBaseImages": null
+  },
+  "LicenseSummary": {
+    "Summary": false,
+    "ShowViolations": false,
+    "LicenseCount": null
+  },
+  "VulnTypeSummary": {
+    "All": 2,
+    "OS": 2,
+    "Project": 0,
+    "Hidden": 3
+  },
+  "PackageTypeCount": {
+    "Regular": 2,
+    "Hidden": 2
+  },
+  "VulnCount": {
+    "AnalysisCount": {
+      "Regular": 2,
+      "Hidden": 3
+    },
+    "SeverityCount": {
+      "Critical": 0,
+      "High": 1,
+      "Medium": 1,
+      "Low": 0,
+      "Unknown": 0
+    },
+    "FixableCount": {
+      "Fixed": 2,
+      "UnFixed": 0
+    }
+  }
+}
+
+---
+
+[TestPrintOutputResults_WithVulnerabilities/one_sbom_source_with_an_ubuntu_package,_one_unimportant_vulnerability_with_an_ubuntu_priority,_and_one_regular_vulnerability - 1]
+{
+  "Ecosystems": [
+    {
+      "Name": "Ubuntu:22.04",
+      "Sources": [
+        {
+          "Name": "sbom:<rootdir>/path/to/my/sbom.cdx.json",
+          "Type": "sbom",
+          "PackageTypeCount": {
+            "Regular": 1,
+            "Hidden": 1
+          },
+          "Packages": [
+            {
+              "Name": "openssl",
+              "OSPackageNames": [
+                "openssl"
+              ],
+              "InstalledVersion": "3.0.2-0ubuntu1.15",
+              "Commit": "",
+              "FixedVersion": "No fix available",
+              "RegularVulns": [
+                {
+                  "ID": "OSV-1",
+                  "GroupIDs": [
+                    "OSV-1"
+                  ],
+                  "Aliases": null,
+                  "Description": "Something scary!",
+                  "IsFixable": false,
+                  "FixedVersion": "No fix available",
+                  "VulnAnalysisType": 0,
+                  "SeverityRating": "HIGH",
+                  "SeverityScore": "8.1",
+                  "EcosystemPriority": ""
+                }
+              ],
+              "HiddenVulns": [
+                {
+                  "ID": "UBUNTU-CVE-2024-0003",
+                  "GroupIDs": [
+                    "UBUNTU-CVE-2024-0003"
+                  ],
+                  "Aliases": null,
+                  "Description": "Something negligible!",
+                  "IsFixable": false,
+                  "FixedVersion": "No fix available",
+                  "VulnAnalysisType": 2,
+                  "SeverityRating": "UNKNOWN",
+                  "SeverityScore": "N/A",
+                  "EcosystemPriority": "negligible"
+                }
+              ],
+              "LayerDetail": {
+                "LayerIndex": 0,
+                "LayerInfo": {
+                  "Index": 0,
+                  "LayerMetadata": {
+                    "diff_id": "",
+                    "command": "",
+                    "is_empty": false,
+                    "base_image_index": 0
+                  },
+                  "Count": {
+                    "AnalysisCount": {
+                      "Regular": 0,
+                      "Hidden": 0
+                    },
+                    "SeverityCount": {
+                      "Critical": 0,
+                      "High": 0,
+                      "Medium": 0,
+                      "Low": 0,
+                      "Unknown": 0
+                    },
+                    "FixableCount": {
+                      "Fixed": 0,
+                      "UnFixed": 0
+                    }
+                  }
+                },
+                "BaseImageInfo": {
+                  "Index": 0,
+                  "BaseImageInfo": null,
+                  "AllLayers": null,
+                  "Count": {
+                    "AnalysisCount": {
+                      "Regular": 0,
+                      "Hidden": 0
+                    },
+                    "SeverityCount": {
+                      "Critical": 0,
+                      "High": 0,
+                      "Medium": 0,
+                      "Low": 0,
+                      "Unknown": 0
+                    },
+                    "FixableCount": {
+                      "Fixed": 0,
+                      "UnFixed": 0
+                    }
+                  }
+                }
+              },
+              "VulnCount": {
+                "AnalysisCount": {
+                  "Regular": 1,
+                  "Hidden": 1
+                },
+                "SeverityCount": {
+                  "Critical": 0,
+                  "High": 1,
+                  "Medium": 0,
+                  "Low": 0,
+                  "Unknown": 0
+                },
+                "FixableCount": {
+                  "Fixed": 0,
+                  "UnFixed": 1
+                }
+              },
+              "Licenses": null,
+              "LicenseViolations": null
+            }
+          ],
+          "VulnCount": {
+            "AnalysisCount": {
+              "Regular": 1,
+              "Hidden": 1
+            },
+            "SeverityCount": {
+              "Critical": 0,
+              "High": 1,
+              "Medium": 0,
+              "Low": 0,
+              "Unknown": 0
+            },
+            "FixableCount": {
+              "Fixed": 0,
+              "UnFixed": 1
+            }
+          },
+          "LicenseViolationsCount": 0
+        }
+      ],
+      "IsOS": true
+    }
+  ],
+  "IsContainerScanning": false,
+  "ImageInfo": {
+    "OS": "",
+    "AllLayers": null,
+    "AllBaseImages": null
+  },
+  "LicenseSummary": {
+    "Summary": false,
+    "ShowViolations": false,
+    "LicenseCount": null
+  },
+  "VulnTypeSummary": {
+    "All": 1,
+    "OS": 1,
+    "Project": 0,
+    "Hidden": 1
+  },
+  "PackageTypeCount": {
+    "Regular": 1,
+    "Hidden": 1
+  },
+  "VulnCount": {
+    "AnalysisCount": {
+      "Regular": 1,
+      "Hidden": 1
+    },
+    "SeverityCount": {
+      "Critical": 0,
+      "High": 1,
+      "Medium": 0,
+      "Low": 0,
+      "Unknown": 0
+    },
+    "FixableCount": {
+      "Fixed": 0,
+      "UnFixed": 1
+    }
+  }
+}
+
+---
+
 [TestPrintOutputResults_WithVulnerabilities/one_source_with_no_packages - 1]
 {
   "Ecosystems": [
@@ -4350,7 +4924,8 @@
                   "FixedVersion": "No fix available",
                   "VulnAnalysisType": 0,
                   "SeverityRating": "UNKNOWN",
-                  "SeverityScore": "N/A"
+                  "SeverityScore": "N/A",
+                  "EcosystemPriority": ""
                 }
               ],
               "HiddenVulns": [
@@ -4365,7 +4940,8 @@
                   "FixedVersion": "No fix available",
                   "VulnAnalysisType": 1,
                   "SeverityRating": "UNKNOWN",
-                  "SeverityScore": "N/A"
+                  "SeverityScore": "N/A",
+                  "EcosystemPriority": ""
                 }
               ],
               "LayerDetail": {
@@ -4505,6 +5081,197 @@
 
 ---
 
+[TestPrintOutputResults_WithVulnerabilities/one_source_with_one_package,_one_uncalled_vulnerability_with_an_ubuntu_priority,_and_one_called_vulnerability - 1]
+{
+  "Ecosystems": [
+    {
+      "Name": "npm",
+      "Sources": [
+        {
+          "Name": "lockfile:<rootdir>/path/to/my/first/lockfile",
+          "Type": "lockfile",
+          "PackageTypeCount": {
+            "Regular": 1,
+            "Hidden": 1
+          },
+          "Packages": [
+            {
+              "Name": "mine1",
+              "OSPackageNames": [
+                ""
+              ],
+              "InstalledVersion": "1.2.3",
+              "Commit": "",
+              "FixedVersion": "No fix available",
+              "RegularVulns": [
+                {
+                  "ID": "OSV-1",
+                  "GroupIDs": [
+                    "OSV-1"
+                  ],
+                  "Aliases": null,
+                  "Description": "Something scary!",
+                  "IsFixable": false,
+                  "FixedVersion": "No fix available",
+                  "VulnAnalysisType": 0,
+                  "SeverityRating": "HIGH",
+                  "SeverityScore": "8.8",
+                  "EcosystemPriority": ""
+                }
+              ],
+              "HiddenVulns": [
+                {
+                  "ID": "GHSA-123",
+                  "GroupIDs": [
+                    "GHSA-123"
+                  ],
+                  "Aliases": null,
+                  "Description": "Something scarier!",
+                  "IsFixable": false,
+                  "FixedVersion": "No fix available",
+                  "VulnAnalysisType": 1,
+                  "SeverityRating": "UNKNOWN",
+                  "SeverityScore": "N/A",
+                  "EcosystemPriority": "high"
+                }
+              ],
+              "LayerDetail": {
+                "LayerIndex": 0,
+                "LayerInfo": {
+                  "Index": 0,
+                  "LayerMetadata": {
+                    "diff_id": "",
+                    "command": "",
+                    "is_empty": false,
+                    "base_image_index": 0
+                  },
+                  "Count": {
+                    "AnalysisCount": {
+                      "Regular": 0,
+                      "Hidden": 0
+                    },
+                    "SeverityCount": {
+                      "Critical": 0,
+                      "High": 0,
+                      "Medium": 0,
+                      "Low": 0,
+                      "Unknown": 0
+                    },
+                    "FixableCount": {
+                      "Fixed": 0,
+                      "UnFixed": 0
+                    }
+                  }
+                },
+                "BaseImageInfo": {
+                  "Index": 0,
+                  "BaseImageInfo": null,
+                  "AllLayers": null,
+                  "Count": {
+                    "AnalysisCount": {
+                      "Regular": 0,
+                      "Hidden": 0
+                    },
+                    "SeverityCount": {
+                      "Critical": 0,
+                      "High": 0,
+                      "Medium": 0,
+                      "Low": 0,
+                      "Unknown": 0
+                    },
+                    "FixableCount": {
+                      "Fixed": 0,
+                      "UnFixed": 0
+                    }
+                  }
+                }
+              },
+              "VulnCount": {
+                "AnalysisCount": {
+                  "Regular": 1,
+                  "Hidden": 1
+                },
+                "SeverityCount": {
+                  "Critical": 0,
+                  "High": 1,
+                  "Medium": 0,
+                  "Low": 0,
+                  "Unknown": 0
+                },
+                "FixableCount": {
+                  "Fixed": 0,
+                  "UnFixed": 1
+                }
+              },
+              "Licenses": null,
+              "LicenseViolations": null
+            }
+          ],
+          "VulnCount": {
+            "AnalysisCount": {
+              "Regular": 1,
+              "Hidden": 1
+            },
+            "SeverityCount": {
+              "Critical": 0,
+              "High": 1,
+              "Medium": 0,
+              "Low": 0,
+              "Unknown": 0
+            },
+            "FixableCount": {
+              "Fixed": 0,
+              "UnFixed": 1
+            }
+          },
+          "LicenseViolationsCount": 0
+        }
+      ],
+      "IsOS": false
+    }
+  ],
+  "IsContainerScanning": false,
+  "ImageInfo": {
+    "OS": "",
+    "AllLayers": null,
+    "AllBaseImages": null
+  },
+  "LicenseSummary": {
+    "Summary": false,
+    "ShowViolations": false,
+    "LicenseCount": null
+  },
+  "VulnTypeSummary": {
+    "All": 1,
+    "OS": 0,
+    "Project": 1,
+    "Hidden": 1
+  },
+  "PackageTypeCount": {
+    "Regular": 1,
+    "Hidden": 1
+  },
+  "VulnCount": {
+    "AnalysisCount": {
+      "Regular": 1,
+      "Hidden": 1
+    },
+    "SeverityCount": {
+      "Critical": 0,
+      "High": 1,
+      "Medium": 0,
+      "Low": 0,
+      "Unknown": 0
+    },
+    "FixableCount": {
+      "Fixed": 0,
+      "UnFixed": 1
+    }
+  }
+}
+
+---
+
 [TestPrintOutputResults_WithVulnerabilities/one_source_with_one_package,_one_vulnerability,_and_a_max_severity - 1]
 {
   "Ecosystems": [
@@ -4539,7 +5306,8 @@
                   "FixedVersion": "No fix available",
                   "VulnAnalysisType": 0,
                   "SeverityRating": "CRITICAL",
-                  "SeverityScore": "9"
+                  "SeverityScore": "9.0",
+                  "EcosystemPriority": ""
                 }
               ],
               "HiddenVulns": [],
@@ -4680,6 +5448,224 @@
 
 ---
 
+[TestPrintOutputResults_WithVulnerabilities/one_source_with_one_package_and_multiple_vulnerabilities,_some_fixable - 1]
+{
+  "Ecosystems": [
+    {
+      "Name": "npm",
+      "Sources": [
+        {
+          "Name": "lockfile:<rootdir>/path/to/my/first/lockfile",
+          "Type": "lockfile",
+          "PackageTypeCount": {
+            "Regular": 1,
+            "Hidden": 0
+          },
+          "Packages": [
+            {
+              "Name": "mine1",
+              "OSPackageNames": [
+                ""
+              ],
+              "InstalledVersion": "1.2.3",
+              "Commit": "",
+              "FixedVersion": "2.0.0",
+              "RegularVulns": [
+                {
+                  "ID": "OSV-1",
+                  "GroupIDs": [
+                    "OSV-1"
+                  ],
+                  "Aliases": null,
+                  "Description": "Fixed in the next patch!",
+                  "IsFixable": true,
+                  "FixedVersion": "1.2.4",
+                  "VulnAnalysisType": 0,
+                  "SeverityRating": "UNKNOWN",
+                  "SeverityScore": "N/A",
+                  "EcosystemPriority": ""
+                },
+                {
+                  "ID": "OSV-2",
+                  "GroupIDs": [
+                    "OSV-2"
+                  ],
+                  "Aliases": null,
+                  "Description": "Fixed in the next major!",
+                  "IsFixable": true,
+                  "FixedVersion": "2.0.0",
+                  "VulnAnalysisType": 0,
+                  "SeverityRating": "UNKNOWN",
+                  "SeverityScore": "N/A",
+                  "EcosystemPriority": ""
+                },
+                {
+                  "ID": "OSV-3",
+                  "GroupIDs": [
+                    "OSV-3"
+                  ],
+                  "Aliases": null,
+                  "Description": "Not fixed yet!",
+                  "IsFixable": false,
+                  "FixedVersion": "No fix available",
+                  "VulnAnalysisType": 0,
+                  "SeverityRating": "UNKNOWN",
+                  "SeverityScore": "N/A",
+                  "EcosystemPriority": ""
+                },
+                {
+                  "ID": "OSV-4",
+                  "GroupIDs": [
+                    "OSV-4"
+                  ],
+                  "Aliases": null,
+                  "Description": "Only fixed for another package!",
+                  "IsFixable": false,
+                  "FixedVersion": "No fix available",
+                  "VulnAnalysisType": 0,
+                  "SeverityRating": "UNKNOWN",
+                  "SeverityScore": "N/A",
+                  "EcosystemPriority": ""
+                }
+              ],
+              "HiddenVulns": [],
+              "LayerDetail": {
+                "LayerIndex": 0,
+                "LayerInfo": {
+                  "Index": 0,
+                  "LayerMetadata": {
+                    "diff_id": "",
+                    "command": "",
+                    "is_empty": false,
+                    "base_image_index": 0
+                  },
+                  "Count": {
+                    "AnalysisCount": {
+                      "Regular": 0,
+                      "Hidden": 0
+                    },
+                    "SeverityCount": {
+                      "Critical": 0,
+                      "High": 0,
+                      "Medium": 0,
+                      "Low": 0,
+                      "Unknown": 0
+                    },
+                    "FixableCount": {
+                      "Fixed": 0,
+                      "UnFixed": 0
+                    }
+                  }
+                },
+                "BaseImageInfo": {
+                  "Index": 0,
+                  "BaseImageInfo": null,
+                  "AllLayers": null,
+                  "Count": {
+                    "AnalysisCount": {
+                      "Regular": 0,
+                      "Hidden": 0
+                    },
+                    "SeverityCount": {
+                      "Critical": 0,
+                      "High": 0,
+                      "Medium": 0,
+                      "Low": 0,
+                      "Unknown": 0
+                    },
+                    "FixableCount": {
+                      "Fixed": 0,
+                      "UnFixed": 0
+                    }
+                  }
+                }
+              },
+              "VulnCount": {
+                "AnalysisCount": {
+                  "Regular": 4,
+                  "Hidden": 0
+                },
+                "SeverityCount": {
+                  "Critical": 0,
+                  "High": 0,
+                  "Medium": 0,
+                  "Low": 0,
+                  "Unknown": 4
+                },
+                "FixableCount": {
+                  "Fixed": 2,
+                  "UnFixed": 2
+                }
+              },
+              "Licenses": null,
+              "LicenseViolations": null
+            }
+          ],
+          "VulnCount": {
+            "AnalysisCount": {
+              "Regular": 4,
+              "Hidden": 0
+            },
+            "SeverityCount": {
+              "Critical": 0,
+              "High": 0,
+              "Medium": 0,
+              "Low": 0,
+              "Unknown": 4
+            },
+            "FixableCount": {
+              "Fixed": 2,
+              "UnFixed": 2
+            }
+          },
+          "LicenseViolationsCount": 0
+        }
+      ],
+      "IsOS": false
+    }
+  ],
+  "IsContainerScanning": false,
+  "ImageInfo": {
+    "OS": "",
+    "AllLayers": null,
+    "AllBaseImages": null
+  },
+  "LicenseSummary": {
+    "Summary": false,
+    "ShowViolations": false,
+    "LicenseCount": null
+  },
+  "VulnTypeSummary": {
+    "All": 4,
+    "OS": 0,
+    "Project": 4,
+    "Hidden": 0
+  },
+  "PackageTypeCount": {
+    "Regular": 1,
+    "Hidden": 0
+  },
+  "VulnCount": {
+    "AnalysisCount": {
+      "Regular": 4,
+      "Hidden": 0
+    },
+    "SeverityCount": {
+      "Critical": 0,
+      "High": 0,
+      "Medium": 0,
+      "Low": 0,
+      "Unknown": 4
+    },
+    "FixableCount": {
+      "Fixed": 2,
+      "UnFixed": 2
+    }
+  }
+}
+
+---
+
 [TestPrintOutputResults_WithVulnerabilities/one_source_with_one_package_and_one_called_vulnerability - 1]
 {
   "Ecosystems": [
@@ -4713,8 +5699,9 @@
                   "IsFixable": false,
                   "FixedVersion": "No fix available",
                   "VulnAnalysisType": 0,
-                  "SeverityRating": "UNKNOWN",
-                  "SeverityScore": "N/A"
+                  "SeverityRating": "HIGH",
+                  "SeverityScore": "7.5",
+                  "EcosystemPriority": ""
                 }
               ],
               "HiddenVulns": [],
@@ -4776,10 +5763,10 @@
                 },
                 "SeverityCount": {
                   "Critical": 0,
-                  "High": 0,
+                  "High": 1,
                   "Medium": 0,
                   "Low": 0,
-                  "Unknown": 1
+                  "Unknown": 0
                 },
                 "FixableCount": {
                   "Fixed": 0,
@@ -4797,10 +5784,10 @@
             },
             "SeverityCount": {
               "Critical": 0,
-              "High": 0,
+              "High": 1,
               "Medium": 0,
               "Low": 0,
-              "Unknown": 1
+              "Unknown": 0
             },
             "FixableCount": {
               "Fixed": 0,
@@ -4841,10 +5828,10 @@
     },
     "SeverityCount": {
       "Critical": 0,
-      "High": 0,
+      "High": 1,
       "Medium": 0,
       "Low": 0,
-      "Unknown": 1
+      "Unknown": 0
     },
     "FixableCount": {
       "Fixed": 0,
@@ -4890,7 +5877,8 @@
                   "FixedVersion": "No fix available",
                   "VulnAnalysisType": 1,
                   "SeverityRating": "UNKNOWN",
-                  "SeverityScore": "N/A"
+                  "SeverityScore": "N/A",
+                  "EcosystemPriority": ""
                 }
               ],
               "LayerDetail": {
@@ -5063,8 +6051,185 @@
                   "IsFixable": false,
                   "FixedVersion": "No fix available",
                   "VulnAnalysisType": 0,
-                  "SeverityRating": "UNKNOWN",
-                  "SeverityScore": "N/A"
+                  "SeverityRating": "HIGH",
+                  "SeverityScore": "8.8",
+                  "EcosystemPriority": "medium"
+                }
+              ],
+              "HiddenVulns": [],
+              "LayerDetail": {
+                "LayerIndex": 0,
+                "LayerInfo": {
+                  "Index": 0,
+                  "LayerMetadata": {
+                    "diff_id": "",
+                    "command": "",
+                    "is_empty": false,
+                    "base_image_index": 0
+                  },
+                  "Count": {
+                    "AnalysisCount": {
+                      "Regular": 0,
+                      "Hidden": 0
+                    },
+                    "SeverityCount": {
+                      "Critical": 0,
+                      "High": 0,
+                      "Medium": 0,
+                      "Low": 0,
+                      "Unknown": 0
+                    },
+                    "FixableCount": {
+                      "Fixed": 0,
+                      "UnFixed": 0
+                    }
+                  }
+                },
+                "BaseImageInfo": {
+                  "Index": 0,
+                  "BaseImageInfo": null,
+                  "AllLayers": null,
+                  "Count": {
+                    "AnalysisCount": {
+                      "Regular": 0,
+                      "Hidden": 0
+                    },
+                    "SeverityCount": {
+                      "Critical": 0,
+                      "High": 0,
+                      "Medium": 0,
+                      "Low": 0,
+                      "Unknown": 0
+                    },
+                    "FixableCount": {
+                      "Fixed": 0,
+                      "UnFixed": 0
+                    }
+                  }
+                }
+              },
+              "VulnCount": {
+                "AnalysisCount": {
+                  "Regular": 1,
+                  "Hidden": 0
+                },
+                "SeverityCount": {
+                  "Critical": 0,
+                  "High": 1,
+                  "Medium": 0,
+                  "Low": 0,
+                  "Unknown": 0
+                },
+                "FixableCount": {
+                  "Fixed": 0,
+                  "UnFixed": 1
+                }
+              },
+              "Licenses": null,
+              "LicenseViolations": null
+            }
+          ],
+          "VulnCount": {
+            "AnalysisCount": {
+              "Regular": 1,
+              "Hidden": 0
+            },
+            "SeverityCount": {
+              "Critical": 0,
+              "High": 1,
+              "Medium": 0,
+              "Low": 0,
+              "Unknown": 0
+            },
+            "FixableCount": {
+              "Fixed": 0,
+              "UnFixed": 1
+            }
+          },
+          "LicenseViolationsCount": 0
+        }
+      ],
+      "IsOS": false
+    }
+  ],
+  "IsContainerScanning": false,
+  "ImageInfo": {
+    "OS": "",
+    "AllLayers": null,
+    "AllBaseImages": null
+  },
+  "LicenseSummary": {
+    "Summary": false,
+    "ShowViolations": false,
+    "LicenseCount": null
+  },
+  "VulnTypeSummary": {
+    "All": 1,
+    "OS": 0,
+    "Project": 1,
+    "Hidden": 0
+  },
+  "PackageTypeCount": {
+    "Regular": 1,
+    "Hidden": 0
+  },
+  "VulnCount": {
+    "AnalysisCount": {
+      "Regular": 1,
+      "Hidden": 0
+    },
+    "SeverityCount": {
+      "Critical": 0,
+      "High": 1,
+      "Medium": 0,
+      "Low": 0,
+      "Unknown": 0
+    },
+    "FixableCount": {
+      "Fixed": 0,
+      "UnFixed": 1
+    }
+  }
+}
+
+---
+
+[TestPrintOutputResults_WithVulnerabilities/one_source_with_one_package_and_one_vulnerability_(dev) - 1]
+{
+  "Ecosystems": [
+    {
+      "Name": "npm",
+      "Sources": [
+        {
+          "Name": "lockfile:<rootdir>/path/to/my/first/lockfile",
+          "Type": "lockfile",
+          "PackageTypeCount": {
+            "Regular": 1,
+            "Hidden": 0
+          },
+          "Packages": [
+            {
+              "Name": "mine1",
+              "OSPackageNames": [
+                ""
+              ],
+              "InstalledVersion": "1.2.3",
+              "Commit": "",
+              "FixedVersion": "No fix available",
+              "RegularVulns": [
+                {
+                  "ID": "OSV-1",
+                  "GroupIDs": [
+                    "OSV-1"
+                  ],
+                  "Aliases": null,
+                  "Description": "Something scary!",
+                  "IsFixable": false,
+                  "FixedVersion": "No fix available",
+                  "VulnAnalysisType": 0,
+                  "SeverityRating": "MEDIUM",
+                  "SeverityScore": "6.9",
+                  "EcosystemPriority": "high"
                 }
               ],
               "HiddenVulns": [],
@@ -5127,9 +6292,9 @@
                 "SeverityCount": {
                   "Critical": 0,
                   "High": 0,
-                  "Medium": 0,
+                  "Medium": 1,
                   "Low": 0,
-                  "Unknown": 1
+                  "Unknown": 0
                 },
                 "FixableCount": {
                   "Fixed": 0,
@@ -5148,9 +6313,9 @@
             "SeverityCount": {
               "Critical": 0,
               "High": 0,
-              "Medium": 0,
+              "Medium": 1,
               "Low": 0,
-              "Unknown": 1
+              "Unknown": 0
             },
             "FixableCount": {
               "Fixed": 0,
@@ -5192,9 +6357,9 @@
     "SeverityCount": {
       "Critical": 0,
       "High": 0,
-      "Medium": 0,
+      "Medium": 1,
       "Low": 0,
-      "Unknown": 1
+      "Unknown": 0
     },
     "FixableCount": {
       "Fixed": 0,
@@ -5205,7 +6370,7 @@
 
 ---
 
-[TestPrintOutputResults_WithVulnerabilities/one_source_with_one_package_and_one_vulnerability_(dev) - 1]
+[TestPrintOutputResults_WithVulnerabilities/one_source_with_one_package_and_one_vulnerability_tagged_as_unimportant_outside_of_a_debian_based_ecosystem - 1]
 {
   "Ecosystems": [
     {
@@ -5239,7 +6404,8 @@
                   "FixedVersion": "No fix available",
                   "VulnAnalysisType": 0,
                   "SeverityRating": "UNKNOWN",
-                  "SeverityScore": "N/A"
+                  "SeverityScore": "N/A",
+                  "EcosystemPriority": ""
                 }
               ],
               "HiddenVulns": [],
@@ -5418,7 +6584,8 @@
                   "FixedVersion": "No fix available",
                   "VulnAnalysisType": 1,
                   "SeverityRating": "UNKNOWN",
-                  "SeverityScore": "N/A"
+                  "SeverityScore": "N/A",
+                  "EcosystemPriority": ""
                 }
               ],
               "LayerDetail": {
@@ -5595,7 +6762,8 @@
                   "FixedVersion": "No fix available",
                   "VulnAnalysisType": 0,
                   "SeverityRating": "HIGH",
-                  "SeverityScore": "8.3"
+                  "SeverityScore": "8.3",
+                  "EcosystemPriority": ""
                 }
               ],
               "HiddenVulns": [],
@@ -5773,7 +6941,8 @@
                   "FixedVersion": "No fix available",
                   "VulnAnalysisType": 0,
                   "SeverityRating": "UNKNOWN",
-                  "SeverityScore": "N/A"
+                  "SeverityScore": "N/A",
+                  "EcosystemPriority": "negligible"
                 }
               ],
               "HiddenVulns": [],
@@ -5947,8 +7116,9 @@
                   "IsFixable": false,
                   "FixedVersion": "No fix available",
                   "VulnAnalysisType": 0,
-                  "SeverityRating": "UNKNOWN",
-                  "SeverityScore": "N/A"
+                  "SeverityRating": "CRITICAL",
+                  "SeverityScore": "9.8",
+                  "EcosystemPriority": ""
                 }
               ],
               "HiddenVulns": [],
@@ -6009,11 +7179,11 @@
                   "Hidden": 0
                 },
                 "SeverityCount": {
-                  "Critical": 0,
+                  "Critical": 1,
                   "High": 0,
                   "Medium": 0,
                   "Low": 0,
-                  "Unknown": 1
+                  "Unknown": 0
                 },
                 "FixableCount": {
                   "Fixed": 0,
@@ -6030,11 +7200,11 @@
               "Hidden": 0
             },
             "SeverityCount": {
-              "Critical": 0,
+              "Critical": 1,
               "High": 0,
               "Medium": 0,
               "Low": 0,
-              "Unknown": 1
+              "Unknown": 0
             },
             "FixableCount": {
               "Fixed": 0,
@@ -6074,11 +7244,11 @@
       "Hidden": 0
     },
     "SeverityCount": {
-      "Critical": 0,
+      "Critical": 1,
       "High": 0,
       "Medium": 0,
       "Low": 0,
-      "Unknown": 1
+      "Unknown": 0
     },
     "FixableCount": {
       "Fixed": 0,
@@ -6122,8 +7292,281 @@
                   "IsFixable": false,
                   "FixedVersion": "No fix available",
                   "VulnAnalysisType": 0,
+                  "SeverityRating": "HIGH",
+                  "SeverityScore": "7.5",
+                  "EcosystemPriority": ""
+                }
+              ],
+              "HiddenVulns": [],
+              "LayerDetail": {
+                "LayerIndex": 0,
+                "LayerInfo": {
+                  "Index": 0,
+                  "LayerMetadata": {
+                    "diff_id": "",
+                    "command": "",
+                    "is_empty": false,
+                    "base_image_index": 0
+                  },
+                  "Count": {
+                    "AnalysisCount": {
+                      "Regular": 0,
+                      "Hidden": 0
+                    },
+                    "SeverityCount": {
+                      "Critical": 0,
+                      "High": 0,
+                      "Medium": 0,
+                      "Low": 0,
+                      "Unknown": 0
+                    },
+                    "FixableCount": {
+                      "Fixed": 0,
+                      "UnFixed": 0
+                    }
+                  }
+                },
+                "BaseImageInfo": {
+                  "Index": 0,
+                  "BaseImageInfo": null,
+                  "AllLayers": null,
+                  "Count": {
+                    "AnalysisCount": {
+                      "Regular": 0,
+                      "Hidden": 0
+                    },
+                    "SeverityCount": {
+                      "Critical": 0,
+                      "High": 0,
+                      "Medium": 0,
+                      "Low": 0,
+                      "Unknown": 0
+                    },
+                    "FixableCount": {
+                      "Fixed": 0,
+                      "UnFixed": 0
+                    }
+                  }
+                }
+              },
+              "VulnCount": {
+                "AnalysisCount": {
+                  "Regular": 1,
+                  "Hidden": 0
+                },
+                "SeverityCount": {
+                  "Critical": 0,
+                  "High": 1,
+                  "Medium": 0,
+                  "Low": 0,
+                  "Unknown": 0
+                },
+                "FixableCount": {
+                  "Fixed": 0,
+                  "UnFixed": 1
+                }
+              },
+              "Licenses": null,
+              "LicenseViolations": null
+            }
+          ],
+          "VulnCount": {
+            "AnalysisCount": {
+              "Regular": 1,
+              "Hidden": 0
+            },
+            "SeverityCount": {
+              "Critical": 0,
+              "High": 1,
+              "Medium": 0,
+              "Low": 0,
+              "Unknown": 0
+            },
+            "FixableCount": {
+              "Fixed": 0,
+              "UnFixed": 1
+            }
+          },
+          "LicenseViolationsCount": 0
+        }
+      ],
+      "IsOS": false
+    }
+  ],
+  "IsContainerScanning": false,
+  "ImageInfo": {
+    "OS": "",
+    "AllLayers": null,
+    "AllBaseImages": null
+  },
+  "LicenseSummary": {
+    "Summary": false,
+    "ShowViolations": false,
+    "LicenseCount": null
+  },
+  "VulnTypeSummary": {
+    "All": 1,
+    "OS": 0,
+    "Project": 1,
+    "Hidden": 0
+  },
+  "PackageTypeCount": {
+    "Regular": 1,
+    "Hidden": 0
+  },
+  "VulnCount": {
+    "AnalysisCount": {
+      "Regular": 1,
+      "Hidden": 0
+    },
+    "SeverityCount": {
+      "Critical": 0,
+      "High": 1,
+      "Medium": 0,
+      "Low": 0,
+      "Unknown": 0
+    },
+    "FixableCount": {
+      "Fixed": 0,
+      "UnFixed": 1
+    }
+  }
+}
+
+---
+
+[TestPrintOutputResults_WithVulnerabilities/one_source_with_same_package_at_distinct_commits - 1]
+{
+  "Ecosystems": [
+    {
+      "Name": "npm",
+      "Sources": [
+        {
+          "Name": "lockfile:<rootdir>/path/to/my/first/lockfile",
+          "Type": "lockfile",
+          "PackageTypeCount": {
+            "Regular": 2,
+            "Hidden": 0
+          },
+          "Packages": [
+            {
+              "Name": "mine1",
+              "OSPackageNames": [
+                ""
+              ],
+              "InstalledVersion": "",
+              "Commit": "0123456789abcdef0123456789abcdef01234567",
+              "FixedVersion": "No fix available",
+              "RegularVulns": [
+                {
+                  "ID": "OSV-1",
+                  "GroupIDs": [
+                    "OSV-1"
+                  ],
+                  "Aliases": null,
+                  "Description": "First commit",
+                  "IsFixable": false,
+                  "FixedVersion": "No fix available",
+                  "VulnAnalysisType": 0,
                   "SeverityRating": "UNKNOWN",
-                  "SeverityScore": "N/A"
+                  "SeverityScore": "N/A",
+                  "EcosystemPriority": ""
+                }
+              ],
+              "HiddenVulns": [],
+              "LayerDetail": {
+                "LayerIndex": 0,
+                "LayerInfo": {
+                  "Index": 0,
+                  "LayerMetadata": {
+                    "diff_id": "",
+                    "command": "",
+                    "is_empty": false,
+                    "base_image_index": 0
+                  },
+                  "Count": {
+                    "AnalysisCount": {
+                      "Regular": 0,
+                      "Hidden": 0
+                    },
+                    "SeverityCount": {
+                      "Critical": 0,
+                      "High": 0,
+                      "Medium": 0,
+                      "Low": 0,
+                      "Unknown": 0
+                    },
+                    "FixableCount": {
+                      "Fixed": 0,
+                      "UnFixed": 0
+                    }
+                  }
+                },
+                "BaseImageInfo": {
+                  "Index": 0,
+                  "BaseImageInfo": null,
+                  "AllLayers": null,
+                  "Count": {
+                    "AnalysisCount": {
+                      "Regular": 0,
+                      "Hidden": 0
+                    },
+                    "SeverityCount": {
+                      "Critical": 0,
+                      "High": 0,
+                      "Medium": 0,
+                      "Low": 0,
+                      "Unknown": 0
+                    },
+                    "FixableCount": {
+                      "Fixed": 0,
+                      "UnFixed": 0
+                    }
+                  }
+                }
+              },
+              "VulnCount": {
+                "AnalysisCount": {
+                  "Regular": 1,
+                  "Hidden": 0
+                },
+                "SeverityCount": {
+                  "Critical": 0,
+                  "High": 0,
+                  "Medium": 0,
+                  "Low": 0,
+                  "Unknown": 1
+                },
+                "FixableCount": {
+                  "Fixed": 0,
+                  "UnFixed": 1
+                }
+              },
+              "Licenses": null,
+              "LicenseViolations": null
+            },
+            {
+              "Name": "mine1",
+              "OSPackageNames": [
+                ""
+              ],
+              "InstalledVersion": "",
+              "Commit": "89abcdef0123456789abcdef0123456789abcdef",
+              "FixedVersion": "No fix available",
+              "RegularVulns": [
+                {
+                  "ID": "OSV-2",
+                  "GroupIDs": [
+                    "OSV-2"
+                  ],
+                  "Aliases": null,
+                  "Description": "Second commit",
+                  "IsFixable": false,
+                  "FixedVersion": "No fix available",
+                  "VulnAnalysisType": 0,
+                  "SeverityRating": "UNKNOWN",
+                  "SeverityScore": "N/A",
+                  "EcosystemPriority": ""
                 }
               ],
               "HiddenVulns": [],
@@ -6201,7 +7644,7 @@
           ],
           "VulnCount": {
             "AnalysisCount": {
-              "Regular": 1,
+              "Regular": 2,
               "Hidden": 0
             },
             "SeverityCount": {
@@ -6209,10 +7652,282 @@
               "High": 0,
               "Medium": 0,
               "Low": 0,
-              "Unknown": 1
+              "Unknown": 2
             },
             "FixableCount": {
               "Fixed": 0,
+              "UnFixed": 2
+            }
+          },
+          "LicenseViolationsCount": 0
+        }
+      ],
+      "IsOS": false
+    }
+  ],
+  "IsContainerScanning": false,
+  "ImageInfo": {
+    "OS": "",
+    "AllLayers": null,
+    "AllBaseImages": null
+  },
+  "LicenseSummary": {
+    "Summary": false,
+    "ShowViolations": false,
+    "LicenseCount": null
+  },
+  "VulnTypeSummary": {
+    "All": 2,
+    "OS": 0,
+    "Project": 2,
+    "Hidden": 0
+  },
+  "PackageTypeCount": {
+    "Regular": 2,
+    "Hidden": 0
+  },
+  "VulnCount": {
+    "AnalysisCount": {
+      "Regular": 2,
+      "Hidden": 0
+    },
+    "SeverityCount": {
+      "Critical": 0,
+      "High": 0,
+      "Medium": 0,
+      "Low": 0,
+      "Unknown": 2
+    },
+    "FixableCount": {
+      "Fixed": 0,
+      "UnFixed": 2
+    }
+  }
+}
+
+---
+
+[TestPrintOutputResults_WithVulnerabilities/one_source_with_two_packages_and_one_shared_vulnerability,_only_fixable_for_one_package - 1]
+{
+  "Ecosystems": [
+    {
+      "Name": "npm",
+      "Sources": [
+        {
+          "Name": "lockfile:<rootdir>/path/to/my/first/lockfile",
+          "Type": "lockfile",
+          "PackageTypeCount": {
+            "Regular": 2,
+            "Hidden": 0
+          },
+          "Packages": [
+            {
+              "Name": "mine1",
+              "OSPackageNames": [
+                ""
+              ],
+              "InstalledVersion": "1.2.3",
+              "Commit": "",
+              "FixedVersion": "1.2.4",
+              "RegularVulns": [
+                {
+                  "ID": "OSV-1",
+                  "GroupIDs": [
+                    "OSV-1"
+                  ],
+                  "Aliases": null,
+                  "Description": "Only fixed for one of the packages!",
+                  "IsFixable": true,
+                  "FixedVersion": "1.2.4",
+                  "VulnAnalysisType": 0,
+                  "SeverityRating": "UNKNOWN",
+                  "SeverityScore": "N/A",
+                  "EcosystemPriority": ""
+                }
+              ],
+              "HiddenVulns": [],
+              "LayerDetail": {
+                "LayerIndex": 0,
+                "LayerInfo": {
+                  "Index": 0,
+                  "LayerMetadata": {
+                    "diff_id": "",
+                    "command": "",
+                    "is_empty": false,
+                    "base_image_index": 0
+                  },
+                  "Count": {
+                    "AnalysisCount": {
+                      "Regular": 0,
+                      "Hidden": 0
+                    },
+                    "SeverityCount": {
+                      "Critical": 0,
+                      "High": 0,
+                      "Medium": 0,
+                      "Low": 0,
+                      "Unknown": 0
+                    },
+                    "FixableCount": {
+                      "Fixed": 0,
+                      "UnFixed": 0
+                    }
+                  }
+                },
+                "BaseImageInfo": {
+                  "Index": 0,
+                  "BaseImageInfo": null,
+                  "AllLayers": null,
+                  "Count": {
+                    "AnalysisCount": {
+                      "Regular": 0,
+                      "Hidden": 0
+                    },
+                    "SeverityCount": {
+                      "Critical": 0,
+                      "High": 0,
+                      "Medium": 0,
+                      "Low": 0,
+                      "Unknown": 0
+                    },
+                    "FixableCount": {
+                      "Fixed": 0,
+                      "UnFixed": 0
+                    }
+                  }
+                }
+              },
+              "VulnCount": {
+                "AnalysisCount": {
+                  "Regular": 1,
+                  "Hidden": 0
+                },
+                "SeverityCount": {
+                  "Critical": 0,
+                  "High": 0,
+                  "Medium": 0,
+                  "Low": 0,
+                  "Unknown": 1
+                },
+                "FixableCount": {
+                  "Fixed": 1,
+                  "UnFixed": 0
+                }
+              },
+              "Licenses": null,
+              "LicenseViolations": null
+            },
+            {
+              "Name": "mine2",
+              "OSPackageNames": [
+                ""
+              ],
+              "InstalledVersion": "3.2.5",
+              "Commit": "",
+              "FixedVersion": "No fix available",
+              "RegularVulns": [
+                {
+                  "ID": "OSV-1",
+                  "GroupIDs": [
+                    "OSV-1"
+                  ],
+                  "Aliases": null,
+                  "Description": "Only fixed for one of the packages!",
+                  "IsFixable": false,
+                  "FixedVersion": "No fix available",
+                  "VulnAnalysisType": 0,
+                  "SeverityRating": "UNKNOWN",
+                  "SeverityScore": "N/A",
+                  "EcosystemPriority": ""
+                }
+              ],
+              "HiddenVulns": [],
+              "LayerDetail": {
+                "LayerIndex": 0,
+                "LayerInfo": {
+                  "Index": 0,
+                  "LayerMetadata": {
+                    "diff_id": "",
+                    "command": "",
+                    "is_empty": false,
+                    "base_image_index": 0
+                  },
+                  "Count": {
+                    "AnalysisCount": {
+                      "Regular": 0,
+                      "Hidden": 0
+                    },
+                    "SeverityCount": {
+                      "Critical": 0,
+                      "High": 0,
+                      "Medium": 0,
+                      "Low": 0,
+                      "Unknown": 0
+                    },
+                    "FixableCount": {
+                      "Fixed": 0,
+                      "UnFixed": 0
+                    }
+                  }
+                },
+                "BaseImageInfo": {
+                  "Index": 0,
+                  "BaseImageInfo": null,
+                  "AllLayers": null,
+                  "Count": {
+                    "AnalysisCount": {
+                      "Regular": 0,
+                      "Hidden": 0
+                    },
+                    "SeverityCount": {
+                      "Critical": 0,
+                      "High": 0,
+                      "Medium": 0,
+                      "Low": 0,
+                      "Unknown": 0
+                    },
+                    "FixableCount": {
+                      "Fixed": 0,
+                      "UnFixed": 0
+                    }
+                  }
+                }
+              },
+              "VulnCount": {
+                "AnalysisCount": {
+                  "Regular": 1,
+                  "Hidden": 0
+                },
+                "SeverityCount": {
+                  "Critical": 0,
+                  "High": 0,
+                  "Medium": 0,
+                  "Low": 0,
+                  "Unknown": 1
+                },
+                "FixableCount": {
+                  "Fixed": 0,
+                  "UnFixed": 1
+                }
+              },
+              "Licenses": null,
+              "LicenseViolations": null
+            }
+          ],
+          "VulnCount": {
+            "AnalysisCount": {
+              "Regular": 2,
+              "Hidden": 0
+            },
+            "SeverityCount": {
+              "Critical": 0,
+              "High": 0,
+              "Medium": 0,
+              "Low": 0,
+              "Unknown": 2
+            },
+            "FixableCount": {
+              "Fixed": 1,
               "UnFixed": 1
             }
           },
@@ -6234,18 +7949,18 @@
     "LicenseCount": null
   },
   "VulnTypeSummary": {
-    "All": 1,
+    "All": 2,
     "OS": 0,
-    "Project": 1,
+    "Project": 2,
     "Hidden": 0
   },
   "PackageTypeCount": {
-    "Regular": 1,
+    "Regular": 2,
     "Hidden": 0
   },
   "VulnCount": {
     "AnalysisCount": {
-      "Regular": 1,
+      "Regular": 2,
       "Hidden": 0
     },
     "SeverityCount": {
@@ -6253,10 +7968,10 @@
       "High": 0,
       "Medium": 0,
       "Low": 0,
-      "Unknown": 1
+      "Unknown": 2
     },
     "FixableCount": {
-      "Fixed": 0,
+      "Fixed": 1,
       "UnFixed": 1
     }
   }
@@ -6298,7 +8013,8 @@
                   "FixedVersion": "No fix available",
                   "VulnAnalysisType": 0,
                   "SeverityRating": "UNKNOWN",
-                  "SeverityScore": "N/A"
+                  "SeverityScore": "N/A",
+                  "EcosystemPriority": ""
                 },
                 {
                   "ID": "OSV-3",
@@ -6311,7 +8027,8 @@
                   "FixedVersion": "No fix available",
                   "VulnAnalysisType": 0,
                   "SeverityRating": "UNKNOWN",
-                  "SeverityScore": "N/A"
+                  "SeverityScore": "N/A",
+                  "EcosystemPriority": ""
                 },
                 {
                   "ID": "OSV-4",
@@ -6324,7 +8041,22 @@
                   "FixedVersion": "No fix available",
                   "VulnAnalysisType": 0,
                   "SeverityRating": "UNKNOWN",
-                  "SeverityScore": "N/A"
+                  "SeverityScore": "N/A",
+                  "EcosystemPriority": ""
+                },
+                {
+                  "ID": "OSV-5",
+                  "GroupIDs": [
+                    "OSV-5"
+                  ],
+                  "Aliases": null,
+                  "Description": "界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界界",
+                  "IsFixable": false,
+                  "FixedVersion": "No fix available",
+                  "VulnAnalysisType": 0,
+                  "SeverityRating": "UNKNOWN",
+                  "SeverityScore": "N/A",
+                  "EcosystemPriority": ""
                 }
               ],
               "HiddenVulns": [],
@@ -6381,7 +8113,7 @@
               },
               "VulnCount": {
                 "AnalysisCount": {
-                  "Regular": 3,
+                  "Regular": 4,
                   "Hidden": 0
                 },
                 "SeverityCount": {
@@ -6389,11 +8121,11 @@
                   "High": 0,
                   "Medium": 0,
                   "Low": 0,
-                  "Unknown": 3
+                  "Unknown": 4
                 },
                 "FixableCount": {
                   "Fixed": 0,
-                  "UnFixed": 3
+                  "UnFixed": 4
                 }
               },
               "Licenses": null,
@@ -6419,7 +8151,8 @@
                   "FixedVersion": "No fix available",
                   "VulnAnalysisType": 0,
                   "SeverityRating": "UNKNOWN",
-                  "SeverityScore": "N/A"
+                  "SeverityScore": "N/A",
+                  "EcosystemPriority": ""
                 }
               ],
               "HiddenVulns": [],
@@ -6497,7 +8230,7 @@
           ],
           "VulnCount": {
             "AnalysisCount": {
-              "Regular": 4,
+              "Regular": 5,
               "Hidden": 0
             },
             "SeverityCount": {
@@ -6505,11 +8238,11 @@
               "High": 0,
               "Medium": 0,
               "Low": 0,
-              "Unknown": 4
+              "Unknown": 5
             },
             "FixableCount": {
               "Fixed": 0,
-              "UnFixed": 4
+              "UnFixed": 5
             }
           },
           "LicenseViolationsCount": 0
@@ -6530,9 +8263,9 @@
     "LicenseCount": null
   },
   "VulnTypeSummary": {
-    "All": 4,
+    "All": 5,
     "OS": 0,
-    "Project": 4,
+    "Project": 5,
     "Hidden": 0
   },
   "PackageTypeCount": {
@@ -6541,7 +8274,7 @@
   },
   "VulnCount": {
     "AnalysisCount": {
-      "Regular": 4,
+      "Regular": 5,
       "Hidden": 0
     },
     "SeverityCount": {
@@ -6549,186 +8282,11 @@
       "High": 0,
       "Medium": 0,
       "Low": 0,
-      "Unknown": 4
+      "Unknown": 5
     },
     "FixableCount": {
       "Fixed": 0,
-      "UnFixed": 4
-    }
-  }
-}
-
----
-
-[TestPrintOutputResults_WithVulnerabilities/one_source_with_workflow_command_injection_attempt_in_path - 1]
-{
-  "Ecosystems": [
-    {
-      "Name": "npm",
-      "Sources": [
-        {
-          "Name": "lockfile:dir/r::stop-commands::T/r::error::INJECTED/n::warning::pwn/lockfile",
-          "Type": "lockfile",
-          "PackageTypeCount": {
-            "Regular": 1,
-            "Hidden": 0
-          },
-          "Packages": [
-            {
-              "Name": "mine1",
-              "OSPackageNames": [
-                ""
-              ],
-              "InstalledVersion": "1.2.3",
-              "Commit": "",
-              "FixedVersion": "No fix available",
-              "RegularVulns": [
-                {
-                  "ID": "OSV-1",
-                  "GroupIDs": [
-                    "OSV-1"
-                  ],
-                  "Aliases": null,
-                  "Description": "Test vulnerability",
-                  "IsFixable": false,
-                  "FixedVersion": "No fix available",
-                  "VulnAnalysisType": 0,
-                  "SeverityRating": "UNKNOWN",
-                  "SeverityScore": "N/A"
-                }
-              ],
-              "HiddenVulns": [],
-              "LayerDetail": {
-                "LayerIndex": 0,
-                "LayerInfo": {
-                  "Index": 0,
-                  "LayerMetadata": {
-                    "diff_id": "",
-                    "command": "",
-                    "is_empty": false,
-                    "base_image_index": 0
-                  },
-                  "Count": {
-                    "AnalysisCount": {
-                      "Regular": 0,
-                      "Hidden": 0
-                    },
-                    "SeverityCount": {
-                      "Critical": 0,
-                      "High": 0,
-                      "Medium": 0,
-                      "Low": 0,
-                      "Unknown": 0
-                    },
-                    "FixableCount": {
-                      "Fixed": 0,
-                      "UnFixed": 0
-                    }
-                  }
-                },
-                "BaseImageInfo": {
-                  "Index": 0,
-                  "BaseImageInfo": null,
-                  "AllLayers": null,
-                  "Count": {
-                    "AnalysisCount": {
-                      "Regular": 0,
-                      "Hidden": 0
-                    },
-                    "SeverityCount": {
-                      "Critical": 0,
-                      "High": 0,
-                      "Medium": 0,
-                      "Low": 0,
-                      "Unknown": 0
-                    },
-                    "FixableCount": {
-                      "Fixed": 0,
-                      "UnFixed": 0
-                    }
-                  }
-                }
-              },
-              "VulnCount": {
-                "AnalysisCount": {
-                  "Regular": 1,
-                  "Hidden": 0
-                },
-                "SeverityCount": {
-                  "Critical": 0,
-                  "High": 0,
-                  "Medium": 0,
-                  "Low": 0,
-                  "Unknown": 1
-                },
-                "FixableCount": {
-                  "Fixed": 0,
-                  "UnFixed": 1
-                }
-              },
-              "Licenses": null,
-              "LicenseViolations": null
-            }
-          ],
-          "VulnCount": {
-            "AnalysisCount": {
-              "Regular": 1,
-              "Hidden": 0
-            },
-            "SeverityCount": {
-              "Critical": 0,
-              "High": 0,
-              "Medium": 0,
-              "Low": 0,
-              "Unknown": 1
-            },
-            "FixableCount": {
-              "Fixed": 0,
-              "UnFixed": 1
-            }
-          },
-          "LicenseViolationsCount": 0
-        }
-      ],
-      "IsOS": false
-    }
-  ],
-  "IsContainerScanning": false,
-  "ImageInfo": {
-    "OS": "",
-    "AllLayers": null,
-    "AllBaseImages": null
-  },
-  "LicenseSummary": {
-    "Summary": false,
-    "ShowViolations": false,
-    "LicenseCount": null
-  },
-  "VulnTypeSummary": {
-    "All": 1,
-    "OS": 0,
-    "Project": 1,
-    "Hidden": 0
-  },
-  "PackageTypeCount": {
-    "Regular": 1,
-    "Hidden": 0
-  },
-  "VulnCount": {
-    "AnalysisCount": {
-      "Regular": 1,
-      "Hidden": 0
-    },
-    "SeverityCount": {
-      "Critical": 0,
-      "High": 0,
-      "Medium": 0,
-      "Low": 0,
-      "Unknown": 1
-    },
-    "FixableCount": {
-      "Fixed": 0,
-      "UnFixed": 1
+      "UnFixed": 5
     }
   }
 }
@@ -6768,8 +8326,9 @@
                   "IsFixable": false,
                   "FixedVersion": "No fix available",
                   "VulnAnalysisType": 0,
-                  "SeverityRating": "UNKNOWN",
-                  "SeverityScore": "N/A"
+                  "SeverityRating": "CRITICAL",
+                  "SeverityScore": "9.8",
+                  "EcosystemPriority": ""
                 }
               ],
               "HiddenVulns": [],
@@ -6830,11 +8389,11 @@
                   "Hidden": 0
                 },
                 "SeverityCount": {
-                  "Critical": 0,
+                  "Critical": 1,
                   "High": 0,
                   "Medium": 0,
                   "Low": 0,
-                  "Unknown": 1
+                  "Unknown": 0
                 },
                 "FixableCount": {
                   "Fixed": 0,
@@ -6851,11 +8410,11 @@
               "Hidden": 0
             },
             "SeverityCount": {
-              "Critical": 0,
+              "Critical": 1,
               "High": 0,
               "Medium": 0,
               "Low": 0,
-              "Unknown": 1
+              "Unknown": 0
             },
             "FixableCount": {
               "Fixed": 0,
@@ -7004,11 +8563,11 @@
       "Hidden": 0
     },
     "SeverityCount": {
-      "Critical": 0,
+      "Critical": 1,
       "High": 0,
       "Medium": 0,
       "Low": 0,
-      "Unknown": 1
+      "Unknown": 0
     },
     "FixableCount": {
       "Fixed": 0,
@@ -7053,7 +8612,8 @@
                   "FixedVersion": "No fix available",
                   "VulnAnalysisType": 0,
                   "SeverityRating": "UNKNOWN",
-                  "SeverityScore": "N/A"
+                  "SeverityScore": "N/A",
+                  "EcosystemPriority": ""
                 }
               ],
               "HiddenVulns": [],
@@ -7176,7 +8736,8 @@
                   "FixedVersion": "No fix available",
                   "VulnAnalysisType": 0,
                   "SeverityRating": "UNKNOWN",
-                  "SeverityScore": "N/A"
+                  "SeverityScore": "N/A",
+                  "EcosystemPriority": ""
                 }
               ],
               "HiddenVulns": [],

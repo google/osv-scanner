@@ -52,7 +52,7 @@ When enabled, the output reports deprecated packages as follows:
 - **Table, Markdown, HTML**: A dedicated section listing deprecated packages.
 - **JSON**: A `deprecated` field in the `package` object.
 - **SARIF**: A "Deprecated" column in the "Affected Packages" table.
-- **CycloneDX**: A `deprecated` property in `component`.
+- **CycloneDX**: An `osv:deprecated` property in `component`.
 
 If no deprecated packages are detected, the corresponding section or field is omitted.
 
