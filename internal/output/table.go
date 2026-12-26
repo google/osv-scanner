@@ -8,7 +8,7 @@ import (
 
 	"github.com/google/osv-scalibr/inventory/osvecosystem"
 	depgroups "github.com/google/osv-scanner/v2/internal/utility/depgroup"
-	"github.com/google/osv-scanner/v2/internal/utility/results"
+	// "github.com/google/osv-scanner/v2/internal/utility/results"
 	"github.com/google/osv-scanner/v2/internal/utility/severity"
 	"github.com/google/osv-scanner/v2/pkg/models"
 	"github.com/ossf/osv-schema/bindings/go/osvschema"
@@ -278,95 +278,196 @@ type tbInnerResponse struct {
 	shouldMerge bool
 }
 
+// func tableBuilderInner(result Result, vulnAnalysisType VulnAnalysisType) []tbInnerResponse {
+// 	allOutputRows := []tbInnerResponse{}
+// 	workingDir := mustGetWorkingDirectory()
+
+// 	for _, eco := range result.Ecosystems {
+// 		for _, source := range eco.Sources {
+// 			for _, pkg := range source.Packages {
+// 				everything := make([]VulnResult, 0, len(pkg.RegularVulns)+len(pkg.HiddenVulns))
+
+// 				everything = append(everything, pkg.RegularVulns...)
+// 				everything = append(everything, pkg.HiddenVulns...)
+
+// 				for _, vuln := range everything {
+// 					outputRow := make(table.Row, 0, 5)
+// 					shouldMerge := false
+
+// 					var links []string
+
+// 					if vuln.VulnAnalysisType != vulnAnalysisType {
+// 						continue
+// 					}
+
+// 					for _, id := range vuln.GroupIDs {
+// 						links = append(links, OSVBaseVulnerabilityURL+text.Bold.Sprintf("%s", id))
+// 						// For container scanning results, if there is a DSA, then skip printing its sub-CVEs.
+// 						if strings.Split(id, "-")[0] == "DSA" {
+// 							break
+// 						}
+// 					}
+
+// 					outputRow = append(outputRow, strings.Join(links, "\n"))
+
+// 					// todo: this is just to make the snapshots pass without change
+// 					if vuln.SeverityScore == "N/A" {
+// 						outputRow = append(outputRow, "")
+// 					} else {
+// 						outputRow = append(outputRow, vuln.SeverityScore)
+// 					}
+
+// 					if eco.Name == "" && pkg.Commit != "" {
+// 						pkgCommitStr := results.PkgToString(models.PackageInfo{
+// 							Name:    pkg.Name,
+// 							Commit:  pkg.Commit,
+// 							Version: pkg.InstalledVersion,
+// 						})
+// 						outputRow = append(outputRow, "GIT", pkgCommitStr, pkgCommitStr)
+// 						shouldMerge = true
+// 					} else {
+// 						outputRow = append(outputRow, eco.Name)
+
+// 						name := pkg.Name
+
+// 						// TODO(#1646): Migrate this earlier to the result struct directly
+// 						if depgroups.IsDevGroup(osvecosystem.MustParse(eco.Name).Ecosystem, pkg.DepGroups) {
+// 							name += " (dev)"
+// 						}
+// 						outputRow = append(outputRow, name)
+// 						outputRow = append(outputRow, pkg.InstalledVersion)
+// 					}
+
+// 					if vuln.IsFixable {
+// 						outputRow = append(outputRow, vuln.FixedVersion)
+// 					} 
+// 					// else {
+// 					// 	outputRow = append(outputRow, "--")
+// 					// }
+
+// 					// todo: see if we want to start including any of this information
+// 					p := strings.TrimPrefix(source.Name, ":")
+// 					p = strings.TrimPrefix(p, string(source.Type))
+// 					p = strings.TrimPrefix(p, ":")
+// 					p = strings.TrimPrefix(p, filepath.ToSlash(workingDir))
+// 					p = strings.TrimPrefix(p, "/")
+
+// 					// p is user-controlled; sanitize \r/\n before printing to prevent
+// 					// GitHub Actions workflow command injection.
+// 					outputRow = append(outputRow, SanitizeForWorkflowCommand(p))
+
+// 					allOutputRows = append(allOutputRows, tbInnerResponse{
+// 						row:         outputRow,
+// 						shouldMerge: shouldMerge,
+// 					})
+// 				}
+// 			}
+// 		}
+// 	}
+
+// 	return allOutputRows
+// }
 func tableBuilderInner(result Result, vulnAnalysisType VulnAnalysisType) []tbInnerResponse {
 	allOutputRows := []tbInnerResponse{}
 	workingDir := mustGetWorkingDirectory()
+
+	// Package-wise grouping map banate hain taaki duplicates khatam hon
+	type pkgKey struct {
+		name    string
+		version string
+		eco     string
+	}
+	
+	// Track consolidated data per package
+	type consolidatedVuln struct {
+		links        []string
+		maxSeverity  string
+		eco          string
+		packageName  string
+		installedVer string
+		fixedVer     string
+		sourcePath   string
+		shouldMerge  bool
+	}
+
+	grouped := make(map[pkgKey]*consolidatedVuln)
 
 	for _, eco := range result.Ecosystems {
 		for _, source := range eco.Sources {
 			for _, pkg := range source.Packages {
 				everything := make([]VulnResult, 0, len(pkg.RegularVulns)+len(pkg.HiddenVulns))
-
 				everything = append(everything, pkg.RegularVulns...)
 				everything = append(everything, pkg.HiddenVulns...)
 
 				for _, vuln := range everything {
-					outputRow := make(table.Row, 0, 5)
-					shouldMerge := false
-
-					var links []string
-
 					if vuln.VulnAnalysisType != vulnAnalysisType {
 						continue
 					}
 
+					name := pkg.Name
+					if depgroups.IsDevGroup(osvecosystem.MustParse(eco.Name).Ecosystem, pkg.DepGroups) {
+						name += " (dev)"
+					}
+
+					key := pkgKey{name: name, version: pkg.InstalledVersion, eco: eco.Name}
+
+					if _, exists := grouped[key]; !exists {
+						grouped[key] = &consolidatedVuln{
+							eco:          eco.Name,
+							packageName:  name,
+							installedVer: pkg.InstalledVersion,
+							fixedVer:     vuln.FixedVersion,
+							maxSeverity:  vuln.SeverityScore,
+							sourcePath:   source.Name,
+						}
+					}
+
+					// Links collect karein
 					for _, id := range vuln.GroupIDs {
-						links = append(links, OSVBaseVulnerabilityURL+text.Bold.Sprintf("%s", id))
-						// For container scanning results, if there is a DSA, then skip printing its sub-CVEs.
-						if strings.Split(id, "-")[0] == "DSA" {
-							break
+						grouped[key].links = append(grouped[key].links, OSVBaseVulnerabilityURL+id)
+					}
+
+					// Yahan aap logic laga sakte hain ke agar naya fixed version zyada/latest hai toh update kardein
+					// (Simple approach: latest/higher string comparison ya pehla available fix)
+					if vuln.FixedVersion != "" && vuln.FixedVersion != "--" {
+						if grouped[key].fixedVer == "" || grouped[key].fixedVer == "--" {
+							grouped[key].fixedVer = vuln.FixedVersion
 						}
 					}
-
-					outputRow = append(outputRow, strings.Join(links, "\n"))
-
-					// todo: this is just to make the snapshots pass without change
-					if vuln.SeverityScore == "N/A" {
-						outputRow = append(outputRow, "")
-					} else {
-						outputRow = append(outputRow, vuln.SeverityScore)
-					}
-
-					if eco.Name == "" && pkg.Commit != "" {
-						pkgCommitStr := results.PkgToString(models.PackageInfo{
-							Name:    pkg.Name,
-							Commit:  pkg.Commit,
-							Version: pkg.InstalledVersion,
-						})
-						outputRow = append(outputRow, "GIT", pkgCommitStr, pkgCommitStr)
-						shouldMerge = true
-					} else {
-						outputRow = append(outputRow, eco.Name)
-
-						name := pkg.Name
-
-						// TODO(#1646): Migrate this earlier to the result struct directly
-						if depgroups.IsDevGroup(osvecosystem.MustParse(eco.Name).Ecosystem, pkg.DepGroups) {
-							name += " (dev)"
-						}
-						outputRow = append(outputRow, name)
-						outputRow = append(outputRow, pkg.InstalledVersion)
-					}
-
-					if vuln.IsFixable {
-						outputRow = append(outputRow, vuln.FixedVersion)
-					} else {
-						outputRow = append(outputRow, "--")
-					}
-
-					// todo: see if we want to start including any of this information
-					p := strings.TrimPrefix(source.Name, ":")
-					p = strings.TrimPrefix(p, string(source.Type))
-					p = strings.TrimPrefix(p, ":")
-					p = strings.TrimPrefix(p, filepath.ToSlash(workingDir))
-					p = strings.TrimPrefix(p, "/")
-
-					// p is user-controlled; sanitize \r/\n before printing to prevent
-					// GitHub Actions workflow command injection.
-					outputRow = append(outputRow, SanitizeForWorkflowCommand(p))
-
-					allOutputRows = append(allOutputRows, tbInnerResponse{
-						row:         outputRow,
-						shouldMerge: shouldMerge,
-					})
 				}
 			}
 		}
 	}
 
+	// Grouped data ko final output rows mein convert karte hain
+	for _, item := range grouped {
+		outputRow := make(table.Row, 0, 5)
+
+		// Links join karein ya summary dikhayein
+		outputRow = append(outputRow, strings.Join(item.links, "\n"))
+		outputRow = append(outputRow, item.maxSeverity)
+		outputRow = append(outputRow, item.eco)
+		outputRow = append(outputRow, item.packageName)
+		outputRow = append(outputRow, item.installedVer)
+
+		if item.fixedVer != "" {
+			outputRow = append(outputRow, item.fixedVer)
+		} else {
+			outputRow = append(outputRow, "--")
+		}
+
+		p := strings.TrimPrefix(item.sourcePath, ":")
+		p = strings.TrimPrefix(p, filepath.ToSlash(workingDir))
+		outputRow = append(outputRow, SanitizeForWorkflowCommand(p))
+
+		allOutputRows = append(allOutputRows, tbInnerResponse{
+			row:         outputRow,
+			shouldMerge: false,
+		})
+	}
+
 	return allOutputRows
 }
-
 func MaxSeverity(group models.GroupInfo, pkg models.PackageVulns) string {
 	var maxSeverity float64 = -1
 	for _, vulnID := range group.IDs {
