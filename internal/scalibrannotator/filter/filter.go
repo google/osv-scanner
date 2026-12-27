@@ -94,6 +94,26 @@ func (a *Annotator) Annotate(_ context.Context, _ *annotator.ScanInput, results 
 	for _, psr := range sorted {
 		parsedPkg := osvutil.ParsePackage(psr)
 
+		// Package ignore overrides take precedence over --all-packages, including
+		// for unscannable packages such as local Go replacements and unpinned
+		// dependencies. Check them before those packages are kept for output.
+		if a.configManager != nil {
+			configToUse := a.configManager.Get(imodels.Location(psr))
+			if ignoreLine := configToUse.FindIgnorePackageOverride(psr); ignoreLine != nil {
+				ignoredCount++
+				pkgString := fmt.Sprintf("%s/%s/%s", parsedPkg.Ecosystem.String(), parsedPkg.Name, parsedPkg.Version)
+				reason := ignoreLine.Reason
+				if reason == "" {
+					reason = "(no reason given)"
+				}
+				infos = append(infos, fmt.Sprintf("Package %s has been filtered out because: %s", pkgString, reason))
+
+				ignoreLine.MarkAsUsed()
+
+				continue
+			}
+		}
+
 		// 1. Filter Unscannable Packages
 		isScannable := false
 		switch {
@@ -141,24 +161,6 @@ func (a *Annotator) Annotate(_ context.Context, _ *annotator.ScanInput, results 
 			nonContainerRelevantCount++
 
 			continue
-		}
-
-		// 3. Filter Ignored Packages according to config
-		if a.configManager != nil {
-			configToUse := a.configManager.Get(imodels.Location(psr))
-			if ignoreLine := configToUse.FindIgnorePackageOverride(psr); ignoreLine != nil {
-				ignoredCount++
-				pkgString := fmt.Sprintf("%s/%s/%s", parsedPkg.Ecosystem.String(), parsedPkg.Name, parsedPkg.Version)
-				reason := ignoreLine.Reason
-				if reason == "" {
-					reason = "(no reason given)"
-				}
-				infos = append(infos, fmt.Sprintf("Package %s has been filtered out because: %s", pkgString, reason))
-
-				ignoreLine.MarkAsUsed()
-
-				continue
-			}
 		}
 
 		// 4. Filter or override the Go stdlib version according to config
