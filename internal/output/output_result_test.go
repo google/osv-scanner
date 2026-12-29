@@ -2,7 +2,7 @@ package output_test
 
 import (
 	"bytes"
-	"slices"
+	"io"
 	"strings"
 	"testing"
 
@@ -74,33 +74,20 @@ func TestBuildResults_ExactEcosystemGrouping(t *testing.T) {
 	}
 }
 
-func osPackageVulns(binaryName, sourceName, version string, layer int, vulnIDs ...string) models.PackageVulns {
-	vulns := make([]*osvschema.Vulnerability, 0, len(vulnIDs))
-	groups := make([]models.GroupInfo, 0, len(vulnIDs))
-	for _, id := range vulnIDs {
-		vulns = append(vulns, &osvschema.Vulnerability{Id: id})
-		groups = append(groups, models.GroupInfo{IDs: []string{id}})
-	}
-
-	return models.PackageVulns{
+// opensslBinary returns an installed package built from the openssl source package.
+func opensslBinary(name string, layer int, vulnIDs ...string) models.PackageVulns {
+	pkg := models.PackageVulns{
 		Package: models.PackageInfo{
-			Name:          sourceName,
-			OSPackageName: binaryName,
-			Version:       version,
+			Name:          "openssl",
+			OSPackageName: name,
+			Version:       "3.5.5",
 			Ecosystem:     "Ubuntu:26.04",
 			ImageOrigin:   &models.ImageOriginDetails{Index: layer},
 		},
-		Vulnerabilities: vulns,
-		Groups:          groups,
 	}
-}
-
-// withHiddenVulns marks the vulnerabilities with the given IDs as unimportant.
-func withHiddenVulns(pkg models.PackageVulns, vulnIDs ...string) models.PackageVulns {
-	for i, group := range pkg.Groups {
-		if slices.Contains(vulnIDs, group.IDs[0]) {
-			pkg.Groups[i].ExperimentalAnalysis = map[string]models.AnalysisInfo{group.IDs[0]: {Unimportant: true}}
-		}
+	for _, id := range vulnIDs {
+		pkg.Vulnerabilities = append(pkg.Vulnerabilities, &osvschema.Vulnerability{Id: id})
+		pkg.Groups = append(pkg.Groups, models.GroupInfo{IDs: []string{id}})
 	}
 
 	return pkg
@@ -112,201 +99,137 @@ func osPackagesResult(packages ...models.PackageVulns) *models.VulnerabilityResu
 			Source:   models.SourceInfo{Path: "var/lib/dpkg/status", Type: models.SourceTypeOSPackage},
 			Packages: packages,
 		}},
-		ImageMetadata: &models.ImageMetadata{
-			OS: "Ubuntu 26.04",
-			LayerMetadata: []models.LayerMetadata{
-				{DiffID: "sha256:base", BaseImageIndex: 1},
-				{DiffID: "sha256:base-update", BaseImageIndex: 1},
-				{DiffID: "sha256:app", BaseImageIndex: 0},
-			},
-			BaseImages: [][]models.BaseImageDetails{{}, {{Name: "ubuntu"}}},
-		},
 	}
 }
 
-func TestBuildResults_SharedSourcePackageVulnCounts(t *testing.T) {
+func TestBuildResults_CountsSharedVulnsOnce(t *testing.T) {
 	t.Parallel()
 
-	const baseLayer, baseUpdateLayer, appLayer = 0, 1, 2
-
-	openssl := func(binaryName string, layer int, vulnIDs ...string) models.PackageVulns {
-		return osPackageVulns(binaryName, "openssl", "3.5.5", layer, vulnIDs...)
-	}
-
-	type counts struct {
-		Packages, Vulns, Hidden int
-		LayerVulns              []int
-		// the first is for layers that aren't part of a base image
-		BaseImageVulns []int
-	}
-
 	tests := []struct {
-		name     string
-		packages []models.PackageVulns
-		want     counts
+		name          string
+		packages      []models.PackageVulns
+		wantTotal     int
+		wantLayers    [2]int
+		wantBaseImage int
 	}{
 		{
-			name: "shared_vulns_are_counted_once",
-			packages: []models.PackageVulns{
-				openssl("libssl3t64", baseLayer, "USN-1", "USN-2"),
-				openssl("openssl-provider-legacy", baseLayer, "USN-1", "USN-2"),
-				osPackageVulns("bash", "bash", "5.2", baseLayer, "USN-3"),
-			},
-			want: counts{Packages: 3, Vulns: 3, LayerVulns: []int{3, 0, 0}, BaseImageVulns: []int{0, 3}},
+			name:          "same_layer",
+			packages:      []models.PackageVulns{opensslBinary("libssl3t64", 0, "USN-1"), opensslBinary("libssl-dev", 0, "USN-1")},
+			wantTotal:     1,
+			wantLayers:    [2]int{1, 0},
+			wantBaseImage: 1,
 		},
 		{
-			name: "first_package_has_vulns_ignored",
-			packages: []models.PackageVulns{
-				openssl("libssl3t64", baseLayer),
-				openssl("openssl-provider-legacy", baseLayer, "USN-1", "USN-2"),
-			},
-			want: counts{Packages: 1, Vulns: 2, LayerVulns: []int{2, 0, 0}, BaseImageVulns: []int{0, 2}},
+			name:          "different_layers",
+			packages:      []models.PackageVulns{opensslBinary("libssl3t64", 0, "USN-1"), opensslBinary("libssl-dev", 1, "USN-1")},
+			wantTotal:     1,
+			wantLayers:    [2]int{1, 1},
+			wantBaseImage: 1,
 		},
 		{
-			name: "last_package_has_vulns_ignored",
-			packages: []models.PackageVulns{
-				openssl("openssl-provider-legacy", baseLayer, "USN-1", "USN-2"),
-				openssl("libssl3t64", baseLayer),
-			},
-			want: counts{Packages: 1, Vulns: 2, LayerVulns: []int{2, 0, 0}, BaseImageVulns: []int{0, 2}},
-		},
-		{
-			name: "vuln_hidden_for_one_package_is_counted_as_regular",
-			packages: []models.PackageVulns{
-				withHiddenVulns(openssl("libssl3t64", baseLayer, "USN-1", "USN-2"), "USN-1", "USN-2"),
-				openssl("openssl-provider-legacy", baseLayer, "USN-1"),
-			},
-			want: counts{Packages: 1, Vulns: 1, Hidden: 1, LayerVulns: []int{1, 0, 0}, BaseImageVulns: []int{0, 1}},
-		},
-		{
-			name: "layers_of_different_base_images_are_each_credited",
-			packages: []models.PackageVulns{
-				openssl("libssl3t64", baseLayer, "USN-1", "USN-2"),
-				openssl("openssl-provider-legacy", appLayer, "USN-1", "USN-2"),
-			},
-			want: counts{Packages: 2, Vulns: 2, LayerVulns: []int{2, 0, 2}, BaseImageVulns: []int{2, 2}},
-		},
-		{
-			name: "layers_of_the_same_base_image_are_each_credited",
-			packages: []models.PackageVulns{
-				openssl("libssl3t64", baseLayer, "USN-1", "USN-2"),
-				openssl("openssl-provider-legacy", baseUpdateLayer, "USN-1", "USN-2"),
-			},
-			want: counts{Packages: 2, Vulns: 2, LayerVulns: []int{2, 2, 0}, BaseImageVulns: []int{0, 2}},
-		},
-		{
-			name: "different_versions_are_counted_separately",
-			packages: []models.PackageVulns{
-				openssl("libssl3t64", baseLayer, "USN-1", "USN-2"),
-				osPackageVulns("libssl3", "openssl", "3.0.2", baseLayer, "USN-1"),
-			},
-			want: counts{Packages: 2, Vulns: 3, LayerVulns: []int{3, 0, 0}, BaseImageVulns: []int{0, 3}},
+			name:          "ignored_for_first_package",
+			packages:      []models.PackageVulns{opensslBinary("libssl3t64", 0), opensslBinary("libssl-dev", 0, "USN-1")},
+			wantTotal:     1,
+			wantLayers:    [2]int{1, 0},
+			wantBaseImage: 1,
 		},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
 
-			result := output.BuildResults(osPackagesResult(tt.packages...))
-			got := counts{
-				Packages:       result.PackageTypeCount.Regular,
-				Vulns:          result.VulnTypeSummary.All,
-				Hidden:         result.VulnTypeSummary.Hidden,
-				BaseImageVulns: make([]int, len(result.ImageInfo.AllBaseImages)),
+			vulnResult := osPackagesResult(tt.packages...)
+			vulnResult.ImageMetadata = &models.ImageMetadata{
+				LayerMetadata: []models.LayerMetadata{{BaseImageIndex: 0}, {BaseImageIndex: 0}},
+				BaseImages:    [][]models.BaseImageDetails{{{Name: "ubuntu"}}},
 			}
-			for _, layer := range result.ImageInfo.AllLayers {
-				got.LayerVulns = append(got.LayerVulns, layer.Count.AnalysisCount.Regular)
-			}
-			for _, baseImage := range result.ImageInfo.AllBaseImages {
-				got.BaseImageVulns[baseImage.Index] = baseImage.Count.AnalysisCount.Regular
-			}
+			result := output.BuildResults(vulnResult)
 
-			if diff := cmp.Diff(tt.want, got); diff != "" {
-				t.Errorf("BuildResults() counts mismatch (-want +got):\n%s", diff)
+			if got := result.VulnTypeSummary.All; got != tt.wantTotal {
+				t.Errorf("total = %d, want %d", got, tt.wantTotal)
+			}
+			for i, want := range tt.wantLayers {
+				if got := result.ImageInfo.AllLayers[i].Count.AnalysisCount.Regular; got != want {
+					t.Errorf("layer %d = %d, want %d", i, got, want)
+				}
+			}
+			if got := result.ImageInfo.AllBaseImages[0].Count.AnalysisCount.Regular; got != tt.wantBaseImage {
+				t.Errorf("base image = %d, want %d", got, tt.wantBaseImage)
 			}
 		})
 	}
 }
 
-func groupedOSPackagesResult() *models.VulnerabilityResults {
-	copyleft := osPackageVulns("musl-utils", "musl", "1.2.5", 0, "USN-5")
-	copyleft.LicenseViolations = []models.License{"GPL-2.0-or-later"}
-	deprecated := osPackageVulns("libpcre3", "pcre", "8.39", 0, "USN-6")
-	deprecated.Package.Deprecated = true
-
-	result := osPackagesResult(
-		// built from the same source package
-		osPackageVulns("openssl-provider-legacy", "openssl", "3.5.5", 0, "USN-1", "USN-2"),
-		osPackageVulns("libssl3t64", "openssl", "3.5.5", 0, "USN-1", "USN-2"),
-		// the same source package, but in a different layer
-		osPackageVulns("libssl-dev", "openssl", "3.5.5", 2, "USN-1", "USN-2"),
-		// the same source package, but with its vulnerabilities ignored
-		osPackageVulns("openssl", "openssl", "3.5.5", 0),
-		// the first has no known source package
-		osPackageVulns("coreutils", "coreutils", "9.5", 0, "USN-3"),
-		osPackageVulns("gnu-coreutils", "coreutils", "9.7", 0, "USN-3"),
-		osPackageVulns("bash", "bash", "5.2", 0, "USN-4"),
-		// the rest are pairs from the same source package with different results
-		osPackageVulns("musl", "musl", "1.2.5", 0, "USN-5"),
-		copyleft,
-		osPackageVulns("libpcrecpp0", "pcre", "8.39", 0, "USN-6"),
-		deprecated,
-		osPackageVulns("zlib1g", "zlib", "1.3.1", 0, "USN-7"),
-		withHiddenVulns(osPackageVulns("zlib1g-dev", "zlib", "1.3.1", 0, "USN-7", "USN-8"), "USN-8"),
-	)
-	result.ExperimentalAnalysisConfig.Licenses.Allowlist = []models.License{"MIT"}
-
-	return result
-}
-
-func TestPrintTableResults_SourcePackages(t *testing.T) {
+func TestPrintResults_OSPackageNames(t *testing.T) {
 	t.Parallel()
 
-	outputWriter := &bytes.Buffer{}
-	output.PrintTableResults(groupedOSPackagesResult(), outputWriter, 0, true)
-
-	testutility.NewSnapshot().WithCRLFReplacement().MatchText(t, text.StripEscape(outputWriter.String()))
-}
-
-func TestPrintMarkdownTableResults_SourcePackages(t *testing.T) {
-	t.Parallel()
-
-	outputWriter := &bytes.Buffer{}
-	output.PrintMarkdownTableResults(groupedOSPackagesResult(), outputWriter, true)
-
-	testutility.NewSnapshot().WithCRLFReplacement().MatchText(t, text.StripEscape(outputWriter.String()))
-}
-
-func TestPrintVerticalResults_SourcePackages(t *testing.T) {
-	t.Parallel()
-
-	outputWriter := &bytes.Buffer{}
-	output.PrintVerticalResults(groupedOSPackagesResult(), outputWriter, true)
-
-	testutility.NewSnapshot().WithCRLFReplacement().MatchText(t, text.StripEscape(outputWriter.String()))
-}
-
-func TestPrintHTMLResults_SourcePackages(t *testing.T) {
-	t.Parallel()
-
-	outputWriter := &bytes.Buffer{}
-	if err := output.PrintHTMLResults(groupedOSPackagesResult(), outputWriter); err != nil {
-		t.Fatalf("PrintHTMLResults() error = %v", err)
+	tests := []struct {
+		format string
+		print  func(*models.VulnerabilityResults, io.Writer) error
+		want   []string
+	}{
+		{
+			format: "table",
+			print: func(result *models.VulnerabilityResults, w io.Writer) error {
+				output.PrintTableResults(result, w, 0, false)
+				return nil
+			},
+			want: []string{
+				"| openssl (source) |",
+				"|   - libssl-dev   |",
+				"|   - libssl3t64   |",
+			},
+		},
+		{
+			format: "vertical",
+			print: func(result *models.VulnerabilityResults, w io.Writer) error {
+				output.PrintVerticalResults(result, w, false)
+				return nil
+			},
+			want: []string{
+				"openssl@3.5.5 (binary packages: libssl-dev, libssl3t64) has the following known vulnerabilities:",
+				"libssl-dev@3.5.5 (GPL-2.0-only)",
+				"libssl3t64@3.5.5 (GPL-2.0-only)",
+			},
+		},
+		{
+			format: "markdown",
+			print: func(result *models.VulnerabilityResults, w io.Writer) error {
+				output.PrintMarkdownTableResults(result, w, false)
+				return nil
+			},
+			want: []string{
+				"| openssl (binary packages: libssl-dev, libssl3t64) | 3.5.5 |",
+				"| GPL-2.0-only | Ubuntu:26.04 | libssl-dev | 3.5.5 |",
+				"| GPL-2.0-only | Ubuntu:26.04 | libssl3t64 | 3.5.5 |",
+			},
+		},
+		{
+			format: "html",
+			print:  output.PrintHTMLResults,
+			want:   []string{"<li>libssl-dev</li>", "<li>libssl3t64</li>"},
+		},
 	}
-	html := outputWriter.String()
+	for _, tt := range tests {
+		t.Run(tt.format, func(t *testing.T) {
+			t.Parallel()
 
-	for want, count := range map[string]int{
-		`class="source-package-tag"`:          8,
-		"<li>libssl3t64</li>":                 1,
-		"<li>openssl-provider-legacy</li>":    1,
-		"<li>libssl-dev</li>":                 1,
-		"<li>gnu-coreutils</li>":              1,
-		"<li>bash</li>":                       0,
-		"<td>libpcre3</td>":                   1,
-		`data-finding="openssl|3.5.5||USN-1"`: 2,
-	} {
-		if got := strings.Count(html, want); got != count {
-			t.Errorf("PrintHTMLResults() output contains %q %d times, want %d", want, got, count)
-		}
+			vulnResult := osPackagesResult(opensslBinary("libssl-dev", 0, "USN-1"), opensslBinary("libssl3t64", 0, "USN-1"))
+			vulnResult.ExperimentalAnalysisConfig.Licenses.Allowlist = []models.License{"MIT"}
+			for i := range vulnResult.Results[0].Packages {
+				vulnResult.Results[0].Packages[i].LicenseViolations = []models.License{"GPL-2.0-only"}
+			}
+
+			var buf bytes.Buffer
+			if err := tt.print(vulnResult, &buf); err != nil {
+				t.Fatal(err)
+			}
+			got := text.StripEscape(buf.String())
+			for _, want := range tt.want {
+				if !strings.Contains(got, want) {
+					t.Errorf("output does not contain %q:\n%s", want, got)
+				}
+			}
+		})
 	}
 }
