@@ -2,13 +2,14 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:recommended"],
   "timezone": "Australia/Sydney",
-  "schedule": ["before 6am on monday"],
+  "schedule": ["* * * * 0", "* 0-8 * * 1"],
   "labels": ["dependencies"],
   "postUpdateOptions": ["gomodTidy"],
   "osvVulnerabilityAlerts": true,
   "minimumReleaseAge": "7 days",
   "lockFileMaintenance": {
-    "enabled": true
+    "enabled": true,
+    "schedule": ["* * * * 0", "* 0-8 * * 1"]
   },
   "packageRules": [
     {
