@@ -1323,6 +1323,161 @@ You can also view the full vulnerability list in your terminal with: `osv-scanne
 
 ---
 
+[TestCommand_OCIImage/os_packages_markdown - 1 - stdout]
+Scanning local image tarball "./testdata/test-node_modules-npm-empty.tar"
+
+Container Scanning Result (Alpine Linux v3.19) (Based on "node" image):
+Total 7 packages affected by 18 known vulnerabilities (3 Critical, 4 High, 9 Medium, 2 Low, 0 Unknown) from 1 ecosystem.
+18 vulnerabilities can be fixed.
+
+| OSV URL | CVSS | Ecosystem | Package | Version | Fixed Version | Source |
+| --- | --- | --- | --- | --- | --- | --- |
+| https://osv.dev/ALPINE-CVE-2023-42363 | 5.5 | Alpine:v3.19 | busybox (binary packages: busybox, busybox-binsh, ssl_client) | 1.36.1-r15 | 1.36.1-r17 | lib/apk/db/installed |
+| https://osv.dev/ALPINE-CVE-2023-42364 | 5.5 | Alpine:v3.19 | busybox (binary packages: busybox, busybox-binsh, ssl_client) | 1.36.1-r15 | 1.36.1-r19 | lib/apk/db/installed |
+| https://osv.dev/ALPINE-CVE-2023-42365 | 5.5 | Alpine:v3.19 | busybox (binary packages: busybox, busybox-binsh, ssl_client) | 1.36.1-r15 | 1.36.1-r19 | lib/apk/db/installed |
+| https://osv.dev/ALPINE-CVE-2023-42366 | 5.5 | Alpine:v3.19 | busybox (binary packages: busybox, busybox-binsh, ssl_client) | 1.36.1-r15 | 1.36.1-r16 | lib/apk/db/installed |
+| https://osv.dev/ALPINE-CVE-2024-58251 | 2.5 | Alpine:v3.19 | busybox (binary packages: busybox, busybox-binsh, ssl_client) | 1.36.1-r15 | 1.36.1-r21 | lib/apk/db/installed |
+| https://osv.dev/ALPINE-CVE-2025-46394 | 3.3 | Alpine:v3.19 | busybox (binary packages: busybox, busybox-binsh, ssl_client) | 1.36.1-r15 | 1.36.1-r21 | lib/apk/db/installed |
+| https://osv.dev/ALPINE-CVE-2025-26519 | 7.0 | Alpine:v3.19 | musl (binary packages: musl, musl-utils) | 1.2.4_git20230717-r4 | 1.2.4_git20230717-r5 | lib/apk/db/installed |
+| https://osv.dev/ALPINE-CVE-2026-40200 | 8.1 | Alpine:v3.19 | musl (binary packages: musl, musl-utils) | 1.2.4_git20230717-r4 | 1.2.4_git20230717-r6 | lib/apk/db/installed |
+| https://osv.dev/ALPINE-CVE-2026-6042 | 4.8 | Alpine:v3.19 | musl (binary packages: musl, musl-utils) | 1.2.4_git20230717-r4 | 1.2.4_git20230717-r6 | lib/apk/db/installed |
+| https://osv.dev/ALPINE-CVE-2024-13176 | 4.6 | Alpine:v3.19 | openssl (binary packages: libcrypto3, libssl3) | 3.1.4-r5 | 3.1.8-r0 | lib/apk/db/installed |
+| https://osv.dev/ALPINE-CVE-2024-2511 | 5.9 | Alpine:v3.19 | openssl (binary packages: libcrypto3, libssl3) | 3.1.4-r5 | 3.1.4-r6 | lib/apk/db/installed |
+| https://osv.dev/ALPINE-CVE-2024-4603 | 5.3 | Alpine:v3.19 | openssl (binary packages: libcrypto3, libssl3) | 3.1.4-r5 | 3.1.5-r0 | lib/apk/db/installed |
+| https://osv.dev/ALPINE-CVE-2024-4741 | 9.8 | Alpine:v3.19 | openssl (binary packages: libcrypto3, libssl3) | 3.1.4-r5 | 3.1.6-r0 | lib/apk/db/installed |
+| https://osv.dev/ALPINE-CVE-2024-5535 | 9.1 | Alpine:v3.19 | openssl (binary packages: libcrypto3, libssl3) | 3.1.4-r5 | 3.1.6-r0 | lib/apk/db/installed |
+| https://osv.dev/ALPINE-CVE-2024-6119 | 7.5 | Alpine:v3.19 | openssl (binary packages: libcrypto3, libssl3) | 3.1.4-r5 | 3.1.7-r0 | lib/apk/db/installed |
+| https://osv.dev/ALPINE-CVE-2024-9143 | 8.8 | Alpine:v3.19 | openssl (binary packages: libcrypto3, libssl3) | 3.1.4-r5 | 3.1.7-r1 | lib/apk/db/installed |
+| https://osv.dev/ALPINE-CVE-2025-9230 | 9.8 | Alpine:v3.19 | openssl (binary packages: libcrypto3, libssl3) | 3.1.4-r5 | 3.1.8-r1 | lib/apk/db/installed |
+| https://osv.dev/ALPINE-CVE-2025-9232 | 5.9 | Alpine:v3.19 | openssl (binary packages: libcrypto3, libssl3) | 3.1.4-r5 | 3.1.8-r1 | lib/apk/db/installed |
+
+---
+
+[TestCommand_OCIImage/os_packages_markdown - 2 - stderr]
+
+---
+
+[TestCommand_OCIImage/os_packages_vertical_with_licenses - 1 - stdout]
+Scanning local image tarball "./testdata/test-node_modules-npm-empty.tar"
+
+Container Scanning Result (Alpine Linux v3.19) (Based on "node" image):
+Total 7 packages affected by 18 known vulnerabilities (3 Critical, 4 High, 9 Medium, 2 Low, 0 Unknown) from 1 ecosystem.
+18 vulnerabilities can be fixed.
+
+Container image information:
+  OS version: Alpine Linux v3.19
+  Base Image 4 (alpine):
+    Layer 0  /bin/sh -c #(nop) ADD file:UNKNOWN in / (18 vulns)
+  Base Image 3 (alpine):
+    Layer 1  /bin/sh -c #(nop) CMD ["/bin/sh"]
+  Base Image 2 (ayan4m1/maven-node):
+    Layer 2  /bin/sh -c #(nop) ENV NODE_VERSION=20.11.1
+  Base Image 1 (node):
+    Layer 3  /bin/sh -c addgroup -g 1000 node && adduser -u 1000 -G node -s /bin/sh -D node && apk add...
+    Layer 4  /bin/sh -c #(nop) ENV YARN_VERSION=1.22.19
+    Layer 5  /bin/sh -c apk add --no-cache --virtual .build-deps-yarn curl gnupg tar && export...
+    Layer 6  /bin/sh -c #(nop) COPY file:UNKNOWN in /usr/local/bin/
+    Layer 7  /bin/sh -c #(nop) ENTRYPOINT ["docker-entrypoint.sh"]
+    Layer 8  /bin/sh -c #(nop) CMD ["node"]
+  Your Image:
+    Layer 9  ARG MANAGER_VERSION=10.2.4
+    Layer 10 WORKDIR /prod/app
+    Layer 11 RUN |1 MANAGER_VERSION=10.2.4 /bin/sh -c npm i -g "npm@$MANAGER_VERSION" # buildkit
+    Layer 12 RUN |1 MANAGER_VERSION=10.2.4 /bin/sh -c npm init -y # buildkit
+    Layer 13 RUN |1 MANAGER_VERSION=10.2.4 /bin/sh -c npm install # buildkit
+
+License summary:
+  GPL-2.0-only: 7
+  Apache-2.0: 2
+  GPL-2.0-or-later AND LGPL-2.1-or-later: 2
+  MIT: 2
+  BSD-2-Clause AND BSD-3-Clause: 1
+  MIT AND BSD-2-Clause AND GPL-2.0-or-later: 1
+  MPL-2.0 AND MIT: 1
+  Zlib: 1
+
+Alpine:v3.19
+
+os:/lib/apk/db/installed: found 7 packages with issues
+
+  busybox@1.36.1-r15 (binary packages: busybox, busybox-binsh, ssl_client) has the following known vulnerabilities:
+    introduced in # 0 Layer (alpine)
+    ALPINE-CVE-2023-42363: A use-after-free vulnerability was discovered in xasprintf function in...
+      Severity: '5.5'; Minimal Fix Version: '1.36.1-r17';
+    ALPINE-CVE-2023-42364: A use-after-free vulnerability in BusyBox v.1.36.1 allows attackers to cause...
+      Severity: '5.5'; Minimal Fix Version: '1.36.1-r19';
+    ALPINE-CVE-2023-42365: A use-after-free vulnerability was discovered in BusyBox v.1.36.1 via a...
+      Severity: '5.5'; Minimal Fix Version: '1.36.1-r19';
+    ALPINE-CVE-2023-42366: A heap-buffer-overflow was discovered in BusyBox v.1.36.1 in the next_token...
+      Severity: '5.5'; Minimal Fix Version: '1.36.1-r16';
+    ALPINE-CVE-2024-58251: In netstat in BusyBox through 1.37.0, local users can launch of network...
+      Severity: '2.5'; Minimal Fix Version: '1.36.1-r21';
+    ALPINE-CVE-2025-46394: In tar in BusyBox through 1.37.0, a TAR archive can have filenames hidden...
+      Severity: '3.3'; Minimal Fix Version: '1.36.1-r21';
+  musl@1.2.4_git20230717-r4 has the following known vulnerabilities:
+    introduced in # 0 Layer (alpine)
+    ALPINE-CVE-2025-26519: musl libc 0.9.13 through 1.2.5 before 1.2.6 has an out-of-bounds write...
+      Severity: '7.0'; Minimal Fix Version: '1.2.4_git20230717-r5';
+    ALPINE-CVE-2026-40200: An issue was discovered in musl libc 0.7.10 through 1.2.6. Stack-based memory...
+      Severity: '8.1'; Minimal Fix Version: '1.2.4_git20230717-r6';
+    ALPINE-CVE-2026-6042: A security flaw has been discovered in musl libc up to 1.2.6. Affected is the...
+      Severity: '4.8'; Minimal Fix Version: '1.2.4_git20230717-r6';
+  musl@1.2.4_git20230717-r4 (binary package: musl-utils) has the following known vulnerabilities:
+    introduced in # 0 Layer (alpine)
+    ALPINE-CVE-2025-26519: musl libc 0.9.13 through 1.2.5 before 1.2.6 has an out-of-bounds write...
+      Severity: '7.0'; Minimal Fix Version: '1.2.4_git20230717-r5';
+    ALPINE-CVE-2026-40200: An issue was discovered in musl libc 0.7.10 through 1.2.6. Stack-based memory...
+      Severity: '8.1'; Minimal Fix Version: '1.2.4_git20230717-r6';
+    ALPINE-CVE-2026-6042: A security flaw has been discovered in musl libc up to 1.2.6. Affected is the...
+      Severity: '4.8'; Minimal Fix Version: '1.2.4_git20230717-r6';
+  openssl@3.1.4-r5 (binary packages: libcrypto3, libssl3) has the following known vulnerabilities:
+    introduced in # 0 Layer (alpine)
+    ALPINE-CVE-2024-13176: Issue summary: A timing side-channel which could potentially allow recovering...
+      Severity: '4.6'; Minimal Fix Version: '3.1.8-r0';
+    ALPINE-CVE-2024-2511: Issue summary: Some non-default TLS server configurations can cause unbounded...
+      Severity: '5.9'; Minimal Fix Version: '3.1.4-r6';
+    ALPINE-CVE-2024-4603: Issue summary: Checking excessively long DSA keys or parameters may be very...
+      Severity: '5.3'; Minimal Fix Version: '3.1.5-r0';
+    ALPINE-CVE-2024-4741: Issue summary: Calling the OpenSSL API function SSL_free_buffers may cause...
+      Severity: '9.8'; Minimal Fix Version: '3.1.6-r0';
+    ALPINE-CVE-2024-5535: Issue summary: Calling the OpenSSL API function SSL_select_next_proto with an...
+      Severity: '9.1'; Minimal Fix Version: '3.1.6-r0';
+    ALPINE-CVE-2024-6119: Issue summary: Applications performing certificate name checks (e.g., TLS...
+      Severity: '7.5'; Minimal Fix Version: '3.1.7-r0';
+    ALPINE-CVE-2024-9143: Issue summary: Use of the low-level GF(2^m) elliptic curve APIs with...
+      Severity: '8.8'; Minimal Fix Version: '3.1.7-r1';
+    ALPINE-CVE-2025-9230: Issue summary: An application trying to decrypt CMS messages encrypted using...
+      Severity: '9.8'; Minimal Fix Version: '3.1.8-r1';
+    ALPINE-CVE-2025-9232: Issue summary: An application using the OpenSSL HTTP client API functions may...
+      Severity: '5.9'; Minimal Fix Version: '3.1.8-r1';
+
+  18 known vulnerabilities found in os:/lib/apk/db/installed
+
+  license violations found:
+    alpine-baselayout@3.4.3-r2 (GPL-2.0-only)
+    alpine-baselayout-data@3.4.3-r2 (GPL-2.0-only)
+    apk-tools@2.14.0-r5 (GPL-2.0-only)
+    busybox@1.36.1-r15 (GPL-2.0-only)
+    busybox-binsh@1.36.1-r15 (GPL-2.0-only)
+    ssl_client@1.36.1-r15 (GPL-2.0-only)
+    ca-certificates-bundle@20230506-r0 (MPL-2.0 AND MIT)
+    libgcc@13.2.1_git20231014-r0 (GPL-2.0-or-later AND LGPL-2.1-or-later)
+    libstdc++@13.2.1_git20231014-r0 (GPL-2.0-or-later AND LGPL-2.1-or-later)
+    libc-utils@0.7.2-r5 (BSD-2-Clause AND BSD-3-Clause)
+    musl-utils@1.2.4_git20230717-r4 (MIT AND BSD-2-Clause AND GPL-2.0-or-later)
+    libcrypto3@3.1.4-r5 (Apache-2.0)
+    libssl3@3.1.4-r5 (Apache-2.0)
+    scanelf@1.3.7-r2 (GPL-2.0-only)
+    zlib@1.3.1-r0 (Zlib)
+
+  15 license violations found in os:/lib/apk/db/installed
+
+---
+
+[TestCommand_OCIImage/os_packages_vertical_with_licenses - 2 - stderr]
+
+---
+
 [TestCommand_OCIImage/rockylinux_empty_image - 1 - stdout]
 Scanning local image tarball "./testdata/test-rockylinux.tar"
 
