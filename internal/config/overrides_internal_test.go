@@ -11,6 +11,7 @@ import (
 	"github.com/google/osv-scalibr/extractor/filesystem/os/chisel"
 	"github.com/google/osv-scalibr/extractor/filesystem/os/dpkg"
 	dpkgmetadata "github.com/google/osv-scalibr/extractor/filesystem/os/dpkg/metadata"
+	rpmmetadata "github.com/google/osv-scalibr/extractor/filesystem/os/rpm/metadata"
 	"github.com/google/osv-scalibr/purl"
 )
 
@@ -39,6 +40,22 @@ func TestPackageOverrideEntry_matches_OSPackageNames(t *testing.T) {
 	implicitSource := newDpkgPackage("openssl", "")
 	implicitSource.Plugins = []string{dpkg.Name}
 
+	opkgPackage := newDpkgPackage("openssl", "")
+	opkgPackage.Plugins = []string{dpkg.Name}
+	opkgPackage.PURLType = purl.TypeOpkg
+
+	rpmPackage := &extractor.Package{
+		Name:     "openssl-libs",
+		Version:  "3.0.7-27.el9",
+		PURLType: purl.TypeRPM,
+		Metadata: &rpmmetadata.Metadata{
+			PackageName: "openssl-libs",
+			SourceRPM:   "openssl-3.0.7-27.el9.src.rpm",
+			OSID:        "rhel",
+			OSVersionID: "9.3",
+		},
+	}
+
 	tests := []struct {
 		name  string
 		entry PackageOverrideEntry
@@ -50,6 +67,22 @@ func TestPackageOverrideEntry_matches_OSPackageNames(t *testing.T) {
 			entry: PackageOverrideEntry{Name: "openssl", NameType: "source"},
 			pkg:   implicitSource,
 			want:  true,
+		},
+		{
+			name:  "opkg_missing_source_is_unknown",
+			entry: PackageOverrideEntry{Name: "openssl", NameType: "source"},
+			pkg:   opkgPackage,
+		},
+		{
+			name:  "rpm_binary_name_matches",
+			entry: PackageOverrideEntry{Name: "openssl-libs", NameType: "binary"},
+			pkg:   rpmPackage,
+			want:  true,
+		},
+		{
+			name:  "rpm_source_name_is_not_supported",
+			entry: PackageOverrideEntry{Name: "openssl.*", NameType: "source", NameIsRegex: true},
+			pkg:   rpmPackage,
 		},
 		{
 			name:  "binary_selects_installed_package",
@@ -202,6 +235,16 @@ func TestPackageOverrideEntry_matches_OSPackageNames(t *testing.T) {
 				t.Errorf("matches() = %v, want %v", got, tt.want)
 			}
 		})
+	}
+}
+
+func TestPackageOverrideEntry_Describe_NameType(t *testing.T) {
+	t.Parallel()
+
+	entry := PackageOverrideEntry{Name: "glibc", NameType: "source", Ecosystem: "Ubuntu"}
+	want := "Ecosystem: Ubuntu, Name: glibc, Name type: source"
+	if got := entry.Describe(); got != want {
+		t.Errorf("Describe() = %q, want %q", got, want)
 	}
 }
 

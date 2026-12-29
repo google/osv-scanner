@@ -262,9 +262,8 @@ func IgnoredPackageMessage(pkg *extractor.Package, ignoreLine *config.PackageOve
 // package override, along with their vulnerabilities.
 //
 // Ignored packages are normally removed by the Annotator before enrichment, but
-// some packages only match an override once they've been enriched, such as:
-//   - Ubuntu chisel packages, whose source package names are filled in by an enricher
-//   - packages added by enrichers, such as transitive dependencies
+// Ubuntu Chisel packages can only match an override by source package name once
+// an enricher has filled it in.
 //
 // As enrichment includes vulnerability matching, these packages will have
 // already been queried for vulnerabilities by the time they are removed.

@@ -115,7 +115,9 @@ Use `nameType` to choose which package name an override matches. If you set `nam
 
 - `"any"` (default): match either the installed binary name or the name used for OSV lookups. For non-OS packages, this matches the usual package name.
 - `"binary"`: match only the installed OS package name (dpkg, APK, or RPM).
-- `"source"`: match only the dpkg source or APK origin. When a Debian or Ubuntu dpkg record omits `Source`, the source name is the binary name. If the source is unknown, the rule does not match.
+- `"source"`: match only the dpkg source or APK origin. When a Debian or Ubuntu dpkg record omits `Source`, the source name is the binary name. If the source is unknown, the rule does not match. RPM source names are not supported yet.
+
+`"binary"` and `"source"` do not match OS packages listed in an SBOM, because SBOMs are read without the installed package details. Use `"any"` for those.
 
 `nameType` changes only how OSV-Scanner matches `name`. The `version` field always matches the version used for OSV lookups, which can differ from the installed binary version.
 
