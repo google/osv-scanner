@@ -8,6 +8,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/google/go-cmp/cmp"
 	"github.com/google/osv-scanner/v2/cmd/osv-scanner/internal/testcmd"
 	"github.com/google/osv-scanner/v2/internal/grpcvcr"
 	"github.com/google/osv-scanner/v2/internal/testutility"
@@ -757,29 +758,39 @@ func TestCommand_OCIImage_ChiselOverridesAllPackages(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	hasVulns := make(map[string]bool)
+	const (
+		removed       = "removed"
+		vulnsIgnored  = "kept, vulns ignored"
+		vulnsReported = "kept, vulns reported"
+	)
+	want := map[string]string{
+		"libc6":                   removed,       // ignored by its source name, glibc
+		"libssl3t64":              removed,       // ignored by a regex matching its binary name
+		"openssl-provider-legacy": vulnsReported, // same source as libssl3t64, but no override matches it
+		"zlib1g":                  vulnsIgnored,  // vulnerabilities ignored by its binary name
+		"coreutils":               vulnsIgnored,  // vulnerabilities ignored by its binary name
+		"gnu-coreutils":           vulnsReported, // its source is coreutils, but that override only matches binaries
+	}
+
+	got := make(map[string]string, len(want))
+	for name := range want {
+		got[name] = removed
+	}
 	for _, source := range results.Results {
 		for _, pkg := range source.Packages {
 			name := pkg.Package.OSPackageName
-			hasVulns[name] = hasVulns[name] || len(pkg.Vulnerabilities) > 0
+			if _, ok := want[name]; !ok {
+				continue
+			}
+			got[name] = vulnsIgnored
+			if len(pkg.Vulnerabilities) > 0 {
+				got[name] = vulnsReported
+			}
 		}
 	}
-	for _, name := range []string{"libc6", "libssl3t64"} {
-		if _, found := hasVulns[name]; found {
-			t.Errorf("ignored package %s is still present", name)
-		}
-	}
-	for name, want := range map[string]bool{
-		"zlib1g":                  false,
-		"coreutils":               false,
-		"gnu-coreutils":           true,
-		"openssl-provider-legacy": true,
-	} {
-		if got, found := hasVulns[name]; !found {
-			t.Errorf("missing package %s", name)
-		} else if got != want {
-			t.Errorf("%s has vulnerabilities = %t, want %t", name, got, want)
-		}
+
+	if diff := cmp.Diff(want, got); diff != "" {
+		t.Errorf("package results mismatch (-want +got):\n%s", diff)
 	}
 }
 
