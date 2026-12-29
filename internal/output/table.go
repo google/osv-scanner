@@ -1,6 +1,7 @@
 package output
 
 import (
+	"cmp"
 	"fmt"
 	"io"
 	"path/filepath"
@@ -152,16 +153,8 @@ func printSummaryResult(result Result, outputWriter io.Writer, terminalWidth int
 			}
 			outputTable := newTable(outputWriter, terminalWidth)
 			outputTable.SetTitle("Source:" + simplifySourcePath(source.Name, source.Type))
-			sourcePackageHeader := "Package"
-			if isOSResult(source.Type) {
-				sourcePackageHeader = "Source Package"
-			}
 
-			tableHeader := table.Row{sourcePackageHeader, "Installed Version", "Fix Available", "Vuln Count"}
-
-			if isOSResult(source.Type) {
-				tableHeader = append(tableHeader, "Binary Packages (Count)")
-			}
+			tableHeader := table.Row{"Package", "Installed Version", "Fix Available", "Vuln Count"}
 
 			if result.IsContainerScanning {
 				tableHeader = append(tableHeader, "Introduced Layer", "In Base Image")
@@ -176,7 +169,10 @@ func printSummaryResult(result Result, outputWriter io.Writer, terminalWidth int
 			}
 
 			outputTable.AppendHeader(tableHeader)
-			for _, pkg := range source.Packages {
+			// Empty cells stop the table from detecting this as a numeric column.
+			outputTable.SetColumnConfigs([]table.ColumnConfig{{Name: "Vuln Count", Align: text.AlignRight}})
+
+			for _, pkg := range groupBinaryPackages(source.Packages) {
 				if pkg.VulnCount.AnalysisCount.Regular == 0 && len(pkg.LicenseViolations) == 0 && !pkg.Deprecated {
 					continue
 				}
@@ -193,11 +189,11 @@ func printSummaryResult(result Result, outputWriter io.Writer, terminalWidth int
 					fixAvailable = "Fix Available"
 				}
 
-				outputRow = append(outputRow, pkg.Name, getInstalledVersionOrCommit(pkg), fixAvailable, totalCount)
-
-				if isOSResult(source.Type) {
-					outputRow = append(outputRow, formatBinaryPackages(pkg.OSPackageNames))
+				name := pkg.Name
+				if pkg.isSourcePackage() {
+					name += " (source)"
 				}
+				outputRow = append(outputRow, name, getInstalledVersionOrCommit(pkg.PackageResult), fixAvailable, totalCount)
 
 				if result.IsContainerScanning {
 					layer := fmt.Sprintf("# %d Layer", pkg.LayerDetail.LayerIndex)
@@ -227,6 +223,9 @@ func printSummaryResult(result Result, outputWriter io.Writer, terminalWidth int
 				}
 
 				outputTable.AppendRow(outputRow)
+				for _, binaryName := range pkg.BinaryNames {
+					outputTable.AppendRow(table.Row{"  - " + binaryName})
+				}
 			}
 			outputTable.Render()
 		}
@@ -240,14 +239,14 @@ func printSummaryResult(result Result, outputWriter io.Writer, terminalWidth int
 		outputTable.AppendHeader(table.Row{"Package", "Ecosystem", "Installed Version", "Filtered Vuln Count", "Filter Reasons"})
 		for _, eco := range result.Ecosystems {
 			for _, source := range eco.Sources {
-				for _, pkg := range source.Packages {
+				for _, pkg := range groupBinaryPackages(source.Packages) {
 					if pkg.VulnCount.AnalysisCount.Hidden == 0 {
 						continue
 					}
 					outputRow := make(table.Row, 0, 5)
 					totalCount := pkg.VulnCount.AnalysisCount.Hidden
 					filteredReasons := getFilteredVulnReasons(pkg.HiddenVulns)
-					outputRow = append(outputRow, pkg.Name, eco.Name, getInstalledVersionOrCommit(pkg), totalCount, filteredReasons)
+					outputRow = append(outputRow, pkg.nameWithBinaries(), eco.Name, getInstalledVersionOrCommit(pkg.PackageResult), totalCount, filteredReasons)
 					outputTable.AppendRow(outputRow)
 				}
 			}
@@ -294,7 +293,7 @@ func tableBuilderInner(result Result, vulnAnalysisType VulnAnalysisType) ([]tbIn
 
 	for _, eco := range result.Ecosystems {
 		for _, source := range eco.Sources {
-			for _, pkg := range source.Packages {
+			for _, pkg := range groupBinaryPackages(source.Packages) {
 				everything := make([]VulnResult, 0, len(pkg.RegularVulns)+len(pkg.HiddenVulns))
 
 				everything = append(everything, pkg.RegularVulns...)
@@ -341,7 +340,7 @@ func tableBuilderInner(result Result, vulnAnalysisType VulnAnalysisType) ([]tbIn
 					} else {
 						outputRow = append(outputRow, eco.Name)
 
-						name := pkg.Name
+						name := pkg.nameWithBinaries()
 
 						// TODO(#1646): Migrate this earlier to the result struct directly
 						if depgroups.IsDevGroup(osvecosystem.MustParse(eco.Name).Ecosystem, pkg.DepGroups) {
@@ -424,7 +423,7 @@ func licenseViolationsTableBuilder(outputTable table.Writer, vulnResult *models.
 			outputTable.AppendRow(table.Row{
 				strings.Join(violations, ", "),
 				pkg.Package.Ecosystem,
-				pkg.Package.Name,
+				cmp.Or(pkg.Package.OSPackageName, pkg.Package.Name),
 				pkg.Package.Version,
 				path,
 			})
@@ -459,7 +458,7 @@ func deprecatedPackagesTableBuilder(outputTable table.Writer, vulnResult *models
 			}
 			outputTable.AppendRow(table.Row{
 				pkg.Package.Ecosystem,
-				pkg.Package.Name,
+				cmp.Or(pkg.Package.OSPackageName, pkg.Package.Name),
 				pkg.Package.Version,
 				path,
 			})
@@ -467,24 +466,6 @@ func deprecatedPackagesTableBuilder(outputTable table.Writer, vulnResult *models
 	}
 
 	return outputTable
-}
-
-func formatBinaryPackages(slice []string) string {
-	maxChars := 20
-	result := strings.Join(slice, ", ")
-
-	if len(result) <= maxChars {
-		return result
-	}
-
-	truncatedResult := result[:maxChars]
-	// Find the last comma before truncation to avoid cutting words
-	lastComma := strings.LastIndex(truncatedResult, ",")
-	if lastComma != -1 {
-		truncatedResult = truncatedResult[:lastComma]
-	}
-
-	return fmt.Sprintf("%s... (%d)", truncatedResult, len(slice))
 }
 
 func simplifySourcePath(sourceName string, sourceType models.SourceType) string {

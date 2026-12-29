@@ -10,13 +10,13 @@
     <th class="open-in-tab-cell"></th>
   </tr>
   {{ range $rowIndex, $element := .RegularVulns }}
-    {{$args := buildVulnTableEntryArgument $element false}}
+    {{$args := buildVulnTableEntryArgument $ $element false}}
     {{template "vuln_table_entry_template.gohtml" $args}}
   {{ end }}
 
   {{ range $rowIndex, $element := .HiddenVulns }}
   {{ $index := uniqueID }}
-    {{$args := buildVulnTableEntryArgument $element true}}
+    {{$args := buildVulnTableEntryArgument $ $element true}}
     {{template "vuln_table_entry_template.gohtml" $args}}
   {{ end }}
 </table>

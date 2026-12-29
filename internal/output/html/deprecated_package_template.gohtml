@@ -19,7 +19,7 @@
           {{ if $package.Deprecated }}
             <tr class="table-tr">
               <td>{{ $ecosystem.Name }}</td>
-              <td>{{ $package.Name }}</td>
+              <td>{{ or $package.OSPackageName $package.Name }}</td>
               <td>{{ $package.InstalledVersion }}</td>
             </tr>
           {{ end }}

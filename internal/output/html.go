@@ -47,14 +47,16 @@ func formatRating(rating severity.Rating) string {
 }
 
 type VulnTableEntryArgument struct {
-	Element  VulnResult
-	IsHidden bool
+	Element    VulnResult
+	FindingKey string
+	IsHidden   bool
 }
 
-func buildVulnTableEntryArgument(element VulnResult, isHidden bool) VulnTableEntryArgument {
+func buildVulnTableEntryArgument(pkg PackageResult, element VulnResult, isHidden bool) VulnTableEntryArgument {
 	return VulnTableEntryArgument{
-		IsHidden: isHidden,
-		Element:  element,
+		IsHidden:   isHidden,
+		Element:    element,
+		FindingKey: pkg.FindingKey(element),
 	}
 }
 
@@ -83,13 +85,12 @@ func PrintHTMLResults(vulnResult *models.VulnerabilityResults, outputWriter io.W
 		},
 		"getFilteredVulnReasons":      getFilteredVulnReasons,
 		"getBaseImageName":            getBaseImageName,
-		"formatSlice":                 formatSlice,
 		"formatLayerCommand":          formatLayerCommand,
 		"buildVulnTableEntryArgument": buildVulnTableEntryArgument,
 		"formatLicense":               formatLicense,
 		"hasOSResult":                 hasOSResult,
 		"GetShortCommit":              results.GetShortCommit,
-		"isOSResult":                  isOSResult,
+		"groupBinaryPackages":         groupBinaryPackages,
 		"scannerVersion": func() string {
 			return version.OSVVersion
 		},
