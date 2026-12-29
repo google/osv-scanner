@@ -76,6 +76,8 @@ See [Supported Artifacts](./supported_languages_and_lockfiles.md#supported-artif
 
 By default, OSV-Scanner provides a summarized output of the scan results, grouping vulnerabilities by package. This is designed to handle the large number of vulnerabilities often found in container images.
 
+Some OS packages are built from a source package with a different name, such as `libssl3t64` from `openssl`. These are shown as a `(source)` row with the version, fix and vulnerability count, followed by the names of the installed packages built from it. The total number of affected packages counts installed packages, not source packages.
+
 <details markdown="1">
 <summary><b>Sample table output</b></summary>
 
