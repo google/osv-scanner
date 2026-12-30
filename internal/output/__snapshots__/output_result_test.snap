@@ -15,9 +15,7 @@
           "Packages": [
             {
               "Name": "mine1",
-              "OSPackageNames": [
-                ""
-              ],
+              "OSPackageName": "",
               "InstalledVersion": "1.2.2",
               "Commit": "",
               "FixedVersion": "No fix available",
@@ -111,9 +109,7 @@
             },
             {
               "Name": "mine1",
-              "OSPackageNames": [
-                ""
-              ],
+              "OSPackageName": "",
               "InstalledVersion": "1.2.3",
               "Commit": "",
               "FixedVersion": "No fix available",
@@ -249,9 +245,7 @@
           "Packages": [
             {
               "Name": "mine2",
-              "OSPackageNames": [
-                ""
-              ],
+              "OSPackageName": "",
               "InstalledVersion": "3.2.5",
               "Commit": "",
               "FixedVersion": "No fix available",
@@ -345,9 +339,7 @@
             },
             {
               "Name": "mine3",
-              "OSPackageNames": [
-                ""
-              ],
+              "OSPackageName": "",
               "InstalledVersion": "0.4.1",
               "Commit": "",
               "FixedVersion": "No fix available",
@@ -535,9 +527,7 @@
           "Packages": [
             {
               "Name": "mine1",
-              "OSPackageNames": [
-                ""
-              ],
+              "OSPackageName": "",
               "InstalledVersion": "1.2.2",
               "Commit": "",
               "FixedVersion": "No fix available",
@@ -631,9 +621,7 @@
             },
             {
               "Name": "mine1",
-              "OSPackageNames": [
-                ""
-              ],
+              "OSPackageName": "",
               "InstalledVersion": "1.2.3",
               "Commit": "",
               "FixedVersion": "No fix available",
@@ -769,9 +757,7 @@
           "Packages": [
             {
               "Name": "mine2",
-              "OSPackageNames": [
-                ""
-              ],
+              "OSPackageName": "",
               "InstalledVersion": "3.2.5",
               "Commit": "",
               "FixedVersion": "No fix available",
@@ -865,9 +851,7 @@
             },
             {
               "Name": "mine3",
-              "OSPackageNames": [
-                ""
-              ],
+              "OSPackageName": "",
               "InstalledVersion": "0.4.1",
               "Commit": "",
               "FixedVersion": "No fix available",
@@ -1055,9 +1039,7 @@
           "Packages": [
             {
               "Name": "mine1",
-              "OSPackageNames": [
-                ""
-              ],
+              "OSPackageName": "",
               "InstalledVersion": "1.2.3",
               "Commit": "",
               "FixedVersion": "No fix available",
@@ -1164,9 +1146,7 @@
           "Packages": [
             {
               "Name": "mine2",
-              "OSPackageNames": [
-                ""
-              ],
+              "OSPackageName": "",
               "InstalledVersion": "3.2.5",
               "Commit": "",
               "FixedVersion": "No fix available",
@@ -1245,9 +1225,7 @@
             },
             {
               "Name": "mine3",
-              "OSPackageNames": [
-                ""
-              ],
+              "OSPackageName": "",
               "InstalledVersion": "0.4.1",
               "Commit": "",
               "FixedVersion": "No fix available",
@@ -1354,9 +1332,7 @@
           "Packages": [
             {
               "Name": "mine1",
-              "OSPackageNames": [
-                ""
-              ],
+              "OSPackageName": "",
               "InstalledVersion": "1.2.3",
               "Commit": "",
               "FixedVersion": "No fix available",
@@ -1435,9 +1411,7 @@
             },
             {
               "Name": "mine1",
-              "OSPackageNames": [
-                ""
-              ],
+              "OSPackageName": "",
               "InstalledVersion": "1.3.5",
               "Commit": "",
               "FixedVersion": "No fix available",
@@ -1596,9 +1570,7 @@
           "Packages": [
             {
               "Name": "mine1",
-              "OSPackageNames": [
-                ""
-              ],
+              "OSPackageName": "",
               "InstalledVersion": "1.2.3",
               "Commit": "",
               "FixedVersion": "No fix available",
@@ -1720,9 +1692,7 @@
           "Packages": [
             {
               "Name": "mine2",
-              "OSPackageNames": [
-                ""
-              ],
+              "OSPackageName": "",
               "InstalledVersion": "3.2.5",
               "Commit": "",
               "FixedVersion": "No fix available",
@@ -1816,9 +1786,7 @@
             },
             {
               "Name": "mine3",
-              "OSPackageNames": [
-                ""
-              ],
+              "OSPackageName": "",
               "InstalledVersion": "0.4.1",
               "Commit": "",
               "FixedVersion": "No fix available",
@@ -1925,9 +1893,7 @@
           "Packages": [
             {
               "Name": "mine1",
-              "OSPackageNames": [
-                ""
-              ],
+              "OSPackageName": "",
               "InstalledVersion": "1.2.3",
               "Commit": "",
               "FixedVersion": "No fix available",
@@ -2021,9 +1987,7 @@
             },
             {
               "Name": "mine1",
-              "OSPackageNames": [
-                ""
-              ],
+              "OSPackageName": "",
               "InstalledVersion": "1.3.5",
               "Commit": "",
               "FixedVersion": "No fix available",
@@ -2182,9 +2146,7 @@
           "Packages": [
             {
               "Name": "mine2",
-              "OSPackageNames": [
-                ""
-              ],
+              "OSPackageName": "",
               "InstalledVersion": "3.2.5",
               "Commit": "",
               "FixedVersion": "No fix available",
@@ -2312,9 +2274,7 @@
           "Packages": [
             {
               "Name": "author1/mine1",
-              "OSPackageNames": [
-                ""
-              ],
+              "OSPackageName": "",
               "InstalledVersion": "1.2.3",
               "Commit": "",
               "FixedVersion": "No fix available",
@@ -2450,9 +2410,7 @@
           "Packages": [
             {
               "Name": "author3/mine3",
-              "OSPackageNames": [
-                ""
-              ],
+              "OSPackageName": "",
               "InstalledVersion": "0.4.1",
               "Commit": "",
               "FixedVersion": "No fix available",
@@ -2594,9 +2552,7 @@
           "Packages": [
             {
               "Name": "mine1",
-              "OSPackageNames": [
-                ""
-              ],
+              "OSPackageName": "",
               "InstalledVersion": "1.2.2",
               "Commit": "",
               "FixedVersion": "No fix available",
@@ -2770,9 +2726,7 @@
           "Packages": [
             {
               "Name": "mine2",
-              "OSPackageNames": [
-                ""
-              ],
+              "OSPackageName": "",
               "InstalledVersion": "3.2.5",
               "Commit": "",
               "FixedVersion": "No fix available",
@@ -2900,9 +2854,7 @@
           "Packages": [
             {
               "Name": "author1/mine1",
-              "OSPackageNames": [
-                ""
-              ],
+              "OSPackageName": "",
               "InstalledVersion": "1.2.3",
               "Commit": "",
               "FixedVersion": "No fix available",
@@ -3039,9 +2991,7 @@
           "Packages": [
             {
               "Name": "author3/mine3",
-              "OSPackageNames": [
-                ""
-              ],
+              "OSPackageName": "",
               "InstalledVersion": "0.4.1",
               "Commit": "",
               "FixedVersion": "No fix available",
@@ -3183,9 +3133,7 @@
           "Packages": [
             {
               "Name": "mine1",
-              "OSPackageNames": [
-                ""
-              ],
+              "OSPackageName": "",
               "InstalledVersion": "1.2.2",
               "Commit": "",
               "FixedVersion": "No fix available",
@@ -3359,9 +3307,7 @@
           "Packages": [
             {
               "Name": "mine2",
-              "OSPackageNames": [
-                ""
-              ],
+              "OSPackageName": "",
               "InstalledVersion": "3.2.5",
               "Commit": "",
               "FixedVersion": "No fix available",
@@ -3489,9 +3435,7 @@
           "Packages": [
             {
               "Name": "author1/mine1",
-              "OSPackageNames": [
-                ""
-              ],
+              "OSPackageName": "",
               "InstalledVersion": "1.2.3",
               "Commit": "123abc",
               "FixedVersion": "No fix available",
@@ -3627,9 +3571,7 @@
           "Packages": [
             {
               "Name": "author3/mine3",
-              "OSPackageNames": [
-                ""
-              ],
+              "OSPackageName": "",
               "InstalledVersion": "0.4.1",
               "Commit": "",
               "FixedVersion": "No fix available",
@@ -3771,9 +3713,7 @@
           "Packages": [
             {
               "Name": "mine1",
-              "OSPackageNames": [
-                ""
-              ],
+              "OSPackageName": "",
               "InstalledVersion": "",
               "Commit": "abcxyz",
               "FixedVersion": "No fix available",
@@ -4125,9 +4065,7 @@
           "Packages": [
             {
               "Name": "libxml2",
-              "OSPackageNames": [
-                "libxml2"
-              ],
+              "OSPackageName": "libxml2",
               "InstalledVersion": "2.9.14+dfsg-1.3",
               "Commit": "",
               "FixedVersion": "2.9.14+dfsg-1.3+deb12u1",
@@ -4270,9 +4208,7 @@
           "Packages": [
             {
               "Name": "openssl",
-              "OSPackageNames": [
-                "openssl"
-              ],
+              "OSPackageName": "openssl",
               "InstalledVersion": "3.0.2-0ubuntu1.15",
               "Commit": "",
               "FixedVersion": "3.0.2-0ubuntu1.16",
@@ -4475,9 +4411,7 @@
           "Packages": [
             {
               "Name": "openssl",
-              "OSPackageNames": [
-                "openssl"
-              ],
+              "OSPackageName": "openssl",
               "InstalledVersion": "3.0.2-0ubuntu1.15",
               "Commit": "",
               "FixedVersion": "No fix available",
@@ -4745,9 +4679,7 @@
           "Packages": [
             {
               "Name": "mine1",
-              "OSPackageNames": [
-                ""
-              ],
+              "OSPackageName": "",
               "InstalledVersion": "1.2.3",
               "Commit": "",
               "FixedVersion": "No fix available",
@@ -4906,9 +4838,7 @@
           "Packages": [
             {
               "Name": "mine1",
-              "OSPackageNames": [
-                ""
-              ],
+              "OSPackageName": "",
               "InstalledVersion": "1.2.3",
               "Commit": "",
               "FixedVersion": "No fix available",
@@ -5097,9 +5027,7 @@
           "Packages": [
             {
               "Name": "mine1",
-              "OSPackageNames": [
-                ""
-              ],
+              "OSPackageName": "",
               "InstalledVersion": "1.2.3",
               "Commit": "",
               "FixedVersion": "No fix available",
@@ -5288,9 +5216,7 @@
           "Packages": [
             {
               "Name": "mine1",
-              "OSPackageNames": [
-                ""
-              ],
+              "OSPackageName": "",
               "InstalledVersion": "1.2.3",
               "Commit": "",
               "FixedVersion": "No fix available",
@@ -5464,9 +5390,7 @@
           "Packages": [
             {
               "Name": "mine1",
-              "OSPackageNames": [
-                ""
-              ],
+              "OSPackageName": "",
               "InstalledVersion": "1.2.3",
               "Commit": "",
               "FixedVersion": "2.0.0",
@@ -5682,9 +5606,7 @@
           "Packages": [
             {
               "Name": "mine1",
-              "OSPackageNames": [
-                ""
-              ],
+              "OSPackageName": "",
               "InstalledVersion": "1.2.3",
               "Commit": "",
               "FixedVersion": "No fix available",
@@ -5858,9 +5780,7 @@
           "Packages": [
             {
               "Name": "mine1",
-              "OSPackageNames": [
-                ""
-              ],
+              "OSPackageName": "",
               "InstalledVersion": "1.2.3",
               "Commit": "",
               "FixedVersion": "No fix available",
@@ -6034,9 +5954,7 @@
           "Packages": [
             {
               "Name": "mine1",
-              "OSPackageNames": [
-                ""
-              ],
+              "OSPackageName": "",
               "InstalledVersion": "1.2.3",
               "Commit": "",
               "FixedVersion": "No fix available",
@@ -6210,9 +6128,7 @@
           "Packages": [
             {
               "Name": "mine1",
-              "OSPackageNames": [
-                ""
-              ],
+              "OSPackageName": "",
               "InstalledVersion": "1.2.3",
               "Commit": "",
               "FixedVersion": "No fix available",
@@ -6386,9 +6302,7 @@
           "Packages": [
             {
               "Name": "mine1",
-              "OSPackageNames": [
-                ""
-              ],
+              "OSPackageName": "",
               "InstalledVersion": "1.2.3",
               "Commit": "",
               "FixedVersion": "No fix available",
@@ -6562,9 +6476,7 @@
           "Packages": [
             {
               "Name": "mine1",
-              "OSPackageNames": [
-                ""
-              ],
+              "OSPackageName": "",
               "InstalledVersion": "1.2.3",
               "Commit": "",
               "FixedVersion": "No fix available",
@@ -6741,9 +6653,7 @@
           "Packages": [
             {
               "Name": "mine1",
-              "OSPackageNames": [
-                ""
-              ],
+              "OSPackageName": "",
               "InstalledVersion": "1.2.3",
               "Commit": "",
               "FixedVersion": "No fix available",
@@ -6920,9 +6830,7 @@
           "Packages": [
             {
               "Name": "mine1",
-              "OSPackageNames": [
-                ""
-              ],
+              "OSPackageName": "",
               "InstalledVersion": "1.2.3",
               "Commit": "",
               "FixedVersion": "No fix available",
@@ -7099,9 +7007,7 @@
           "Packages": [
             {
               "Name": "mine1",
-              "OSPackageNames": [
-                ""
-              ],
+              "OSPackageName": "",
               "InstalledVersion": "1.2.3",
               "Commit": "abc123",
               "FixedVersion": "No fix available",
@@ -7275,9 +7181,7 @@
           "Packages": [
             {
               "Name": "mine1",
-              "OSPackageNames": [
-                ""
-              ],
+              "OSPackageName": "",
               "InstalledVersion": "",
               "Commit": "abc123",
               "FixedVersion": "No fix available",
@@ -7451,9 +7355,7 @@
           "Packages": [
             {
               "Name": "mine1",
-              "OSPackageNames": [
-                ""
-              ],
+              "OSPackageName": "",
               "InstalledVersion": "",
               "Commit": "0123456789abcdef0123456789abcdef01234567",
               "FixedVersion": "No fix available",
@@ -7547,9 +7449,7 @@
             },
             {
               "Name": "mine1",
-              "OSPackageNames": [
-                ""
-              ],
+              "OSPackageName": "",
               "InstalledVersion": "",
               "Commit": "89abcdef0123456789abcdef0123456789abcdef",
               "FixedVersion": "No fix available",
@@ -7723,9 +7623,7 @@
           "Packages": [
             {
               "Name": "mine1",
-              "OSPackageNames": [
-                ""
-              ],
+              "OSPackageName": "",
               "InstalledVersion": "1.2.3",
               "Commit": "",
               "FixedVersion": "1.2.4",
@@ -7819,9 +7717,7 @@
             },
             {
               "Name": "mine2",
-              "OSPackageNames": [
-                ""
-              ],
+              "OSPackageName": "",
               "InstalledVersion": "3.2.5",
               "Commit": "",
               "FixedVersion": "No fix available",
@@ -7995,9 +7891,7 @@
           "Packages": [
             {
               "Name": "mine1",
-              "OSPackageNames": [
-                ""
-              ],
+              "OSPackageName": "",
               "InstalledVersion": "1.2.3",
               "Commit": "",
               "FixedVersion": "No fix available",
@@ -8133,9 +8027,7 @@
             },
             {
               "Name": "mine3",
-              "OSPackageNames": [
-                ""
-              ],
+              "OSPackageName": "",
               "InstalledVersion": "0.10.2-rc",
               "Commit": "",
               "FixedVersion": "No fix available",
@@ -8309,9 +8201,7 @@
           "Packages": [
             {
               "Name": "mine1",
-              "OSPackageNames": [
-                ""
-              ],
+              "OSPackageName": "",
               "InstalledVersion": "1.2.3",
               "Commit": "",
               "FixedVersion": "No fix available",
@@ -8433,9 +8323,7 @@
           "Packages": [
             {
               "Name": "mine2",
-              "OSPackageNames": [
-                ""
-              ],
+              "OSPackageName": "",
               "InstalledVersion": "5.9.0",
               "Commit": "",
               "FixedVersion": "No fix available",
@@ -8594,9 +8482,7 @@
           "Packages": [
             {
               "Name": "mine1",
-              "OSPackageNames": [
-                ""
-              ],
+              "OSPackageName": "",
               "InstalledVersion": "1.2.3",
               "Commit": "",
               "FixedVersion": "No fix available",
@@ -8718,9 +8604,7 @@
           "Packages": [
             {
               "Name": "mine1",
-              "OSPackageNames": [
-                ""
-              ],
+              "OSPackageName": "",
               "InstalledVersion": "1.2.3",
               "Commit": "",
               "FixedVersion": "No fix available",

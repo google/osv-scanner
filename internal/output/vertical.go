@@ -90,7 +90,7 @@ func printVerticalLicenseViolations(source SourceResult, out io.Writer) {
 
 		fmt.Fprintf(out,
 			"    %s (%s)\n",
-			text.FgYellow.Sprintf("%s@%s", pkg.Name, pkg.InstalledVersion),
+			text.FgYellow.Sprintf("%s@%s", pkg.installedName(), pkg.InstalledVersion),
 			text.FgCyan.Sprintf("%s", strings.Join(violations, ", ")),
 		)
 	}
@@ -115,7 +115,7 @@ func printVerticalPkgDeprecatedSummary(source SourceResult, out io.Writer) {
 
 		fmt.Fprintf(out,
 			"    %s\n",
-			text.FgYellow.Sprintf("%s@%s", pkg.Name, pkg.InstalledVersion),
+			text.FgYellow.Sprintf("%s@%s", pkg.installedName(), pkg.InstalledVersion),
 		)
 	}
 }
@@ -194,8 +194,8 @@ func printVerticalVulnerabilitiesCountSummary(count int, printingCalled bool, so
 	fmt.Fprintln(out)
 }
 
-func printVerticalVulnerabilitiesForPackages(packages []PackageResult, out io.Writer, printingCalled bool, isContainerScanning bool, isOSResult bool) {
-	for _, pkg := range packages {
+func printVerticalVulnerabilitiesForPackages(packages []PackageResult, out io.Writer, printingCalled bool, isContainerScanning bool) {
+	for _, pkg := range groupBinaryPackages(packages) {
 		vulns := pkg.RegularVulns
 		if !printingCalled {
 			vulns = pkg.HiddenVulns
@@ -211,24 +211,15 @@ func printVerticalVulnerabilitiesForPackages(packages []PackageResult, out io.Wr
 			state = strings.ToLower(getFilteredVulnReasons(vulns))
 		}
 
-		pkgSourceName := pkg.Name
-
-		pkgName := strings.Join(pkg.OSPackageNames, ", ")
-
-		pkgNameInfo := ""
-		if isOSResult && pkgName != "" && pkgName != pkgSourceName {
-			pkgNameInfo = fmt.Sprintf(" (binary %s: %s)", Form(len(pkg.OSPackageNames), "package", "packages"), pkgName)
-		}
-
 		fmt.Fprintf(out,
 			"  %s%s %s\n",
-			text.FgYellow.Sprintf("%s@%s", pkgSourceName, pkg.InstalledVersion),
-			text.FgYellow.Sprintf("%s", pkgNameInfo),
+			text.FgYellow.Sprintf("%s@%s", pkg.Name, pkg.InstalledVersion),
+			text.FgYellow.Sprintf("%s", pkg.binariesSuffix()),
 			text.FgRed.Sprintf("has the following %s vulnerabilities:", state),
 		)
 
 		if isContainerScanning {
-			printVerticalPackageContainerInfo(pkg, out)
+			printVerticalPackageContainerInfo(pkg.PackageResult, out)
 		}
 
 		for _, vulnerability := range vulns {
@@ -264,14 +255,14 @@ func printVerticalVulnerabilities(sourceResult SourceResult, isContainerScanning
 	if countCalled > 0 {
 		fmt.Fprintln(out)
 
-		printVerticalVulnerabilitiesForPackages(sourceResult.Packages, out, true, isContainerScanning, isOSResult(sourceResult.Type))
+		printVerticalVulnerabilitiesForPackages(sourceResult.Packages, out, true, isContainerScanning)
 		printVerticalVulnerabilitiesCountSummary(countCalled, true, sourceResult.Name, out)
 	}
 
 	if showAllVulns && countUncalled > 0 {
 		fmt.Fprintln(out)
 
-		printVerticalVulnerabilitiesForPackages(sourceResult.Packages, out, false, isContainerScanning, isOSResult(sourceResult.Type))
+		printVerticalVulnerabilitiesForPackages(sourceResult.Packages, out, false, isContainerScanning)
 		printVerticalVulnerabilitiesCountSummary(countUncalled, false, sourceResult.Name, out)
 	}
 

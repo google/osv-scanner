@@ -134,6 +134,22 @@ header {
   padding: 16px;
 }
 
+.source-package-tag {
+  margin-left: 6px;
+  padding: 2px 6px;
+  border: 1px solid rgba(255, 255, 255, 0.33);
+  border-radius: 4px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.binary-packages {
+  margin: 4px 0 0;
+  padding-left: 20px;
+  line-height: 22px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
 .table-tr:hover {
   background-color: rgba(255, 255, 255, 0.04);
 }

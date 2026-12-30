@@ -322,6 +322,22 @@ function applyFixFilter() {
   });
 }
 
+// The same finding is listed again if binary packages built from the same source
+// package are in different layers, but is only counted once.
+function countVisibleFindings() {
+  let count = 0;
+  document.querySelectorAll(".source-container").forEach(sourceContainer => {
+    const visibleVulns = sourceContainer.querySelectorAll(
+      ".vuln-tr:not(.hide-block)"
+    );
+    count += new Set(
+      Array.from(visibleVulns, vuln => vuln.getAttribute("data-finding"))
+    ).size;
+  });
+
+  return count;
+}
+
 function updateTypeFilterText() {
   const typeSelected = document.getElementById("type-filter-selected");
   const selectedVulnCount = document.getElementById("selected-count");
@@ -359,9 +375,7 @@ function updateTypeFilterText() {
   }
 
   typeSelected.textContent = selectedText;
-  selectedVulnCount.textContent = document.querySelectorAll(
-    ".vuln-tr:not(.hide-block)"
-  ).length;
+  selectedVulnCount.textContent = countVisibleFindings();
 }
 
 function resetFilterText() {

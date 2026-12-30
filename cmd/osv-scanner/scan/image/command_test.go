@@ -328,6 +328,20 @@ func TestCommand_OCIImage(t *testing.T) {
 			Exit: 1,
 		},
 		{
+			Name: "os_packages_vertical_with_licenses",
+			Args: []string{"", "image", "--format=vertical", "--licenses=MIT", "--archive", "./testdata/test-node_modules-npm-empty.tar"},
+			Exit: 1,
+
+			CassetteName: "TestCommand_OCIImage_scanning_node_modules_using_npm_with_no_packages",
+		},
+		{
+			Name: "os_packages_markdown",
+			Args: []string{"", "image", "--format=markdown", "--archive", "./testdata/test-node_modules-npm-empty.tar"},
+			Exit: 1,
+
+			CassetteName: "TestCommand_OCIImage_scanning_node_modules_using_npm_with_no_packages",
+		},
+		{
 			Name: "scanning_node_modules_using_npm_with_some_packages",
 			Args: []string{"", "image", "--archive", "./testdata/test-node_modules-npm-full.tar"},
 			Exit: 1,

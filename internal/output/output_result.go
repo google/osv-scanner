@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"maps"
 	"slices"
 	"strings"
 
@@ -52,10 +53,12 @@ type SourceResult struct {
 }
 
 // PackageResult represents the vulnerability scanning results for a package.
+//
+// Each installed OS binary package has its own result. Name is the name used for
+// OSV lookups, which is the source package name when it's known.
 type PackageResult struct {
-	Name string
-	// OSPackageNames represents the actual installed binary names. This is primarily used for container scanning.
-	OSPackageNames   []string
+	Name             string
+	OSPackageName    string
 	InstalledVersion string
 	Commit           string
 	FixedVersion     string
@@ -282,12 +285,21 @@ func populateResultWithImageMetadata(result *Result, imageMetadata models.ImageM
 	// Calculate total vulns for each layer and base image.
 	for _, ecosystem := range result.Ecosystems {
 		for _, source := range ecosystem.Sources {
+			layerPackages := make(map[int][]PackageResult)
+			baseImagePackages := make(map[int][]PackageResult)
 			for _, pkg := range source.Packages {
 				layerIndex := pkg.LayerDetail.LayerIndex
-				layerCount[layerIndex].Add(pkg.VulnCount)
+				layerPackages[layerIndex] = append(layerPackages[layerIndex], pkg)
 
 				baseImageIndex := allLayers[layerIndex].LayerMetadata.BaseImageIndex
-				baseImageCount[baseImageIndex].Add(pkg.VulnCount)
+				baseImagePackages[baseImageIndex] = append(baseImagePackages[baseImageIndex], pkg)
+			}
+
+			for i, packages := range layerPackages {
+				layerCount[i].Add(countDistinctVulns(packages))
+			}
+			for i, packages := range baseImagePackages {
+				baseImageCount[i].Add(countDistinctVulns(packages))
 			}
 		}
 	}
@@ -367,14 +379,13 @@ func buildLayers(layerMetadata []models.LayerMetadata) []LayerInfo {
 
 // processSource processes a single source (lockfile or artifact) and returns a map of ecosystems to their corresponding SourceResults.
 func processSource(packageSource models.PackageSource) map[string]SourceResult {
-	// Handle potential duplicate source packages with different OS package names.
-	// This map ensures each package is processed only once,
-	// with subsequent occurrences only adding their OSPackageName to the list.
+	// This map ensures each installed package is processed only once.
 	type packageKey struct {
-		ecosystem string
-		name      string
-		version   string
-		commit    string
+		ecosystem     string
+		name          string
+		osPackageName string
+		version       string
+		commit        string
 	}
 	packageMap := make(map[packageKey]PackageResult)
 	// Use a map to handle one source contains packages form multiple ecosystems
@@ -401,16 +412,13 @@ func processSource(packageSource models.PackageSource) map[string]SourceResult {
 
 		// Keep distinct commits separate even when the package names and versions match.
 		key := packageKey{
-			ecosystem: vulnPkg.Package.Ecosystem,
-			name:      vulnPkg.Package.Name,
-			version:   vulnPkg.Package.Version,
-			commit:    vulnPkg.Package.Commit,
+			ecosystem:     vulnPkg.Package.Ecosystem,
+			name:          vulnPkg.Package.Name,
+			osPackageName: vulnPkg.Package.OSPackageName,
+			version:       vulnPkg.Package.Version,
+			commit:        vulnPkg.Package.Commit,
 		}
 		if _, exist := packageMap[key]; exist {
-			pkgTemp := packageMap[key]
-			pkgTemp.OSPackageNames = append(pkgTemp.OSPackageNames, vulnPkg.Package.OSPackageName)
-			packageMap[key] = pkgTemp
-
 			continue // Skip processing this vulnPkg as it was already added
 		}
 
@@ -432,7 +440,6 @@ func processSource(packageSource models.PackageSource) map[string]SourceResult {
 
 			packages = append(packages, pkg)
 
-			sourceResult.VulnCount.Add(pkg.VulnCount)
 			sourceResult.LicenseViolationsCount += len(pkg.LicenseViolations)
 			if len(pkg.RegularVulns) != 0 {
 				sourceResult.PackageTypeCount.Regular += 1
@@ -446,12 +453,16 @@ func processSource(packageSource models.PackageSource) map[string]SourceResult {
 			}
 		}
 
+		sourceResult.VulnCount = countDistinctVulns(packages)
+
 		// Sort packageResults to ensure consistent output
 		slices.SortFunc(packages, func(a, b PackageResult) int {
 			return cmp.Or(
 				cmp.Compare(a.Name, b.Name),
 				cmp.Compare(a.InstalledVersion, b.InstalledVersion),
 				cmp.Compare(a.Commit, b.Commit),
+				cmp.Compare(a.LayerDetail.LayerIndex, b.LayerDetail.LayerIndex),
+				cmp.Compare(a.OSPackageName, b.OSPackageName),
 			)
 		})
 		sourceResult.Packages = packages
@@ -459,6 +470,84 @@ func processSource(packageSource models.PackageSource) map[string]SourceResult {
 	}
 
 	return sourceResults
+}
+
+// installedName returns the binary package name for OS packages, and the package
+// name otherwise.
+func (p PackageResult) installedName() string {
+	return cmp.Or(p.OSPackageName, p.Name)
+}
+
+// FindingKey identifies a vulnerability within a source. Binary packages that
+// share an OSV lookup have the same key for the same vulnerability.
+func (p PackageResult) FindingKey(vuln VulnResult) string {
+	return strings.Join([]string{p.Name, p.InstalledVersion, p.Commit, vuln.ID}, "|")
+}
+
+// PackageGroup is a package to display, combining the binary packages that only
+// differ by name because they were built from the same source package.
+type PackageGroup struct {
+	PackageResult
+
+	// BinaryNames is only set if Name is a source package name that the installed
+	// binary packages don't all share.
+	BinaryNames []string
+}
+
+func (g PackageGroup) isSourcePackage() bool {
+	return len(g.BinaryNames) > 0
+}
+
+// binariesSuffix returns text to add after the package name, such as
+// " (binary package: libc6)", or an empty string if it isn't a source package.
+func (g PackageGroup) binariesSuffix() string {
+	if !g.isSourcePackage() {
+		return ""
+	}
+
+	return fmt.Sprintf(" (binary %s: %s)", Form(len(g.BinaryNames), "package", "packages"), strings.Join(g.BinaryNames, ", "))
+}
+
+func (g PackageGroup) nameWithBinaries() string {
+	return g.Name + g.binariesSuffix()
+}
+
+// groupBinaryPackages groups packages that have been sorted by name.
+func groupBinaryPackages(packages []PackageResult) []PackageGroup {
+	var groups []PackageGroup
+
+nextPackage:
+	for _, pkg := range packages {
+		for i := len(groups) - 1; i >= 0 && groups[i].Name == pkg.Name; i-- {
+			if groups[i].differsOnlyByBinaryName(pkg) {
+				groups[i].BinaryNames = append(groups[i].BinaryNames, pkg.installedName())
+
+				continue nextPackage
+			}
+		}
+		groups = append(groups, PackageGroup{PackageResult: pkg, BinaryNames: []string{pkg.installedName()}})
+	}
+
+	for i, group := range groups {
+		if len(group.BinaryNames) == 1 && group.BinaryNames[0] == group.Name {
+			groups[i].BinaryNames = nil
+		}
+	}
+
+	return groups
+}
+
+func (p PackageResult) differsOnlyByBinaryName(other PackageResult) bool {
+	sameVuln := func(a, b VulnResult) bool { return a.ID == b.ID }
+
+	return p.Name == other.Name &&
+		p.InstalledVersion == other.InstalledVersion &&
+		p.Commit == other.Commit &&
+		p.LayerDetail.LayerIndex == other.LayerDetail.LayerIndex &&
+		p.Deprecated == other.Deprecated &&
+		slices.Equal(p.LicenseViolations, other.LicenseViolations) &&
+		slices.EqualFunc(p.RegularVulns, other.RegularVulns, sameVuln) &&
+		slices.EqualFunc(p.HiddenVulns, other.HiddenVulns, sameVuln)
 }
 
 // processPackage processes vulnerability information for a given package
@@ -481,7 +570,7 @@ func processPackage(vulnPkg models.PackageVulns) PackageResult {
 
 	packageResult := PackageResult{
 		Name:              vulnPkg.Package.Name,
-		OSPackageNames:    []string{vulnPkg.Package.OSPackageName},
+		OSPackageName:     vulnPkg.Package.OSPackageName,
 		InstalledVersion:  vulnPkg.Package.Version,
 		Commit:            vulnPkg.Package.Commit,
 		FixedVersion:      packageFixedVersion,
@@ -772,6 +861,27 @@ func getPackageTypeCount(result []EcosystemResult) AnalysisCount {
 	}
 
 	return packageCount
+}
+
+// countDistinctVulns counts the vulnerabilities in packages from the same source,
+// counting those shared by several binary packages once. A vulnerability that is
+// hidden for only some of those packages is counted as regular.
+func countDistinctVulns(packages []PackageResult) VulnCount {
+	regular := make(map[string]VulnResult)
+	hidden := make(map[string]VulnResult)
+	for _, pkg := range packages {
+		for _, vuln := range pkg.RegularVulns {
+			regular[pkg.FindingKey(vuln)] = vuln
+		}
+		for _, vuln := range pkg.HiddenVulns {
+			hidden[pkg.FindingKey(vuln)] = vuln
+		}
+	}
+	for key := range regular {
+		delete(hidden, key)
+	}
+
+	return calculateCount(slices.Collect(maps.Values(regular)), slices.Collect(maps.Values(hidden)))
 }
 
 // calculateCount calculates the vulnerability counts based on the provided
