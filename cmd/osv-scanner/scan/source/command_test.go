@@ -1483,6 +1483,13 @@ func TestCommand_Licenses(t *testing.T) {
 			Exit: 1,
 		},
 		{
+			Name: "Vulnerabilities_and_license_violations_with_allowlist_in_markdown",
+			Args: []string{"", "source", "--licenses=MIT", "--format=markdown", "./testdata/locks-many-with-insecure/package-lock.json"},
+			Exit: 1,
+
+			CassetteName: "TestCommand_Licenses_Vulnerabilities_and_license_violations_with_allowlist",
+		},
+		{
 			Name: "No_vulnerabilities_but_license_violations_with_allowlist",
 			Args: []string{"", "source", "--licenses=Apache-2.0", "--config=./testdata/osv-scanner-empty-config.toml", "./testdata/locks-many/yarn.lock"},
 			Exit: 1,

@@ -23,33 +23,28 @@ func PrintMarkdownTableResults(vulnResult *models.VulnerabilityResults, outputWr
 	}
 	printSummary(outputResult, outputWriter)
 
-	outputTable := table.NewWriter()
-	outputTable.SetOutputMirror(outputWriter)
-	outputTable = tableBuilder(outputTable, outputResult, showAllVulns)
-
-	if outputTable.Length() != 0 {
-		outputTable.RenderMarkdown()
+	wroteTable := false
+	renderTable := func(t table.Writer) {
+		if t.Length() == 0 {
+			return
+		}
+		// GitHub treats adjacent tables as one unless separated by a blank line.
+		if wroteTable {
+			fmt.Fprintln(outputWriter)
+		}
+		fmt.Fprintln(outputWriter, t.RenderMarkdown())
+		wroteTable = true
 	}
+
+	renderTable(tableBuilder(table.NewWriter(), outputResult, showAllVulns))
 
 	licenseConfig := vulnResult.ExperimentalAnalysisConfig.Licenses
 	if licenseConfig.Summary {
-		outputLicenseSummaryTable := table.NewWriter()
-		outputLicenseSummaryTable.SetOutputMirror(outputWriter)
-		outputLicenseSummaryTable = licenseSummaryTableBuilder(outputLicenseSummaryTable, vulnResult)
-
-		if outputLicenseSummaryTable.Length() != 0 {
-			outputLicenseSummaryTable.RenderMarkdown()
-		}
+		renderTable(licenseSummaryTableBuilder(table.NewWriter(), vulnResult))
 	}
 
 	if len(licenseConfig.Allowlist) > 0 {
-		outputLicenseViolationsTable := table.NewWriter()
-		outputLicenseViolationsTable.SetOutputMirror(outputWriter)
-		outputLicenseViolationsTable = licenseViolationsTableBuilder(outputLicenseViolationsTable, vulnResult)
-
-		if outputLicenseViolationsTable.Length() > 0 {
-			outputLicenseViolationsTable.RenderMarkdown()
-		}
+		renderTable(licenseViolationsTableBuilder(table.NewWriter(), vulnResult))
 	}
 
 	if outputResult.PkgDeprecatedCount > 0 {
