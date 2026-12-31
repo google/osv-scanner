@@ -49,7 +49,7 @@ CGO_ENABLED=0 go install github.com/google/osv-scanner/v2/cmd/osv-scanner@latest
 
 For more information, please read our [detailed documentation](https://google.github.io/osv-scanner) to learn how to use OSV-Scanner. For detailed information about each feature, click their titles in this README.
 
-Please note: These are the instructions for the latest OSV-Scanner V2 beta. If you are using V1, checkout the V1 [README](https://github.com/google/osv-scanner-v1) and [documentation](https://google.github.io/osv-scanner-v1/) instead.
+Please note: These are the instructions for OSV-Scanner V2. If you are using V1, checkout the V1 [README](https://github.com/google/osv-scanner-v1) and [documentation](https://google.github.io/osv-scanner-v1/) instead.
 
 ### [Scanning a source directory](https://google.github.io/osv-scanner/usage)
 
@@ -61,7 +61,7 @@ This command will recursively scan the specified directory for any supported pac
 
 OSV-Scanner has the option of using call analysis to determine if a vulnerable function is actually being used in the project, resulting in fewer false positives, and actionable alerts.
 
-OSV-Scanner can also detect vendored C/C++ code for vulnerability scanning. See [here](https://google.github.io/osv-scanner/usage/#cc-scanning) for details.
+OSV-Scanner can also detect vendored C/C++ code for vulnerability scanning. See [here](https://google.github.io/osv-scanner/supported-languages-and-lockfiles/#cc-scanning) for details.
 
 #### Supported Lockfiles
 
@@ -121,7 +121,7 @@ We currently support remediating vulnerabilities in the following files:
 | Ecosystem | File Format (Type)             | Supported Remediation Strategies                                                                                       |
 | :-------- | :----------------------------- | :--------------------------------------------------------------------------------------------------------------------- |
 | npm       | `package-lock.json` (lockfile) | [`in-place`](https://google.github.io/osv-scanner/experimental/guided-remediation/#in-place-lockfile-changes)          |
-| npm       | `package.json` (manifest)      | [`relock`](https://google.github.io/osv-scanner/experimental/guided-remediation/#relock-and-relax-direct-dependencies) |
+| npm       | `package.json` (manifest)      | [`relax`](https://google.github.io/osv-scanner/experimental/guided-remediation/#relock-and-relax-direct-dependencies)  |
 | Maven     | `pom.xml` (manifest)           | [`override`](https://google.github.io/osv-scanner/experimental/guided-remediation/#override-dependency-versions)       |
 
 This is available as a headless CLI command, as well as an interactive mode.
