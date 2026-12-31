@@ -109,8 +109,8 @@ var ErrAPIFailed = errors.New("API query failed")
 
 // DoScan performs the osv scanner action, with optional reporter to output information
 //
-// If a lockfile or SBOM path could not be extracted, the results for the other paths
-// are still returned, and that error is returned instead of ErrVulnerabilitiesFound.
+// If a lockfile or SBOM path could not be extracted, or a local database could not be loaded,
+// the other results are still returned, and that error is returned instead of ErrVulnerabilitiesFound.
 func DoScan(actions ScannerActions) (models.VulnerabilityResults, error) {
 	// --- Sanity check flags ----
 	// TODO(v2): Move the logic of the offline flag changing other flags into here from the main.go/scan.go
@@ -257,9 +257,7 @@ func DoContainerScan(actions ScannerActions) (models.VulnerabilityResults, error
 		return models.VulnerabilityResults{}, errors.New(scalibrSR.Status.FailureReason)
 	}
 
-	if err := logPluginStatus(scalibrSR.PluginStatus, nil, "", plugins); err != nil {
-		return models.VulnerabilityResults{}, err
-	}
+	pluginErr := logPluginStatus(scalibrSR.PluginStatus, nil, "", plugins)
 
 	if inventoryIsEmpty(scalibrSR.Inventory) {
 		return models.VulnerabilityResults{}, ErrNoPackagesFound
@@ -285,7 +283,9 @@ func DoContainerScan(actions ScannerActions) (models.VulnerabilityResults, error
 	filterAnno := findFilterAnnotator(plugins)
 	reattachUnscannablePackages(filterAnno, &scanResults.Inventory)
 
-	return finalizeScanResult(scanResults, actions)
+	vulnResults, err := finalizeScanResult(scanResults, actions)
+
+	return vulnResults, cmp.Or(pluginErr, err)
 }
 
 func finalizeScanResult(scanResult results.ScanResults, actions ScannerActions) (models.VulnerabilityResults, error) {

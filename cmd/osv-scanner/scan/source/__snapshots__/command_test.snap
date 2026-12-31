@@ -5884,6 +5884,7 @@ could not load db for Packagist ecosystem: unable to fetch OSV database: no offl
 could not load db for PyPI ecosystem: unable to fetch OSV database: no offline version of the OSV database is available
 could not load db for RubyGems ecosystem: unable to fetch OSV database: no offline version of the OSV database is available
 could not load db for npm ecosystem: unable to fetch OSV database: no offline version of the OSV database is available
+not all packages could be checked against the local databases
 
 ---
 
@@ -5922,6 +5923,203 @@ could not load db for Packagist ecosystem: unable to fetch OSV database: no offl
 could not load db for PyPI ecosystem: unable to fetch OSV database: no offline version of the OSV database is available
 could not load db for RubyGems ecosystem: unable to fetch OSV database: no offline version of the OSV database is available
 could not load db for npm ecosystem: unable to fetch OSV database: no offline version of the OSV database is available
+not all packages could be checked against the local databases
+
+---
+
+[TestCommand_LocalDatabases_MissingForSomeEcosystems - 1 - stdout]
+Scanning dir ./testdata/locks-many-with-insecure/package-lock.json
+Scanned <rootdir>/testdata/locks-many-with-insecure/package-lock.json file and found 1 package
+Loaded npm local db from <tempdir>/osv-scalibr/npm/all.zip
+
+Total 1 package affected by 1 known vulnerability (0 Critical, 1 High, 0 Medium, 0 Low, 0 Unknown) from 1 ecosystem.
+1 vulnerability can be fixed.
+
++-------------------------------------+------+-----------+-----------+---------+---------------+-----------------------------------------------------+
+| OSV URL                             | CVSS | ECOSYSTEM | PACKAGE   | VERSION | FIXED VERSION | SOURCE                                              |
++-------------------------------------+------+-----------+-----------+---------+---------------+-----------------------------------------------------+
+| https://osv.dev/GHSA-whgm-jr23-g3j9 | 7.5  | npm       | ansi-html | 0.0.1   | 0.0.8         | testdata/locks-many-with-insecure/package-lock.json |
++-------------------------------------+------+-----------+-----------+---------+---------------+-----------------------------------------------------+
+
+---
+
+[TestCommand_LocalDatabases_MissingForSomeEcosystems - 2 - stderr]
+
+---
+
+[TestCommand_LocalDatabases_MissingForSomeEcosystems/output_with_json - 1 - stdout]
+{
+  "results": [
+    {
+      "source": {
+        "path": "<rootdir>/testdata/locks-many-with-insecure/package-lock.json",
+        "type": "lockfile"
+      },
+      "packages": [
+        {
+          "package": {
+            "name": "ansi-html",
+            "version": "0.0.1",
+            "ecosystem": "npm",
+            "purl": "pkg:npm/ansi-html@0.0.1?source=PUBLIC_REGISTRY"
+          },
+          "groups": [
+            {
+              "ids": [
+                "GHSA-whgm-jr23-g3j9"
+              ],
+              "aliases": [
+                "CVE-2021-23424",
+                "GHSA-whgm-jr23-g3j9"
+              ],
+              "max_severity": "7.5"
+            }
+          ],
+          "vulnerabilities": [
+            {
+              "affected": [
+                {
+                  "database_specific": {
+                    "source": "https://github.com/github/advisory-database/blob/main/advisories/github-reviewed/2021/09/GHSA-whgm-jr23-g3j9/GHSA-whgm-jr23-g3j9.json"
+                  },
+                  "package": {
+                    "ecosystem": "npm",
+                    "name": "ansi-html",
+                    "purl": "pkg:npm/ansi-html"
+                  },
+                  "ranges": [
+                    {
+                      "events": [
+                        {
+                          "introduced": "0"
+                        },
+                        {
+                          "fixed": "0.0.8"
+                        }
+                      ],
+                      "type": "SEMVER"
+                    }
+                  ]
+                }
+              ],
+              "aliases": [
+                "CVE-2021-23424"
+              ],
+              "database_specific": {
+                "cwe_ids": [
+                  "CWE-400"
+                ],
+                "github_reviewed": true,
+                "github_reviewed_at": "2021-08-26T14:50:45Z",
+                "nvd_published_at": "2021-08-18T17:15:00Z",
+                "severity": "HIGH"
+              },
+              "details": "This affects all versions of package ansi-html. If an attacker provides a malicious string, it will get stuck processing the input for an extremely long time.",
+              "id": "GHSA-whgm-jr23-g3j9",
+              "modified": "2023-11-08T04:05:08.868477Z",
+              "published": "2021-09-02T17:15:24Z",
+              "references": [
+                {
+                  "type": "WEB",
+                  "url": "https://github.com/ioet/time-tracker-ui/security/advisories/GHSA-4fjc-8q3h-8r69"
+                },
+                {
+                  "type": "ADVISORY",
+                  "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-23424"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://github.com/Tjatse/ansi-html/issues/19"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://github.com/Tjatse/ansi-html/commit/8142b25bca3133ea060bcc1889277dc482327a63"
+                },
+                {
+                  "type": "PACKAGE",
+                  "url": "https://github.com/Tjatse/ansi-html"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://snyk.io/vuln/SNYK-JAVA-ORGWEBJARSNPM-1567198"
+                },
+                {
+                  "type": "WEB",
+                  "url": "https://snyk.io/vuln/SNYK-JS-ANSIHTML-1296849"
+                }
+              ],
+              "schema_version": "1.9.0",
+              "severity": [
+                {
+                  "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+                  "type": "CVSS_V3"
+                }
+              ],
+              "summary": "Uncontrolled Resource Consumption in ansi-html"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "experimental_config": {
+    "licenses": {
+      "summary": false,
+      "allowlist": null
+    }
+  }
+}
+
+---
+
+[TestCommand_LocalDatabases_MissingForSomeEcosystems/output_with_json - 2 - stderr]
+Scanning dir ./testdata/locks-many-with-insecure
+Scanned <rootdir>/testdata/locks-many-with-insecure/Gemfile.lock file and found 1 package
+Scanned <rootdir>/testdata/locks-many-with-insecure/alpine.cdx.xml file and found 15 packages
+Scanned <rootdir>/testdata/locks-many-with-insecure/composer.lock file and found 6 packages
+Scanned <rootdir>/testdata/locks-many-with-insecure/package-lock.json file and found 1 package
+Scanned <rootdir>/testdata/locks-many-with-insecure/yarn.lock file and found 1 package
+Filtered 1 local/unscannable package/s from the scan.
+could not load db for Alpine ecosystem: unable to fetch OSV database: no offline version of the OSV database is available
+Loaded npm local db from <tempdir>/osv-scalibr/npm/all.zip
+could not load db for Packagist ecosystem: unable to fetch OSV database: no offline version of the OSV database is available
+could not load db for RubyGems ecosystem: unable to fetch OSV database: no offline version of the OSV database is available
+Error running vulnmatch/osvlocal enricher: could not load db for Alpine ecosystem: unable to fetch OSV database: no offline version of the OSV database is available
+could not load db for Packagist ecosystem: unable to fetch OSV database: no offline version of the OSV database is available
+could not load db for RubyGems ecosystem: unable to fetch OSV database: no offline version of the OSV database is available
+not all packages could be checked against the local databases
+
+---
+
+[TestCommand_LocalDatabases_MissingForSomeEcosystems/vulnerabilities_are_reported_with_general_error_exit_code - 1 - stdout]
+Scanning dir ./testdata/locks-many-with-insecure
+Scanned <rootdir>/testdata/locks-many-with-insecure/Gemfile.lock file and found 1 package
+Scanned <rootdir>/testdata/locks-many-with-insecure/alpine.cdx.xml file and found 15 packages
+Scanned <rootdir>/testdata/locks-many-with-insecure/composer.lock file and found 6 packages
+Scanned <rootdir>/testdata/locks-many-with-insecure/package-lock.json file and found 1 package
+Scanned <rootdir>/testdata/locks-many-with-insecure/yarn.lock file and found 1 package
+Filtered 1 local/unscannable package/s from the scan.
+could not load db for Alpine ecosystem: unable to fetch OSV database: no offline version of the OSV database is available
+Loaded npm local db from <tempdir>/osv-scalibr/npm/all.zip
+could not load db for RubyGems ecosystem: unable to fetch OSV database: no offline version of the OSV database is available
+could not load db for Packagist ecosystem: unable to fetch OSV database: no offline version of the OSV database is available
+
+Total 1 package affected by 1 known vulnerability (0 Critical, 1 High, 0 Medium, 0 Low, 0 Unknown) from 1 ecosystem.
+1 vulnerability can be fixed.
+
++-------------------------------------+------+-----------+-----------+---------+---------------+-----------------------------------------------------+
+| OSV URL                             | CVSS | ECOSYSTEM | PACKAGE   | VERSION | FIXED VERSION | SOURCE                                              |
++-------------------------------------+------+-----------+-----------+---------+---------------+-----------------------------------------------------+
+| https://osv.dev/GHSA-whgm-jr23-g3j9 | 7.5  | npm       | ansi-html | 0.0.1   | 0.0.8         | testdata/locks-many-with-insecure/package-lock.json |
++-------------------------------------+------+-----------+-----------+---------+---------------+-----------------------------------------------------+
+
+---
+
+[TestCommand_LocalDatabases_MissingForSomeEcosystems/vulnerabilities_are_reported_with_general_error_exit_code - 2 - stderr]
+Error running vulnmatch/osvlocal enricher: could not load db for Alpine ecosystem: unable to fetch OSV database: no offline version of the OSV database is available
+could not load db for Packagist ecosystem: unable to fetch OSV database: no offline version of the OSV database is available
+could not load db for RubyGems ecosystem: unable to fetch OSV database: no offline version of the OSV database is available
+not all packages could be checked against the local databases
 
 ---
 

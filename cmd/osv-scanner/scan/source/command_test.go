@@ -1424,6 +1424,53 @@ func TestCommand_LocalDatabases_AlwaysOffline(t *testing.T) {
 	}
 }
 
+func TestCommand_LocalDatabases_MissingForSomeEcosystems(t *testing.T) {
+	t.Parallel()
+
+	testDir := testutility.CreateTestDir(t)
+
+	testcmd.RunAndMatchSnapshots(t, testcmd.Case{
+		Name: "download_npm_database",
+		Args: []string{
+			"", "source", "--local-db-path", testDir,
+			"--offline", "--download-offline-databases",
+			"./testdata/locks-many-with-insecure/package-lock.json",
+		},
+		Exit: 1,
+
+		CassetteName: testcmd.NoInteractions,
+	})
+
+	tests := []testcmd.Case{
+		{
+			Name: "vulnerabilities_are_reported_with_general_error_exit_code",
+			Args: []string{"", "source", "--offline", "./testdata/locks-many-with-insecure"},
+			Exit: 127,
+
+			CassetteName: testcmd.NoInteractions,
+		},
+		{
+			Name: "output_with_json",
+			Args: []string{"", "source", "--offline", "--format", "json", "./testdata/locks-many-with-insecure"},
+			Exit: 127,
+
+			CassetteName: testcmd.NoInteractions,
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.Name, func(t *testing.T) {
+			t.Parallel()
+
+			old := tt.Args
+			tt.Args = []string{"", "source", "--local-db-path", testDir}
+			tt.Args = append(tt.Args, old[2:]...)
+
+			testcmd.RunAndMatchSnapshots(t, tt)
+		})
+	}
+}
+
 func TestCommand_CommitSupport(t *testing.T) {
 	t.Parallel()
 
