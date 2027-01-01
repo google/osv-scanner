@@ -11,7 +11,7 @@ require (
 	github.com/go-git/go-git/v5 v5.19.4
 	github.com/gobwas/glob v1.1.0
 	github.com/google/go-cmp v0.7.0
-	github.com/google/osv-scalibr v0.5.5-0.20261222031317-49ec7913b240
+	github.com/google/osv-scalibr v0.5.5-0.20261231040656-51620443f66a
 	github.com/ianlancetaylor/demangle v0.0.0-20261130012334-e0087895d102
 	github.com/jedib0t/go-pretty/v6 v6.9.6
 	github.com/modelcontextprotocol/go-sdk v1.9.1
@@ -136,7 +136,6 @@ require (
 	github.com/mattn/go-localereader v0.0.1 // indirect
 	github.com/mattn/go-runewidth v0.0.27 // indirect
 	github.com/mattn/go-shellwords v1.0.14 // indirect
-	github.com/michaelkedar/xml v0.0.0-20250626233154-4ec9e090d1cd // indirect
 	github.com/microcosm-cc/bluemonday v1.0.27 // indirect
 	github.com/micromdm/plist v0.3.0 // indirect
 	github.com/microsoft/go-mssqldb v1.9.6 // indirect
