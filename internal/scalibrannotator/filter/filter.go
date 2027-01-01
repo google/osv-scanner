@@ -94,7 +94,7 @@ func (a *Annotator) Annotate(_ context.Context, _ *annotator.ScanInput, results 
 	for _, psr := range sorted {
 		parsedPkg := osvutil.ParsePackage(psr)
 
-		// 1. Filter Unscannable Packages
+		// 1. Identify unscannable packages
 		isScannable := false
 		switch {
 		case isLocalGoReplacement(psr):
@@ -105,46 +105,27 @@ func (a *Annotator) Annotate(_ context.Context, _ *annotator.ScanInput, results 
 			isScannable = true
 		}
 
-		if !isScannable {
-			unscannableCount++
-			if a.showAllPackages {
-				filteredPsr = append(filteredPsr, psr)
-			}
-
-			continue
-		}
-
 		// Maven with name unknown or invalid ecosystem
 		if (parsedPkg.Ecosystem.Ecosystem == osvconstants.EcosystemMaven && parsedPkg.Name == "unknown") ||
 			(parsedPkg.Ecosystem.GetValidity() != nil && !parsedPkg.Ecosystem.IsEmpty()) {
-			unscannableCount++
-			if a.showAllPackages {
-				filteredPsr = append(filteredPsr, psr)
-			}
-
-			continue
+			isScannable = false
 		}
 
 		// Short commit hashes warning
-		if parsedPkg.Commit != "" && len(parsedPkg.Commit) < 40 {
+		if isScannable && parsedPkg.Commit != "" && len(parsedPkg.Commit) < 40 {
 			warnings = append(warnings, fmt.Sprintf("Skipping %s: short commit hash %q cannot be queried; OSV API requires a full 40-character SHA.", parsedPkg.Name, parsedPkg.Commit))
-			unscannableCount++
-			if a.showAllPackages {
-				filteredPsr = append(filteredPsr, psr)
-			}
-
-			continue
+			isScannable = false
 		}
 
 		// 2. Filter Non-Container Relevant Packages
-		if a.isContainerScan && parsedPkg.Name == "linux" {
+		if isScannable && a.isContainerScan && parsedPkg.Name == "linux" {
 			nonContainerRelevantCount++
 
 			continue
 		}
 
 		// 3. Filter Ignored Packages according to config
-		if a.configManager != nil {
+		if a.configManager != nil && (isScannable || a.showAllPackages) {
 			configToUse := a.configManager.Get(imodels.Location(psr))
 			if ignoreLine := configToUse.FindIgnorePackageOverride(psr); ignoreLine != nil {
 				ignoredCount++
@@ -159,6 +140,15 @@ func (a *Annotator) Annotate(_ context.Context, _ *annotator.ScanInput, results 
 
 				continue
 			}
+		}
+
+		if !isScannable {
+			unscannableCount++
+			if a.showAllPackages {
+				filteredPsr = append(filteredPsr, psr)
+			}
+
+			continue
 		}
 
 		// 4. Filter or override the Go stdlib version according to config

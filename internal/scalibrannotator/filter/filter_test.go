@@ -10,6 +10,7 @@ import (
 	"github.com/google/osv-scalibr/extractor/filesystem/language/golang/gobinary"
 	"github.com/google/osv-scalibr/extractor/filesystem/language/golang/gomod"
 	"github.com/google/osv-scalibr/extractor/filesystem/language/golang/gowork"
+	golangmeta "github.com/google/osv-scalibr/extractor/filesystem/language/golang/metadata"
 	dpkgmeta "github.com/google/osv-scalibr/extractor/filesystem/os/dpkg/metadata"
 	"github.com/google/osv-scalibr/inventory"
 	"github.com/google/osv-scalibr/purl"
@@ -27,6 +28,16 @@ func TestAnnotator_Annotate(t *testing.T) {
 	pkgUnscannableNoVersion := &extractor.Package{
 		Name:     "bar",
 		PURLType: purl.TypeNPM,
+	}
+	pkgLocalReplacement := &extractor.Package{
+		Name:     "example.com/lib",
+		Version:  "1.0.0",
+		PURLType: purl.TypeGolang,
+		Metadata: &golangmeta.Metadata{LocalReplacePath: "../lib"},
+	}
+	pkgUnpinned := &extractor.Package{
+		Name:     "requests",
+		PURLType: purl.TypePyPi,
 	}
 	pkgUnscannableShortHash := &extractor.Package{
 		Name: "short-hash",
@@ -91,9 +102,24 @@ func TestAnnotator_Annotate(t *testing.T) {
 			name:                 "filter_unscannable_with_all_packages",
 			isContainerScan:      false,
 			showAllPackages:      true,
-			inputPackages:        []*extractor.Package{pkgScannable, pkgUnscannableNoVersion, pkgUnscannableShortHash},
+			inputPackages:        []*extractor.Package{pkgScannable, pkgUnscannableNoVersion, pkgUnscannableShortHash, pkgLocalReplacement, pkgUnpinned},
 			wantPackages:         []*extractor.Package{pkgScannable},
-			wantFilteredPackages: []*extractor.Package{pkgUnscannableNoVersion, pkgUnscannableShortHash},
+			wantFilteredPackages: []*extractor.Package{pkgUnscannableNoVersion, pkgUnscannableShortHash, pkgLocalReplacement, pkgUnpinned},
+		},
+		{
+			name:            "ignore_unscannable_packages_with_all_packages",
+			showAllPackages: true,
+			configManager: &config.Manager{
+				OverrideConfig: &config.Config{
+					PackageOverrides: []*config.PackageOverrideEntry{
+						{Name: "example.com/lib", Ignore: true},
+						{Ecosystem: "PyPI", Ignore: true},
+					},
+				},
+			},
+			inputPackages:        []*extractor.Package{pkgScannable, pkgLocalReplacement, pkgUnpinned, pkgUnscannableNoVersion},
+			wantPackages:         []*extractor.Package{pkgScannable},
+			wantFilteredPackages: []*extractor.Package{pkgUnscannableNoVersion},
 		},
 		{
 			name:            "container_scan_filters_linux_kernel",
@@ -155,6 +181,12 @@ func TestAnnotator_Annotate(t *testing.T) {
 
 			if diff := cmp.Diff(tt.wantFilteredPackages, a.FilteredPackages(), opt); diff != "" {
 				t.Errorf("Annotate() filtered packages mismatch (-want +got):\n%s", diff)
+			}
+
+			if tt.configManager != nil {
+				for _, override := range tt.configManager.OverrideConfig.UnusedPackageOverrides() {
+					t.Errorf("unexpected unused package override: %s", override.Describe())
+				}
 			}
 		})
 	}
