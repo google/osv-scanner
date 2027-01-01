@@ -153,6 +153,9 @@ func tryLoadConfig(configPath string) (Config, error) {
 		config.warnAboutIgnoreUntil()
 
 		for _, override := range config.PackageOverrides {
+			if override.NameType != "" && override.Name == "" {
+				return Config{}, errors.New("package override with nameType requires a non-empty name")
+			}
 			if override.NameIsRegex && override.Name != "" {
 				if _, err := cachedregexp.Compile("^(?:" + override.Name + ")$"); err != nil {
 					return Config{}, fmt.Errorf("invalid regex %q in package override: %w", override.Name, err)
