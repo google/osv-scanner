@@ -1593,12 +1593,20 @@ interactions:
               }
             },
             {
-              "isDefault": true,
               "publishedAt": "2026-06-08T20:20:16Z",
               "versionKey": {
                 "name": "flask-cors",
                 "system": "PYPI",
                 "version": "6.0.5"
+              }
+            },
+            {
+              "isDefault": true,
+              "publishedAt": "2026-12-29T08:29:53Z",
+              "versionKey": {
+                "name": "flask-cors",
+                "system": "PYPI",
+                "version": "6.1.0"
               }
             }
           ]
@@ -4927,12 +4935,20 @@ interactions:
               }
             },
             {
-              "isDefault": true,
               "publishedAt": "2026-11-04T15:06:43Z",
               "versionKey": {
                 "name": "pandas",
                 "system": "PYPI",
                 "version": "3.1.1"
+              }
+            },
+            {
+              "isDefault": true,
+              "publishedAt": "2026-11-30T17:13:53Z",
+              "versionKey": {
+                "name": "pandas",
+                "system": "PYPI",
+                "version": "3.1.2"
               }
             }
           ]

@@ -2336,9 +2336,41 @@ interactions:
               "upload-time": "2026-10-23T11:36:16.478386Z",
               "url": "https://files.pythonhosted.org/packages/fd/11/b524cbd9bbdaca58608e4cf4053fd463417549e1959fa8d3aa18319f9555/certifi-2026.10.23.tar.gz",
               "yanked": false
+            },
+            {
+              "core-metadata": {
+                "sha256": "940f90089b8c6f2bbd0fa6e93a66634289853a5bc1453e9f9b88ae53859a2553"
+              },
+              "data-dist-info-metadata": {
+                "sha256": "940f90089b8c6f2bbd0fa6e93a66634289853a5bc1453e9f9b88ae53859a2553"
+              },
+              "filename": "certifi-2026.11.20-py3-none-any.whl",
+              "hashes": {
+                "sha256": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f"
+              },
+              "provenance": "https://pypi.org/integrity/certifi/2026.11.20/certifi-2026.11.20-py3-none-any.whl/provenance",
+              "requires-python": ">=3.7",
+              "size": 127913,
+              "upload-time": "2026-11-20T23:37:48.117638Z",
+              "url": "https://files.pythonhosted.org/packages/6d/39/5eec3296860b94ac20bb8ed807725b88f6adfab3f343df592afd975f5f86/certifi-2026.11.20-py3-none-any.whl",
+              "yanked": false
+            },
+            {
+              "core-metadata": false,
+              "data-dist-info-metadata": false,
+              "filename": "certifi-2026.11.20.tar.gz",
+              "hashes": {
+                "sha256": "af1cb240a8133f105aa52684a3a3258339d7f2fd0bd4e2812698ff5cf5588c4e"
+              },
+              "provenance": "https://pypi.org/integrity/certifi/2026.11.20/certifi-2026.11.20.tar.gz/provenance",
+              "requires-python": ">=3.7",
+              "size": 128901,
+              "upload-time": "2026-11-20T23:37:49.522670Z",
+              "url": "https://files.pythonhosted.org/packages/51/33/4cd27639502f010084bcef7a2036391dd637439901341ce1a530f36f6e51/certifi-2026.11.20.tar.gz",
+              "yanked": false
             }
           ],
-          "meta": {"_last-serial": 42639290, "api-version": "1.4"},
+          "meta": {"_last-serial": 43957934, "api-version": "1.4"},
           "name": "certifi",
           "project-status": {"status": "active"},
           "versions": [
@@ -2419,7 +2451,8 @@ interactions:
             "2026.7.22",
             "2026.10.18",
             "2026.10.19",
-            "2026.10.23"
+            "2026.10.23",
+            "2026.11.20"
           ]
         }
       headers:
@@ -2448,7 +2481,7 @@ interactions:
         Strict-Transport-Security:
           - max-age=31536000; includeSubDomains; preload
         Vary:
-          - Accept-Encoding, Accept
+          - Accept, Accept-Encoding
         X-Content-Type-Options:
           - nosniff
         X-Frame-Options:
@@ -11725,9 +11758,923 @@ interactions:
               "upload-time": "2026-10-18T00:06:25.352198Z",
               "url": "https://files.pythonhosted.org/packages/47/92/3d893ac5d338b9a9af34c5b517d77492dcea8a10254254eead4215a96f3f/chardet-7.7.0.tar.gz",
               "yanked": false
+            },
+            {
+              "core-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "data-dist-info-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "filename": "chardet-7.8.0-cp310-cp310-macosx_10_9_x86_64.whl",
+              "hashes": {
+                "sha256": "e28a052f48c2262da748f00764719a7ad16230252c145ba63dfa0d3a7cb684f8"
+              },
+              "provenance": "https://pypi.org/integrity/chardet/7.8.0/chardet-7.8.0-cp310-cp310-macosx_10_9_x86_64.whl/provenance",
+              "requires-python": ">=3.10",
+              "size": 1326825,
+              "upload-time": "2026-12-24T00:32:27.981681Z",
+              "url": "https://files.pythonhosted.org/packages/d5/76/c6d71881e038ca2b2a1322cb204d7d393754bde9fcfbb3c13d708321fe1f/chardet-7.8.0-cp310-cp310-macosx_10_9_x86_64.whl",
+              "yanked": false
+            },
+            {
+              "core-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "data-dist-info-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "filename": "chardet-7.8.0-cp310-cp310-macosx_11_0_arm64.whl",
+              "hashes": {
+                "sha256": "ac2fc95395a782b44e83d0bd8210e0cb785aaa5cf402eaa9938fcd68a7747ed9"
+              },
+              "provenance": "https://pypi.org/integrity/chardet/7.8.0/chardet-7.8.0-cp310-cp310-macosx_11_0_arm64.whl/provenance",
+              "requires-python": ">=3.10",
+              "size": 1297331,
+              "upload-time": "2026-12-24T00:32:29.562380Z",
+              "url": "https://files.pythonhosted.org/packages/4f/24/926ab1812cf9f9db6df86f9ef2cafc03d200ac8cd5dea8b0b3258618ceb4/chardet-7.8.0-cp310-cp310-macosx_11_0_arm64.whl",
+              "yanked": false
+            },
+            {
+              "core-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "data-dist-info-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "filename": "chardet-7.8.0-cp310-cp310-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
+              "hashes": {
+                "sha256": "c7eff5cded785e1fde17f03654949bf692307f45cee31ba55783eb861826a1c5"
+              },
+              "provenance": "https://pypi.org/integrity/chardet/7.8.0/chardet-7.8.0-cp310-cp310-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl/provenance",
+              "requires-python": ">=3.10",
+              "size": 1803327,
+              "upload-time": "2026-12-24T00:32:31.245864Z",
+              "url": "https://files.pythonhosted.org/packages/af/8e/988ed57cc1ba87a49fa7198dd39c24c03d70fea2e8632b2b7c0f636255ca/chardet-7.8.0-cp310-cp310-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
+              "yanked": false
+            },
+            {
+              "core-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "data-dist-info-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "filename": "chardet-7.8.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+              "hashes": {
+                "sha256": "3d242ffa143185dbe786bd67b9416afc8edae01311ef6cecb736c9f6548e3b0d"
+              },
+              "provenance": "https://pypi.org/integrity/chardet/7.8.0/chardet-7.8.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl/provenance",
+              "requires-python": ">=3.10",
+              "size": 1829368,
+              "upload-time": "2026-12-24T00:32:32.598707Z",
+              "url": "https://files.pythonhosted.org/packages/31/31/4ac050700d4774f9166f220ba3c632268844e6104f9e52174ab92c8c749f/chardet-7.8.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+              "yanked": false
+            },
+            {
+              "core-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "data-dist-info-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "filename": "chardet-7.8.0-cp310-cp310-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl",
+              "hashes": {
+                "sha256": "ad46f6d7fb4f3eedf11203fb7d02ab6ba9cd117a828f6391d7fcb8ae629c7f57"
+              },
+              "provenance": "https://pypi.org/integrity/chardet/7.8.0/chardet-7.8.0-cp310-cp310-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl/provenance",
+              "requires-python": ">=3.10",
+              "size": 1787738,
+              "upload-time": "2026-12-24T00:32:33.972942Z",
+              "url": "https://files.pythonhosted.org/packages/41/06/d91927d697cbffc647bf0108a1a9d37f9826625c1af63f70dc552b753680/chardet-7.8.0-cp310-cp310-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl",
+              "yanked": false
+            },
+            {
+              "core-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "data-dist-info-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "filename": "chardet-7.8.0-cp310-cp310-win_amd64.whl",
+              "hashes": {
+                "sha256": "c8b0c9571e59807067a66e55200de43759d79cfd98ecfcc12eb577339ed4b5b5"
+              },
+              "provenance": "https://pypi.org/integrity/chardet/7.8.0/chardet-7.8.0-cp310-cp310-win_amd64.whl/provenance",
+              "requires-python": ">=3.10",
+              "size": 1384160,
+              "upload-time": "2026-12-24T00:32:35.453844Z",
+              "url": "https://files.pythonhosted.org/packages/96/43/8c82df2e58281e75bcd859f66e9385a0c43ee2093f5293e8a32275963056/chardet-7.8.0-cp310-cp310-win_amd64.whl",
+              "yanked": false
+            },
+            {
+              "core-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "data-dist-info-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "filename": "chardet-7.8.0-cp311-cp311-macosx_10_9_x86_64.whl",
+              "hashes": {
+                "sha256": "c1a56aa08ab7eefb17087bb6df928268fe6be1942bb88bd4d55bdfd4068e87dc"
+              },
+              "provenance": "https://pypi.org/integrity/chardet/7.8.0/chardet-7.8.0-cp311-cp311-macosx_10_9_x86_64.whl/provenance",
+              "requires-python": ">=3.10",
+              "size": 1315694,
+              "upload-time": "2026-12-24T00:32:36.957463Z",
+              "url": "https://files.pythonhosted.org/packages/11/ac/27c7c8210830b0107d6ef025cd85be29883d7b8710bda52fb62defebb884/chardet-7.8.0-cp311-cp311-macosx_10_9_x86_64.whl",
+              "yanked": false
+            },
+            {
+              "core-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "data-dist-info-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "filename": "chardet-7.8.0-cp311-cp311-macosx_11_0_arm64.whl",
+              "hashes": {
+                "sha256": "96b14998785ce9cc220da82aa62b1cd8feecfc46ee3c02fdbb4cd4c8c9bad306"
+              },
+              "provenance": "https://pypi.org/integrity/chardet/7.8.0/chardet-7.8.0-cp311-cp311-macosx_11_0_arm64.whl/provenance",
+              "requires-python": ">=3.10",
+              "size": 1285393,
+              "upload-time": "2026-12-24T00:32:38.787310Z",
+              "url": "https://files.pythonhosted.org/packages/a6/4a/f00a2f734f8cdd5de47e98ed23b4e700c865650832eb6acf0c2b677abded/chardet-7.8.0-cp311-cp311-macosx_11_0_arm64.whl",
+              "yanked": false
+            },
+            {
+              "core-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "data-dist-info-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "filename": "chardet-7.8.0-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
+              "hashes": {
+                "sha256": "06e980f6721578f44d8c495979829c67b320bf563aa58bc497a4751853c08660"
+              },
+              "provenance": "https://pypi.org/integrity/chardet/7.8.0/chardet-7.8.0-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl/provenance",
+              "requires-python": ">=3.10",
+              "size": 1819757,
+              "upload-time": "2026-12-24T00:32:40.089064Z",
+              "url": "https://files.pythonhosted.org/packages/e1/11/86353542ec268ebdeedfc5698a9952b52098512a67ec03bdf775e5991672/chardet-7.8.0-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
+              "yanked": false
+            },
+            {
+              "core-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "data-dist-info-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "filename": "chardet-7.8.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+              "hashes": {
+                "sha256": "855a1c409313588c3340eacee03778e8a9c19cc4915f3c96b0aaef6a9929b8ee"
+              },
+              "provenance": "https://pypi.org/integrity/chardet/7.8.0/chardet-7.8.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl/provenance",
+              "requires-python": ">=3.10",
+              "size": 1845289,
+              "upload-time": "2026-12-24T00:32:41.378071Z",
+              "url": "https://files.pythonhosted.org/packages/5a/92/768e3be2b66926fe2bdd773b8cd67c1dee2c08819b9f9a364bdb4bb8f676/chardet-7.8.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+              "yanked": false
+            },
+            {
+              "core-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "data-dist-info-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "filename": "chardet-7.8.0-cp311-cp311-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl",
+              "hashes": {
+                "sha256": "115d9107819274ef55b5cbc1cff448bfd880f7be67d95110f8b5fa26acd12945"
+              },
+              "provenance": "https://pypi.org/integrity/chardet/7.8.0/chardet-7.8.0-cp311-cp311-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl/provenance",
+              "requires-python": ">=3.10",
+              "size": 1792165,
+              "upload-time": "2026-12-24T00:32:42.810302Z",
+              "url": "https://files.pythonhosted.org/packages/6f/1a/656d43a61f0675fec9e9073977e003bc9f4b9d53e0e88dfce363887941f4/chardet-7.8.0-cp311-cp311-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl",
+              "yanked": false
+            },
+            {
+              "core-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "data-dist-info-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "filename": "chardet-7.8.0-cp311-cp311-win_amd64.whl",
+              "hashes": {
+                "sha256": "3717289abc605318fdf08959838cc1d85315bb26fd09811f4aae9fdb69997c1b"
+              },
+              "provenance": "https://pypi.org/integrity/chardet/7.8.0/chardet-7.8.0-cp311-cp311-win_amd64.whl/provenance",
+              "requires-python": ">=3.10",
+              "size": 1378961,
+              "upload-time": "2026-12-24T00:32:44.167166Z",
+              "url": "https://files.pythonhosted.org/packages/84/71/9f48d945312ca6a610d2205f6373048b0462ae746c676201d4d2665072fa/chardet-7.8.0-cp311-cp311-win_amd64.whl",
+              "yanked": false
+            },
+            {
+              "core-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "data-dist-info-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "filename": "chardet-7.8.0-cp311-cp311-win_arm64.whl",
+              "hashes": {
+                "sha256": "2926b25faee7de72207e7626521d7b24adcb05c3b536b94857b24f762b746e51"
+              },
+              "provenance": "https://pypi.org/integrity/chardet/7.8.0/chardet-7.8.0-cp311-cp311-win_arm64.whl/provenance",
+              "requires-python": ">=3.10",
+              "size": 1370778,
+              "upload-time": "2026-12-24T00:32:45.462424Z",
+              "url": "https://files.pythonhosted.org/packages/6c/58/2e4286562b7101f094f499614059fd4e3841e1a42063a298474dc7dc43f0/chardet-7.8.0-cp311-cp311-win_arm64.whl",
+              "yanked": false
+            },
+            {
+              "core-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "data-dist-info-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "filename": "chardet-7.8.0-cp312-cp312-macosx_10_13_x86_64.whl",
+              "hashes": {
+                "sha256": "a6a6bfbdd136e2248551f5ba69b93d3b03ec2640dffe6a24152a28adbc2dcdd3"
+              },
+              "provenance": "https://pypi.org/integrity/chardet/7.8.0/chardet-7.8.0-cp312-cp312-macosx_10_13_x86_64.whl/provenance",
+              "requires-python": ">=3.10",
+              "size": 1325454,
+              "upload-time": "2026-12-24T00:32:46.621497Z",
+              "url": "https://files.pythonhosted.org/packages/fe/96/0fa62b03dbf7236421c6ca49ea56a4cdbf6119bbee609ec486e8eb302c05/chardet-7.8.0-cp312-cp312-macosx_10_13_x86_64.whl",
+              "yanked": false
+            },
+            {
+              "core-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "data-dist-info-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "filename": "chardet-7.8.0-cp312-cp312-macosx_11_0_arm64.whl",
+              "hashes": {
+                "sha256": "09b7542472d023482e144d26b93e75197505cfd0ae1f5326223fb3cf8739b955"
+              },
+              "provenance": "https://pypi.org/integrity/chardet/7.8.0/chardet-7.8.0-cp312-cp312-macosx_11_0_arm64.whl/provenance",
+              "requires-python": ">=3.10",
+              "size": 1285656,
+              "upload-time": "2026-12-24T00:32:48.056171Z",
+              "url": "https://files.pythonhosted.org/packages/71/9b/ac0413d10e190b9151578a34646dfabee7c21f97bc8f372e3d4e276fd8a9/chardet-7.8.0-cp312-cp312-macosx_11_0_arm64.whl",
+              "yanked": false
+            },
+            {
+              "core-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "data-dist-info-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "filename": "chardet-7.8.0-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
+              "hashes": {
+                "sha256": "216c9b5e2fd2715b55307e9ddd36f597abf231dacf62d83520215ce7cfdeab17"
+              },
+              "provenance": "https://pypi.org/integrity/chardet/7.8.0/chardet-7.8.0-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl/provenance",
+              "requires-python": ">=3.10",
+              "size": 1791082,
+              "upload-time": "2026-12-24T00:32:49.431837Z",
+              "url": "https://files.pythonhosted.org/packages/b8/6a/73c7fd523a437d9a381d6970ffa1464b56205da9d9b2960b9ea033791277/chardet-7.8.0-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
+              "yanked": false
+            },
+            {
+              "core-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "data-dist-info-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "filename": "chardet-7.8.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+              "hashes": {
+                "sha256": "3966fc59d8407d8a6174ea0b0bf947d41ac4703122f2aa486306a81dd85efe76"
+              },
+              "provenance": "https://pypi.org/integrity/chardet/7.8.0/chardet-7.8.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl/provenance",
+              "requires-python": ">=3.10",
+              "size": 1830921,
+              "upload-time": "2026-12-24T00:32:50.880228Z",
+              "url": "https://files.pythonhosted.org/packages/b3/b9/d3ffb1e7ed1932b8367b2d3e00ca4b2f5b01c07ff905cdd9c04d88d9d79a/chardet-7.8.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+              "yanked": false
+            },
+            {
+              "core-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "data-dist-info-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "filename": "chardet-7.8.0-cp312-cp312-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl",
+              "hashes": {
+                "sha256": "75bea45dce10d4eb7f3e9d58c6ef22991d641fb75e72894e19930256a7fc0c71"
+              },
+              "provenance": "https://pypi.org/integrity/chardet/7.8.0/chardet-7.8.0-cp312-cp312-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl/provenance",
+              "requires-python": ">=3.10",
+              "size": 1761806,
+              "upload-time": "2026-12-24T00:32:52.207158Z",
+              "url": "https://files.pythonhosted.org/packages/a7/a4/9fc7ea901bb1eaae31f7f154051d77cd80de1212a2236d15ce29121bc341/chardet-7.8.0-cp312-cp312-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl",
+              "yanked": false
+            },
+            {
+              "core-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "data-dist-info-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "filename": "chardet-7.8.0-cp312-cp312-win_amd64.whl",
+              "hashes": {
+                "sha256": "ff45d1fe319fab83549051d44864e3393a04a5f0953c78177d1dc3dc42208318"
+              },
+              "provenance": "https://pypi.org/integrity/chardet/7.8.0/chardet-7.8.0-cp312-cp312-win_amd64.whl/provenance",
+              "requires-python": ">=3.10",
+              "size": 1384945,
+              "upload-time": "2026-12-24T00:32:53.595430Z",
+              "url": "https://files.pythonhosted.org/packages/f0/2f/5d9864a7a69c08929a98a1e0c82f606a6e74e197c3b37ad5f8f8f1e05172/chardet-7.8.0-cp312-cp312-win_amd64.whl",
+              "yanked": false
+            },
+            {
+              "core-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "data-dist-info-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "filename": "chardet-7.8.0-cp312-cp312-win_arm64.whl",
+              "hashes": {
+                "sha256": "5f01670025001596ef5341fe2e81abda233da871ce11a462b8cf0d88bdc94e5f"
+              },
+              "provenance": "https://pypi.org/integrity/chardet/7.8.0/chardet-7.8.0-cp312-cp312-win_arm64.whl/provenance",
+              "requires-python": ">=3.10",
+              "size": 1372782,
+              "upload-time": "2026-12-24T00:32:55.070087Z",
+              "url": "https://files.pythonhosted.org/packages/1a/dd/3ae5aeb9168e6abe13471be00dc83e7345df6a1e2c21b1fc7fa231f52f62/chardet-7.8.0-cp312-cp312-win_arm64.whl",
+              "yanked": false
+            },
+            {
+              "core-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "data-dist-info-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "filename": "chardet-7.8.0-cp313-cp313-macosx_10_13_x86_64.whl",
+              "hashes": {
+                "sha256": "26d712a44b4b67badfdc934bf35b59d2c7cf3bd01da3d0ede69f951fc71a6648"
+              },
+              "provenance": "https://pypi.org/integrity/chardet/7.8.0/chardet-7.8.0-cp313-cp313-macosx_10_13_x86_64.whl/provenance",
+              "requires-python": ">=3.10",
+              "size": 1310127,
+              "upload-time": "2026-12-24T00:32:56.404699Z",
+              "url": "https://files.pythonhosted.org/packages/eb/3b/fa4c4e93494ad691b694dbf4a3af921cf332107ce33061cfbee24d33b681/chardet-7.8.0-cp313-cp313-macosx_10_13_x86_64.whl",
+              "yanked": false
+            },
+            {
+              "core-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "data-dist-info-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "filename": "chardet-7.8.0-cp313-cp313-macosx_11_0_arm64.whl",
+              "hashes": {
+                "sha256": "c131e7fef56d8dd5706c01a1e3dc7d261233386ea775521bfb7080ff9b874210"
+              },
+              "provenance": "https://pypi.org/integrity/chardet/7.8.0/chardet-7.8.0-cp313-cp313-macosx_11_0_arm64.whl/provenance",
+              "requires-python": ">=3.10",
+              "size": 1273899,
+              "upload-time": "2026-12-24T00:32:58.322439Z",
+              "url": "https://files.pythonhosted.org/packages/bd/d6/05ff4f0d03c685cad2800279e51e664b8b53b05d97d1d8d0c9bc8891904b/chardet-7.8.0-cp313-cp313-macosx_11_0_arm64.whl",
+              "yanked": false
+            },
+            {
+              "core-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "data-dist-info-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "filename": "chardet-7.8.0-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
+              "hashes": {
+                "sha256": "73a94f3e4262299aba65808de17cd2dad899d544cf426286708f1b7dc8f59390"
+              },
+              "provenance": "https://pypi.org/integrity/chardet/7.8.0/chardet-7.8.0-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl/provenance",
+              "requires-python": ">=3.10",
+              "size": 1776199,
+              "upload-time": "2026-12-24T00:32:59.870401Z",
+              "url": "https://files.pythonhosted.org/packages/0f/9f/51606897ca592bb972e07667c0649852724f83c44742ec8970007c4ab921/chardet-7.8.0-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
+              "yanked": false
+            },
+            {
+              "core-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "data-dist-info-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "filename": "chardet-7.8.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+              "hashes": {
+                "sha256": "c0dd665e0c3143aa9679587913d44acd3836d372342a2d966e1dd549ee304421"
+              },
+              "provenance": "https://pypi.org/integrity/chardet/7.8.0/chardet-7.8.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl/provenance",
+              "requires-python": ">=3.10",
+              "size": 1814773,
+              "upload-time": "2026-12-24T00:33:01.885092Z",
+              "url": "https://files.pythonhosted.org/packages/40/a6/89eddba04049953d9b74fc4cbcee6b9abd247e9e57905703637cdb9fa21c/chardet-7.8.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+              "yanked": false
+            },
+            {
+              "core-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "data-dist-info-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "filename": "chardet-7.8.0-cp313-cp313-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl",
+              "hashes": {
+                "sha256": "f9a028e5aff9f90b0773a310e9692daddbd0f64a383ac2a81d7d3cb44e7b9964"
+              },
+              "provenance": "https://pypi.org/integrity/chardet/7.8.0/chardet-7.8.0-cp313-cp313-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl/provenance",
+              "requires-python": ">=3.10",
+              "size": 1746996,
+              "upload-time": "2026-12-24T00:33:03.396637Z",
+              "url": "https://files.pythonhosted.org/packages/ea/e2/67d70d8e0fc3cdbf985a8a9f32f7c028a902b0105a56945fbec85307e389/chardet-7.8.0-cp313-cp313-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl",
+              "yanked": false
+            },
+            {
+              "core-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "data-dist-info-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "filename": "chardet-7.8.0-cp313-cp313-win_amd64.whl",
+              "hashes": {
+                "sha256": "b3ac0f158a328a49193ed9e0161c4d2a2ebe7062e394417d66ce086c4ee89023"
+              },
+              "provenance": "https://pypi.org/integrity/chardet/7.8.0/chardet-7.8.0-cp313-cp313-win_amd64.whl/provenance",
+              "requires-python": ">=3.10",
+              "size": 1383592,
+              "upload-time": "2026-12-24T00:33:04.877778Z",
+              "url": "https://files.pythonhosted.org/packages/c8/a3/3b1bdadd0ae22b64a1c704f89790ca025662e4c33586b504694b2ee50e82/chardet-7.8.0-cp313-cp313-win_amd64.whl",
+              "yanked": false
+            },
+            {
+              "core-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "data-dist-info-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "filename": "chardet-7.8.0-cp313-cp313-win_arm64.whl",
+              "hashes": {
+                "sha256": "8aa9a4f3e362b75fa5297864448927f957d88db43ac0cfb4434a74f7bb95d642"
+              },
+              "provenance": "https://pypi.org/integrity/chardet/7.8.0/chardet-7.8.0-cp313-cp313-win_arm64.whl/provenance",
+              "requires-python": ">=3.10",
+              "size": 1375585,
+              "upload-time": "2026-12-24T00:33:06.225100Z",
+              "url": "https://files.pythonhosted.org/packages/db/18/a5d6d24e75a65aaab1742e75e7b4c79cb3da19cf3e07a5082ce998269eb2/chardet-7.8.0-cp313-cp313-win_arm64.whl",
+              "yanked": false
+            },
+            {
+              "core-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "data-dist-info-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "filename": "chardet-7.8.0-cp314-cp314-macosx_10_15_x86_64.whl",
+              "hashes": {
+                "sha256": "02a33d0b44c148e414fb7cb7c80992316aed7b6b5dbebe066b788161b8a864b0"
+              },
+              "provenance": "https://pypi.org/integrity/chardet/7.8.0/chardet-7.8.0-cp314-cp314-macosx_10_15_x86_64.whl/provenance",
+              "requires-python": ">=3.10",
+              "size": 1309226,
+              "upload-time": "2026-12-24T00:33:07.506170Z",
+              "url": "https://files.pythonhosted.org/packages/08/d7/7b82f3527f9bf04399045359943c299c9af9f1904cbf70c993480202035a/chardet-7.8.0-cp314-cp314-macosx_10_15_x86_64.whl",
+              "yanked": false
+            },
+            {
+              "core-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "data-dist-info-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "filename": "chardet-7.8.0-cp314-cp314-macosx_11_0_arm64.whl",
+              "hashes": {
+                "sha256": "cde8c0b8ac7b71744061605d07b44c7c8fa18d8b120162416d000c771925dac5"
+              },
+              "provenance": "https://pypi.org/integrity/chardet/7.8.0/chardet-7.8.0-cp314-cp314-macosx_11_0_arm64.whl/provenance",
+              "requires-python": ">=3.10",
+              "size": 1274567,
+              "upload-time": "2026-12-24T00:33:09.134885Z",
+              "url": "https://files.pythonhosted.org/packages/52/bc/d397891eb2856d0600b9a98c81ef652ddeeb0564c9caf8bc46baa6438819/chardet-7.8.0-cp314-cp314-macosx_11_0_arm64.whl",
+              "yanked": false
+            },
+            {
+              "core-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "data-dist-info-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "filename": "chardet-7.8.0-cp314-cp314-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
+              "hashes": {
+                "sha256": "5598532b743a97dbd0fa67b5378523b8c139a0c3ef8e541a2db57c8ae1433057"
+              },
+              "provenance": "https://pypi.org/integrity/chardet/7.8.0/chardet-7.8.0-cp314-cp314-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl/provenance",
+              "requires-python": ">=3.10",
+              "size": 1781406,
+              "upload-time": "2026-12-24T00:33:10.864723Z",
+              "url": "https://files.pythonhosted.org/packages/f0/19/166800d3f9fffd9a0fea56b792fbfafe260193b37fac7564d4f1f67edeea/chardet-7.8.0-cp314-cp314-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
+              "yanked": false
+            },
+            {
+              "core-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "data-dist-info-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "filename": "chardet-7.8.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+              "hashes": {
+                "sha256": "7ad0725ab97cf9dd1acdc65f7d0442ad138250dcfc4e6c0394e954ec09107bae"
+              },
+              "provenance": "https://pypi.org/integrity/chardet/7.8.0/chardet-7.8.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl/provenance",
+              "requires-python": ">=3.10",
+              "size": 1814966,
+              "upload-time": "2026-12-24T00:33:12.241654Z",
+              "url": "https://files.pythonhosted.org/packages/8b/76/5aa3c4898a51815a4f089c32238ac09b62a44f680715a60597fa1ee93a02/chardet-7.8.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+              "yanked": false
+            },
+            {
+              "core-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "data-dist-info-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "filename": "chardet-7.8.0-cp314-cp314-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl",
+              "hashes": {
+                "sha256": "063469da0a4f22fe4b83811feed0ed84985a2b95dbbb6a3baca02e2aa3b69085"
+              },
+              "provenance": "https://pypi.org/integrity/chardet/7.8.0/chardet-7.8.0-cp314-cp314-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl/provenance",
+              "requires-python": ">=3.10",
+              "size": 1747190,
+              "upload-time": "2026-12-24T00:33:13.504780Z",
+              "url": "https://files.pythonhosted.org/packages/be/fd/abd8882a725026c937c185afbca502193a078b4318cf4346619a7e842ef5/chardet-7.8.0-cp314-cp314-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl",
+              "yanked": false
+            },
+            {
+              "core-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "data-dist-info-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "filename": "chardet-7.8.0-cp314-cp314-win_amd64.whl",
+              "hashes": {
+                "sha256": "4fa6a079c1b07ee50bbef5fedca9f13b853c9d782b37cd38e43e833281b00aea"
+              },
+              "provenance": "https://pypi.org/integrity/chardet/7.8.0/chardet-7.8.0-cp314-cp314-win_amd64.whl/provenance",
+              "requires-python": ">=3.10",
+              "size": 1402843,
+              "upload-time": "2026-12-24T00:33:14.797759Z",
+              "url": "https://files.pythonhosted.org/packages/c0/1e/67a4eba25736d9675b4b7f416c854734a6c3931048d9c866c89bd7790bdf/chardet-7.8.0-cp314-cp314-win_amd64.whl",
+              "yanked": false
+            },
+            {
+              "core-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "data-dist-info-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "filename": "chardet-7.8.0-cp314-cp314-win_arm64.whl",
+              "hashes": {
+                "sha256": "94cc3557e5730af3c1ddd235b4e74122bec8a5f4b515886b9d90f730ffe1e91c"
+              },
+              "provenance": "https://pypi.org/integrity/chardet/7.8.0/chardet-7.8.0-cp314-cp314-win_arm64.whl/provenance",
+              "requires-python": ">=3.10",
+              "size": 1395935,
+              "upload-time": "2026-12-24T00:33:16.058542Z",
+              "url": "https://files.pythonhosted.org/packages/c4/e5/5c5b43c0c9fcd5fe3875aabf02ee4744720e076e7634816ffa535a7100f5/chardet-7.8.0-cp314-cp314-win_arm64.whl",
+              "yanked": false
+            },
+            {
+              "core-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "data-dist-info-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "filename": "chardet-7.8.0-cp314-cp314t-macosx_10_15_x86_64.whl",
+              "hashes": {
+                "sha256": "2e4b7d61ed6eb6228f7d19e90e1e2eca8eb0a4c4fab62e932f2ce0e58087d94b"
+              },
+              "provenance": "https://pypi.org/integrity/chardet/7.8.0/chardet-7.8.0-cp314-cp314t-macosx_10_15_x86_64.whl/provenance",
+              "requires-python": ">=3.10",
+              "size": 1358425,
+              "upload-time": "2026-12-24T00:33:17.500618Z",
+              "url": "https://files.pythonhosted.org/packages/7c/9e/c8bef90d6398b473568bac31e172fbe6ab239c321a76a6e6eec8c2453e48/chardet-7.8.0-cp314-cp314t-macosx_10_15_x86_64.whl",
+              "yanked": false
+            },
+            {
+              "core-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "data-dist-info-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "filename": "chardet-7.8.0-cp314-cp314t-macosx_11_0_arm64.whl",
+              "hashes": {
+                "sha256": "ebafd1ba3e6da9ee368e3e8474d13d95547cd86a0797c36d109242d237205960"
+              },
+              "provenance": "https://pypi.org/integrity/chardet/7.8.0/chardet-7.8.0-cp314-cp314t-macosx_11_0_arm64.whl/provenance",
+              "requires-python": ">=3.10",
+              "size": 1317757,
+              "upload-time": "2026-12-24T00:33:19.000076Z",
+              "url": "https://files.pythonhosted.org/packages/fc/cc/63dbe38a6333fe0b09c5b491e32fb6ed4a83455d0809a4c9b87bbec8a1d9/chardet-7.8.0-cp314-cp314t-macosx_11_0_arm64.whl",
+              "yanked": false
+            },
+            {
+              "core-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "data-dist-info-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "filename": "chardet-7.8.0-cp314-cp314t-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
+              "hashes": {
+                "sha256": "9a5d87c05e4a86959a9c3be0612938e9b0da74ff5e0a7f5662ca4b95c4c5abcb"
+              },
+              "provenance": "https://pypi.org/integrity/chardet/7.8.0/chardet-7.8.0-cp314-cp314t-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl/provenance",
+              "requires-python": ">=3.10",
+              "size": 1778897,
+              "upload-time": "2026-12-24T00:33:20.209532Z",
+              "url": "https://files.pythonhosted.org/packages/5d/a2/c93382e1fdf19084ab29ff1d4487037cb92f79c0ff72318795deee2c8098/chardet-7.8.0-cp314-cp314t-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
+              "yanked": false
+            },
+            {
+              "core-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "data-dist-info-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "filename": "chardet-7.8.0-cp314-cp314t-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+              "hashes": {
+                "sha256": "b016e1eb2407f33784c8f15658cb648dda7a34cc8a6b6f7a2bb73c06d01da36a"
+              },
+              "provenance": "https://pypi.org/integrity/chardet/7.8.0/chardet-7.8.0-cp314-cp314t-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl/provenance",
+              "requires-python": ">=3.10",
+              "size": 1795519,
+              "upload-time": "2026-12-24T00:33:21.620358Z",
+              "url": "https://files.pythonhosted.org/packages/d8/3e/329ab51c0edcff62cc52b4329d6aa6c5111811d45a337ebaf7bcf1af1533/chardet-7.8.0-cp314-cp314t-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+              "yanked": false
+            },
+            {
+              "core-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "data-dist-info-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "filename": "chardet-7.8.0-cp315-cp315-macosx_10_15_x86_64.whl",
+              "hashes": {
+                "sha256": "8ff4877253fbe9d8a0d58cba7c17d85d795f50ab22a3da93f3d1d7e4ad1ea339"
+              },
+              "provenance": "https://pypi.org/integrity/chardet/7.8.0/chardet-7.8.0-cp315-cp315-macosx_10_15_x86_64.whl/provenance",
+              "requires-python": ">=3.10",
+              "size": 1308929,
+              "upload-time": "2026-12-24T00:33:23.228973Z",
+              "url": "https://files.pythonhosted.org/packages/a9/c1/74b99acb698fa2e764d1ed44c8b88b2ec45d8b8dd341da37b354085cd2bc/chardet-7.8.0-cp315-cp315-macosx_10_15_x86_64.whl",
+              "yanked": false
+            },
+            {
+              "core-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "data-dist-info-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "filename": "chardet-7.8.0-cp315-cp315-macosx_11_0_arm64.whl",
+              "hashes": {
+                "sha256": "73d6216036bf6fc25657e509ca59d5fc9dff90c29a9ac6c8ccc8c2b32736fd6b"
+              },
+              "provenance": "https://pypi.org/integrity/chardet/7.8.0/chardet-7.8.0-cp315-cp315-macosx_11_0_arm64.whl/provenance",
+              "requires-python": ">=3.10",
+              "size": 1274611,
+              "upload-time": "2026-12-24T00:33:24.423811Z",
+              "url": "https://files.pythonhosted.org/packages/7b/ee/ee01e1ee8c63552f45f4a395d56986e21741cdb2c809561e14665bbe61c7/chardet-7.8.0-cp315-cp315-macosx_11_0_arm64.whl",
+              "yanked": false
+            },
+            {
+              "core-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "data-dist-info-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "filename": "chardet-7.8.0-cp315-cp315-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
+              "hashes": {
+                "sha256": "1a477557af5a95df96abd8c6697c9422b392e31d0dc448118c24a8e9dcabd62d"
+              },
+              "provenance": "https://pypi.org/integrity/chardet/7.8.0/chardet-7.8.0-cp315-cp315-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl/provenance",
+              "requires-python": ">=3.10",
+              "size": 1782213,
+              "upload-time": "2026-12-24T00:33:25.675816Z",
+              "url": "https://files.pythonhosted.org/packages/7c/44/ec2bc3c3ae509bd3f8c90824ccb589a2bb871a546a8e198024826302e947/chardet-7.8.0-cp315-cp315-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
+              "yanked": false
+            },
+            {
+              "core-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "data-dist-info-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "filename": "chardet-7.8.0-cp315-cp315-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+              "hashes": {
+                "sha256": "c46043536843bfc9693a3e0e3f648235c5ab1ff0a3c9c3f870aa6c5627e6712c"
+              },
+              "provenance": "https://pypi.org/integrity/chardet/7.8.0/chardet-7.8.0-cp315-cp315-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl/provenance",
+              "requires-python": ">=3.10",
+              "size": 1820502,
+              "upload-time": "2026-12-24T00:33:26.910153Z",
+              "url": "https://files.pythonhosted.org/packages/e8/0e/b358d116459c25556d33ed8435749ccc19cd5a98c5a6a1446eae3da13af5/chardet-7.8.0-cp315-cp315-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+              "yanked": false
+            },
+            {
+              "core-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "data-dist-info-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "filename": "chardet-7.8.0-cp315-cp315-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl",
+              "hashes": {
+                "sha256": "44bf4de85166fac493958a59aeada47e11d00813cd80119fe25766d20b158e02"
+              },
+              "provenance": "https://pypi.org/integrity/chardet/7.8.0/chardet-7.8.0-cp315-cp315-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl/provenance",
+              "requires-python": ">=3.10",
+              "size": 1759405,
+              "upload-time": "2026-12-24T00:33:28.404347Z",
+              "url": "https://files.pythonhosted.org/packages/17/67/1516f1120e93cc47817f739f090e937844d5ef8ef2885ed321a195728bb1/chardet-7.8.0-cp315-cp315-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl",
+              "yanked": false
+            },
+            {
+              "core-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "data-dist-info-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "filename": "chardet-7.8.0-cp315-cp315-win_amd64.whl",
+              "hashes": {
+                "sha256": "60bdbf812f73948721f2f5ad144d3f830ac919c50dde889acf102fdfc7619ed2"
+              },
+              "provenance": "https://pypi.org/integrity/chardet/7.8.0/chardet-7.8.0-cp315-cp315-win_amd64.whl/provenance",
+              "requires-python": ">=3.10",
+              "size": 1402641,
+              "upload-time": "2026-12-24T00:33:29.859907Z",
+              "url": "https://files.pythonhosted.org/packages/69/21/c7c72a0ce49a51579efcf263a413cce47f45e4323dbdfec8bbb814b71bde/chardet-7.8.0-cp315-cp315-win_amd64.whl",
+              "yanked": false
+            },
+            {
+              "core-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "data-dist-info-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "filename": "chardet-7.8.0-cp315-cp315-win_arm64.whl",
+              "hashes": {
+                "sha256": "2583ef6ab3e599b0b2e3922599f2d990ddfa172fd6ac046b8e2fe18f9e1490a4"
+              },
+              "provenance": "https://pypi.org/integrity/chardet/7.8.0/chardet-7.8.0-cp315-cp315-win_arm64.whl/provenance",
+              "requires-python": ">=3.10",
+              "size": 1395380,
+              "upload-time": "2026-12-24T00:33:31.131868Z",
+              "url": "https://files.pythonhosted.org/packages/c9/c4/22cf110abe9b10f545487a660250266161b1e9ac5fc00f9904be523edeee/chardet-7.8.0-cp315-cp315-win_arm64.whl",
+              "yanked": false
+            },
+            {
+              "core-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "data-dist-info-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "filename": "chardet-7.8.0-cp315-cp315t-macosx_10_15_x86_64.whl",
+              "hashes": {
+                "sha256": "039e8a1fb53bd764fba225aeb47b449f4b6fa587b9783f62f2523e1fd9216d26"
+              },
+              "provenance": "https://pypi.org/integrity/chardet/7.8.0/chardet-7.8.0-cp315-cp315t-macosx_10_15_x86_64.whl/provenance",
+              "requires-python": ">=3.10",
+              "size": 1357106,
+              "upload-time": "2026-12-24T00:33:32.457580Z",
+              "url": "https://files.pythonhosted.org/packages/07/30/cc1886edf1f442b86413995e6b5aacefbc15d8330866319351ea9dfd5aa1/chardet-7.8.0-cp315-cp315t-macosx_10_15_x86_64.whl",
+              "yanked": false
+            },
+            {
+              "core-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "data-dist-info-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "filename": "chardet-7.8.0-cp315-cp315t-macosx_11_0_arm64.whl",
+              "hashes": {
+                "sha256": "62f5f6541427282e2726ea0419cc2c44aa7ab66544cdd731523b9e637fae3099"
+              },
+              "provenance": "https://pypi.org/integrity/chardet/7.8.0/chardet-7.8.0-cp315-cp315t-macosx_11_0_arm64.whl/provenance",
+              "requires-python": ">=3.10",
+              "size": 1317342,
+              "upload-time": "2026-12-24T00:33:34.062405Z",
+              "url": "https://files.pythonhosted.org/packages/e7/1b/4fb8887af08fd315d20135260190929d55ccfc12730be30bbbb803b33a78/chardet-7.8.0-cp315-cp315t-macosx_11_0_arm64.whl",
+              "yanked": false
+            },
+            {
+              "core-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "data-dist-info-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "filename": "chardet-7.8.0-cp315-cp315t-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
+              "hashes": {
+                "sha256": "315243412151538ab81b28d1f05ab7e6d03be19b1e428d2f1c6f1b4551bb0f1f"
+              },
+              "provenance": "https://pypi.org/integrity/chardet/7.8.0/chardet-7.8.0-cp315-cp315t-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl/provenance",
+              "requires-python": ">=3.10",
+              "size": 1771271,
+              "upload-time": "2026-12-24T00:33:35.940822Z",
+              "url": "https://files.pythonhosted.org/packages/ff/6c/c1ef086fcf7d206460918d5ddd799c7ee01b6a8808e867cc14f4fc339215/chardet-7.8.0-cp315-cp315t-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
+              "yanked": false
+            },
+            {
+              "core-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "data-dist-info-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "filename": "chardet-7.8.0-cp315-cp315t-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+              "hashes": {
+                "sha256": "5f2b8718c4324f17f1c6668811782d0e56635874bd11d48df7faafedfe9df7c2"
+              },
+              "provenance": "https://pypi.org/integrity/chardet/7.8.0/chardet-7.8.0-cp315-cp315t-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl/provenance",
+              "requires-python": ">=3.10",
+              "size": 1793985,
+              "upload-time": "2026-12-24T00:33:37.379402Z",
+              "url": "https://files.pythonhosted.org/packages/97/52/b523c0c0351736c893ad2e291d6cdb76879d249e8fc49cc4200f12ea5d24/chardet-7.8.0-cp315-cp315t-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+              "yanked": false
+            },
+            {
+              "core-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "data-dist-info-metadata": {
+                "sha256": "76caa9f99f8128fe20b871f7382b9223b4853447c4397d5a795db87abbab407f"
+              },
+              "filename": "chardet-7.8.0-py3-none-any.whl",
+              "hashes": {
+                "sha256": "e3cb7e2dd1522269dc1ac66be97f7c15275d302d08038e43d1cf605fbc63bd11"
+              },
+              "provenance": "https://pypi.org/integrity/chardet/7.8.0/chardet-7.8.0-py3-none-any.whl/provenance",
+              "requires-python": ">=3.10",
+              "size": 739534,
+              "upload-time": "2026-12-24T00:33:39.024859Z",
+              "url": "https://files.pythonhosted.org/packages/59/19/700d651d8c439d5558b909276bb4c957b5b0da5096b142a0ade252b7dab9/chardet-7.8.0-py3-none-any.whl",
+              "yanked": false
+            },
+            {
+              "core-metadata": false,
+              "data-dist-info-metadata": false,
+              "filename": "chardet-7.8.0.tar.gz",
+              "hashes": {
+                "sha256": "6151f924ce02ecd5309740338e8b20968dfdc275ddaa2aa7fc8541ef2c208935"
+              },
+              "provenance": "https://pypi.org/integrity/chardet/7.8.0/chardet-7.8.0.tar.gz/provenance",
+              "requires-python": ">=3.10",
+              "size": 1116570,
+              "upload-time": "2026-12-24T00:33:40.597349Z",
+              "url": "https://files.pythonhosted.org/packages/56/25/a608572652722e09ece8dcc078b86ecb4a6d21d5b6e8cec99c76ff5c38cf/chardet-7.8.0.tar.gz",
+              "yanked": false
             }
           ],
-          "meta": {"_last-serial": 42380919, "api-version": "1.4"},
+          "meta": {"_last-serial": 45626625, "api-version": "1.4"},
           "name": "chardet",
           "project-status": {"status": "active"},
           "versions": [
@@ -11762,7 +12709,8 @@ interactions:
             "7.5.0",
             "7.5.1",
             "7.6.0",
-            "7.7.0"
+            "7.7.0",
+            "7.8.0"
           ]
         }
       headers:
@@ -11791,7 +12739,7 @@ interactions:
         Strict-Transport-Security:
           - max-age=31536000; includeSubDomains; preload
         Vary:
-          - Accept-Encoding, Accept
+          - Accept, Accept-Encoding
         X-Content-Type-Options:
           - nosniff
         X-Frame-Options:
@@ -26326,6 +27274,38 @@ interactions:
             },
             {
               "core-metadata": {
+                "sha256": "e4ab71176c6d0449f687bc6bcbd79fd12768011c227dcd792593ec2eb55447b1"
+              },
+              "data-dist-info-metadata": {
+                "sha256": "e4ab71176c6d0449f687bc6bcbd79fd12768011c227dcd792593ec2eb55447b1"
+              },
+              "filename": "django-5.2.20-py3-none-any.whl",
+              "hashes": {
+                "sha256": "3b06f7a4843dea6bc14e33daf2044a40dc6df8c2105765ea03a29c64b61be0e0"
+              },
+              "provenance": null,
+              "requires-python": ">=3.10",
+              "size": 8320051,
+              "upload-time": "2026-12-02T12:55:05.219701Z",
+              "url": "https://files.pythonhosted.org/packages/57/23/f91e3911198229e639be6984c690dba7aef21c05f72390ebc5d517c01f8b/django-5.2.20-py3-none-any.whl",
+              "yanked": false
+            },
+            {
+              "core-metadata": false,
+              "data-dist-info-metadata": false,
+              "filename": "django-5.2.20.tar.gz",
+              "hashes": {
+                "sha256": "37a2895b4039ad388ffc8fb62603aba497b0c2fe884eb40ead3e8ad7a3ccad57"
+              },
+              "provenance": null,
+              "requires-python": ">=3.10",
+              "size": 10975285,
+              "upload-time": "2026-12-02T12:55:10.943119Z",
+              "url": "https://files.pythonhosted.org/packages/f3/8d/6acf296dc3bbc421d0f6b763aea6921083ae531e1c9a2b6840c1c8f3ce21/django-5.2.20.tar.gz",
+              "yanked": false
+            },
+            {
+              "core-metadata": {
                 "sha256": "26347a3a91a455307c61a74b30d70a33c8cff80a64e9ea8bdf9c08766a36fb18"
               },
               "data-dist-info-metadata": {
@@ -26774,6 +27754,38 @@ interactions:
             },
             {
               "core-metadata": {
+                "sha256": "a0424a8206aa677f92428c89161f3e05bb7b001086c3d25267f3a74f7550a7ba"
+              },
+              "data-dist-info-metadata": {
+                "sha256": "a0424a8206aa677f92428c89161f3e05bb7b001086c3d25267f3a74f7550a7ba"
+              },
+              "filename": "django-6.0.11-py3-none-any.whl",
+              "hashes": {
+                "sha256": "409d1ecf060c390f3538f782bfdd89c459152f477b530eb0285d1e73d17561ed"
+              },
+              "provenance": null,
+              "requires-python": ">=3.12",
+              "size": 8381331,
+              "upload-time": "2026-12-02T12:54:43.842544Z",
+              "url": "https://files.pythonhosted.org/packages/1b/dc/2ab1a854fe68dc801e932416b4187e6b1a83243b7329ec1307124ebab8c4/django-6.0.11-py3-none-any.whl",
+              "yanked": false
+            },
+            {
+              "core-metadata": false,
+              "data-dist-info-metadata": false,
+              "filename": "django-6.0.11.tar.gz",
+              "hashes": {
+                "sha256": "54959d52de552eca94266c7d1ca5eff780245457432b0e8c4b26d43637bbc04e"
+              },
+              "provenance": null,
+              "requires-python": ">=3.12",
+              "size": 11021200,
+              "upload-time": "2026-12-02T12:54:49.499354Z",
+              "url": "https://files.pythonhosted.org/packages/23/db/6a03c235af2b298c5b3c56932629813e42170da8849132bda9938a392d37/django-6.0.11.tar.gz",
+              "yanked": false
+            },
+            {
+              "core-metadata": {
                 "sha256": "62b3a7e06a1708afd23f595ef3c47aad04c38ca9768a906681af9406034d0676"
               },
               "data-dist-info-metadata": {
@@ -26995,9 +28007,41 @@ interactions:
               "upload-time": "2026-11-03T15:21:26.142342Z",
               "url": "https://files.pythonhosted.org/packages/55/79/49a609ea76ec51404b482932e33f1e6858946b920232c11b11a25bea3032/django-6.1.3.tar.gz",
               "yanked": false
+            },
+            {
+              "core-metadata": {
+                "sha256": "cbdff27c9d2280e9cf5f0f14b0a4486b3f011313e7981b370e6f539de9b1f310"
+              },
+              "data-dist-info-metadata": {
+                "sha256": "cbdff27c9d2280e9cf5f0f14b0a4486b3f011313e7981b370e6f539de9b1f310"
+              },
+              "filename": "django-6.1.4-py3-none-any.whl",
+              "hashes": {
+                "sha256": "941282c664a01ab88c5d895c53ddcd30bb171df880a8f21cae526823ee6ce57b"
+              },
+              "provenance": null,
+              "requires-python": ">=3.12",
+              "size": 8440762,
+              "upload-time": "2026-12-02T12:54:11.868432Z",
+              "url": "https://files.pythonhosted.org/packages/5e/fa/9d178231a76bcfbf70335e39dabdb7ab78ab31ed8b88592c2e984fc7f506/django-6.1.4-py3-none-any.whl",
+              "yanked": false
+            },
+            {
+              "core-metadata": false,
+              "data-dist-info-metadata": false,
+              "filename": "django-6.1.4.tar.gz",
+              "hashes": {
+                "sha256": "15426d60693e8d1cdeb73cbbb776a2222a6953cf9e16de32e303bd9581e3cbef"
+              },
+              "provenance": null,
+              "requires-python": ">=3.12",
+              "size": 11335413,
+              "upload-time": "2026-12-02T12:54:18.173509Z",
+              "url": "https://files.pythonhosted.org/packages/24/ee/343918ea09635e6971a2ade48e3d5faf44a2fc26d5b2afc83aa818b66ecd/django-6.1.4.tar.gz",
+              "yanked": false
             }
           ],
-          "meta": {"_last-serial": 43145869, "api-version": "1.4"},
+          "meta": {"_last-serial": 44478314, "api-version": "1.4"},
           "name": "django",
           "project-status": {"status": "active"},
           "versions": [
@@ -27421,6 +28465,7 @@ interactions:
             "5.2.17",
             "5.2.18",
             "5.2.19",
+            "5.2.20",
             "6.0a1",
             "6.0b1",
             "6.0rc1",
@@ -27435,13 +28480,15 @@ interactions:
             "6.0.8",
             "6.0.9",
             "6.0.10",
+            "6.0.11",
             "6.1a1",
             "6.1b1",
             "6.1rc1",
             "6.1",
             "6.1.1",
             "6.1.2",
-            "6.1.3"
+            "6.1.3",
+            "6.1.4"
           ]
         }
       headers:
@@ -27470,7 +28517,7 @@ interactions:
         Strict-Transport-Security:
           - max-age=31536000; includeSubDomains; preload
         Vary:
-          - Accept-Encoding, Accept
+          - Accept, Accept-Encoding
         X-Content-Type-Options:
           - nosniff
         X-Frame-Options:
@@ -30536,9 +31583,73 @@ interactions:
               "upload-time": "2026-09-17T14:11:04.752193Z",
               "url": "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz",
               "yanked": false
+            },
+            {
+              "core-metadata": {
+                "sha256": "d139d2b2726f277fe22152598eb8ff622e31d723a5afe021308d50e6cbb62647"
+              },
+              "data-dist-info-metadata": {
+                "sha256": "d139d2b2726f277fe22152598eb8ff622e31d723a5afe021308d50e6cbb62647"
+              },
+              "filename": "idna-3.21-py3-none-any.whl",
+              "hashes": {
+                "sha256": "387ab0bbea1ee7a196ea5b24eb007bad0242cc3127fe96713939942bc9e720d7"
+              },
+              "provenance": "https://pypi.org/integrity/idna/3.21/idna-3.21-py3-none-any.whl/provenance",
+              "requires-python": ">=3.10",
+              "size": 69750,
+              "upload-time": "2026-12-04T01:41:55.252470Z",
+              "url": "https://files.pythonhosted.org/packages/1a/b2/3b613e8a32f9de30d202ae40031f4946248eb716797a3ecb4fc9d9610ef5/idna-3.21-py3-none-any.whl",
+              "yanked": false
+            },
+            {
+              "core-metadata": false,
+              "data-dist-info-metadata": false,
+              "filename": "idna-3.21.tar.gz",
+              "hashes": {
+                "sha256": "13c8b14853c5c336eaab526f3390817e9c8fcd8fa175abdd1a7480a5c94f99cb"
+              },
+              "provenance": "https://pypi.org/integrity/idna/3.21/idna-3.21.tar.gz/provenance",
+              "requires-python": ">=3.10",
+              "size": 225738,
+              "upload-time": "2026-12-04T01:41:56.416604Z",
+              "url": "https://files.pythonhosted.org/packages/7b/f2/49de8a3ad60ecb57466235a74f9446cf644604ae187b9d8bde736ba95a62/idna-3.21.tar.gz",
+              "yanked": false
+            },
+            {
+              "core-metadata": {
+                "sha256": "cd6f4b1f0b35d68da5da0e00fafbc5880c3624709bc4cf77759b34e3608e0416"
+              },
+              "data-dist-info-metadata": {
+                "sha256": "cd6f4b1f0b35d68da5da0e00fafbc5880c3624709bc4cf77759b34e3608e0416"
+              },
+              "filename": "idna-3.22-py3-none-any.whl",
+              "hashes": {
+                "sha256": "31a31af1332d71003834bba75d6ace36b5c68932a27e803d745d3fb0e78988e4"
+              },
+              "provenance": "https://pypi.org/integrity/idna/3.22/idna-3.22-py3-none-any.whl/provenance",
+              "requires-python": ">=3.10",
+              "size": 70668,
+              "upload-time": "2026-12-10T23:00:31.536272Z",
+              "url": "https://files.pythonhosted.org/packages/30/a7/caf58945e4b58d65a2e1600a58874c054186ed409c4ea39de423a0862dcb/idna-3.22-py3-none-any.whl",
+              "yanked": false
+            },
+            {
+              "core-metadata": false,
+              "data-dist-info-metadata": false,
+              "filename": "idna-3.22.tar.gz",
+              "hashes": {
+                "sha256": "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
+              },
+              "provenance": "https://pypi.org/integrity/idna/3.22/idna-3.22.tar.gz/provenance",
+              "requires-python": ">=3.10",
+              "size": 227462,
+              "upload-time": "2026-12-10T23:00:32.737868Z",
+              "url": "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz",
+              "yanked": false
             }
           ],
-          "meta": {"_last-serial": 41170495, "api-version": "1.4"},
+          "meta": {"_last-serial": 44917849, "api-version": "1.4"},
           "name": "idna",
           "project-status": {"status": "active"},
           "versions": [
@@ -30583,7 +31694,9 @@ interactions:
             "3.17",
             "3.18",
             "3.19",
-            "3.20"
+            "3.20",
+            "3.21",
+            "3.22"
           ]
         }
       headers:
@@ -30612,7 +31725,7 @@ interactions:
         Strict-Transport-Security:
           - max-age=31536000; includeSubDomains; preload
         Vary:
-          - Accept-Encoding, Accept
+          - Accept, Accept-Encoding
         X-Content-Type-Options:
           - nosniff
         X-Frame-Options:
@@ -69239,9 +70352,41 @@ interactions:
               "upload-time": "2026-09-15T19:29:36.253420Z",
               "url": "https://files.pythonhosted.org/packages/e3/05/b17359e1cefb4f909b5e40b1b90a496d987258916dbbf88e842c729f510e/urllib3-2.8.0.tar.gz",
               "yanked": false
+            },
+            {
+              "core-metadata": {
+                "sha256": "8d8b17e8dc39bab931424002d4d59ebdb82dd623f177a5971710c911baa90e6d"
+              },
+              "data-dist-info-metadata": {
+                "sha256": "8d8b17e8dc39bab931424002d4d59ebdb82dd623f177a5971710c911baa90e6d"
+              },
+              "filename": "urllib3-2.8.1-py3-none-any.whl",
+              "hashes": {
+                "sha256": "12e17a1ecf5a4b92c85b50e43c624b039033bf0ffadb98f77cd8e53fa57b0435"
+              },
+              "provenance": "https://pypi.org/integrity/urllib3/2.8.1/urllib3-2.8.1-py3-none-any.whl/provenance",
+              "requires-python": ">=3.10",
+              "size": 137362,
+              "upload-time": "2026-12-15T06:58:41.065839Z",
+              "url": "https://files.pythonhosted.org/packages/2a/6c/4df62db7d535c9b55abf7dfc92f86f15234eb82f7f45ce9ffc2be9f70743/urllib3-2.8.1-py3-none-any.whl",
+              "yanked": false
+            },
+            {
+              "core-metadata": false,
+              "data-dist-info-metadata": false,
+              "filename": "urllib3-2.8.1.tar.gz",
+              "hashes": {
+                "sha256": "e7d3300530d62cdca7358781619e2d9ec169098e948ec0a2c5bef45b652f6b95"
+              },
+              "provenance": "https://pypi.org/integrity/urllib3/2.8.1/urllib3-2.8.1.tar.gz/provenance",
+              "requires-python": ">=3.10",
+              "size": 538743,
+              "upload-time": "2026-12-15T06:58:42.355697Z",
+              "url": "https://files.pythonhosted.org/packages/d4/a4/bbf89623456fed491a6620fb1983795ae40d3bdd29baa3816895f4047240/urllib3-2.8.1.tar.gz",
+              "yanked": false
             }
           ],
-          "meta": {"_last-serial": 41105803, "api-version": "1.4"},
+          "meta": {"_last-serial": 45135514, "api-version": "1.4"},
           "name": "urllib3",
           "project-status": {"status": "active"},
           "versions": [
@@ -69349,7 +70494,8 @@ interactions:
             "2.6.2",
             "2.6.3",
             "2.7.0",
-            "2.8.0"
+            "2.8.0",
+            "2.8.1"
           ]
         }
       headers:
@@ -72618,7 +73764,7 @@ interactions:
           "queries": [
             {
               "package": {"ecosystem": "PyPI", "name": "certifi"},
-              "version": "2026.10.23"
+              "version": "2026.11.20"
             },
             {"package": {"ecosystem": "PyPI", "name": "chardet"}, "version": "3.0.4"},
             {"package": {"ecosystem": "PyPI", "name": "click"}, "version": "8.5.1"},
@@ -72646,7 +73792,7 @@ interactions:
       proto: HTTP/2.0
       proto_major: 2
       proto_minor: 0
-      content_length: 3846
+      content_length: 4266
       body: |
         {
           "results": [
@@ -72661,18 +73807,24 @@ interactions:
                 },
                 {"id": "GHSA-68w8-qjq3-2gfm", "modified": "2024-09-20T15:46:52.557962Z"},
                 {"id": "GHSA-6w2r-r2m5-xq5w", "modified": "2026-09-10T03:50:27.987884Z"},
+                {"id": "GHSA-76g2-x83x-73r7", "modified": "2026-12-17T21:00:04.463140Z"},
+                {"id": "GHSA-7cqx-w4gp-37v7", "modified": "2026-12-17T21:00:04.458652Z"},
                 {"id": "GHSA-7xr5-9hcq-chf9", "modified": "2026-09-10T03:50:25.160016Z"},
                 {"id": "GHSA-8cjm-8mp7-r2xf", "modified": "2026-09-10T03:50:48.806230Z"},
                 {"id": "GHSA-8qcx-xf44-272x", "modified": "2026-09-10T03:51:11.070082Z"},
                 {"id": "GHSA-8x94-hmjh-97hq", "modified": "2026-02-04T02:45:55.690257Z"},
                 {"id": "GHSA-923m-gv2p-w5qp", "modified": "2026-09-10T03:50:48.942703Z"},
+                {"id": "GHSA-c37w-4pqp-2hm7", "modified": "2026-12-17T21:00:04.456053Z"},
                 {"id": "GHSA-crhf-3pfg-w68w", "modified": "2026-09-10T03:51:11.475072Z"},
                 {"id": "GHSA-frmv-pr5f-9mcr", "modified": "2026-06-05T14:45:52.053173Z"},
                 {"id": "GHSA-h7pc-vwp9-298g", "modified": "2026-09-10T03:50:49.784603Z"},
+                {"id": "GHSA-mxcg-2f2x-4q92", "modified": "2026-12-17T20:00:04.289301Z"},
                 {"id": "GHSA-q238-5cxm-5c9h", "modified": "2026-10-12T14:45:06.559694Z"},
                 {"id": "GHSA-qw25-v68c-qjf3", "modified": "2026-09-10T03:50:58.508072Z"},
+                {"id": "GHSA-rpcg-ffqj-qpjw", "modified": "2026-12-17T21:00:04.446369Z"},
                 {"id": "GHSA-rrqc-c2jx-6jgv", "modified": "2026-07-07T17:57:34.018251Z"},
                 {"id": "GHSA-wvqv-fj8w-qmhm", "modified": "2026-10-01T17:56:17.845009Z"},
+                {"id": "GHSA-x869-hccf-fv7r", "modified": "2026-12-17T21:00:04.453007Z"},
                 {"id": "PYSEC-2021-98", "modified": "2023-12-06T01:01:16.755410Z"},
                 {"id": "PYSEC-2026-1297", "modified": "2026-07-07T17:57:34.018251Z"},
                 {"id": "PYSEC-2026-3717", "modified": "2026-10-01T17:15:02.507678Z"},
@@ -72752,7 +73904,7 @@ interactions:
         }
       headers:
         Content-Length:
-          - "3846"
+          - "4266"
         Content-Type:
           - application/json
       status: 200 OK

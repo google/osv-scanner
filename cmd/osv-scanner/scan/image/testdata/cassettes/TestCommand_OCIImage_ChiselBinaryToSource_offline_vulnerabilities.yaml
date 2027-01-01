@@ -48,7 +48,7 @@ interactions:
       proto: HTTP/2.0
       proto_major: 2
       proto_minor: 0
-      content_length: 475
+      content_length: 551
       body: |
         {
           "results": [
@@ -56,61 +56,33 @@ interactions:
             {},
             {},
             {},
+            {"source_names": ["gcc-16"]},
+            {"source_names": ["coreutils"]},
+            {"source_names": ["golang-defaults"]},
+            {"source_names": ["golang-1.26"]},
+            {"source_names": ["golang-1.26"]},
+            {"source_names": ["golang-defaults"]},
+            {"source_names": ["golang-defaults"]},
+            {"source_names": ["acl"]},
+            {"source_names": ["attr"]},
+            {"source_names": ["glibc"]},
             {},
-            {
-              "source_names": ["coreutils"]
-            },
-            {
-              "source_names": ["golang-defaults"]
-            },
-            {
-              "source_names": ["golang-1.26"]
-            },
-            {
-              "source_names": ["golang-1.26"]
-            },
-            {
-              "source_names": ["golang-defaults"]
-            },
-            {
-              "source_names": ["golang-defaults"]
-            },
-            {
-              "source_names": ["acl"]
-            },
-            {
-              "source_names": ["attr"]
-            },
-            {
-              "source_names": ["glibc"]
-            },
+            {"source_names": ["gcc-16"]},
             {},
+            {"source_names": ["pcre2"]},
             {},
+            {"source_names": ["openssl"]},
+            {"source_names": ["systemd"]},
             {},
-            {
-              "source_names": ["pcre2"]
-            },
+            {"source_names": ["libzstd"]},
             {},
-            {
-              "source_names": ["openssl"]
-            },
-            {
-              "source_names": ["systemd"]
-            },
-            {},
-            {},
-            {},
-            {
-              "source_names": ["openssl"]
-            },
-            {
-              "source_names": ["zlib"]
-            }
+            {"source_names": ["openssl"]},
+            {"source_names": ["zlib"]}
           ]
         }
       headers:
         Content-Length:
-          - "475"
+          - "551"
         Content-Type:
           - application/json
       status: 200 OK
