@@ -5,6 +5,7 @@ import (
 	"context"
 	"fmt"
 	"io"
+	"strings"
 
 	scalibrconfig "github.com/google/osv-scalibr/plugin/config"
 	"github.com/google/osv-scanner/v2/cmd/osv-scanner/internal/helper"
@@ -53,7 +54,7 @@ func Command(stdout, stderr io.Writer, clientFactories scalibrconfig.ClientFacto
 				Usage: "include scanning git root (non-submoduled) repositories",
 				Value: false,
 			},
-			&cli.StringSliceFlag{
+			&literalStringSliceFlag{
 				Name:  "experimental-exclude",
 				Usage: "[DEPRECATED] (use \"--x-exclude\" instead) exclude directory paths during scanning; use g:pattern for glob, r:pattern for regex, or just dirname for exact match (can be repeated)",
 				Action: func(_ context.Context, _ *cli.Command, _ []string) error {
@@ -62,7 +63,7 @@ func Command(stdout, stderr io.Writer, clientFactories scalibrconfig.ClientFacto
 					return nil
 				},
 			},
-			&cli.StringSliceFlag{
+			&literalStringSliceFlag{
 				Name:  "x-exclude",
 				Usage: "exclude directory paths during scanning; use g:pattern for glob, r:pattern for regex, or just dirname for exact match (can be repeated)",
 			},
@@ -114,4 +115,51 @@ func action(ctx context.Context, cmd *cli.Command, stdout, stderr io.Writer, cli
 		},
 		osvscanner.DoScan,
 	)
+}
+
+// literalStringSliceFlag appends each occurrence verbatim without splitting on commas,
+// preserving glob brace groups, regex quantifiers, and paths containing commas.
+type literalStringSliceFlag = cli.FlagBase[[]string, cli.NoConfig, literalStringSliceCreator]
+
+type literalStringSliceCreator struct{}
+
+func (literalStringSliceCreator) Create(val []string, p *[]string, _ cli.NoConfig) cli.Value {
+	*p = append([]string(nil), val...)
+
+	return &literalStringSliceValue{slice: p}
+}
+
+func (literalStringSliceCreator) ToString(val []string) string {
+	return strings.Join(val, ", ")
+}
+
+type literalStringSliceValue struct {
+	slice      *[]string
+	hasBeenSet bool
+}
+
+func (v *literalStringSliceValue) Set(value string) error {
+	if !v.hasBeenSet {
+		*v.slice = nil
+		v.hasBeenSet = true
+	}
+	*v.slice = append(*v.slice, value)
+
+	return nil
+}
+
+func (v *literalStringSliceValue) Get() any {
+	if v.slice == nil {
+		return []string(nil)
+	}
+
+	return *v.slice
+}
+
+func (v *literalStringSliceValue) String() string {
+	if v.slice == nil {
+		return ""
+	}
+
+	return strings.Join(*v.slice, ", ")
 }
