@@ -497,7 +497,7 @@ Scanning local image tarball "./testdata/test-ubuntu.tar"
 
 Container Scanning Result (Ubuntu 22.04.5 LTS) (Based on "ubuntu" image):
 Total 32 packages affected by 115 known vulnerabilities (12 Critical, 33 High, 52 Medium, 11 Low, 7 Unknown) from 1 ecosystem.
-77 vulnerabilities can be fixed.
+79 vulnerabilities can be fixed.
 
 
 Ubuntu:22.04
@@ -523,7 +523,7 @@ Ubuntu:22.04
 | libcap2        | 1:2.44-1ubuntu0.22.04.1                 | Fix Available           |          2 | libcap2                    | # 4 Layer        | ubuntu        |
 | libgcrypt20    | 1.9.4-3ubuntu3                          | Fix Available           |          2 | libgcrypt20                | # 4 Layer        | ubuntu        |
 | libtasn1-6     | 4.18.0-4build1                          | Fix Available           |          2 | libtasn1-6                 | # 4 Layer        | ubuntu        |
-| libtirpc       | 1.3.2-2ubuntu0.1                        | No fix available        |          4 | libtirpc-common... (2)     | # 4 Layer        | ubuntu        |
+| libtirpc       | 1.3.2-2ubuntu0.1                        | Partial fixes Available |          4 | libtirpc-common... (2)     | # 4 Layer        | ubuntu        |
 | libzstd        | 1.4.8+dfsg-3build1                      | No fix available        |          1 | libzstd1                   | # 4 Layer        | ubuntu        |
 | lz4            | 1.9.3-2build2                           | No fix available        |          1 | liblz4-1                   | # 4 Layer        | ubuntu        |
 | ncurses        | 6.3-2ubuntu0.1                          | Fix Available           |          3 | libncurses6... (5)         | # 4 Layer        | ubuntu        |
@@ -556,7 +556,7 @@ Scanning local image tarball "./testdata/test-ubuntu.tar"
 
 Container Scanning Result (Ubuntu 22.04.5 LTS) (Based on "ubuntu" image):
 Total 32 packages affected by 115 known vulnerabilities (12 Critical, 33 High, 52 Medium, 11 Low, 7 Unknown) from 1 ecosystem.
-77 vulnerabilities can be fixed.
+79 vulnerabilities can be fixed.
 
 
 Ubuntu:22.04
@@ -582,7 +582,7 @@ Ubuntu:22.04
 | libcap2        | 1:2.44-1ubuntu0.22.04.1                 | Fix Available           |          2 | libcap2                    | # 4 Layer        | ubuntu        |
 | libgcrypt20    | 1.9.4-3ubuntu3                          | Fix Available           |          2 | libgcrypt20                | # 4 Layer        | ubuntu        |
 | libtasn1-6     | 4.18.0-4build1                          | Fix Available           |          2 | libtasn1-6                 | # 4 Layer        | ubuntu        |
-| libtirpc       | 1.3.2-2ubuntu0.1                        | No fix available        |          4 | libtirpc-common... (2)     | # 4 Layer        | ubuntu        |
+| libtirpc       | 1.3.2-2ubuntu0.1                        | Partial fixes Available |          4 | libtirpc-common... (2)     | # 4 Layer        | ubuntu        |
 | libzstd        | 1.4.8+dfsg-3build1                      | No fix available        |          1 | libzstd1                   | # 4 Layer        | ubuntu        |
 | lz4            | 1.9.3-2build2                           | No fix available        |          1 | liblz4-1                   | # 4 Layer        | ubuntu        |
 | ncurses        | 6.3-2ubuntu0.1                          | Fix Available           |          3 | libncurses6... (5)         | # 4 Layer        | ubuntu        |
@@ -755,7 +755,7 @@ Scanning local image tarball "./testdata/test-ubuntu-with-packages.tar"
 
 Container Scanning Result (Ubuntu 22.04.5 LTS) (Based on "ubuntu" image):
 Total 33 packages affected by 120 known vulnerabilities (12 Critical, 36 High, 53 Medium, 12 Low, 7 Unknown) from 1 ecosystem.
-77 vulnerabilities can be fixed.
+79 vulnerabilities can be fixed.
 
 
 Ubuntu:22.04
@@ -782,7 +782,7 @@ Ubuntu:22.04
 | libcap2        | 1:2.44-1ubuntu0.22.04.1                 | Fix Available           |          2 | libcap2                    | # 4 Layer        | ubuntu        |
 | libgcrypt20    | 1.9.4-3ubuntu3                          | Fix Available           |          2 | libgcrypt20                | # 4 Layer        | ubuntu        |
 | libtasn1-6     | 4.18.0-4build1                          | Fix Available           |          2 | libtasn1-6                 | # 4 Layer        | ubuntu        |
-| libtirpc       | 1.3.2-2ubuntu0.1                        | No fix available        |          4 | libtirpc-common... (2)     | # 4 Layer        | ubuntu        |
+| libtirpc       | 1.3.2-2ubuntu0.1                        | Partial fixes Available |          4 | libtirpc-common... (2)     | # 4 Layer        | ubuntu        |
 | libzstd        | 1.4.8+dfsg-3build1                      | No fix available        |          1 | libzstd1                   | # 4 Layer        | ubuntu        |
 | lz4            | 1.9.3-2build2                           | No fix available        |          1 | liblz4-1                   | # 4 Layer        | ubuntu        |
 | ncurses        | 6.3-2ubuntu0.1                          | Fix Available           |          3 | libncurses6... (5)         | # 4 Layer        | ubuntu        |
