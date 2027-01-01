@@ -46,7 +46,7 @@ The database can be [downloaded manually](#manual-database-download) or by using
 
 ## Offline option
 
-The offline database flag `--offline` causes OSV-Scanner to scan your project against a previously downloaded local database. OSV-Scanner will not download or update the local database, nor will it send any project or dependency information anywhere. When a local database is not present, you will get an error message. No network connection is required when using this flag.
+The offline database flag `--offline` causes OSV-Scanner to scan your project against a previously downloaded local database. OSV-Scanner will not download or update the local database, nor will it send any project or dependency information anywhere. When a local database is not present, you will get an error message and the exit code will be `127`, even if vulnerabilities were found using the other databases. No network connection is required when using this flag.
 
 ```bash
 osv-scanner --offline ./path/to/your/dir

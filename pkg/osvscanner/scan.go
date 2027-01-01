@@ -567,7 +567,7 @@ func dedupPackageVulns(vulns []*inventory.PackageVuln) []*inventory.PackageVuln 
 }
 
 func logPluginStatus(statuses []*plugin.Status, specificPaths []string, root string, loadedPlugins []plugin.Plugin) error {
-	var criticalError bool
+	var criticalError, localMatchFailed bool
 	for _, status := range statuses {
 		if status == nil || status.Status == nil || status.Status.Status == plugin.ScanStatusSucceeded {
 			continue
@@ -587,6 +587,10 @@ func logPluginStatus(statuses []*plugin.Status, specificPaths []string, root str
 			}
 		}
 
+		if status.Name == osvlocal.Name {
+			localMatchFailed = true
+		}
+
 		msg := status.Status.FailureReason
 
 		if len(status.Status.FileErrors) > 0 {
@@ -596,9 +600,13 @@ func logPluginStatus(statuses []*plugin.Status, specificPaths []string, root str
 		cmdlogger.Errorf("Error running %s %s: %s", status.Name, scalibrplugin.DeterminePluginType(loadedPlugins, status.Name), msg)
 	}
 
+	var err error
 	if criticalError {
-		return errors.New("extraction failed on specified lockfile")
+		err = errors.New("extraction failed on specified lockfile")
+	}
+	if localMatchFailed {
+		err = errors.Join(err, errors.New("not all packages could be checked against the local databases"))
 	}
 
-	return nil
+	return err
 }
