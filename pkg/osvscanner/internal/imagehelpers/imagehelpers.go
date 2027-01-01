@@ -118,6 +118,9 @@ func runCommandLogError(ctx context.Context, name string, args ...string) error 
 	for scanner.Scan() {
 		stderrLines = append(stderrLines, scanner.Text())
 	}
+	if scanErr := scanner.Err(); scanErr != nil {
+		cmdlogger.Errorf("Failed to read stderr: %s", scanErr)
+	}
 
 	err = cmd.Wait()
 	if err != nil {
