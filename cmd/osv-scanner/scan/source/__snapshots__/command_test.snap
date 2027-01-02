@@ -5250,6 +5250,31 @@ Total 1 package affected by 1 known vulnerability (0 Critical, 1 High, 0 Medium,
 
 ---
 
+[TestCommand_Licenses/Vulnerabilities_and_license_violations_with_allowlist_in_markdown - 1 - stdout]
+Scanning dir ./testdata/locks-many-with-insecure/package-lock.json
+Scanned <rootdir>/testdata/locks-many-with-insecure/package-lock.json file and found 1 package
+
+Total 1 package affected by 1 known vulnerability (0 Critical, 1 High, 0 Medium, 0 Low, 0 Unknown) from 1 ecosystem.
+1 vulnerability can be fixed.
+
+| OSV URL | CVSS | Ecosystem | Package | Version | Fixed Version | Source |
+| --- | --- | --- | --- | --- | --- | --- |
+| https://osv.dev/GHSA-whgm-jr23-g3j9 | 7.5 | npm | ansi-html | 0.0.1 | 0.0.8 | testdata/locks-many-with-insecure/package-lock.json |
+
+| License | No. of package versions |
+| --- | ---:|
+| Apache-2.0 | 1 |
+
+| License Violation | Ecosystem | Package | Version | Source |
+| --- | --- | --- | --- | --- |
+| Apache-2.0 | npm | ansi-html | 0.0.1 | testdata/locks-many-with-insecure/package-lock.json |
+
+---
+
+[TestCommand_Licenses/Vulnerabilities_and_license_violations_with_allowlist_in_markdown - 2 - stderr]
+
+---
+
 [TestCommand_Licenses/When_offline_licenses_are_still_validated - 1 - stdout]
 
 ---
