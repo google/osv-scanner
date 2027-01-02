@@ -43,7 +43,10 @@ func TestGetCommonScannerActions_OfflineFlags(t *testing.T) {
 			cmd := &cli.Command{
 				Flags: BuildCommonScanFlags(nil),
 				Action: func(_ context.Context, cmd *cli.Command) error {
-					actions := GetCommonScannerActions(cmd, nil)
+					actions, err := GetCommonScannerActions(cmd, nil)
+					if err != nil {
+						return err
+					}
 					actionsCompareOffline = actions.CompareOffline
 					actionsPluginNetworkDisabled = actions.PluginNetworkDisabled
 					noResolve = cmd.Bool("no-resolve")
@@ -66,5 +69,22 @@ func TestGetCommonScannerActions_OfflineFlags(t *testing.T) {
 				t.Errorf("cmd.Bool(%q) = %v, want %v", "no-resolve", noResolve, tt.wantNoResolve)
 			}
 		})
+	}
+}
+
+func TestGetCommonScannerActions_InvalidCallAnalysisLanguage(t *testing.T) {
+	t.Parallel()
+
+	cmd := &cli.Command{
+		Flags: BuildCommonScanFlags(nil),
+		Action: func(_ context.Context, cmd *cli.Command) error {
+			_, err := GetCommonScannerActions(cmd, nil)
+			return err
+		},
+	}
+
+	err := cmd.Run(context.Background(), []string{"osv-scanner", "--no-call-analysis=Go"})
+	if err == nil {
+		t.Fatal("expected error for --no-call-analysis=Go, got nil")
 	}
 }
