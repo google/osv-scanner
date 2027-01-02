@@ -8,22 +8,22 @@ require (
 	github.com/BurntSushi/toml v1.6.0
 	github.com/CycloneDX/cyclonedx-go v0.12.0
 	github.com/gkampitakis/go-snaps v0.5.26
-	github.com/go-git/go-git/v5 v5.19.4
+	github.com/go-git/go-git/v5 v5.19.5
 	github.com/gobwas/glob v1.1.0
 	github.com/google/go-cmp v0.7.0
 	github.com/google/osv-scalibr v0.5.5-0.20261231040656-51620443f66a
 	github.com/ianlancetaylor/demangle v0.0.0-20261130012334-e0087895d102
-	github.com/jedib0t/go-pretty/v6 v6.9.6
+	github.com/jedib0t/go-pretty/v6 v6.10.0
 	github.com/modelcontextprotocol/go-sdk v1.9.1
 	github.com/opencontainers/go-digest v1.0.0
-	github.com/ossf/osv-schema/bindings/go v0.0.0-20261204043741-55b2125a1ad8
+	github.com/ossf/osv-schema/bindings/go v0.0.0-20261216225711-40c23c7f09b7
 	github.com/owenrumney/go-sarif/v3 v3.3.2
 	github.com/package-url/packageurl-go v0.1.7
 	github.com/pandatix/go-cvss v0.6.4
-	github.com/tidwall/gjson v1.21.3
-	github.com/tidwall/pretty v1.3.1
-	github.com/tidwall/sjson v1.2.12
-	github.com/urfave/cli/v3 v3.15.1
+	github.com/tidwall/gjson v1.22.2
+	github.com/tidwall/pretty v1.4.0
+	github.com/tidwall/sjson v1.2.13
+	github.com/urfave/cli/v3 v3.16.3
 	go.yaml.in/yaml/v4 v4.0.0
 	golang.org/x/term v0.49.0
 	golang.org/x/vuln v1.6.0
@@ -175,7 +175,7 @@ require (
 	github.com/srwiley/oksvg v0.0.0-20221011165216-be6e8873101c // indirect
 	github.com/srwiley/rasterx v0.0.0-20220730225603-2ab79fcdd4ef // indirect
 	github.com/tidwall/jsonc v0.3.3 // indirect
-	github.com/tidwall/match v1.2.0 // indirect
+	github.com/tidwall/match v1.2.3 // indirect
 	github.com/tink-crypto/tink-go/v2 v2.9.0 // indirect
 	github.com/tklauser/go-sysconf v0.4.0 // indirect
 	github.com/tklauser/numcpus v0.12.0 // indirect
