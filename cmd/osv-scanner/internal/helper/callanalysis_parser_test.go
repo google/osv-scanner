@@ -60,10 +60,24 @@ func TestCreateCallAnalysisStates(t *testing.T) {
 	}
 
 	for _, testCase := range testCases {
-		actualCallAnalysisStates := CreateCallAnalysisStates(testCase.enabledCallAnalysis, testCase.disabledCallAnalysis)
+		actualCallAnalysisStates, err := CreateCallAnalysisStates(testCase.enabledCallAnalysis, testCase.disabledCallAnalysis)
+		if err != nil {
+			t.Fatalf("CreateCallAnalysisStates() error = %v", err)
+		}
 
 		if !reflect.DeepEqual(actualCallAnalysisStates, testCase.expectedCallAnalysisStates) {
 			t.Errorf("expected call analysis states to be %v, but got %v", testCase.expectedCallAnalysisStates, actualCallAnalysisStates)
 		}
+	}
+}
+
+func TestCreateCallAnalysisStates_RejectsUnknownLanguage(t *testing.T) {
+	t.Parallel()
+
+	if _, err := CreateCallAnalysisStates([]string{"goo"}, nil); err == nil {
+		t.Fatal("expected an error for an unrecognized --call-analysis language")
+	}
+	if _, err := CreateCallAnalysisStates(nil, []string{"Go"}); err == nil {
+		t.Fatal("expected an error for an unrecognized --no-call-analysis language")
 	}
 }

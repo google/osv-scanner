@@ -49,7 +49,10 @@ func Action(
 		return err
 	}
 
-	scannerActions := GetCommonScannerActions(cmd, scanLicensesAllowlist)
+	scannerActions, err := GetCommonScannerActions(cmd, scanLicensesAllowlist)
+	if err != nil {
+		return err
+	}
 	scannerActions.ExperimentalScannerActions = getExperimentalScannerActions(cmd)
 
 	if clientFactories != nil {
