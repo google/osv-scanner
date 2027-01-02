@@ -1755,7 +1755,7 @@ OPTIONS:
    --allow-no-lockfiles                                                             has the scanner consider no lockfiles being found as ok
    --all-packages                                                                   prints all packages in JSON and SBOM output
    --all-vulns                                                                      show all vulnerabilities including unimportant and uncalled ones
-   --licenses value                                                                 report on licenses based on an allowlist
+   --licenses                                                                       report on licenses based on an allowlist
    --x-flag-deprecated-packages                                                     report if package versions are deprecated
    --experimental-flag-deprecated-packages                                          [DEPRECATED] (use "--x-flag-deprecated-packages" instead) report if package versions are deprecated
    --experimental-plugins string [ --experimental-plugins string ]                  [DEPRECATED] (use "--x-plugins" instead) list of specific plugins and presets of plugins to use (default: "lockfile", "sbom", "directory")
