@@ -23,7 +23,7 @@ require (
 	github.com/tidwall/gjson v1.21.3
 	github.com/tidwall/pretty v1.3.1
 	github.com/tidwall/sjson v1.2.12
-	github.com/urfave/cli/v3 v3.15.1
+	github.com/urfave/cli/v3 v3.17.1
 	go.yaml.in/yaml/v4 v4.0.0
 	golang.org/x/term v0.49.0
 	golang.org/x/vuln v1.6.0
