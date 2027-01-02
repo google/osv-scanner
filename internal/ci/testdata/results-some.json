@@ -78,6 +78,9 @@
               ],
               "aliases": null
             }
+          ],
+          "licenses": [
+            "BSD-3-Clause"
           ]
         }
       ]
