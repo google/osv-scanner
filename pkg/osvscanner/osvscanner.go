@@ -151,6 +151,7 @@ func DoScan(actions ScannerActions) (models.VulnerabilityResults, error) {
 	}
 
 	scanResults.Inventory = *packagesAndFindings
+	filterIgnoredPackages(&scanResults, filterAnno)
 
 	// Retrieve the unscannable packages that were filtered out during annotation
 	// and add them back to the output if ShowAllPackages is enabled.
@@ -267,6 +268,8 @@ func DoContainerScan(actions ScannerActions) (models.VulnerabilityResults, error
 
 	// --- Save Scalibr Scan Results ---
 	scanResults.Inventory = scalibrSR.Inventory
+	filterAnno := findFilterAnnotator(plugins)
+	filterIgnoredPackages(&scanResults, filterAnno)
 
 	// --- Fill Image Metadata ---
 	pssr, err := proto.ScanResultToProto(scalibrSR)
@@ -282,7 +285,6 @@ func DoContainerScan(actions ScannerActions) (models.VulnerabilityResults, error
 
 	// Retrieve the unscannable packages that were filtered out during annotation
 	// and add them back to the output if ShowAllPackages is enabled.
-	filterAnno := findFilterAnnotator(plugins)
 	reattachUnscannablePackages(filterAnno, &scanResults.Inventory)
 
 	return finalizeScanResult(scanResults, actions)

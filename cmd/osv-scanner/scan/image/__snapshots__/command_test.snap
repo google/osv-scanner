@@ -918,6 +918,37 @@ You can also view the full vulnerability list in your terminal with: `osv-scanne
 
 ---
 
+[TestCommand_OCIImage/Scanning_python_image_ignoring_a_transitive_dependency - 1 - stdout]
+Scanning local image tarball "./testdata/test-python-transitive.tar"
+Package PyPI/urllib3/1.24.3 has been filtered out because: testing transitive ignore
+Filtered 1 ignored package/s from the scan.
+
+Total 2 packages affected by 6 known vulnerabilities (0 Critical, 1 High, 5 Medium, 0 Low, 0 Unknown) from 1 ecosystem.
+6 vulnerabilities can be fixed.
+
++-------------------------------------+------+-----------+----------+---------+---------------+----------------------+
+| OSV URL                             | CVSS | ECOSYSTEM | PACKAGE  | VERSION | FIXED VERSION | SOURCE               |
++-------------------------------------+------+-----------+----------+---------+---------------+----------------------+
+| https://osv.dev/PYSEC-2023-74       | 6.1  | PyPI      | requests | 2.20.0  | 2.31.0        | app/requirements.txt |
+| https://osv.dev/GHSA-j8r2-6x86-q33q |      |           |          |         |               |                      |
+| https://osv.dev/PYSEC-2026-1872     | 5.3  | PyPI      | requests | 2.20.0  | 2.32.4        | app/requirements.txt |
+| https://osv.dev/GHSA-9hjg-9r4m-mvj7 |      |           |          |         |               |                      |
+| https://osv.dev/PYSEC-2026-1873     | 5.6  | PyPI      | requests | 2.20.0  | 2.32.0        | app/requirements.txt |
+| https://osv.dev/GHSA-9wx4-h78v-vm56 |      |           |          |         |               |                      |
+| https://osv.dev/PYSEC-2026-2275     | 5.5  | PyPI      | requests | 2.20.0  | 2.33.0        | app/requirements.txt |
+| https://osv.dev/GHSA-gc5v-m9x4-r6x2 |      |           |          |         |               |                      |
+| https://osv.dev/PYSEC-2024-60       | 7.5  | PyPI      | idna     | 2.7.0   | 3.7           | app/requirements.txt |
+| https://osv.dev/GHSA-jjg7-2v4v-x38h |      |           |          |         |               |                      |
+| https://osv.dev/PYSEC-2026-215      | 6.9  | PyPI      | idna     | 2.7.0   | 3.15          | app/requirements.txt |
+| https://osv.dev/GHSA-65pc-fj4g-8rjx |      |           |          |         |               |                      |
++-------------------------------------+------+-----------+----------+---------+---------------+----------------------+
+
+---
+
+[TestCommand_OCIImage/Scanning_python_image_ignoring_a_transitive_dependency - 2 - stderr]
+
+---
+
 [TestCommand_OCIImage/Scanning_python_image_with_no_packages - 1 - stdout]
 Scanning local image tarball "./testdata/test-python-empty.tar"
 

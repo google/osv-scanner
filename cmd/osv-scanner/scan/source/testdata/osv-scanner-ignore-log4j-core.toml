@@ -1,0 +1,4 @@
+[[PackageOverrides]]
+name = "org.apache.logging.log4j:log4j-core"
+ignore = true
+reason = "testing transitive ignore"

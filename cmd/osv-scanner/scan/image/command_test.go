@@ -323,6 +323,17 @@ func TestCommand_OCIImage(t *testing.T) {
 			Exit: 1,
 		},
 		{
+			Name: "Scanning_python_image_ignoring_a_transitive_dependency",
+			Args: []string{
+				"", "image", "--archive",
+				"--x-plugins=python/requirements",
+				"--x-plugins=transitivedependency/requirements",
+				"--config=./testdata/osv-scanner-ignore-urllib3.toml",
+				"./testdata/test-python-transitive.tar",
+			},
+			Exit: 1,
+		},
+		{
 			Name: "scanning_node_modules_using_npm_with_no_packages",
 			Args: []string{"", "image", "--archive", "./testdata/test-node_modules-npm-empty.tar"},
 			Exit: 1,

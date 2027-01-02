@@ -4,7 +4,12 @@ import (
 	"path/filepath"
 	"testing"
 
+	"github.com/google/go-cmp/cmp"
+	"github.com/google/osv-scalibr/extractor"
+	"github.com/google/osv-scalibr/inventory"
+	"github.com/google/osv-scalibr/purl"
 	"github.com/google/osv-scanner/v2/internal/config"
+	"github.com/google/osv-scanner/v2/internal/imodels/results"
 	"github.com/google/osv-scanner/v2/internal/testutility"
 	"github.com/google/osv-scanner/v2/pkg/models"
 )
@@ -52,5 +57,46 @@ func Test_filterResults(t *testing.T) {
 				t.Errorf("filterResults() = %v, want %v", filtered, tt.want)
 			}
 		})
+	}
+}
+
+func Test_filterIgnoredPackages(t *testing.T) {
+	t.Parallel()
+
+	kept := &extractor.Package{Name: "kept", Version: "1.0.0", PURLType: purl.TypeNPM}
+	ignored := &extractor.Package{Name: "ignored", Version: "1.0.0", PURLType: purl.TypeNPM}
+	keptVuln := &inventory.PackageVuln{Package: kept}
+	ignoredVuln := &inventory.PackageVuln{Package: ignored}
+
+	// The scan result the inventory was copied from shares its slices, and
+	// container scans still read it afterwards, so it must be left intact.
+	original := inventory.Inventory{
+		Packages:     []*extractor.Package{ignored, kept},
+		PackageVulns: []*inventory.PackageVuln{ignoredVuln, keptVuln},
+	}
+	scanResults := results.ScanResults{
+		Inventory: original,
+		ConfigManager: config.Manager{
+			OverrideConfig: &config.Config{
+				PackageOverrides: []*config.PackageOverrideEntry{
+					{Name: "ignored", Ecosystem: "npm", Ignore: true},
+				},
+			},
+		},
+	}
+
+	filterIgnoredPackages(&scanResults, nil)
+
+	if diff := cmp.Diff([]*extractor.Package{kept}, scanResults.Inventory.Packages); diff != "" {
+		t.Errorf("packages (-want +got):\n%s", diff)
+	}
+	if diff := cmp.Diff([]*inventory.PackageVuln{keptVuln}, scanResults.Inventory.PackageVulns); diff != "" {
+		t.Errorf("package vulns (-want +got):\n%s", diff)
+	}
+	if diff := cmp.Diff([]*extractor.Package{ignored, kept}, original.Packages); diff != "" {
+		t.Errorf("original packages were modified (-want +got):\n%s", diff)
+	}
+	if diff := cmp.Diff([]*inventory.PackageVuln{ignoredVuln, keptVuln}, original.PackageVulns); diff != "" {
+		t.Errorf("original package vulns were modified (-want +got):\n%s", diff)
 	}
 }

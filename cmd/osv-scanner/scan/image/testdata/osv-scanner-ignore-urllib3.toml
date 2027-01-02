@@ -1,0 +1,5 @@
+[[PackageOverrides]]
+name = "urllib3"
+ecosystem = "PyPI"
+ignore = true
+reason = "testing transitive ignore"
