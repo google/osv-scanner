@@ -160,6 +160,11 @@ jobs:
             if [[ $exit_code -ne 0 && $exit_code -ne 1  ]]; then
               exit $exit_code
             fi
+
+            # failed call analysis only logs, so check for verdicts; /dev/null overrides the fixture's ignore-all config
+            docker run -v ${PWD}:/src $image --call-analysis=go --config=/dev/null --format json \
+              -L /src/cmd/osv-scanner/scan/source/testdata/call-analysis-go-project/go.mod > call-analysis.json || [[ $? -eq 1 ]]
+            jq -e 'any(.results[].packages[].groups[].experimental_analysis[]?; .called)' call-analysis.json
           done
   tests-pass:
     name: All Tests Passed
