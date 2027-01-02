@@ -59,6 +59,13 @@ func TestCommand(t *testing.T) {
 			CassetteName: "TestCommand_fix_non-interactive_relax_package.json",
 		},
 		{
+			Name: "fix_non-interactive_relax_package.json_with_upgrade_config",
+			Args: []string{"", "fix", "--strategy=relax", "--upgrade-config=minor", "--upgrade-config=lodash:patch", "--upgrade-config=org.foo:bar:none", "-M", "./testdata/relax-npm/package.json"},
+			Exit: 0,
+
+			CassetteName: "TestCommand_fix_non-interactive_relax_package.json",
+		},
+		{
 			Name: "fix_non-interactive_override_pom.xml",
 			Args: []string{"", "fix", "--strategy=override", "-M", "./testdata/override-maven/pom.xml"},
 			Exit: 0,
@@ -93,6 +100,20 @@ func TestCommand(t *testing.T) {
 		{
 			Name: "errors_with_unsupported_strategy",
 			Args: []string{"", "fix", "--strategy=force"},
+			Exit: 127,
+
+			CassetteName: testcmd.NoInteractions,
+		},
+		{
+			Name: "errors_with_invalid_upgrade_config_level",
+			Args: []string{"", "fix", "--strategy=relax", "--upgrade-config=Minor", "-M", "./testdata/relax-npm/package.json"},
+			Exit: 127,
+
+			CassetteName: testcmd.NoInteractions,
+		},
+		{
+			Name: "errors_with_invalid_package_upgrade_config_level",
+			Args: []string{"", "fix", "--strategy=relax", "--upgrade-config=npm-registry-client:minr", "-M", "./testdata/relax-npm/package.json"},
 			Exit: 127,
 
 			CassetteName: testcmd.NoInteractions,

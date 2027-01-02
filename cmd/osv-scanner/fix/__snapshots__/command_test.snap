@@ -6975,6 +6975,60 @@ unsupported data-source "github" - must be one of: deps.dev, native
 
 ---
 
+[TestCommand/errors_with_invalid_package_upgrade_config_level - 1 - stdout]
+
+---
+
+[TestCommand/errors_with_invalid_package_upgrade_config_level - 2 - stderr]
+unsupported upgrade-config "npm-registry-client:minr" - level must be one of: major, minor, patch, none
+
+---
+
+[TestCommand/errors_with_invalid_package_upgrade_config_level - 3]
+{
+  "name": "osv-fix",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo /"Error: no test specified/" && exit 1"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "npm-registry-client": "6.2.0"
+  }
+}
+
+---
+
+[TestCommand/errors_with_invalid_upgrade_config_level - 1 - stdout]
+
+---
+
+[TestCommand/errors_with_invalid_upgrade_config_level - 2 - stderr]
+unsupported upgrade-config "Minor" - level must be one of: major, minor, patch, none
+
+---
+
+[TestCommand/errors_with_invalid_upgrade_config_level - 3]
+{
+  "name": "osv-fix",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo /"Error: no test specified/" && exit 1"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "npm-registry-client": "6.2.0"
+  }
+}
+
+---
+
 [TestCommand/errors_with_unsupported_format - 1 - stdout]
 
 ---
@@ -11498,6 +11552,37 @@ UNFIXABLE-VULNS: 7
   "license": "ISC",
   "dependencies": {
     "npm-registry-client": "^7.5.0"
+  }
+}
+
+---
+
+[TestCommand/fix_non-interactive_relax_package.json_with_upgrade_config - 1 - stdout]
+Guided remediation (the fix command) can be risky when run on untrusted projects. It may trigger the package manager to execute scripts or follow external registries specified in the project. Please ensure you trust the source code and artifacts before proceeding.
+Found 10 vulnerabilities matching the filter
+No dependency patches are possible
+REMAINING-VULNS: 10
+UNFIXABLE-VULNS: 10
+
+---
+
+[TestCommand/fix_non-interactive_relax_package.json_with_upgrade_config - 2 - stderr]
+
+---
+
+[TestCommand/fix_non-interactive_relax_package.json_with_upgrade_config - 3]
+{
+  "name": "osv-fix",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo /"Error: no test specified/" && exit 1"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "npm-registry-client": "6.2.0"
   }
 }
 
