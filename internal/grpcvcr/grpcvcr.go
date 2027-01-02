@@ -92,6 +92,10 @@ type Recorder struct {
 	// OnMiss is called when an interaction is not found during replay.
 	// This can be used to log detailed mismatches in tests.
 	OnMiss func(method string, req proto.Message, cassette *Cassette)
+
+	// OnUse is called with each interaction that is replayed or recorded,
+	// which can be used to find interactions in the cassette that are unused.
+	OnUse func(interaction Interaction)
 }
 
 // NewRecorder creates and initializes a new Recorder.
@@ -202,6 +206,10 @@ func (r *Recorder) Intercept(_ context.Context, method string, args, reply any, 
 	if r.mode == ModeReplayOnly || r.mode == ModeReplayWithNewEpisodes {
 		matched, found := r.findInteraction(method, reqProto)
 		if found {
+			if r.OnUse != nil {
+				r.OnUse(*matched)
+			}
+
 			if matched.Error != nil {
 				return status.Error(codes.Code(matched.Error.Code), matched.Error.Message)
 			}
@@ -250,12 +258,41 @@ func (r *Recorder) Intercept(_ context.Context, method string, args, reply any, 
 		interaction.Response = cleanedResp
 	}
 
+	if r.OnUse != nil {
+		r.OnUse(interaction)
+	}
+
 	r.mu.Lock()
 	r.cassette.Interactions = append(r.cassette.Interactions, interaction)
 	r.dirty = true
 	r.mu.Unlock()
 
 	return err
+}
+
+// PruneCassette removes the interactions that keep returns false for from the
+// cassette at the given path, returning how many were removed; with dryRun the
+// cassette is not written
+func PruneCassette(path string, keep func(Interaction) bool, dryRun bool) (int, error) {
+	r := &Recorder{cassettePath: path, cassette: &Cassette{}}
+
+	if err := r.loadCassette(); err != nil {
+		return 0, err
+	}
+
+	before := len(r.cassette.Interactions)
+
+	r.cassette.Interactions = slices.DeleteFunc(r.cassette.Interactions, func(i Interaction) bool {
+		return !keep(i)
+	})
+
+	removed := before - len(r.cassette.Interactions)
+
+	if removed == 0 || dryRun {
+		return removed, nil
+	}
+
+	return removed, r.saveCassette()
 }
 
 // Close saves the cassette if it is dirty.
