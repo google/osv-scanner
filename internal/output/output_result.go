@@ -821,7 +821,7 @@ func cleanupSpaces(s string) string {
 	return s
 }
 
-func printSummary(result Result, out io.Writer) {
+func printSummary(result Result, out io.Writer) error {
 	packageForm := Form(result.PackageTypeCount.Regular, "package", "packages")
 	vulnerabilityForm := Form(result.VulnTypeSummary.All, "vulnerability", "vulnerabilities")
 	fixedVulnForm := Form(result.VulnCount.FixableCount.Fixed, "vulnerability", "vulnerabilities")
@@ -844,13 +844,13 @@ func printSummary(result Result, out io.Writer) {
 		vulnerabilityForm,
 		fixedVulnForm,
 	)
-	fmt.Fprintln(out, summary)
+	return fprintln(out, summary)
 }
 
-func printPkgDeprecatedSummary(result Result, out io.Writer) {
+func printPkgDeprecatedSummary(result Result, out io.Writer) error {
 	packageForm := Form(result.PkgDeprecatedCount, "package", "packages")
 	summary := fmt.Sprintf("Total %d %s deprecated.\n", result.PkgDeprecatedCount, packageForm)
-	fmt.Fprintln(out, summary)
+	return fprintln(out, summary)
 }
 
 func getInstalledVersionOrCommit(pkg PackageResult) string {

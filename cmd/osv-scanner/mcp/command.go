@@ -166,7 +166,9 @@ func handleScan(_ context.Context, _ *mcp.CallToolRequest, input *scanVulnerable
 	}
 
 	text.DisableColors()
-	output.PrintVerticalResults(&scanResults, &buf, false)
+	if err := output.PrintVerticalResults(&scanResults, &buf, false); err != nil {
+		return nil, nil, err
+	}
 
 	return &mcp.CallToolResult{
 		Content: []mcp.Content{

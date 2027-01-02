@@ -11,72 +11,102 @@ import (
 	"github.com/jedib0t/go-pretty/v6/text"
 )
 
-func PrintVerticalResults(vulnResult *models.VulnerabilityResults, outputWriter io.Writer, showAllVulns bool) {
+func PrintVerticalResults(vulnResult *models.VulnerabilityResults, outputWriter io.Writer, showAllVulns bool) error {
 	// Add a newline to separate results from logs.
-	fmt.Fprintln(outputWriter)
+	if err := fprintln(outputWriter); err != nil {
+		return err
+	}
 	outputResult := BuildResults(vulnResult)
 	if outputResult.IsContainerScanning {
-		fmt.Fprintf(outputWriter, "%s:\n", GetContainerScanningHeader(outputResult))
+		if err := fprintf(outputWriter, "%s:\n", GetContainerScanningHeader(outputResult)); err != nil {
+			return err
+		}
 	}
-	printSummary(outputResult, outputWriter)
+	if err := printSummary(outputResult, outputWriter); err != nil {
+		return err
+	}
 	if outputResult.PkgDeprecatedCount > 0 {
-		printPkgDeprecatedSummary(outputResult, outputWriter)
+		if err := printPkgDeprecatedSummary(outputResult, outputWriter); err != nil {
+			return err
+		}
 	}
 	if outputResult.IsContainerScanning {
-		printBaseImages(outputResult.ImageInfo, outputWriter)
+		if err := printBaseImages(outputResult.ImageInfo, outputWriter); err != nil {
+			return err
+		}
 	}
 
 	if outputResult.LicenseSummary.Summary {
-		printVerticalLicenseSummary(outputResult.LicenseSummary, outputWriter)
+		if err := printVerticalLicenseSummary(outputResult.LicenseSummary, outputWriter); err != nil {
+			return err
+		}
 	}
 
 	for i, ecosystem := range outputResult.Ecosystems {
-		fmt.Fprintf(outputWriter, "%s", text.FgGreen.Sprintf("%s\n\n", ecosystem.Name))
+		if err := fprintf(outputWriter, "%s", text.FgGreen.Sprintf("%s\n\n", ecosystem.Name)); err != nil {
+			return err
+		}
 		for j, source := range ecosystem.Sources {
-			printVerticalHeader(source, outputWriter)
-			printVerticalVulnerabilities(source, outputResult.IsContainerScanning, outputWriter, showAllVulns)
+			if err := printVerticalHeader(source, outputWriter); err != nil {
+				return err
+			}
+			if err := printVerticalVulnerabilities(source, outputResult.IsContainerScanning, outputWriter, showAllVulns); err != nil {
+				return err
+			}
 			if outputResult.LicenseSummary.ShowViolations {
-				printVerticalLicenseViolations(source, outputWriter)
+				if err := printVerticalLicenseViolations(source, outputWriter); err != nil {
+					return err
+				}
 			}
 			if source.PkgDeprecatedCount > 0 {
-				printVerticalPkgDeprecatedSummary(source, outputWriter)
+				if err := printVerticalPkgDeprecatedSummary(source, outputWriter); err != nil {
+					return err
+				}
 			}
 			if j < len(ecosystem.Sources)-1 {
-				fmt.Fprintln(outputWriter)
+				if err := fprintln(outputWriter); err != nil {
+					return err
+				}
 			}
 		}
 
 		if i < len(outputResult.Ecosystems)-1 {
-			fmt.Fprintln(outputWriter)
+			if err := fprintln(outputWriter); err != nil {
+				return err
+			}
 		}
 	}
 
-	fmt.Fprint(outputWriter)
+	return fprint(outputWriter)
 }
 
-func printVerticalLicenseSummary(licenseSummary LicenseSummary, out io.Writer) {
-	fmt.Fprintf(out, "License summary:\n")
+func printVerticalLicenseSummary(licenseSummary LicenseSummary, out io.Writer) error {
+	if err := fprintf(out, "License summary:\n"); err != nil {
+		return err
+	}
 	for _, license := range licenseSummary.LicenseCount {
-		fmt.Fprintf(out, "  %s: %d\n", text.FgCyan.Sprintf("%s", license.Name), license.Count)
+		if err := fprintf(out, "  %s: %d\n", text.FgCyan.Sprintf("%s", license.Name), license.Count); err != nil {
+			return err
+		}
 	}
 
-	fmt.Fprintln(out)
+	return fprintln(out)
 }
 
-func printVerticalLicenseViolations(source SourceResult, out io.Writer) {
+func printVerticalLicenseViolations(source SourceResult, out io.Writer) error {
 	count := source.LicenseViolationsCount
 
 	if count == 0 {
-		fmt.Fprintf(
+		return fprintf(
 			out,
 			"  %s\n",
 			text.FgGreen.Sprintf("no license violations found"),
 		)
-
-		return
 	}
 
-	fmt.Fprintf(out, "\n  %s\n", text.FgRed.Sprintf("license violations found:"))
+	if err := fprintf(out, "\n  %s\n", text.FgRed.Sprintf("license violations found:")); err != nil {
+		return err
+	}
 
 	for _, pkg := range source.Packages {
 		if len(pkg.LicenseViolations) == 0 {
@@ -88,14 +118,16 @@ func printVerticalLicenseViolations(source SourceResult, out io.Writer) {
 			violations[i] = string(l)
 		}
 
-		fmt.Fprintf(out,
+		if err := fprintf(out,
 			"    %s (%s)\n",
 			text.FgYellow.Sprintf("%s@%s", pkg.Name, pkg.InstalledVersion),
 			text.FgCyan.Sprintf("%s", strings.Join(violations, ", ")),
-		)
+		); err != nil {
+			return err
+		}
 	}
 
-	fmt.Fprintf(out, "\n  %s\n",
+	return fprintf(out, "\n  %s\n",
 		text.FgRed.Sprintf(
 			"%d license %s found in %s",
 			count,
@@ -105,24 +137,33 @@ func printVerticalLicenseViolations(source SourceResult, out io.Writer) {
 	)
 }
 
-func printVerticalPkgDeprecatedSummary(source SourceResult, out io.Writer) {
-	fmt.Fprintf(out, "\n %d %s\n", source.PkgDeprecatedCount, text.FgRed.Sprintf("deprecated packages found:"))
+func printVerticalPkgDeprecatedSummary(source SourceResult, out io.Writer) error {
+	if err := fprintf(out, "\n %d %s\n", source.PkgDeprecatedCount, text.FgRed.Sprintf("deprecated packages found:")); err != nil {
+		return err
+	}
 
 	for _, pkg := range source.Packages {
 		if !pkg.Deprecated {
 			continue
 		}
 
-		fmt.Fprintf(out,
+		if err := fprintf(out,
 			"    %s\n",
 			text.FgYellow.Sprintf("%s@%s", pkg.Name, pkg.InstalledVersion),
-		)
+		); err != nil {
+			return err
+		}
 	}
+	return nil
 }
 
-func printBaseImages(imageResult ImageInfo, out io.Writer) {
-	fmt.Fprintf(out, "Container image information:\n")
-	fmt.Fprintf(out, "  OS version: %s\n", text.FgGreen.Sprintf("%s", imageResult.OS))
+func printBaseImages(imageResult ImageInfo, out io.Writer) error {
+	if err := fprintf(out, "Container image information:\n"); err != nil {
+		return err
+	}
+	if err := fprintf(out, "  OS version: %s\n", text.FgGreen.Sprintf("%s", imageResult.OS)); err != nil {
+		return err
+	}
 	// Calculate the number of digits in the largest layer index
 	maxDigits := len(strconv.Itoa(len(imageResult.AllLayers) - 1))
 	for _, baseImage := range imageResult.AllBaseImages {
@@ -130,29 +171,41 @@ func printBaseImages(imageResult ImageInfo, out io.Writer) {
 		if baseImage.Index == 0 {
 			baseImageString = text.FgYellow.Sprintf("Your Image")
 		}
-		fmt.Fprintf(out, "  %s:\n", baseImageString)
+		if err := fprintf(out, "  %s:\n", baseImageString); err != nil {
+			return err
+		}
 		for _, layer := range baseImage.AllLayers {
 			layerCommand := formatLayerCommand(layer.LayerMetadata.Command)[0]
 			layerCommand = truncate(layerCommand, 100)
-			fmt.Fprintf(out, "    %s", text.FgCyan.Sprintf("Layer %d", layer.Index))
+			if err := fprintf(out, "    %s", text.FgCyan.Sprintf("Layer %d", layer.Index)); err != nil {
+				return err
+			}
 
 			// Add spaces for alignment
 			padding := strings.Repeat(" ", maxDigits-len(strconv.Itoa(layer.Index)))
-			fmt.Fprintf(out, "%s", padding)
+			if err := fprint(out, padding); err != nil {
+				return err
+			}
 
-			fmt.Fprintf(out, "%s", text.Italic.Sprintf(" %s", layerCommand))
+			if err := fprintf(out, "%s", text.Italic.Sprintf(" %s", layerCommand)); err != nil {
+				return err
+			}
 			if layer.Count.AnalysisCount.Regular > 0 {
-				fmt.Fprintf(out, " %s\n", text.FgRed.Sprintf("(%d vulns)", layer.Count.AnalysisCount.Regular))
+				if err := fprintf(out, " %s\n", text.FgRed.Sprintf("(%d vulns)", layer.Count.AnalysisCount.Regular)); err != nil {
+					return err
+				}
 			} else {
-				fmt.Fprintln(out)
+				if err := fprintln(out); err != nil {
+					return err
+				}
 			}
 		}
 	}
-	fmt.Fprintln(out)
+	return fprintln(out)
 }
 
-func printVerticalHeader(result SourceResult, out io.Writer) {
-	fmt.Fprintf(
+func printVerticalHeader(result SourceResult, out io.Writer) error {
+	return fprintf(
 		out,
 		"%s: found %s %s with issues\n",
 		text.FgMagenta.Sprintf("%s", result.Name),
@@ -161,22 +214,26 @@ func printVerticalHeader(result SourceResult, out io.Writer) {
 	)
 }
 
-func printVerticalPackageContainerInfo(pkg PackageResult, out io.Writer) {
+func printVerticalPackageContainerInfo(pkg PackageResult, out io.Writer) error {
 	baseImageName := getBaseImageName(pkg.LayerDetail.BaseImageInfo)
-	fmt.Fprintf(out, "    introduced in %s", text.FgCyan.Sprintf("# %d Layer", pkg.LayerDetail.LayerIndex))
-	if baseImageName != "" {
-		fmt.Fprintf(out, "%s", text.FgCyan.Sprintf(" (%s)", baseImageName))
+	if err := fprintf(out, "    introduced in %s", text.FgCyan.Sprintf("# %d Layer", pkg.LayerDetail.LayerIndex)); err != nil {
+		return err
 	}
-	fmt.Fprintln(out)
+	if baseImageName != "" {
+		if err := fprintf(out, "%s", text.FgCyan.Sprintf(" (%s)", baseImageName)); err != nil {
+			return err
+		}
+	}
+	return fprintln(out)
 }
 
-func printVerticalVulnerabilitiesCountSummary(count int, printingCalled bool, sourcePath string, out io.Writer) {
+func printVerticalVulnerabilitiesCountSummary(count int, printingCalled bool, sourcePath string, out io.Writer) error {
 	state := "known"
 	if !printingCalled {
 		state = "uncalled/unimportant"
 	}
 
-	fmt.Fprintf(out, "\n  %s",
+	if err := fprintf(out, "\n  %s",
 		text.FgRed.Sprintf(
 			"%d %s %s found in %s",
 			count,
@@ -184,17 +241,20 @@ func printVerticalVulnerabilitiesCountSummary(count int, printingCalled bool, so
 			Form(count, "vulnerability", "vulnerabilities"),
 			sourcePath,
 		),
-	)
-
-	if !printingCalled {
-		fmt.Fprintf(out, "%s",
-			text.FgRed.Sprint(" (filtered out)"))
+	); err != nil {
+		return err
 	}
 
-	fmt.Fprintln(out)
+	if !printingCalled {
+		if err := fprint(out, text.FgRed.Sprint(" (filtered out)")); err != nil {
+			return err
+		}
+	}
+
+	return fprintln(out)
 }
 
-func printVerticalVulnerabilitiesForPackages(packages []PackageResult, out io.Writer, printingCalled bool, isContainerScanning bool, isOSResult bool) {
+func printVerticalVulnerabilitiesForPackages(packages []PackageResult, out io.Writer, printingCalled bool, isContainerScanning bool, isOSResult bool) error {
 	for _, pkg := range packages {
 		vulns := pkg.RegularVulns
 		if !printingCalled {
@@ -220,64 +280,84 @@ func printVerticalVulnerabilitiesForPackages(packages []PackageResult, out io.Wr
 			pkgNameInfo = fmt.Sprintf(" (binary %s: %s)", Form(len(pkg.OSPackageNames), "package", "packages"), pkgName)
 		}
 
-		fmt.Fprintf(out,
+		if err := fprintf(out,
 			"  %s%s %s\n",
 			text.FgYellow.Sprintf("%s@%s", pkgSourceName, pkg.InstalledVersion),
 			text.FgYellow.Sprintf("%s", pkgNameInfo),
 			text.FgRed.Sprintf("has the following %s vulnerabilities:", state),
-		)
+		); err != nil {
+			return err
+		}
 
 		if isContainerScanning {
-			printVerticalPackageContainerInfo(pkg, out)
+			if err := printVerticalPackageContainerInfo(pkg, out); err != nil {
+				return err
+			}
 		}
 
 		for _, vulnerability := range vulns {
-			fmt.Fprintf(out,
+			if err := fprintf(out,
 				"    %s %s\n",
 				text.FgCyan.Sprintf("%s:", vulnerability.ID),
 				describe(vulnerability),
-			)
+			); err != nil {
+				return err
+			}
 
-			fmt.Fprintf(out,
+			if err := fprintf(out,
 				"      Severity: '%s'; Minimal Fix Version: '%s';\n",
 				vulnerability.SeverityScore,
 				vulnerability.FixedVersion,
-			)
+			); err != nil {
+				return err
+			}
 		}
 	}
+	return nil
 }
 
-func printVerticalVulnerabilities(sourceResult SourceResult, isContainerScanning bool, out io.Writer, showAllVulns bool) {
+func printVerticalVulnerabilities(sourceResult SourceResult, isContainerScanning bool, out io.Writer, showAllVulns bool) error {
 	countCalled := sourceResult.VulnCount.AnalysisCount.Regular
 	countUncalled := sourceResult.VulnCount.AnalysisCount.Hidden
 
 	if countCalled == 0 && countUncalled == 0 {
-		fmt.Fprintf(
+		return fprintf(
 			out,
 			"  %s\n",
 			text.FgGreen.Sprintf("no known vulnerabilities found"),
 		)
-
-		return
 	}
 
 	if countCalled > 0 {
-		fmt.Fprintln(out)
+		if err := fprintln(out); err != nil {
+			return err
+		}
 
-		printVerticalVulnerabilitiesForPackages(sourceResult.Packages, out, true, isContainerScanning, isOSResult(sourceResult.Type))
-		printVerticalVulnerabilitiesCountSummary(countCalled, true, sourceResult.Name, out)
+		if err := printVerticalVulnerabilitiesForPackages(sourceResult.Packages, out, true, isContainerScanning, isOSResult(sourceResult.Type)); err != nil {
+			return err
+		}
+		if err := printVerticalVulnerabilitiesCountSummary(countCalled, true, sourceResult.Name, out); err != nil {
+			return err
+		}
 	}
 
 	if showAllVulns && countUncalled > 0 {
-		fmt.Fprintln(out)
+		if err := fprintln(out); err != nil {
+			return err
+		}
 
-		printVerticalVulnerabilitiesForPackages(sourceResult.Packages, out, false, isContainerScanning, isOSResult(sourceResult.Type))
-		printVerticalVulnerabilitiesCountSummary(countUncalled, false, sourceResult.Name, out)
+		if err := printVerticalVulnerabilitiesForPackages(sourceResult.Packages, out, false, isContainerScanning, isOSResult(sourceResult.Type)); err != nil {
+			return err
+		}
+		if err := printVerticalVulnerabilitiesCountSummary(countUncalled, false, sourceResult.Name, out); err != nil {
+			return err
+		}
 	}
 
 	if !showAllVulns && countUncalled > 0 {
-		fmt.Fprintln(out, formatHiddenVulnsPrompt(countUncalled))
+		return fprintln(out, formatHiddenVulnsPrompt(countUncalled))
 	}
+	return nil
 }
 
 // truncate ensures that the given string is at most limit runes long, including the ellipsis.
